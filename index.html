@@ -210,6 +210,7 @@ svg.ic{width:18px;height:18px;flex:none}
 }
 .gcard .card-art .art-icon svg{width:14px;height:14px}
 .gcard.rarity-rare .card-art{border-color:rgba(227,179,65,.75);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),0 0 10px rgba(227,179,65,.35)}
+.gcard.upgraded .card-art{border-color:rgba(227,179,65,.9);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),0 0 8px rgba(227,179,65,.45)}
 .gcard.upgraded .card-art img{filter:saturate(1.18) brightness(1.07)}
 .gcard .card-type{
   align-self:center;margin-top:-8px;z-index:2;padding:2px 13px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.28em;text-indent:.28em;
@@ -836,10 +837,16 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.22.0";
+const GAME_VERSION="1.23.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.23.0",date:"2026-12-12",title:"209 張卡全部換上專屬插圖",notes:[
+    "每一張卡都有自己的圖了：四職業、無色、狀態與詛咒共 209 張，依卡名與效果逐張繪製，不再共用依職業與類型分的 16 張圖；「打擊」是揮劍、「骨龍召喚」是骨龍、「寄生蟲」是寄生蟲，一眼就認得出來",
+    "手牌、獎勵、商店、牌組與放大檢視全部換上專屬圖；升級版沿用同一張圖，但畫面更亮、卡圖加上金框，一眼分得出有沒有升級（稀有卡原本的金光保留）",
+    "卡圖改為獨立檔案載入：只下載畫面上用到的圖，開啟遊戲不用先抓完 209 張，手機載入更快；圖檔預裁成卡面比例，不會變形，iPhone 也不會黑圖",
+    "玩法、數值與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.22.0",date:"2026-12-12",title:"五章全開、怪物招式預告、無盡模式與本機排行榜",notes:[
     "戰鬥中點一下怪物（或牠頭上的意圖），就能查看牠的全部招式：招名、效果與傷害、目標、發動條件與出現機率",
     "怪物意圖改為預先排好的佇列：面板會預告本回合與未來 3 回合各出什麼招，排好的招必定照順序發動，不會臨時改變；同一招不會連續出現 3 次",
@@ -1752,18 +1759,20 @@ function cardDesc(inst){
 }
 const TYPE_NAME={attack:"攻擊",skill:"技能",power:"能力",status:"狀態"};
 const RARITY_NAME={starter:"初始",common:"普通",uncommon:"罕見",rare:"稀有",colorless:"無色",status:"狀態",curse:"詛咒"};
-/* 卡牌插圖：依職業 × 卡牌類型配圖（已內嵌，見 EMBEDDED_ART） */
-function cardArt(d){
+/* 卡牌插圖：209 張卡各一張專屬圖，獨立檔案 assets/cards/<卡片id>.webp（540x280，
+   預裁 27:14 與卡圖框同比例，fill 不拉伸、iPhone 不黑圖），只載入畫面上用到的圖，
+   主檔不內嵌 209 張、手機開啟不用先抓完全部。升級版沿用同圖，靠 CSS 增亮＋金框區分。
+   若專屬圖載入失敗（例如只匯出單一 HTML 檔），退回舊的職業×類型共用圖（已內嵌）。 */
+function cardArt(d){ return "assets/cards/"+d.id+".webp"; }
+function cardArtFallback(d){
   if(d.cls==="status") return artSrc("card-status");
   if(d.cls==="curse") return artSrc("card-curse");
   if(d.cls==="colorless") return artSrc(d.type==="attack"?"card-colorless-attack":"card-colorless-skill");
   return artSrc("card-"+d.cls+"-"+d.type);
 }
-const ALL_CARD_ART=["warrior-attack","warrior-skill","warrior-power","mage-attack","mage-skill","mage-power",
-  "necro-attack","necro-skill","necro-power","plague-attack","plague-skill","plague-power",
-  "colorless-attack","colorless-skill","status","curse"];
+/* 閒置時只預載四職業起始牌的圖（開局手牌立刻用到）；其餘卡圖用到才載入，省手機流量 */
 function preloadCardArt(){
-  ALL_CARD_ART.forEach(n=>{ const i=new Image(); i.src=artSrc("card-"+n); });
+  CARD_LIST.filter(c=>c.rarity==="starter").forEach(c=>{ const i=new Image(); i.src=cardArt(c); });
 }
 function cardHTML(inst,opts){
   opts=opts||{};
@@ -1778,7 +1787,7 @@ function cardHTML(inst,opts){
     ${opts.attrs||""} aria-label="${esc(name)}，費用 ${cost}，${esc(desc.html.replace(/<[^>]+>/g,""))}${desc.tags?"（"+desc.tags+"）":""}">
     <span class="cost-orb ${cost===0?"free":""}">${cost}</span>
     <span class="card-name">${esc(name)}</span>
-    <span class="card-art"><img src="${cardArt(d)}" alt="" loading="eager" decoding="sync" draggable="false"><span class="art-icon" style="color:${clsColor}">${icon(d.icon||"star")}</span></span>
+    <span class="card-art"><img src="${cardArt(d)}" alt="" loading="eager" decoding="async" draggable="false" onerror="this.onerror=null;this.src='${cardArtFallback(d)}'"><span class="art-icon" style="color:${clsColor}">${icon(d.icon||"star")}</span></span>
     <span class="card-type">${TYPE_NAME[d.type]||""}</span>
     <span class="card-desc">${desc.html}</span>
     ${desc.tags?`<span class="card-tags">${desc.tags}</span>`:""}
@@ -4849,7 +4858,7 @@ window.addEventListener("pagehide",()=>saveGame());
 document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState==="hidden") saveGame();
 });
-/* 閒置時預載全部卡圖，戰鬥中出牌重繪不會閃圖 */
+/* 閒置時預載起始牌卡圖，開局手牌不閃圖；其餘專屬卡圖用到才載入 */
 if(window.requestIdleCallback) requestIdleCallback(preloadCardArt,{timeout:3000});
 else setTimeout(preloadCardArt,1200);
 </script>
