@@ -733,6 +733,10 @@ body.dragging-card{cursor:grabbing}
     backdrop-filter:blur(8px);border-top:1px solid #262c44;
     padding:8px 4px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
+/* iOS 黑圖修復：避免 object-fit:cover 在 WebKit 不繪製 */
+.class-card .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.gcard .card-art img{object-fit:fill}
+.class-card .portrait::after,.gcard .card-art::after{display:none}
 </style>
 </head>
 <body>
@@ -1345,7 +1349,7 @@ function cardHTML(inst,opts){
     ${opts.attrs||""} aria-label="${esc(name)}，費用 ${cost}，${esc(desc.html.replace(/<[^>]+>/g,""))}">
     <span class="cost-orb ${cost===0?"free":""}">${cost}</span>
     <span class="card-name">${esc(name)}</span>
-    <span class="card-art"><img src="${cardArt(d)}" alt="" loading="lazy" decoding="async" draggable="false"><span class="art-icon" style="color:${clsColor}">${icon(d.icon||"star")}</span></span>
+    <span class="card-art"><img src="${cardArt(d)}" alt="" loading="eager" decoding="sync" draggable="false"><span class="art-icon" style="color:${clsColor}">${icon(d.icon||"star")}</span></span>
     <span class="card-type">${TYPE_NAME[d.type]||""}</span>
     <span class="card-desc">${desc.html}</span>
     ${desc.tags?`<span class="card-tags">${desc.tags}</span>`:""}
