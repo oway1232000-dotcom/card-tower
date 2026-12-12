@@ -883,10 +883,16 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.24.0";
+const GAME_VERSION="1.25.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.25.0",date:"2026-12-12",title:"無形修好了，會撐到敵人打完",notes:[
+    "之前無形 1 層會在你自己回合結束時就消失，敵人還沒攻擊就沒了，等於白給；現在改為敵人整回合打完、你下一回合開始時才 -1 層，1 層就能完整擋下接下來敵人一整回合的攻擊（每一下最多扣 1 點），2 層就擋兩個敵人回合",
+    "怪物的無形也有同樣的問題，一併修好：虛空巨獸、詛咒鎧甲獲得無形後會撐到牠下一回合開始，你下一回合打牠每一下最多扣 1 點，出牌前記得先看牠的狀態標籤",
+    "「緩衝」「巫妖形態」「幽靈藥水」與遺物「香爐」給的無形都適用新時機；狀態標籤說明、卡牌與藥水說明文字同步寫清楚",
+    "其他玩法、數值與存檔不變，更新後接著玩就好",
+  ]},
   {version:"1.24.0",date:"2026-12-12",title:"狀態標籤可以點開看說明了",notes:[
     "血條下方的狀態標籤（神器、力量、敏捷、專注、虛弱、易傷、脆弱、中毒、厄運、鎖定、再生、荊棘、無形、儀式，還有能力牌的標籤）現在都可以點：手機點一下、電腦滑鼠停留或點一下，就會顯示這個狀態的完整效果，以及目前層數代表什麼（例如「神器 1」就是還能抵擋 1 次負面狀態）",
     "自己和怪物身上的標籤都能看；怪物招式面板裡的標籤也可以點，關掉說明會回到招式面板",
@@ -1635,7 +1641,7 @@ const CARD_LIST=[
 {id:"m_allforone",cls:"mage",name:"全體歸一",cost:2,type:"attack",rarity:"rare",target:"enemy",icon:"star",dmg:10,sp:"allForOne",desc:"造成 {dmg} 點傷害。將棄牌堆中所有 0 費牌放回手牌（無法打出的牌除外）。",up:{dmg:14}},
 {id:"m_amplify",cls:"mage",name:"增幅",cost:1,type:"skill",rarity:"rare",target:"none",icon:"up",sp:"amplify",desc:"下一張打出的能力牌會打出兩次。",descUp:"下兩張打出的能力牌各會打出兩次。",up:{sp:"amplify2"}},
 {id:"m_biased",cls:"mage",name:"偏見認知",cost:1,type:"power",rarity:"rare",target:"none",icon:"eye",focus:4,pow:"biased",powN:1,desc:"獲得 {focus} 點專注。每回合開始時失去 1 點專注。",up:{focus:5}},
-{id:"m_buffer",cls:"mage",name:"緩衝",cost:2,type:"skill",rarity:"rare",target:"none",icon:"shield",intangible:1,desc:"獲得 {intangible} 層無形（受到的傷害變為 1）。",up:{intangible:2}},
+{id:"m_buffer",cls:"mage",name:"緩衝",cost:2,type:"skill",rarity:"rare",target:"none",icon:"shield",intangible:1,desc:"獲得 {intangible} 層無形（受到的傷害變為 1，每層撐一個敵人回合）。",up:{intangible:2}},
 {id:"m_coresurge",cls:"mage",name:"核心衝擊",cost:1,type:"attack",rarity:"rare",target:"enemy",icon:"gem",dmg:11,artifact:1,exh:1,desc:"造成 {dmg} 點傷害。獲得 {artifact} 層神器。",up:{dmg:15}},
 {id:"m_creative",cls:"mage",name:"創意 AI",cost:3,type:"power",rarity:"rare",target:"none",icon:"book",pow:"creative",powN:1,desc:"每回合開始時，將一張你的職業隨機能力牌加入手牌。",up:{cost:2}},
 {id:"m_echo",cls:"mage",name:"回聲形態",cost:3,type:"power",rarity:"rare",target:"none",icon:"refresh",pow:"echo",powN:1,desc:"每回合你打出的第一張牌會打出兩次。",up:{cost:2}},
@@ -1683,7 +1689,7 @@ const CARD_LIST=[
 {id:"n_boneprison",cls:"necro",name:"骨牢",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"bone",enemyStr:-3,weak:1,desc:"敵人失去 {enemyStrAbs} 點力量。給予 {weak} 層虛弱。",up:{enemyStr:-4}},
 /* ---- necro rare ---- */
 {id:"n_armyofdead",cls:"necro",name:"亡靈大軍",cost:3,type:"skill",rarity:"rare",target:"none",icon:"skull",summon:5,exh:1,desc:"召喚 {summon} 隻骷髏。",up:{cost:2}},
-{id:"n_lichform",cls:"necro",name:"巫妖形態",cost:3,type:"power",rarity:"rare",target:"none",icon:"crown",intangible:2,str:3,desc:"獲得 {intangible} 層無形（受到的傷害變為 1）與 {str} 點力量。",up:{intangible:3}},
+{id:"n_lichform",cls:"necro",name:"巫妖形態",cost:3,type:"power",rarity:"rare",target:"none",icon:"crown",intangible:2,str:3,desc:"獲得 {intangible} 層無形（受到的傷害變為 1，每層撐一個敵人回合）與 {str} 點力量。",up:{intangible:3}},
 {id:"n_soulstorm",cls:"necro",name:"靈魂風暴",cost:"X",type:"attack",rarity:"rare",target:"none",icon:"ghost",dmg:6,sp:"soulStorm",desc:"對隨機敵人造成 {dmg} 點傷害 X 次。每擊殺一個敵人，召喚 1 隻骷髏。",up:{dmg:8}},
 {id:"n_eternal",cls:"necro",name:"永恆奴役",cost:2,type:"power",rarity:"rare",target:"none",icon:"key",pow:"soulHarvest",powN:2,sp:"eternal",desc:"每當有敵人死亡，召喚 {powN} 隻骷髏並回復 2 點生命。本場戰鬥骷髏傷害 +1。",up:{cost:1}},
 {id:"n_reapsouls",cls:"necro",name:"收割者",cost:2,type:"attack",rarity:"rare",target:"all",icon:"skull",dmg:10,sp:"reapSouls",desc:"對所有敵人造成 {dmg} 點傷害。每擊中一個敵人，回復 2 點生命。",up:{dmg:14}},
@@ -1895,7 +1901,7 @@ const RELIC_LIST=[
 {id:"tungsten",name:"鎢鋼棒",icon:"shield",tier:"uncommon",desc:"每次失去生命時，少失去 1 點。"},
 {id:"torii",name:"鳥居",icon:"tower",tier:"uncommon",desc:"受到 5 點或以下的攻擊傷害時，該傷害改為 1 點（格擋計算前）。"},
 {id:"helix",name:"化石螺旋",icon:"refresh",tier:"uncommon",desc:"每場戰鬥第一次失去生命時，防止該次生命損失。"},
-{id:"incense",name:"香爐",icon:"candle",tier:"uncommon",desc:"每逢第 6 的倍數回合開始時，獲得 1 層無形。"},
+{id:"incense",name:"香爐",icon:"candle",tier:"uncommon",desc:"每逢第 6 的倍數回合開始時，獲得 1 層無形（受到的傷害變為 1，撐過該回合敵人的攻擊）。"},
 {id:"duvu",name:"巫毒娃娃",icon:"ghost",tier:"uncommon",desc:"戰鬥開始時，牌組中每有一張詛咒牌，獲得 1 點力量。"},
 {id:"necronomicon",name:"死靈之書",icon:"book",tier:"uncommon",desc:"每回合第一張費用 2 以上的攻擊牌會打出兩次。"},
 {id:"unceasing",name:"永不停歇之頂",icon:"refresh",tier:"uncommon",desc:"打出牌後若手牌為空，抽 1 張牌。"},
@@ -1942,7 +1948,7 @@ const POTION_LIST=[
 {id:"swiftPot",name:"迅捷藥水",icon:"cards",color:"#a8d4ff",target:"none",draw:3,desc:"抽 3 張牌。"},
 {id:"regenPot",name:"再生藥水",icon:"heart",color:"#58c472",target:"none",regen:5,desc:"獲得 5 層再生（每回合開始回復等量生命，然後 -1 層）。"},
 {id:"artifactPot",name:"神器藥水",icon:"gem",color:"#f5d67b",target:"none",artifact:1,desc:"獲得 1 層神器（抵擋一次負面狀態）。"},
-{id:"intangiblePot",name:"幽靈藥水",icon:"ghost",color:"#c9cee2",target:"none",intangible:1,desc:"獲得 1 層無形（受到的傷害變為 1，回合結束時 -1 層）。"},
+{id:"intangiblePot",name:"幽靈藥水",icon:"ghost",color:"#c9cee2",target:"none",intangible:1,desc:"獲得 1 層無形（受到的傷害變為 1，撐到敵人打完，你下一回合開始時 -1 層）。"},
 {id:"duplication",name:"複製藥水",icon:"cards",color:"#a678e8",target:"none",sp:"duplication",desc:"下一張打出的牌會打出兩次。"},
 {id:"liquid",name:"液態記憶",icon:"refresh",color:"#5aa7e8",target:"none",sp:"liquid",desc:"將棄牌堆中隨機一張牌放回手牌，其費用在本場戰鬥中變為 0。"},
 {id:"gambler",name:"賭徒藥水",icon:"dice",color:"#e88a3a",target:"none",sp:"gambler",desc:"棄掉全部手牌，抽相同數量的牌。"},
@@ -3185,7 +3191,7 @@ function showHelp(){
       <div><b>專注</b>：法師元素球效果 +層數，本場戰鬥有效。</div>
       <div><b>元素球</b>：回合結束時觸發被動，引導超過欄位或用卡牌激發時觸發激發效果。閃電：隨機敵人 4+專注傷害，激發 8+專注；冰霜：格擋 2+專注，激發 5+專注；烈焰：所有敵人 3+專注傷害，激發 6+專注；電漿：下回合 +1 能量，激發立刻 +2 能量。</div>
       <div><b>骷髏</b>：死靈法師召喚物，最多 8 隻。每回合結束時每隻攻擊隨機敵人（基礎 4 點傷害，骸骨君王等可加成）。</div>
-      <div><b>神器</b>：抵擋一次負面狀態。 <b>無形</b>：受到的傷害變為 1。血條下方的狀態標籤（自己和怪物的都可以）點一下就能看完整說明與目前層數的意思，電腦滑鼠停留也會顯示。</div>
+      <div><b>神器</b>：抵擋一次負面狀態。 <b>無形</b>：受到的傷害變為 1，層數撐到對方打完、自己下一回合開始才 -1（1 層擋一整回合）。血條下方的狀態標籤（自己和怪物的都可以）點一下就能看完整說明與目前層數的意思，電腦滑鼠停留也會顯示。</div>
       <div><b>荊棘</b>：被攻擊時反彈等量傷害，本場戰鬥有效。 <b>再生</b>：回合開始回復等量生命並 -1 層。 <b>鎖定</b>：元素球對其傷害 +50%，每回合 -1 層。</div>
       <div><b>卡牌關鍵字</b>（顯示在卡面下方）：<b>消耗</b>=打出後本場戰鬥移除，不進棄牌堆；<b>虛無</b>=回合結束時若在手牌中自動消失；<b>固有</b>=戰鬥第一回合必定抽到；<b>保留</b>=回合結束時不棄掉；<b>無法打出</b>=只能佔位置或等它消失。</div>
       <div><b>招式預告</b>：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。</div>
@@ -3526,6 +3532,10 @@ function startPlayerTurn(){
   C.turn++;
   C.cardsPlayedTurn=0; C.echoUsed=false; C.necroUsed=false; C.noDraw=false; C.retainHand=false;
   C.rageBlock=0; C.selectedUid=null; C.selectedPotion=null;
+  // 無形：撐過敵人整回合，到自己下一回合開始才 -1 層。必須在下方香爐
+  // 給無形之前扣，否則回合開始剛拿到的 1 層會被立刻扣掉；第 1 回合
+  // 無形必為 0，不受影響。1 層 = 完整擋下接下來一個敵人回合。
+  if(C.st.intangible>0) C.st.intangible--;
   // block reset
   if(hasPower("barricade")){ /* keep */ }
   else if(hasRelic("calipers")) C.block=Math.max(0,C.block-15);
@@ -4175,14 +4185,18 @@ async function endTurn(){
     else C.discard.push(c);
   });
   C.hand=keep;
-  // player status decrement
-  ["weak","vuln","frail","intangible"].forEach(k=>{ if(C.st[k]>0) C.st[k]--; });
+  // player status decrement（無形不在這裡扣：要撐到敵人打完，
+  // 下一回合開始才 -1，見 startPlayerTurn）
+  ["weak","vuln","frail"].forEach(k=>{ if(C.st[k]>0) C.st[k]--; });
   renderCombat();
   if(checkCombatEnd()||G.hp<=0){ C.busy=false; return; }
   await wait(550);
   // enemy turn
   for(const e of C.enemies){
     if(e.dead||G.hp<=0||C.over) continue;
+    // 怪物無形同理：撐過玩家整回合，到牠自己下一回合開始才 -1 層。
+    // 在中毒／厄運結算前扣，那兩種持續傷害不會被即將消失的無形壓成 1。
+    if(e.st.intangible>0) e.st.intangible--;
     // poison / doom ticks
     if(e.st.poison>0){
       const amt=e.st.poison+powerStacks("miasma");
@@ -4203,7 +4217,8 @@ async function endTurn(){
     if(e.st.regen>0){ e.hp=Math.min(e.maxHp,e.hp+e.st.regen); e.st.regen--; }
     await executeEnemyMove(e);
     if(e.st.ritual>0) e.st.str+=e.st.ritual;
-    ["weak","vuln","frail","intangible","lockOn"].forEach(k=>{ if(e.st[k]>0) e.st[k]--; });
+    // 無形不在這裡扣（見上方敵人回合開始處），否則剛獲得就消失
+    ["weak","vuln","frail","lockOn"].forEach(k=>{ if(e.st[k]>0) e.st[k]--; });
     renderCombat();
     if(checkCombatEnd()||G.hp<=0){ C.busy=false; return; }
     await wait(380);
@@ -4396,8 +4411,8 @@ const STATUS_INFO={
     now:n=>`目前 ${n} 層：每次被攻擊，反彈 ${n} 點傷害給攻擊者。`},
   artifact:{desc:"抵擋負面狀態的神器護盾。當即將獲得虛弱、易傷、脆弱、中毒、厄運或鎖定，或被降低力量時，消耗 1 層神器，完全擋下這一次——不管對方一次給幾層，都整批擋掉。層數不會隨回合減少，沒被觸發就一直留著。",
     now:n=>`目前 ${n} 層：還可以抵擋 ${n} 次負面狀態。`},
-  intangible:{desc:"受到的傷害變為 1 點：不管原本多痛，每一下最多扣 1 點（格擋照常先抵擋這 1 點）。每回合結束時減少 1 層。",
-    now:n=>`目前 ${n} 層：受到的傷害變為 1 點，每回合結束 -1 層。`},
+  intangible:{desc:"受到的傷害變為 1 點：不管原本多痛，每一下最多扣 1 點（格擋照常先抵擋這 1 點）。層數會撐到對方整回合打完，到自己下一回合開始時才減少 1 層，所以 1 層就能完整擋下對方接下來一整回合的攻擊。",
+    now:n=>`目前 ${n} 層：受到的傷害變為 1 點，可擋下對方接下來 ${n} 個回合的攻擊（每到自己回合開始 -1 層）。`},
   ritual:{desc:"每回合結束時獲得等同層數的力量，越拖攻擊越痛。層數不會減少，必須盡快擊殺或用降低力量的牌壓制。",
     now:n=>`目前 ${n} 層：每回合結束力量 +${n}。`},
 };
@@ -4574,7 +4589,7 @@ function moveEffectText(e,mv){
   if(mv.str) parts.push("獲得 "+mv.str+" 點力量（攻擊傷害 +"+mv.str+"）");
   if(mv.ritual) parts.push("獲得 "+mv.ritual+" 層儀式（每回合結束力量 +"+mv.ritual+"）");
   if(mv.artifact) parts.push("獲得 "+mv.artifact+" 層神器（抵擋負面狀態）");
-  if(mv.intangible) parts.push("獲得 "+mv.intangible+" 層無形（受到傷害變為 1）");
+  if(mv.intangible) parts.push("獲得 "+mv.intangible+" 層無形（受到傷害變為 1，撐到牠下一回合開始）");
   if(mv.thorns) parts.push("獲得 "+mv.thorns+" 層荊棘（被攻擊時反彈）");
   if(mv.heal) parts.push("回復 "+mv.heal+" 點生命");
   if(mv.healSelf) parts.push("若造成傷害，回復 "+mv.healSelf+" 點生命");
