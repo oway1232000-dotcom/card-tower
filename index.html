@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>卡牌爬塔遊戲</title>
+<title>異界旅途</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -741,10 +741,14 @@ body.dragging-card{cursor:grabbing}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.14.0";
+const GAME_VERSION="1.15.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.15.0",date:"2026-12-12",title:"遊戲改名《異界旅途》",notes:[
+    "遊戲正式改名為《異界旅途》：主畫面標題、職業選擇畫面與更新紀錄都換上新名字",
+    "玩法、卡牌、怪物與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.14.0",date:"2026-12-12",title:"修復 iPhone 黑圖",notes:[
     "修復 iPhone 上起始畫面四個職業立繪與手牌卡圖全黑的問題，現在都能正常顯示",
     "玩法與存檔完全不變，更新後接著玩就好",
@@ -806,7 +810,7 @@ const CHANGELOG=[
     "修復電腦版每點選一下畫面就閃爍的問題",
     "新增新版本提示：之後每次更新都會通知你有新版本",
   ]},
-  {version:"首發",date:"2026-12-11",title:"尖塔征途上線",notes:[
+  {version:"首發",date:"2026-12-11",title:"異界旅途上線",notes:[
     "四個職業：戰士、法師、死靈法師、瘟疫醫生，各有專屬卡牌與初始遺物",
     "三幕共 27 層：戰鬥、精英、事件、休息、商店、寶箱與每幕 Boss",
     "200+ 張可升級卡牌、60+ 件遺物與 20 種藥水，手機與電腦都能玩",
@@ -2005,8 +2009,8 @@ function classSelectHTML(){
   }).join("");
   return `<div class="fade-in">
     <div class="hero">
-      <div class="kicker">ROGUELIKE 卡牌爬塔</div>
-      <h1>尖塔征途</h1>
+      <div class="kicker">ROGUELIKE 卡牌冒險</div>
+      <h1>異界旅途</h1>
       <p>選擇職業，沿著分岔的路線爬上尖塔。用能量打出卡牌、收集遺物與藥水，在商店與休息處整備，擊敗每一幕的 Boss——死亡，就是重新開始。</p>
       <div class="hard-badge">${icon("skull")} 困難模式 · 三幕 27 層 · 敵人強化 · 休息回復減少</div>
       <div><button type="button" class="version-line" onclick="showUpdateNotes()">${icon("bell")} 目前版本 v${GAME_VERSION} · ${UPDATE_DATE} 更新 · 查看更新紀錄</button></div>
