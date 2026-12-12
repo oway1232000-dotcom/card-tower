@@ -289,13 +289,57 @@ svg.ic{width:18px;height:18px;flex:none}
 }
 .status-row{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:7px;min-height:24px}
 .status-chip{
-  display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:900;
+  position:relative;display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:900;
   background:#22273c;border:1px solid #3d4568;color:#d8dcef;
+  cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
 }
+/* 標籤本身小，往外擴大可點範圍，手機手指也點得準（不改變版面） */
+.status-chip::after{content:"";position:absolute;inset:-7px -3px;border-radius:999px}
+.status-chip:hover,.status-chip:focus-visible{filter:brightness(1.45);outline:none}
+.status-chip:active{filter:brightness(1.7)}
 .status-chip svg{width:13px;height:13px}
 .status-chip.good{border-color:#3f6a45;color:#a9e5b4}
 .status-chip.bad{border-color:#7c3a38;color:#ffb3ae}
 .status-chip.poison{border-color:#5a7a2e;color:#c4f08a}
+/* ---------- 狀態說明：電腦懸停浮窗＋點按彈窗（手機/電腦共用） ---------- */
+#status-tip{
+  position:fixed;z-index:190;width:min(300px,calc(100vw - 24px));pointer-events:none;
+  background:linear-gradient(180deg,#262b45,#171a2a);border:1px solid var(--gold);border-radius:14px;
+  padding:12px 14px;box-shadow:0 18px 44px rgba(0,0,0,.65);color:var(--ink);
+}
+#status-tip[hidden]{display:none}
+.status-info-back{
+  position:fixed;inset:0;z-index:180;background:rgba(5,6,10,.72);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px 14px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.status-info-card{
+  width:min(430px,100%);max-height:min(82dvh,640px);overflow-y:auto;
+  background:linear-gradient(180deg,#262b45,#151826);border:1px solid var(--gold);border-radius:18px;
+  padding:20px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.7);
+}
+.si-head{display:flex;align-items:center;gap:10px}
+.si-head .si-ic{
+  flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:#22273c;border:1px solid #3d4568;color:#d8dcef;
+}
+.si-head .si-ic svg{width:23px;height:23px}
+.si-head .si-ic.good{border-color:#3f6a45;color:#a9e5b4}
+.si-head .si-ic.bad{border-color:#7c3a38;color:#ffb3ae}
+.si-head .si-ic.poison{border-color:#5a7a2e;color:#c4f08a}
+.si-name{font-family:"Noto Serif TC",serif;font-size:22px;font-weight:900;letter-spacing:.04em;line-height:1.2}
+.si-kind{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:2px}
+.si-now{
+  margin-top:14px;padding:10px 13px;border-radius:12px;background:rgba(227,179,65,.12);
+  border:1px solid rgba(227,179,65,.45);color:#ffe9b0;font-size:15px;font-weight:800;line-height:1.65;
+}
+.si-desc{margin-top:12px;color:#e6e2d2;font-size:15px;line-height:1.85}
+#status-tip .si-name{font-size:17px}
+#status-tip .si-head .si-ic{width:32px;height:32px;border-radius:9px}
+#status-tip .si-head .si-ic svg{width:18px;height:18px}
+#status-tip .si-now{margin-top:9px;padding:7px 10px;font-size:13.5px}
+#status-tip .si-desc{margin-top:8px;font-size:13.5px;line-height:1.7}
+.si-hint{margin-top:10px;color:var(--muted);font-size:12.5px;text-align:center}
 .orbs-row{display:flex;gap:6px;justify-content:center;margin-top:8px;min-height:30px;align-items:center}
 .orb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.5);color:#fff}
 .orb svg{width:17px;height:17px}
@@ -829,6 +873,8 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
 <div id="update-banner" class="update-banner" role="alert" hidden></div>
 <div id="app"></div>
 <div id="modal-root"></div>
+<div id="status-info-root"></div>
+<div id="status-tip" hidden></div>
 <div id="card-zoom" hidden></div>
 <div id="toast" role="status"></div>
 <script>
@@ -837,10 +883,16 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.23.0";
+const GAME_VERSION="1.24.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.24.0",date:"2026-12-12",title:"狀態標籤可以點開看說明了",notes:[
+    "血條下方的狀態標籤（神器、力量、敏捷、專注、虛弱、易傷、脆弱、中毒、厄運、鎖定、再生、荊棘、無形、儀式，還有能力牌的標籤）現在都可以點：手機點一下、電腦滑鼠停留或點一下，就會顯示這個狀態的完整效果，以及目前層數代表什麼（例如「神器 1」就是還能抵擋 1 次負面狀態）",
+    "自己和怪物身上的標籤都能看；怪物招式面板裡的標籤也可以點，關掉說明會回到招式面板",
+    "看說明不會誤觸出牌：點標籤不會打出選好的牌，關閉說明也不會點到下面的牌或怪物",
+    "玩法、數值與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.23.0",date:"2026-12-12",title:"209 張卡全部換上專屬插圖",notes:[
     "每一張卡都有自己的圖了：四職業、無色、狀態與詛咒共 209 張，依卡名與效果逐張繪製，不再共用依職業與類型分的 16 張圖；「打擊」是揮劍、「骨龍召喚」是骨龍、「寄生蟲」是寄生蟲，一眼就認得出來",
     "手牌、獎勵、商店、牌組與放大檢視全部換上專屬圖；升級版沿用同一張圖，但畫面更亮、卡圖加上金框，一眼分得出有沒有升級（稀有卡原本的金光保留）",
@@ -3133,7 +3185,7 @@ function showHelp(){
       <div><b>專注</b>：法師元素球效果 +層數，本場戰鬥有效。</div>
       <div><b>元素球</b>：回合結束時觸發被動，引導超過欄位或用卡牌激發時觸發激發效果。閃電：隨機敵人 4+專注傷害，激發 8+專注；冰霜：格擋 2+專注，激發 5+專注；烈焰：所有敵人 3+專注傷害，激發 6+專注；電漿：下回合 +1 能量，激發立刻 +2 能量。</div>
       <div><b>骷髏</b>：死靈法師召喚物，最多 8 隻。每回合結束時每隻攻擊隨機敵人（基礎 4 點傷害，骸骨君王等可加成）。</div>
-      <div><b>神器</b>：抵擋一次負面狀態。 <b>無形</b>：受到的傷害變為 1。</div>
+      <div><b>神器</b>：抵擋一次負面狀態。 <b>無形</b>：受到的傷害變為 1。血條下方的狀態標籤（自己和怪物的都可以）點一下就能看完整說明與目前層數的意思，電腦滑鼠停留也會顯示。</div>
       <div><b>荊棘</b>：被攻擊時反彈等量傷害，本場戰鬥有效。 <b>再生</b>：回合開始回復等量生命並 -1 層。 <b>鎖定</b>：元素球對其傷害 +50%，每回合 -1 層。</div>
       <div><b>卡牌關鍵字</b>（顯示在卡面下方）：<b>消耗</b>=打出後本場戰鬥移除，不進棄牌堆；<b>虛無</b>=回合結束時若在手牌中自動消失；<b>固有</b>=戰鬥第一回合必定抽到；<b>保留</b>=回合結束時不棄掉；<b>無法打出</b>=只能佔位置或等它消失。</div>
       <div><b>招式預告</b>：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。</div>
@@ -3399,7 +3451,7 @@ function exhaustCard(inst){
     addToHand(makeCard(pick(pool).id));
   }
 }
-function addPower(id,stacks,def){
+function addPower(id,stacks,def,up){
   const C=G.combat;
   const names={demon:"惡魔形態",metal:"金屬化",rupture:"破裂",barricade:"壁壘",berserk:"狂暴",brutality:"殘暴",
     corruption:"腐化",juggernaut:"重甲衝鋒",heatsinks:"散熱器",helloWorld:"你好世界",loop:"迴圈",static:"靜電釋放",
@@ -3411,9 +3463,18 @@ function addPower(id,stacks,def){
     storm:"wind",biased:"eye",creative:"book",echo:"refresh",electro:"zap",machine:"book",
     boneLord:"crown",soulHarvest:"ghost",undying:"heart",noxious:"wind",miasma:"flask",
     plagueHeart:"heart",oath:"heart",magnetism:"magnet"};
+  /* 說明文在獲得能力時就把 {powN} 等佔位符換成實際數值，
+     之後點狀態標籤看說明時顯示的才是真的效果（升級版用 descUp） */
+  const fallbackDesc={boneLord:"本場戰鬥你的骷髏傷害 +"+stacks+"。",
+    miasma:"敵人中毒結算時，額外受到 "+stacks+" 點傷害。"};
+  let desc=fallbackDesc[id]||"";
+  if(def){
+    desc=((up&&def.descUp)?def.descUp:(def.desc||""))
+      .replace(/\{(\w+)\}/g,(m,k)=>def[k]===undefined?m:def[k]);
+  }
   const existing=C.powers.find(p=>p.id===id);
-  if(existing) existing.stacks+=stacks;
-  else C.powers.push({id:id,name:names[id]||id,icon:icons[id]||"star",stacks:stacks,desc:def?def.desc:""});
+  if(existing){ existing.stacks+=stacks; if(desc) existing.desc=desc; }
+  else C.powers.push({id:id,name:names[id]||id,icon:icons[id]||"star",stacks:stacks,desc:desc});
 }
 function channelOrb(type){
   const C=G.combat; if(!C) return;
@@ -3863,7 +3924,7 @@ function resolveCard(inst,target,x){
   }
   if(d.energy) C.energy+=d.energy;
   if(d.draw) drawCards(d.draw);
-  if(d.pow) addPower(d.pow,d.powN||1,d);
+  if(d.pow) addPower(d.pow,d.powN||1,d,inst.up);
   if(d.sp&&SPECIALS[d.sp]){
     SPECIALS[d.sp](inst,d,target,x,{targetsBefore:targetsBefore,
       killedTarget:targetWasAlive&&target.dead});
@@ -4294,14 +4355,165 @@ const STATUS_DEFS=[
   ["artifact","gem","神器","good"],["intangible","ghost","無形","good"],["ritual","candle","儀式","bad"],
 ];
 function statusChips(st,isPlayer){
+  /* 標籤可點按／懸停看說明（見下方 STATUS_INFO 與事件委派）。
+     怪物本身是 <button>，裡面不能再放 <button>，所以標籤用 span＋role="button"。 */
   let html=STATUS_DEFS.filter(([k])=>st[k]).map(([k,ic,label,cls])=>
-    `<span class="status-chip ${cls}" title="${label} ${st[k]}">${icon(ic)}${label} ${st[k]}</span>`).join("");
+    `<span class="status-chip ${cls}" data-status="${k}" data-stacks="${st[k]}" role="button" tabindex="0" aria-label="${label} ${st[k]} 層，點一下查看說明">${icon(ic)}${label} ${st[k]}</span>`).join("");
   if(isPlayer&&G.combat){
-    html+=G.combat.powers.map(p=>
-      `<span class="status-chip good" title="${esc(p.name)}">${icon(p.icon)}${esc(p.name)}${p.stacks>1?" "+p.stacks:""}</span>`).join("");
+    html+=G.combat.powers.map((p,i)=>
+      `<span class="status-chip good" data-power="${i}" role="button" tabindex="0" aria-label="能力「${esc(p.name)}」，點一下查看說明">${icon(p.icon)}${esc(p.name)}${p.stacks>1?" "+p.stacks:""}</span>`).join("");
   }
   return html;
 }
+/* ===== 狀態說明 =====
+   每個狀態寫清楚：完整效果（desc）＋目前層數代表什麼（now）。
+   數值與時機照戰鬥引擎實際機制寫（calcAttack／applyStatus／回合結算），
+   改機制時記得同步改這裡。 */
+const STATUS_INFO={
+  str:{desc:"攻擊造成的傷害增加：每一點力量，讓每一下攻擊多打 1 點傷害，多段攻擊每一下都加。本場戰鬥有效，不會隨回合減少。",
+    now:n=>n>0?`目前 ${n} 點力量：每一下攻擊傷害 +${n}。`:`目前力量 ${n}：每一下攻擊傷害 ${n}，攻擊被削弱了。`},
+  dex:{desc:"打出給予格擋的牌時，額外獲得格擋。本場戰鬥有效，不會隨回合減少。",
+    now:n=>n>0?`目前 ${n} 點敏捷：每張給格擋的牌多給 ${n} 點格擋。`:`目前敏捷 ${n}：每張給格擋的牌少給 ${-n} 點格擋。`},
+  focus:{desc:"法師專屬。元素球的被動與激發效果增強：閃電、冰霜、烈焰球的傷害／格擋都加上專注層數（電漿球給能量，不受影響）。本場戰鬥有效，不會隨回合減少。",
+    now:n=>`目前 ${n} 層專注：元素球效果 ${n>=0?"+":""}${n}。`},
+  weak:{desc:"造成的攻擊傷害減少 25%（小數捨去）。層數就是剩餘回合數：每回合結束後減少 1 層，層數再高也只是持續更久，減傷幅度不變。",
+    now:n=>`目前 ${n} 層：還會持續 ${n} 回合，期間攻擊傷害 -25%。`},
+  vuln:{desc:"受到的攻擊傷害增加 50%（小數捨去）。層數就是剩餘回合數：每回合結束後減少 1 層，層數再高也只是持續更久，增傷幅度不變。",
+    now:n=>`目前 ${n} 層：還會持續 ${n} 回合，期間受到的攻擊傷害 +50%。`},
+  frail:{desc:"獲得的格擋減少 25%（小數捨去）。層數就是剩餘回合數：每回合結束後減少 1 層，層數再高也只是持續更久，幅度不變。",
+    now:n=>`目前 ${n} 層：還會持續 ${n} 回合，期間獲得的格擋 -25%。`},
+  poison:{desc:"回合開始時受到等同層數的傷害（無視格擋），然後減少 1 層。層數越高，每回合扣得越多，拖越久總傷害越高。",
+    now:n=>n>1?`目前 ${n} 層：下次回合開始扣 ${n} 點，之後每回合少扣 1 點直到消失；若不被移除，總共扣 ${n*(n+1)/2} 點。`
+              :`目前 1 層：下次回合開始扣 1 點，之後中毒就消失。`},
+  doom:{desc:"死靈法師專屬。回合開始時受到等同層數的傷害（無視格擋），而且層數不會減少，每回合都扣一樣多，直到戰鬥結束或目標死亡。",
+    now:n=>`目前 ${n} 層：每回合固定扣 ${n} 點，不會消退。`},
+  lockOn:{desc:"法師專屬。元素球對這個目標造成的傷害增加 50%。層數就是剩餘回合數：每回合結束後減少 1 層。",
+    now:n=>`目前 ${n} 層：還會持續 ${n} 回合，期間元素球對其傷害 +50%。`},
+  regen:{desc:"回合開始時回復等同層數的生命，然後減少 1 層。層數越高，每回合回得越多。",
+    now:n=>n>1?`目前 ${n} 層：下次回合開始回復 ${n} 點，之後每回合少回 1 點直到消失；總共回復 ${n*(n+1)/2} 點。`
+              :`目前 1 層：下次回合開始回復 1 點，之後再生就消失。`},
+  thorns:{desc:"被攻擊時，攻擊者受到等同層數的反彈傷害，多段攻擊每一下都反彈。本場戰鬥有效，不會隨回合減少。",
+    now:n=>`目前 ${n} 層：每次被攻擊，反彈 ${n} 點傷害給攻擊者。`},
+  artifact:{desc:"抵擋負面狀態的神器護盾。當即將獲得虛弱、易傷、脆弱、中毒、厄運或鎖定，或被降低力量時，消耗 1 層神器，完全擋下這一次——不管對方一次給幾層，都整批擋掉。層數不會隨回合減少，沒被觸發就一直留著。",
+    now:n=>`目前 ${n} 層：還可以抵擋 ${n} 次負面狀態。`},
+  intangible:{desc:"受到的傷害變為 1 點：不管原本多痛，每一下最多扣 1 點（格擋照常先抵擋這 1 點）。每回合結束時減少 1 層。",
+    now:n=>`目前 ${n} 層：受到的傷害變為 1 點，每回合結束 -1 層。`},
+  ritual:{desc:"每回合結束時獲得等同層數的力量，越拖攻擊越痛。層數不會減少，必須盡快擊殺或用降低力量的牌壓制。",
+    now:n=>`目前 ${n} 層：每回合結束力量 +${n}。`},
+};
+function statusInfoData(chip){
+  if(chip.dataset.status){
+    const def=STATUS_DEFS.find(d=>d[0]===chip.dataset.status);
+    const info=STATUS_INFO[chip.dataset.status];
+    if(!def||!info) return null;
+    const n=Number(chip.dataset.stacks)||0;
+    return {icon:def[1],cls:def[3],name:def[2],
+      kind:chip.dataset.status==="ritual"?"敵人的強化狀態":(def[3]==="good"?"正面狀態":"負面狀態"),
+      now:info.now(n),desc:info.desc};
+  }
+  if(chip.dataset.power!==undefined&&G&&G.combat){
+    const p=G.combat.powers[Number(chip.dataset.power)];
+    if(!p) return null;
+    /* 舊存檔的能力說明可能還留著 {powN} 佔位符，顯示時換成目前層數 */
+    const desc=(p.desc||"").replace(/\{powN\}/g,String(p.stacks)).replace(/[{}]/g,"")
+      ||"能力牌的效果，本場戰鬥有效。";
+    return {icon:p.icon,cls:"good",name:p.name,kind:"能力（能力牌給予）",
+      now:`目前層數 ${p.stacks}。本場戰鬥有效，重複獲得同名能力時層數會疊加。`,desc:desc};
+  }
+  return null;
+}
+function statusInfoHTML(d){
+  return `<div class="si-head"><span class="si-ic ${d.cls}">${icon(d.icon)}</span>
+      <div><div class="si-name">${esc(d.name)}</div><div class="si-kind">${esc(d.kind)}</div></div></div>
+    <div class="si-now">${esc(d.now)}</div>
+    <div class="si-desc">${esc(d.desc)}</div>`;
+}
+/* 點按彈窗：獨立一層蓋在戰鬥畫面與怪物面板之上，關閉只關這層，
+   底下的牌／怪物不會收到這次點擊，不會誤出牌。 */
+function showStatusInfo(chip){
+  const d=statusInfoData(chip);
+  if(!d) return;
+  hideStatusTip();
+  $("#status-info-root").innerHTML=`<div class="status-info-back" onclick="if(event.target===this)closeStatusInfo()">
+    <div class="status-info-card fade-in" role="dialog" aria-modal="true" aria-label="${esc(d.name)}說明">
+      ${statusInfoHTML(d)}
+      <div class="center-actions"><button type="button" class="btn btn-primary" id="status-info-close" onclick="closeStatusInfo()">知道了</button></div>
+    </div></div>`;
+  const btn=$("#status-info-close");
+  if(btn) btn.focus({preventScroll:true});
+}
+function closeStatusInfo(){ $("#status-info-root").innerHTML=""; }
+function statusInfoOpen(){ return !!document.querySelector(".status-info-back"); }
+/* 電腦懸停浮窗：滑鼠停在標籤上顯示同一份說明，移開消失；點一下則固定成彈窗 */
+let statusTipTimer=null,statusTipChip=null;
+function hideStatusTip(){
+  clearTimeout(statusTipTimer); statusTipTimer=null; statusTipChip=null;
+  const tip=$("#status-tip");
+  if(tip) tip.hidden=true;
+}
+function showStatusTip(chip){
+  const d=statusInfoData(chip);
+  const tip=$("#status-tip");
+  if(!d||!tip||statusInfoOpen()) return;
+  tip.innerHTML=statusInfoHTML(d)+`<div class="si-hint">點一下固定顯示</div>`;
+  tip.hidden=false;
+  const r=chip.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  const left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));
+  let top=r.top-h-10;
+  if(top<8) top=Math.min(r.bottom+10,window.innerHeight-h-8);
+  tip.style.left=left+"px";
+  tip.style.top=Math.max(8,top)+"px";
+  statusTipChip=chip;
+}
+function statusChipFromEvent(ev){
+  return ev.target&&ev.target.closest?ev.target.closest(".status-chip[data-status],.status-chip[data-power]"):null;
+}
+/* 捕捉階段攔截：點標籤只開說明，怪物（出牌目標／招式面板）與手牌都收不到 */
+document.addEventListener("click",ev=>{
+  const chip=statusChipFromEvent(ev);
+  if(!chip) return;
+  ev.preventDefault(); ev.stopPropagation();
+  showStatusInfo(chip);
+},true);
+document.addEventListener("keydown",ev=>{
+  if(statusInfoOpen()){
+    if(ev.key==="Escape"){ ev.preventDefault(); ev.stopPropagation(); closeStatusInfo(); }
+    return;
+  }
+  const chip=statusChipFromEvent(ev);
+  if(chip&&(ev.key==="Enter"||ev.key===" ")){
+    ev.preventDefault(); ev.stopPropagation();
+    showStatusInfo(chip);
+  }
+},true);
+document.addEventListener("pointerover",ev=>{
+  if(ev.pointerType!=="mouse") return;
+  if(!window.matchMedia||!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  const chip=statusChipFromEvent(ev);
+  if(!chip||chip===statusTipChip) return;
+  clearTimeout(statusTipTimer);
+  statusTipTimer=setTimeout(()=>{ if(chip.isConnected) showStatusTip(chip); },200);
+});
+document.addEventListener("pointerout",ev=>{
+  if(ev.pointerType!=="mouse") return;
+  const chip=statusChipFromEvent(ev);
+  if(!chip) return;
+  if(ev.relatedTarget&&chip.contains(ev.relatedTarget)) return;
+  hideStatusTip();
+});
+document.addEventListener("pointerdown",()=>hideStatusTip());
+document.addEventListener("focusin",ev=>{
+  const chip=statusChipFromEvent(ev);
+  if(!chip) return;
+  let keyboard=false;
+  try{ keyboard=chip.matches(":focus-visible"); }catch(e){}
+  if(keyboard) showStatusTip(chip);
+});
+document.addEventListener("focusout",ev=>{
+  if(statusChipFromEvent(ev)) hideStatusTip();
+});
+document.addEventListener("scroll",()=>hideStatusTip(),true);
+window.addEventListener("resize",()=>hideStatusTip());
 function intentHTML(e){
   const C=G.combat, mv=e.intent;
   if(hasRelic("runicDome"))
