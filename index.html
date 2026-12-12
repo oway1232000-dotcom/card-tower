@@ -102,8 +102,7 @@ svg.ic{width:18px;height:18px;flex:none}
 .class-card:hover{transform:translateY(-4px)}
 .class-card.sel{border-color:var(--gold); box-shadow:0 12px 34px rgba(0,0,0,.55), 0 0 0 3px rgba(227,179,65,.25)}
 .class-card .portrait{position:relative; aspect-ratio:3/3.4; overflow:hidden}
-.class-card .portrait img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.class-card .portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,11,18,.92))}
+.class-card .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
 .class-card .portrait .cls-title{position:absolute;left:14px;bottom:10px;z-index:2}
 .class-card .cls-title h2{margin:0;font-size:27px;font-weight:900;letter-spacing:.1em;text-shadow:0 2px 10px #000}
 .class-card .cls-title .en{color:var(--gold2);font-size:11px;letter-spacing:.34em;font-weight:900}
@@ -198,13 +197,8 @@ svg.ic{width:18px;height:18px;flex:none}
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.4);
 }
 .gcard .card-art img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;
+  position:absolute;inset:0;width:100%;height:100%;object-fit:fill;
   display:block;user-select:none;-webkit-user-drag:none;
-}
-.gcard .card-art::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 32%,transparent 62%,rgba(5,6,10,.42));
-  box-shadow:inset 0 0 18px rgba(0,0,0,.5);
 }
 .gcard .card-art .art-icon{
   position:absolute;right:5px;bottom:5px;z-index:2;width:23px;height:23px;border-radius:50%;
@@ -733,10 +727,6 @@ body.dragging-card{cursor:grabbing}
     backdrop-filter:blur(8px);border-top:1px solid #262c44;
     padding:8px 4px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
-/* iOS 黑圖修復：避免 object-fit:cover 在 WebKit 不繪製 */
-.class-card .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
-.gcard .card-art img{object-fit:fill}
-.class-card .portrait::after,.gcard .card-art::after{display:none}
 </style>
 </head>
 <body>
@@ -751,10 +741,14 @@ body.dragging-card{cursor:grabbing}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.13.0";
+const GAME_VERSION="1.14.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.14.0",date:"2026-12-12",title:"修復 iPhone 黑圖",notes:[
+    "修復 iPhone 上起始畫面四個職業立繪與手牌卡圖全黑的問題，現在都能正常顯示",
+    "玩法與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.13.0",date:"2026-12-12",title:"修復獨立網站圖片不見",notes:[
     "修復獨立網站／單一檔案版圖片全黑的問題：職業立繪、手牌卡圖與怪物立繪全部恢復正常顯示",
     "哥布林刺客不再是綠色線條替代圖，死靈法師與瘟疫醫生的立繪也不會再全黑",
