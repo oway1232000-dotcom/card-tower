@@ -912,10 +912,18 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.28.0";
+const GAME_VERSION="1.29.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.29.0",date:"2026-12-13",title:"四職業卡池精修：全部約 30 張，公平了",notes:[
+    "之前四個職業的卡池大小差很多：法師 60 張、戰士 49 張、死靈法師 33 張、瘟疫醫生 29 張。卡池越大，獎勵三選一越容易刷到情境卡，核心牌越湊不齊，法師就是這樣被拖垮的。這次四職業一起精修到約 30 張：法師 31 張、戰士 30 張、死靈法師 30 張、瘟疫醫生維持 29 張（本來就剛好，不亂加湊數）",
+    "每個職業的稀有度比例也對齊了：普通牌都是 10 張、稀有牌都是 7 張，罕見 12–14 張，獎勵刷到核心牌的機率四職業接近",
+    "保留原則：各職業核心體系全留。法師的元素球引導／激發／專注（碎片整理、吞噬、偏見認知，出現率約變成原本兩倍）、戰士的力量（激怒、惡魔形態、突破極限）與格擋（壁壘、壕溝、全身撞擊）、死靈的骷髏召喚與厄運（死亡宣判、骨龍召喚）、瘟疫的中毒體系；抽牌、能量、格擋、群體與單體輸出也都有保留",
+    "移除原則：情境重複、弱勢湊數的卡退場。法師退場 29 張（攻擊眼睛、堆疊、蒸汽屏障、流線、聚合、自動護盾、暴風雪、雙倍能量、基因演算法、散熱器、你好世界、全息投影、超頻、回收、撕裂、尋找、自我修復、靜電釋放、風暴、粉碎、白噪音、全體歸一、增幅、核心衝擊、創意 AI、機器學習、隕石術、重啟、雷擊）；戰士退場 19 張（頭槌、完美打擊、繳械、幽靈鎧甲、威嚇、破裂、第二風、見紅、尋找弱點、狂怒、重錘、殘暴、腐化、雙倍打擊、掘墓、餵食、惡魔之火、重甲衝鋒、死神）；死靈法師退場 3 張（靈魂箭、幽魂盾、骨牢）；瘟疫醫生不動",
+    "退場的卡只是之後不再出現在戰鬥獎勵、商店、事件給牌與無盡模式卡池；已經在你牌組或存檔裡的退場卡完全不受影響，照常能打出、升級，舊存檔不用重開，接著玩就好",
+    "卡牌數值、怪物與其他玩法不變",
+  ]},
   {version:"1.28.0",date:"2026-12-13",title:"法師的元素球有說明了，點球就看得到效果",notes:[
     "戰鬥中法師身邊的元素球（閃電球、冰霜球、烈焰球、電漿球）現在可以點按看說明：手機點一下、電腦滑鼠停留或點一下，就會寫清楚這顆球回合結束的被動效果、被激發時的效果，以及專注如何影響數值，還會依你目前的專注層數算出實際數字（例如專注 2 時閃電球被動打 6、激發打 10）",
     "空的元素球欄位也能點，會說明欄位數量、引導滿了會先激發最前面的球等規則；點球只看說明，不會誤觸出牌",
@@ -1650,7 +1658,7 @@ const CARD_LIST=[
 {id:"w_cleave",cls:"warrior",name:"順劈斬",cost:1,type:"attack",rarity:"common",target:"all",icon:"axe",dmg:8,desc:"對所有敵人造成 {dmg} 點傷害。",up:{dmg:11}},
 {id:"w_ironwave",cls:"warrior",name:"鐵浪",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"shield",dmg:5,block:5,desc:"獲得 {block} 點格擋。造成 {dmg} 點傷害。",up:{dmg:7,block:7}},
 {id:"w_clothesline",cls:"warrior",name:"金臂勾",cost:2,type:"attack",rarity:"common",target:"enemy",icon:"hand",dmg:12,weak:2,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱。",up:{dmg:14,weak:3}},
-{id:"w_headbutt",cls:"warrior",name:"頭槌",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"target",dmg:9,sp:"headbutt",desc:"造成 {dmg} 點傷害。將棄牌堆中隨機一張牌放到抽牌堆頂。",up:{dmg:12}},
+{id:"w_headbutt",retired:1,cls:"warrior",name:"頭槌",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"target",dmg:9,sp:"headbutt",desc:"造成 {dmg} 點傷害。將棄牌堆中隨機一張牌放到抽牌堆頂。",up:{dmg:12}},
 {id:"w_pommel",cls:"warrior",name:"劍柄打擊",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"sword",dmg:9,draw:1,desc:"造成 {dmg} 點傷害。抽 {draw} 張牌。",up:{dmg:10,draw:2}},
 {id:"w_shrug",cls:"warrior",name:"聳肩無視",cost:1,type:"skill",rarity:"common",target:"none",icon:"shield",block:8,draw:1,desc:"獲得 {block} 點格擋。抽 {draw} 張牌。",up:{block:11}},
 {id:"w_truegrit",cls:"warrior",name:"堅毅",cost:1,type:"skill",rarity:"common",target:"none",icon:"flame",block:7,sp:"exhaustRandom",desc:"獲得 {block} 點格擋。消耗手牌中隨機一張其他牌。",up:{block:9}},
@@ -1658,71 +1666,73 @@ const CARD_LIST=[
 {id:"w_anger",cls:"warrior",name:"憤怒",cost:0,type:"attack",rarity:"common",target:"enemy",icon:"flame",dmg:6,sp:"anger",desc:"造成 {dmg} 點傷害。將此牌的一張複製品加入棄牌堆。",up:{dmg:8}},
 {id:"w_bodyslam",cls:"warrior",name:"全身撞擊",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"shield",sp:"bodySlam",desc:"造成等同於你目前格擋值的傷害。",up:{cost:0}},
 {id:"w_heavy",cls:"warrior",name:"重刃",cost:2,type:"attack",rarity:"common",target:"enemy",icon:"axe",dmg:14,sp:"heavyBlade",desc:"造成 {dmg} 點傷害。力量對此牌傷害的加成變為 3 倍。",up:{dmg:18}},
-{id:"w_perfected",cls:"warrior",name:"完美打擊",cost:2,type:"attack",rarity:"common",target:"enemy",icon:"star",dmg:6,sp:"perfected",desc:"造成 {dmg} 點傷害。手牌中每有一張其他攻擊牌，傷害再 +3。",up:{dmg:8}},
+{id:"w_perfected",retired:1,cls:"warrior",name:"完美打擊",cost:2,type:"attack",rarity:"common",target:"enemy",icon:"star",dmg:6,sp:"perfected",desc:"造成 {dmg} 點傷害。手牌中每有一張其他攻擊牌，傷害再 +3。",up:{dmg:8}},
 /* ---- warrior uncommon ---- */
 {id:"w_trance",cls:"warrior",name:"戰鬥狂怒",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"eye",draw:3,exh:1,sp:"noDraw",desc:"抽 {draw} 張牌。本回合不能再抽牌。",up:{draw:4}},
 {id:"w_bloodletting",cls:"warrior",name:"放血",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"drop",loseHp:3,energy:2,desc:"失去 {loseHp} 點生命。獲得 {energy} 點能量。",up:{energy:3}},
 {id:"w_pact",cls:"warrior",name:"燃燒契約",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"flame",draw:2,sp:"exhaustRandom",desc:"消耗手牌中隨機一張其他牌。抽 {draw} 張牌。",up:{draw:3}},
 {id:"w_carnage",cls:"warrior",name:"屠殺",cost:2,type:"attack",rarity:"uncommon",target:"enemy",icon:"axe",dmg:20,eth:1,desc:"造成 {dmg} 點傷害。",up:{dmg:26}},
-{id:"w_disarm",cls:"warrior",name:"繳械",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"hand",enemyStr:-2,exh:1,desc:"敵人失去 {enemyStrAbs} 點力量。",up:{enemyStr:-3}},
+{id:"w_disarm",retired:1,cls:"warrior",name:"繳械",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"hand",enemyStr:-2,exh:1,desc:"敵人失去 {enemyStrAbs} 點力量。",up:{enemyStr:-3}},
 {id:"w_dropkick",cls:"warrior",name:"飛踢",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"zap",dmg:5,sp:"dropkick",desc:"造成 {dmg} 點傷害。若目標有易傷，獲得 1 點能量並抽 1 張牌。",up:{dmg:8}},
 {id:"w_entrench",cls:"warrior",name:"壕溝",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"shield",sp:"entrench",desc:"使你目前的格擋翻倍。",up:{cost:1}},
 {id:"w_flamebarrier",cls:"warrior",name:"火焰屏障",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"flame",block:12,thorns:4,desc:"獲得 {block} 點格擋與 {thorns} 層荊棘。",up:{block:16,thorns:6}},
-{id:"w_ghostarmor",cls:"warrior",name:"幽靈鎧甲",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"ghost",block:10,eth:1,desc:"獲得 {block} 點格擋。",up:{block:13}},
+{id:"w_ghostarmor",retired:1,cls:"warrior",name:"幽靈鎧甲",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"ghost",block:10,eth:1,desc:"獲得 {block} 點格擋。",up:{block:13}},
 {id:"w_inflame",cls:"warrior",name:"激怒",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"flame",str:2,desc:"獲得 {str} 點力量。",up:{str:3}},
-{id:"w_intimidate",cls:"warrior",name:"威嚇",cost:0,type:"skill",rarity:"uncommon",target:"all",icon:"eye",weak:1,exh:1,desc:"所有敵人獲得 {weak} 層虛弱。",up:{weak:2}},
+{id:"w_intimidate",retired:1,cls:"warrior",name:"威嚇",cost:0,type:"skill",rarity:"uncommon",target:"all",icon:"eye",weak:1,exh:1,desc:"所有敵人獲得 {weak} 層虛弱。",up:{weak:2}},
 {id:"w_metallicize",cls:"warrior",name:"金屬化",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"shield",pow:"metal",powN:3,desc:"每回合結束時，獲得 {powN} 點格擋。",up:{powN:4}},
 {id:"w_powerthrough",cls:"warrior",name:"突破",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"shield",block:15,sp:"addWounds",desc:"獲得 {block} 點格擋。將 2 張「傷口」加入手牌。",up:{block:20}},
-{id:"w_rupture",cls:"warrior",name:"破裂",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"drop",pow:"rupture",powN:1,desc:"每當你因打出卡牌失去生命，獲得 {powN} 點力量。",up:{powN:2}},
-{id:"w_secondwind",cls:"warrior",name:"第二風",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"wind",sp:"secondWind",block:5,desc:"消耗手牌中所有非攻擊牌。每消耗一張，獲得 {block} 點格擋。",up:{block:7}},
-{id:"w_seeingred",cls:"warrior",name:"見紅",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"eye",energy:2,exh:1,desc:"獲得 {energy} 點能量。",up:{cost:0}},
+{id:"w_rupture",retired:1,cls:"warrior",name:"破裂",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"drop",pow:"rupture",powN:1,desc:"每當你因打出卡牌失去生命，獲得 {powN} 點力量。",up:{powN:2}},
+{id:"w_secondwind",retired:1,cls:"warrior",name:"第二風",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"wind",sp:"secondWind",block:5,desc:"消耗手牌中所有非攻擊牌。每消耗一張，獲得 {block} 點格擋。",up:{block:7}},
+{id:"w_seeingred",retired:1,cls:"warrior",name:"見紅",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"eye",energy:2,exh:1,desc:"獲得 {energy} 點能量。",up:{cost:0}},
 {id:"w_shockwave",cls:"warrior",name:"衝擊波",cost:2,type:"skill",rarity:"uncommon",target:"all",icon:"wind",weak:3,vuln:3,exh:1,desc:"所有敵人獲得 {weak} 層虛弱與 {vuln} 層易傷。",up:{cost:1}},
-{id:"w_spotweak",cls:"warrior",name:"尋找弱點",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"eye",str:3,sp:"spotWeak",desc:"若目標打算攻擊，獲得 {str} 點力量。",up:{str:4}},
+{id:"w_spotweak",retired:1,cls:"warrior",name:"尋找弱點",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"eye",str:3,sp:"spotWeak",desc:"若目標打算攻擊，獲得 {str} 點力量。",up:{str:4}},
 {id:"w_uppercut",cls:"warrior",name:"上勾拳",cost:2,type:"attack",rarity:"uncommon",target:"enemy",icon:"hand",dmg:13,weak:1,vuln:1,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱與 {vuln} 層易傷。",up:{weak:2,vuln:2}},
 {id:"w_whirlwind",cls:"warrior",name:"旋風斬",cost:"X",type:"attack",rarity:"uncommon",target:"all",icon:"wind",dmg:5,sp:"whirlwind",desc:"對所有敵人造成 {dmg} 點傷害 X 次。",up:{dmg:8}},
-{id:"w_rage",cls:"warrior",name:"狂怒",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"flame",sp:"rage",block:3,desc:"本回合每打出一張攻擊牌，獲得 {block} 點格擋。",up:{block:5}},
+{id:"w_rage",retired:1,cls:"warrior",name:"狂怒",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"flame",sp:"rage",block:3,desc:"本回合每打出一張攻擊牌，獲得 {block} 點格擋。",up:{block:5}},
 /* ---- warrior rare ---- */
 {id:"w_barricade",cls:"warrior",name:"壁壘",cost:3,type:"power",rarity:"rare",target:"none",icon:"shield",pow:"barricade",powN:1,desc:"格擋在回合開始時不再消失。",up:{cost:2}},
 {id:"w_berserk",cls:"warrior",name:"狂暴",cost:0,type:"power",rarity:"rare",target:"none",icon:"flame",pow:"berserk",powN:1,selfVuln:2,desc:"獲得 {selfVuln} 層易傷。每回合開始時獲得 {powN} 點能量。",descUp:"每回合開始時獲得 {powN} 點能量。",up:{selfVuln:0}},
-{id:"w_bludgeon",cls:"warrior",name:"重錘",cost:3,type:"attack",rarity:"rare",target:"enemy",icon:"hammer",dmg:32,desc:"造成 {dmg} 點傷害。",up:{dmg:42}},
-{id:"w_brutality",cls:"warrior",name:"殘暴",cost:0,type:"power",rarity:"rare",target:"none",icon:"drop",pow:"brutality",powN:1,desc:"每回合開始時，失去 1 點生命並抽 1 張牌。",up:{inn:1}},
-{id:"w_corruption",cls:"warrior",name:"腐化",cost:3,type:"power",rarity:"rare",target:"none",icon:"skull",pow:"corruption",powN:1,desc:"你的所有技能牌費用變為 0，但打出後會消耗。",up:{cost:2}},
+{id:"w_bludgeon",retired:1,cls:"warrior",name:"重錘",cost:3,type:"attack",rarity:"rare",target:"enemy",icon:"hammer",dmg:32,desc:"造成 {dmg} 點傷害。",up:{dmg:42}},
+{id:"w_brutality",retired:1,cls:"warrior",name:"殘暴",cost:0,type:"power",rarity:"rare",target:"none",icon:"drop",pow:"brutality",powN:1,desc:"每回合開始時，失去 1 點生命並抽 1 張牌。",up:{inn:1}},
+{id:"w_corruption",retired:1,cls:"warrior",name:"腐化",cost:3,type:"power",rarity:"rare",target:"none",icon:"skull",pow:"corruption",powN:1,desc:"你的所有技能牌費用變為 0，但打出後會消耗。",up:{cost:2}},
 {id:"w_demonform",cls:"warrior",name:"惡魔形態",cost:3,type:"power",rarity:"rare",target:"none",icon:"demon",pow:"demon",powN:2,desc:"每回合開始時，獲得 {powN} 點力量。",up:{powN:3}},
-{id:"w_doubletap",cls:"warrior",name:"雙倍打擊",cost:1,type:"skill",rarity:"rare",target:"none",icon:"sword",sp:"doubleTap",desc:"下一張打出的攻擊牌會打出兩次。",descUp:"下兩張打出的攻擊牌各會打出兩次。",up:{sp:"doubleTap2"}},
-{id:"w_exhume",cls:"warrior",name:"掘墓",cost:1,type:"skill",rarity:"rare",target:"none",icon:"grave",exh:1,sp:"exhume",desc:"將消耗堆中隨機一張牌放回手牌（狀態牌除外）。",up:{cost:0}},
-{id:"w_feed",cls:"warrior",name:"餵食",cost:1,type:"attack",rarity:"rare",target:"enemy",icon:"skull",dmg:10,exh:1,sp:"feed",maxHpGain:3,desc:"造成 {dmg} 點傷害。若擊殺目標，最大生命 +{maxHpGain} 並回復等量生命。",up:{dmg:12,maxHpGain:4}},
-{id:"w_fiendfire",cls:"warrior",name:"惡魔之火",cost:2,type:"attack",rarity:"rare",target:"enemy",icon:"flame",dmg:7,exh:1,sp:"fiendFire",desc:"消耗手牌中所有其他牌。每消耗一張，對目標造成 {dmg} 點傷害。",up:{dmg:10}},
+{id:"w_doubletap",retired:1,cls:"warrior",name:"雙倍打擊",cost:1,type:"skill",rarity:"rare",target:"none",icon:"sword",sp:"doubleTap",desc:"下一張打出的攻擊牌會打出兩次。",descUp:"下兩張打出的攻擊牌各會打出兩次。",up:{sp:"doubleTap2"}},
+{id:"w_exhume",retired:1,cls:"warrior",name:"掘墓",cost:1,type:"skill",rarity:"rare",target:"none",icon:"grave",exh:1,sp:"exhume",desc:"將消耗堆中隨機一張牌放回手牌（狀態牌除外）。",up:{cost:0}},
+{id:"w_feed",retired:1,cls:"warrior",name:"餵食",cost:1,type:"attack",rarity:"rare",target:"enemy",icon:"skull",dmg:10,exh:1,sp:"feed",maxHpGain:3,desc:"造成 {dmg} 點傷害。若擊殺目標，最大生命 +{maxHpGain} 並回復等量生命。",up:{dmg:12,maxHpGain:4}},
+{id:"w_fiendfire",retired:1,cls:"warrior",name:"惡魔之火",cost:2,type:"attack",rarity:"rare",target:"enemy",icon:"flame",dmg:7,exh:1,sp:"fiendFire",desc:"消耗手牌中所有其他牌。每消耗一張，對目標造成 {dmg} 點傷害。",up:{dmg:10}},
 {id:"w_immolate",cls:"warrior",name:"獻祭",cost:2,type:"attack",rarity:"rare",target:"all",icon:"flame",dmg:21,sp:"immolate",desc:"對所有敵人造成 {dmg} 點傷害。將一張「灼傷」加入棄牌堆。",up:{dmg:28}},
 {id:"w_impervious",cls:"warrior",name:"無懈可擊",cost:2,type:"skill",rarity:"rare",target:"none",icon:"shield",block:30,exh:1,desc:"獲得 {block} 點格擋。",up:{block:40}},
-{id:"w_juggernaut",cls:"warrior",name:"重甲衝鋒",cost:2,type:"power",rarity:"rare",target:"none",icon:"shield",pow:"juggernaut",powN:5,desc:"每當你獲得格擋，對隨機敵人造成 {powN} 點傷害。",up:{powN:7}},
+{id:"w_juggernaut",retired:1,cls:"warrior",name:"重甲衝鋒",cost:2,type:"power",rarity:"rare",target:"none",icon:"shield",pow:"juggernaut",powN:5,desc:"每當你獲得格擋，對隨機敵人造成 {powN} 點傷害。",up:{powN:7}},
 {id:"w_limitbreak",cls:"warrior",name:"突破極限",cost:1,type:"skill",rarity:"rare",target:"none",icon:"up",exh:1,sp:"limitBreak",desc:"使你的力量翻倍。",up:{cost:0,exh:0}},
 {id:"w_offering",cls:"warrior",name:"祭品",cost:0,type:"skill",rarity:"rare",target:"none",icon:"drop",loseHp:6,energy:2,draw:3,exh:1,desc:"失去 {loseHp} 點生命。獲得 {energy} 點能量，抽 {draw} 張牌。",up:{draw:5}},
-{id:"w_reaper",cls:"warrior",name:"死神",cost:1,type:"attack",rarity:"rare",target:"all",icon:"skull",dmg:4,exh:1,sp:"reaper",desc:"對所有敵人造成 {dmg} 點傷害。每擊中一個敵人，回復等量生命。",up:{dmg:6}},
+{id:"w_reaper",retired:1,cls:"warrior",name:"死神",cost:1,type:"attack",rarity:"rare",target:"all",icon:"skull",dmg:4,exh:1,sp:"reaper",desc:"對所有敵人造成 {dmg} 點傷害。每擊中一個敵人，回復等量生命。",up:{dmg:6}},
 
 /* ---- mage starter ---- */
 {id:"m_bolt",cls:"mage",name:"奧術箭",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"zap",dmg:6,desc:"造成 {dmg} 點傷害。",up:{dmg:9}},
 {id:"m_shield",cls:"mage",name:"法師護盾",cost:1,type:"skill",rarity:"starter",target:"none",icon:"shield",block:5,desc:"獲得 {block} 點格擋。",up:{block:8}},
 {id:"m_zap",cls:"mage",name:"電球",cost:1,type:"skill",rarity:"starter",target:"none",icon:"zap",channel:"lightning",desc:"引導 1 個閃電球。",up:{cost:0}},
 {id:"m_dualcast",cls:"mage",name:"雙重施放",cost:1,type:"skill",rarity:"starter",target:"none",icon:"star",sp:"dualcast",desc:"激發你最前面的元素球兩次。",up:{cost:0}},
+/* v1.29.0 四職業卡池精修到約 30 張（法師 60→31、戰士 49→30、死靈 33→30、瘟疫 29 維持）。retired:1 的卡已退場——不再出現在獎勵/商店/事件給牌/無盡卡池/卡牌池預覽，
+   但卡片定義與效果完整保留，舊存檔與既有牌組裡的退場卡照常能打出、升級。cardPool/mixedPool/showCardPool 負責過濾。 */
 /* ---- mage common ---- */
 {id:"m_balllightning",cls:"mage",name:"球狀閃電",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"zap",dmg:7,channel:"lightning",desc:"造成 {dmg} 點傷害。引導 1 個閃電球。",up:{dmg:10}},
 {id:"m_coldsnap",cls:"mage",name:"寒流",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"snow",dmg:6,channel:"frost",desc:"造成 {dmg} 點傷害。引導 1 個冰霜球。",up:{dmg:9}},
 {id:"m_compile",cls:"mage",name:"編譯驅動",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"book",dmg:7,sp:"compile",desc:"造成 {dmg} 點傷害。你的元素球每有一種不同類型，抽 1 張牌。",up:{dmg:10}},
-{id:"m_goforeyes",cls:"mage",name:"攻擊眼睛",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"eye",dmg:3,sp:"goForEyes",weak:1,desc:"造成 {dmg} 點傷害。若目標打算攻擊，給予 {weak} 層虛弱。",up:{dmg:4,weak:2}},
+{id:"m_goforeyes",retired:1,cls:"mage",name:"攻擊眼睛",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"eye",dmg:3,sp:"goForEyes",weak:1,desc:"造成 {dmg} 點傷害。若目標打算攻擊，給予 {weak} 層虛弱。",up:{dmg:4,weak:2}},
 {id:"m_leap",cls:"mage",name:"跳躍",cost:1,type:"skill",rarity:"common",target:"none",icon:"wind",block:9,desc:"獲得 {block} 點格擋。",up:{block:12}},
 {id:"m_rebound",cls:"mage",name:"反彈",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"refresh",dmg:9,draw:1,desc:"造成 {dmg} 點傷害。抽 {draw} 張牌。",up:{dmg:12}},
 {id:"m_recursion",cls:"mage",name:"遞迴",cost:1,type:"skill",rarity:"common",target:"none",icon:"refresh",block:4,sp:"channelRandom",desc:"獲得 {block} 點格擋。引導 1 個隨機元素球。",up:{block:7}},
-{id:"m_stack",cls:"mage",name:"堆疊",cost:1,type:"skill",rarity:"common",target:"none",icon:"cards",sp:"stack",desc:"獲得等同於棄牌堆牌數的格擋。",up:{cost:0}},
-{id:"m_steam",cls:"mage",name:"蒸汽屏障",cost:1,type:"skill",rarity:"common",target:"none",icon:"wind",block:6,sp:"steam",desc:"獲得 {block} 點格擋。此牌在本場戰鬥中每打出一次，費用 +1。",up:{block:8}},
-{id:"m_streamline",cls:"mage",name:"流線",cost:2,type:"attack",rarity:"common",target:"enemy",icon:"wind",dmg:15,sp:"streamline",desc:"造成 {dmg} 點傷害。此牌在本場戰鬥中每打出一次，費用 -1。",up:{dmg:20}},
+{id:"m_stack",retired:1,cls:"mage",name:"堆疊",cost:1,type:"skill",rarity:"common",target:"none",icon:"cards",sp:"stack",desc:"獲得等同於棄牌堆牌數的格擋。",up:{cost:0}},
+{id:"m_steam",retired:1,cls:"mage",name:"蒸汽屏障",cost:1,type:"skill",rarity:"common",target:"none",icon:"wind",block:6,sp:"steam",desc:"獲得 {block} 點格擋。此牌在本場戰鬥中每打出一次，費用 +1。",up:{block:8}},
+{id:"m_streamline",retired:1,cls:"mage",name:"流線",cost:2,type:"attack",rarity:"common",target:"enemy",icon:"wind",dmg:15,sp:"streamline",desc:"造成 {dmg} 點傷害。此牌在本場戰鬥中每打出一次，費用 -1。",up:{dmg:20}},
 {id:"m_sweep",cls:"mage",name:"掃蕩",cost:1,type:"attack",rarity:"common",target:"all",icon:"wind",dmg:7,desc:"對所有敵人造成 {dmg} 點傷害。",up:{dmg:9}},
 {id:"m_turbo",cls:"mage",name:"渦輪",cost:0,type:"skill",rarity:"common",target:"none",icon:"zap",energy:2,sp:"addVoid",desc:"獲得 {energy} 點能量。將一張「虛空」加入棄牌堆。",up:{energy:3}},
 {id:"m_flameorb",cls:"mage",name:"烈焰球",cost:1,type:"skill",rarity:"common",target:"none",icon:"flame",channel:"flame",desc:"引導 1 個烈焰球。",up:{cost:0}},
 {id:"m_frostward",cls:"mage",name:"冰霜結界",cost:1,type:"skill",rarity:"common",target:"none",icon:"snow",block:4,channel:"frost",desc:"獲得 {block} 點格擋。引導 1 個冰霜球。",up:{block:6}},
 /* ---- mage uncommon ---- */
-{id:"m_aggregate",cls:"mage",name:"聚合",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"gem",sp:"aggregate",desc:"抽牌堆每有 5 張牌，獲得 1 點能量。",up:{cost:0}},
-{id:"m_autoshield",cls:"mage",name:"自動護盾",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"shield",block:11,sp:"autoShield",desc:"若你目前沒有格擋，獲得 {block} 點格擋。",up:{block:15}},
-{id:"m_blizzard",cls:"mage",name:"暴風雪",cost:1,type:"attack",rarity:"uncommon",target:"all",icon:"snow",dmg:2,sp:"blizzard",desc:"對所有敵人造成 {dmg} ×（本場戰鬥引導過的冰霜球數量）點傷害。",up:{dmg:3}},
+{id:"m_aggregate",retired:1,cls:"mage",name:"聚合",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"gem",sp:"aggregate",desc:"抽牌堆每有 5 張牌，獲得 1 點能量。",up:{cost:0}},
+{id:"m_autoshield",retired:1,cls:"mage",name:"自動護盾",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"shield",block:11,sp:"autoShield",desc:"若你目前沒有格擋，獲得 {block} 點格擋。",up:{block:15}},
+{id:"m_blizzard",retired:1,cls:"mage",name:"暴風雪",cost:1,type:"attack",rarity:"uncommon",target:"all",icon:"snow",dmg:2,sp:"blizzard",desc:"對所有敵人造成 {dmg} ×（本場戰鬥引導過的冰霜球數量）點傷害。",up:{dmg:3}},
 {id:"m_bullseye",cls:"mage",name:"靶心",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"target",dmg:8,lockOn:2,desc:"造成 {dmg} 點傷害。給予 {lockOn} 層鎖定（元素球傷害 +50%）。",up:{dmg:11,lockOn:3}},
 {id:"m_capacitance",cls:"mage",name:"電容",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"gem",orbSlots:2,desc:"元素球欄位 +{orbSlots}。",up:{orbSlots:3}},
 {id:"m_chaos",cls:"mage",name:"混沌",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"dice",sp:"chaos",channelN:2,desc:"引導 {channelN} 個隨機元素球。",up:{channelN:3}},
@@ -1730,43 +1740,43 @@ const CARD_LIST=[
 {id:"m_consume",cls:"mage",name:"吞噬",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"moon",sp:"consume",focus:2,desc:"元素球欄位 -1。獲得 {focus} 點專注。若元素球超過欄位，激發最前面的球。",up:{focus:3}},
 {id:"m_defrag",cls:"mage",name:"碎片整理",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"gem",focus:1,desc:"獲得 {focus} 點專注。",up:{focus:2}},
 {id:"m_doomgloom",cls:"mage",name:"末日陰霾",cost:2,type:"attack",rarity:"uncommon",target:"all",icon:"moon",dmg:10,channel:"flame",desc:"對所有敵人造成 {dmg} 點傷害。引導 1 個烈焰球。",up:{dmg:14}},
-{id:"m_doubleenergy",cls:"mage",name:"雙倍能量",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"zap",exh:1,sp:"doubleEnergy",desc:"使你目前的能量翻倍。",up:{cost:0}},
+{id:"m_doubleenergy",retired:1,cls:"mage",name:"雙倍能量",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"zap",exh:1,sp:"doubleEnergy",desc:"使你目前的能量翻倍。",up:{cost:0}},
 {id:"m_equilibrium",cls:"mage",name:"平衡",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"scale",block:13,sp:"retainHand",desc:"獲得 {block} 點格擋。本回合結束時不棄掉手牌。",up:{block:16}},
 {id:"m_fission",cls:"mage",name:"裂變",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"star",exh:1,sp:"fission",desc:"激發所有元素球。每激發一個，獲得 1 能量並抽 1 張牌。",up:{exh:0}},
 {id:"m_fusion",cls:"mage",name:"聚變",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"sun",channel:"plasma",desc:"引導 1 個電漿球。",up:{cost:1}},
-{id:"m_genetic",cls:"mage",name:"基因演算法",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"leaf",block:1,exh:1,sp:"genetic",desc:"獲得 {block} 點格擋。此牌每被打出一次，格擋永久 +2。",up:{block:2}},
+{id:"m_genetic",retired:1,cls:"mage",name:"基因演算法",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"leaf",block:1,exh:1,sp:"genetic",desc:"獲得 {block} 點格擋。此牌每被打出一次，格擋永久 +2。",up:{block:2}},
 {id:"m_glacier",cls:"mage",name:"冰川",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"snow",block:7,channel:"frost",channelN:2,desc:"獲得 {block} 點格擋。引導 {channelN} 個冰霜球。",up:{block:10}},
-{id:"m_heatsinks",cls:"mage",name:"散熱器",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"flame",pow:"heatsinks",powN:1,desc:"每當你打出一張能力牌，抽 {powN} 張牌。",up:{powN:2}},
-{id:"m_helloworld",cls:"mage",name:"你好世界",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"book",pow:"helloWorld",powN:1,desc:"每回合開始時，將一張你的職業隨機普通牌加入手牌。",up:{inn:1}},
-{id:"m_hologram",cls:"mage",name:"全息投影",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"eye",block:3,sp:"hologram",desc:"獲得 {block} 點格擋。將棄牌堆中隨機一張牌放回手牌。",up:{block:5,exh:0}},
+{id:"m_heatsinks",retired:1,cls:"mage",name:"散熱器",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"flame",pow:"heatsinks",powN:1,desc:"每當你打出一張能力牌，抽 {powN} 張牌。",up:{powN:2}},
+{id:"m_helloworld",retired:1,cls:"mage",name:"你好世界",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"book",pow:"helloWorld",powN:1,desc:"每回合開始時，將一張你的職業隨機普通牌加入手牌。",up:{inn:1}},
+{id:"m_hologram",retired:1,cls:"mage",name:"全息投影",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"eye",block:3,sp:"hologram",desc:"獲得 {block} 點格擋。將棄牌堆中隨機一張牌放回手牌。",up:{block:5,exh:0}},
 {id:"m_loop",cls:"mage",name:"迴圈",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"refresh",pow:"loop",powN:1,desc:"每回合開始時，觸發最前面元素球的被動效果 {powN} 次。",up:{powN:2}},
-{id:"m_overclock",cls:"mage",name:"超頻",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"zap",draw:2,sp:"addBurn",desc:"抽 {draw} 張牌。將一張「灼傷」加入棄牌堆。",up:{draw:3}},
-{id:"m_recycle",cls:"mage",name:"回收",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"refresh",energy:2,sp:"exhaustRandom",desc:"消耗手牌中隨機一張其他牌。獲得 {energy} 點能量。",up:{energy:3}},
-{id:"m_riptear",cls:"mage",name:"撕裂",cost:1,type:"attack",rarity:"uncommon",target:"none",icon:"axe",dmg:7,hits:2,sp:"randomHits",desc:"對隨機敵人造成 {dmg} 點傷害 {hits} 次。",up:{dmg:9}},
-{id:"m_seek",cls:"mage",name:"尋找",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"eye",exh:1,sp:"seek",draw:2,desc:"從抽牌堆將費用最高的 {draw} 張牌加入手牌。",up:{exh:0}},
-{id:"m_selfrepair",cls:"mage",name:"自我修復",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"heart",heal:7,exh:1,desc:"回復 {heal} 點生命。",up:{heal:10}},
+{id:"m_overclock",retired:1,cls:"mage",name:"超頻",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"zap",draw:2,sp:"addBurn",desc:"抽 {draw} 張牌。將一張「灼傷」加入棄牌堆。",up:{draw:3}},
+{id:"m_recycle",retired:1,cls:"mage",name:"回收",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"refresh",energy:2,sp:"exhaustRandom",desc:"消耗手牌中隨機一張其他牌。獲得 {energy} 點能量。",up:{energy:3}},
+{id:"m_riptear",retired:1,cls:"mage",name:"撕裂",cost:1,type:"attack",rarity:"uncommon",target:"none",icon:"axe",dmg:7,hits:2,sp:"randomHits",desc:"對隨機敵人造成 {dmg} 點傷害 {hits} 次。",up:{dmg:9}},
+{id:"m_seek",retired:1,cls:"mage",name:"尋找",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"eye",exh:1,sp:"seek",draw:2,desc:"從抽牌堆將費用最高的 {draw} 張牌加入手牌。",up:{exh:0}},
+{id:"m_selfrepair",retired:1,cls:"mage",name:"自我修復",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"heart",heal:7,exh:1,desc:"回復 {heal} 點生命。",up:{heal:10}},
 {id:"m_skim",cls:"mage",name:"略讀",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"book",draw:3,desc:"抽 {draw} 張牌。",up:{draw:4}},
-{id:"m_static",cls:"mage",name:"靜電釋放",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"zap",pow:"static",powN:1,desc:"每當你因敵人攻擊失去生命，引導 {powN} 個閃電球。",up:{powN:2}},
-{id:"m_storm",cls:"mage",name:"風暴",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"wind",pow:"storm",powN:1,desc:"每當你打出一張能力牌，引導 1 個閃電球。",up:{cost:0}},
-{id:"m_sunder",cls:"mage",name:"粉碎",cost:3,type:"attack",rarity:"uncommon",target:"enemy",icon:"hammer",dmg:24,sp:"sunder",desc:"造成 {dmg} 點傷害。若擊殺敵人，獲得 3 點能量。",up:{dmg:32}},
+{id:"m_static",retired:1,cls:"mage",name:"靜電釋放",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"zap",pow:"static",powN:1,desc:"每當你因敵人攻擊失去生命，引導 {powN} 個閃電球。",up:{powN:2}},
+{id:"m_storm",retired:1,cls:"mage",name:"風暴",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"wind",pow:"storm",powN:1,desc:"每當你打出一張能力牌，引導 1 個閃電球。",up:{cost:0}},
+{id:"m_sunder",retired:1,cls:"mage",name:"粉碎",cost:3,type:"attack",rarity:"uncommon",target:"enemy",icon:"hammer",dmg:24,sp:"sunder",desc:"造成 {dmg} 點傷害。若擊殺敵人，獲得 3 點能量。",up:{dmg:32}},
 {id:"m_tempest",cls:"mage",name:"暴風",cost:"X",type:"skill",rarity:"uncommon",target:"none",icon:"zap",sp:"tempest",desc:"引導 X 個閃電球。",descUp:"引導 X+1 個閃電球。",up:{sp:"tempestPlus"}},
-{id:"m_whitenoise",cls:"mage",name:"白噪音",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"wind",sp:"whiteNoise",desc:"將一張你的職業隨機能力牌加入手牌，其費用在本場戰鬥中變為 0。",descUp:"將兩張你的職業隨機能力牌加入手牌，它們的費用在本場戰鬥中變為 0。",up:{sp:"whiteNoise2"}},
+{id:"m_whitenoise",retired:1,cls:"mage",name:"白噪音",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"wind",sp:"whiteNoise",desc:"將一張你的職業隨機能力牌加入手牌，其費用在本場戰鬥中變為 0。",descUp:"將兩張你的職業隨機能力牌加入手牌，它們的費用在本場戰鬥中變為 0。",up:{sp:"whiteNoise2"}},
 /* ---- mage rare ---- */
-{id:"m_allforone",cls:"mage",name:"全體歸一",cost:2,type:"attack",rarity:"rare",target:"enemy",icon:"star",dmg:10,sp:"allForOne",desc:"造成 {dmg} 點傷害。將棄牌堆中所有 0 費牌放回手牌（無法打出的牌除外）。",up:{dmg:14}},
-{id:"m_amplify",cls:"mage",name:"增幅",cost:1,type:"skill",rarity:"rare",target:"none",icon:"up",sp:"amplify",desc:"下一張打出的能力牌會打出兩次。",descUp:"下兩張打出的能力牌各會打出兩次。",up:{sp:"amplify2"}},
+{id:"m_allforone",retired:1,cls:"mage",name:"全體歸一",cost:2,type:"attack",rarity:"rare",target:"enemy",icon:"star",dmg:10,sp:"allForOne",desc:"造成 {dmg} 點傷害。將棄牌堆中所有 0 費牌放回手牌（無法打出的牌除外）。",up:{dmg:14}},
+{id:"m_amplify",retired:1,cls:"mage",name:"增幅",cost:1,type:"skill",rarity:"rare",target:"none",icon:"up",sp:"amplify",desc:"下一張打出的能力牌會打出兩次。",descUp:"下兩張打出的能力牌各會打出兩次。",up:{sp:"amplify2"}},
 {id:"m_biased",cls:"mage",name:"偏見認知",cost:1,type:"power",rarity:"rare",target:"none",icon:"eye",focus:4,pow:"biased",powN:1,desc:"獲得 {focus} 點專注。每回合開始時失去 1 點專注。",up:{focus:5}},
 {id:"m_buffer",cls:"mage",name:"緩衝",cost:2,type:"skill",rarity:"rare",target:"none",icon:"shield",intangible:1,desc:"獲得 {intangible} 層無形（受到的傷害變為 1，每層撐一個敵人回合）。",up:{intangible:2}},
-{id:"m_coresurge",cls:"mage",name:"核心衝擊",cost:1,type:"attack",rarity:"rare",target:"enemy",icon:"gem",dmg:11,artifact:1,exh:1,desc:"造成 {dmg} 點傷害。獲得 {artifact} 層神器。",up:{dmg:15}},
-{id:"m_creative",cls:"mage",name:"創意 AI",cost:3,type:"power",rarity:"rare",target:"none",icon:"book",pow:"creative",powN:1,desc:"每回合開始時，將一張你的職業隨機能力牌加入手牌。",up:{cost:2}},
+{id:"m_coresurge",retired:1,cls:"mage",name:"核心衝擊",cost:1,type:"attack",rarity:"rare",target:"enemy",icon:"gem",dmg:11,artifact:1,exh:1,desc:"造成 {dmg} 點傷害。獲得 {artifact} 層神器。",up:{dmg:15}},
+{id:"m_creative",retired:1,cls:"mage",name:"創意 AI",cost:3,type:"power",rarity:"rare",target:"none",icon:"book",pow:"creative",powN:1,desc:"每回合開始時，將一張你的職業隨機能力牌加入手牌。",up:{cost:2}},
 {id:"m_echo",cls:"mage",name:"回聲形態",cost:3,type:"power",rarity:"rare",target:"none",icon:"refresh",pow:"echo",powN:1,desc:"每回合你打出的第一張牌會打出兩次。",up:{cost:2}},
 {id:"m_electro",cls:"mage",name:"電動力學",cost:2,type:"power",rarity:"rare",target:"none",icon:"zap",pow:"electro",powN:1,desc:"閃電球的被動與激發改為攻擊所有敵人。",up:{inn:1}},
 {id:"m_hyperbeam",cls:"mage",name:"超光束",cost:2,type:"attack",rarity:"rare",target:"all",icon:"sun",dmg:26,focus:-3,desc:"對所有敵人造成 {dmg} 點傷害。失去 3 點專注。",up:{dmg:34}},
-{id:"m_machine",cls:"mage",name:"機器學習",cost:1,type:"power",rarity:"rare",target:"none",icon:"book",pow:"machine",powN:1,desc:"每回合開始時，額外抽 {powN} 張牌。",up:{inn:1}},
-{id:"m_meteor",cls:"mage",name:"隕石術",cost:5,type:"attack",rarity:"rare",target:"all",icon:"flame",dmg:30,channel:"flame",channelN:3,desc:"對所有敵人造成 {dmg} 點傷害。引導 {channelN} 個烈焰球。",up:{dmg:40}},
+{id:"m_machine",retired:1,cls:"mage",name:"機器學習",cost:1,type:"power",rarity:"rare",target:"none",icon:"book",pow:"machine",powN:1,desc:"每回合開始時，額外抽 {powN} 張牌。",up:{inn:1}},
+{id:"m_meteor",retired:1,cls:"mage",name:"隕石術",cost:5,type:"attack",rarity:"rare",target:"all",icon:"flame",dmg:30,channel:"flame",channelN:3,desc:"對所有敵人造成 {dmg} 點傷害。引導 {channelN} 個烈焰球。",up:{dmg:40}},
 {id:"m_multicast",cls:"mage",name:"多重施放",cost:"X",type:"skill",rarity:"rare",target:"none",icon:"star",sp:"multicast",desc:"激發最前面的元素球 X 次。",descUp:"激發最前面的元素球 X+1 次。",up:{sp:"multicastPlus"}},
 {id:"m_rainbow",cls:"mage",name:"彩虹",cost:2,type:"skill",rarity:"rare",target:"none",icon:"star",sp:"rainbow",desc:"引導閃電球、冰霜球、烈焰球各 1 個。",up:{cost:1}},
-{id:"m_reboot",cls:"mage",name:"重啟",cost:0,type:"skill",rarity:"rare",target:"none",icon:"refresh",exh:1,sp:"reboot",draw:4,desc:"將手牌洗回抽牌堆，然後抽 {draw} 張牌。",up:{draw:6}},
-{id:"m_thunder",cls:"mage",name:"雷擊",cost:1,type:"attack",rarity:"rare",target:"enemy",icon:"zap",dmg:7,sp:"thunderStrike",desc:"造成 {dmg} 點傷害。本場戰鬥每引導過 1 個閃電球，此牌傷害 +3。",up:{dmg:9}},
+{id:"m_reboot",retired:1,cls:"mage",name:"重啟",cost:0,type:"skill",rarity:"rare",target:"none",icon:"refresh",exh:1,sp:"reboot",draw:4,desc:"將手牌洗回抽牌堆，然後抽 {draw} 張牌。",up:{draw:6}},
+{id:"m_thunder",retired:1,cls:"mage",name:"雷擊",cost:1,type:"attack",rarity:"rare",target:"enemy",icon:"zap",dmg:7,sp:"thunderStrike",desc:"造成 {dmg} 點傷害。本場戰鬥每引導過 1 個閃電球，此牌傷害 +3。",up:{dmg:9}},
 
 /* ---- necro starter ---- */
 {id:"n_spear",cls:"necro",name:"骨矛",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"bone",dmg:6,desc:"造成 {dmg} 點傷害。",up:{dmg:9}},
@@ -1776,13 +1786,13 @@ const CARD_LIST=[
 /* ---- necro common ---- */
 {id:"n_bonespikes",cls:"necro",name:"骨刺",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"bone",dmg:6,thorns:2,desc:"造成 {dmg} 點傷害。獲得 {thorns} 層荊棘。",up:{dmg:8,thorns:3}},
 {id:"n_gravegrasp",cls:"necro",name:"墓穴之握",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"hand",dmg:8,sp:"graveGrasp",desc:"造成 {dmg} 點傷害。若你有骷髏，抽 1 張牌。",up:{dmg:11}},
-{id:"n_soulbolt",cls:"necro",name:"靈魂箭",cost:0,type:"attack",rarity:"common",target:"enemy",icon:"ghost",dmg:4,desc:"造成 {dmg} 點傷害。",up:{dmg:6}},
+{id:"n_soulbolt",retired:1,cls:"necro",name:"靈魂箭",cost:0,type:"attack",rarity:"common",target:"enemy",icon:"ghost",dmg:4,desc:"造成 {dmg} 點傷害。",up:{dmg:6}},
 {id:"n_wither",cls:"necro",name:"枯萎",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"leaf",dmg:7,weak:1,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱。",up:{dmg:9,weak:2}},
 {id:"n_bonearmor",cls:"necro",name:"骨甲",cost:1,type:"skill",rarity:"common",target:"none",icon:"bone",block:4,sp:"boneArmor",desc:"獲得 {block} 點格擋。每有一隻骷髏，額外 +2 格擋。",up:{block:6}},
 {id:"n_drain",cls:"necro",name:"汲取之觸",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"drop",dmg:6,heal:3,desc:"造成 {dmg} 點傷害。回復 {heal} 點生命。",up:{dmg:8,heal:4}},
 {id:"n_summon",cls:"necro",name:"召喚骷髏",cost:1,type:"skill",rarity:"common",target:"none",icon:"skull",summon:1,draw:1,desc:"召喚 {summon} 隻骷髏。抽 {draw} 張牌。",up:{summon:2}},
 {id:"n_deathcoil",cls:"necro",name:"死亡纏繞",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"ghost",dmg:9,vuln:1,desc:"造成 {dmg} 點傷害。給予 {vuln} 層易傷。",up:{dmg:12,vuln:2}},
-{id:"n_spectral",cls:"necro",name:"幽魂盾",cost:1,type:"skill",rarity:"common",target:"none",icon:"ghost",block:8,eth:1,desc:"獲得 {block} 點格擋。",up:{block:11}},
+{id:"n_spectral",retired:1,cls:"necro",name:"幽魂盾",cost:1,type:"skill",rarity:"common",target:"none",icon:"ghost",block:8,eth:1,desc:"獲得 {block} 點格擋。",up:{block:11}},
 {id:"n_harvest",cls:"necro",name:"收割靈魂",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"skull",dmg:8,sp:"harvest",desc:"造成 {dmg} 點傷害。若擊殺敵人，召喚 2 隻骷髏。",up:{dmg:11}},
 {id:"n_doombrand",cls:"necro",name:"厄運烙印",cost:1,type:"skill",rarity:"common",target:"enemy",icon:"moon",doom:6,desc:"給予 {doom} 層厄運（敵人回合開始時受到等量傷害，層數不消退）。",up:{doom:9}},
 {id:"n_bonewall",cls:"necro",name:"骨牆",cost:2,type:"skill",rarity:"common",target:"none",icon:"bone",block:12,summon:1,desc:"獲得 {block} 點格擋。召喚 {summon} 隻骷髏。",up:{block:16}},
@@ -1800,7 +1810,7 @@ const CARD_LIST=[
 {id:"n_deathnova",cls:"necro",name:"死亡新星",cost:2,type:"attack",rarity:"uncommon",target:"all",icon:"star",dmg:9,doom:5,desc:"對所有敵人造成 {dmg} 點傷害並給予 {doom} 層厄運。",up:{dmg:12,doom:8}},
 {id:"n_soulshield",cls:"necro",name:"靈魂護盾",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"ghost",block:6,sp:"soulShield",desc:"獲得 {block} 點格擋。若你有 3 隻以上骷髏，額外獲得 8 點格擋與 1 點能量。",up:{block:9}},
 {id:"n_darkritual",cls:"necro",name:"黑暗儀式",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"candle",loseHp:4,energy:2,draw:2,exh:1,desc:"失去 {loseHp} 點生命。獲得 {energy} 點能量，抽 {draw} 張牌。",up:{draw:3}},
-{id:"n_boneprison",cls:"necro",name:"骨牢",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"bone",enemyStr:-3,weak:1,desc:"敵人失去 {enemyStrAbs} 點力量。給予 {weak} 層虛弱。",up:{enemyStr:-4}},
+{id:"n_boneprison",retired:1,cls:"necro",name:"骨牢",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"bone",enemyStr:-3,weak:1,desc:"敵人失去 {enemyStrAbs} 點力量。給予 {weak} 層虛弱。",up:{enemyStr:-4}},
 /* ---- necro rare ---- */
 {id:"n_armyofdead",cls:"necro",name:"亡靈大軍",cost:3,type:"skill",rarity:"rare",target:"none",icon:"skull",summon:5,exh:1,desc:"召喚 {summon} 隻骷髏。",up:{cost:2}},
 {id:"n_lichform",cls:"necro",name:"巫妖形態",cost:3,type:"power",rarity:"rare",target:"none",icon:"crown",intangible:2,str:3,desc:"獲得 {intangible} 層無形（受到的傷害變為 1，每層撐一個敵人回合）與 {str} 點力量。",up:{intangible:3}},
@@ -1876,12 +1886,12 @@ const CARD_LIST=[
 ];
 const CARD={}; CARD_LIST.forEach(c=>CARD[c.id]=c);
 function cardPool(cls,rarity){
-  return CARD_LIST.filter(c=>c.cls===cls && (!rarity || c.rarity===rarity) && c.rarity!=="starter");
+  return CARD_LIST.filter(c=>c.cls===cls && (!rarity || c.rarity===rarity) && c.rarity!=="starter" && !c.retired);
 }
 /* 無盡模式：給牌時四職業卡池全部開放混搭（起始牌組與遺物仍是主職業） */
 function mixedPool(rarity){
   if(typeof G!=="undefined"&&G&&G.mode==="endless")
-    return CARD_LIST.filter(c=>["warrior","mage","necro","plague"].includes(c.cls)&&(!rarity||c.rarity===rarity)&&c.rarity!=="starter");
+    return CARD_LIST.filter(c=>["warrior","mage","necro","plague"].includes(c.cls)&&(!rarity||c.rarity===rarity)&&c.rarity!=="starter"&&!c.retired);
   return cardPool(G.cls,rarity);
 }
 function makeCard(id,up){ return {uid:uid(),id:id,up:!!up,perm:0,ramp:0,costMod:0,tempCost:null}; }
@@ -2791,7 +2801,7 @@ function modeBarHTML(){
 }
 function showCardPool(clsId){
   const cls=CLASSES[clsId];
-  const pool=CARD_LIST.filter(c=>c.cls===clsId);
+  const pool=CARD_LIST.filter(c=>c.cls===clsId&&!c.retired);
   const order={starter:0,common:1,uncommon:2,rare:3};
   pool.sort((a,b)=>order[a.rarity]-order[b.rarity]);
   openModal(`<h2 style="color:${cls.color}">${cls.name}卡牌池（${pool.length} 張）</h2>
