@@ -301,6 +301,19 @@ svg.ic{width:18px;height:18px;flex:none}
 .status-chip.good{border-color:#3f6a45;color:#a9e5b4}
 .status-chip.bad{border-color:#7c3a38;color:#ffb3ae}
 .status-chip.poison{border-color:#5a7a2e;color:#c4f08a}
+/* 黃色關鍵字：文字裡的狀態／卡牌關鍵字，滑鼠停留或點按看效果（見 kwText） */
+.kw{
+  position:relative;
+  color:#ffd83d;font-weight:900;border-radius:3px;cursor:pointer;
+  text-decoration-line:underline;text-decoration-style:dotted;
+  text-decoration-color:rgba(255,216,61,.75);text-decoration-thickness:1.5px;
+  text-underline-offset:3px;-webkit-tap-highlight-color:transparent;
+}
+/* 感應範圍往外擴大：手機手指好點；手牌懸停上浮時關鍵字跟著移，
+   游標還在感應範圍內，說明浮窗不會被取消 */
+.kw::after{content:"";position:absolute;inset:-7px -3px;border-radius:4px}
+.kw:hover,.kw:focus-visible{color:#fff0a6;background:rgba(227,179,65,.2);text-decoration-style:solid;outline:none}
+.kw:active{color:#fff7c4;background:rgba(227,179,65,.32)}
 /* ---------- 狀態說明：電腦懸停浮窗＋點按彈窗（手機/電腦共用） ---------- */
 #status-tip{
   position:fixed;z-index:190;width:min(300px,calc(100vw - 24px));pointer-events:none;
@@ -327,6 +340,7 @@ svg.ic{width:18px;height:18px;flex:none}
 .si-head .si-ic.good{border-color:#3f6a45;color:#a9e5b4}
 .si-head .si-ic.bad{border-color:#7c3a38;color:#ffb3ae}
 .si-head .si-ic.poison{border-color:#5a7a2e;color:#c4f08a}
+.si-head .si-ic.keyword{border-color:#8a7434;color:#ffd83d}
 .si-name{font-family:"Noto Serif TC",serif;font-size:22px;font-weight:900;letter-spacing:.04em;line-height:1.2}
 .si-kind{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:2px}
 .si-now{
@@ -504,7 +518,7 @@ body.dragging-card{cursor:grabbing}
 .shop-item .item-ic svg{width:28px;height:28px}
 .shop-item h4{margin:0;font-size:15.5px}
 .shop-item p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.6;flex:1}
-.shop-item.sold{opacity:.35;pointer-events:none}
+.shop-item.sold{opacity:.35}
 .event-art{max-width:640px;margin:16px auto 0;text-align:center}
 .event-art .event-ic{width:92px;height:92px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,#333a5e,#171b29);border:2px solid #4a5170;color:var(--gold2)}
@@ -883,10 +897,17 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.25.0";
+const GAME_VERSION="1.26.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.26.0",date:"2026-12-13",title:"黃色關鍵字，滑過去就看效果",notes:[
+    "卡牌說明與卡面下方標籤、遺物、藥水、怪物招式預告與全部招式、事件文字與選項裡，神器、易傷、虛弱、脆弱、中毒、厄運、力量、敏捷、專注、再生、無形、荊棘、鎖定、儀式等狀態關鍵字，現在統一用黃色字標出來，一眼就認得",
+    "電腦把滑鼠停在黃色字上就會浮出效果說明；手機點一下黃色字也會顯示。說明內容與血條下方狀態標籤點開的說明完全一致，不用再猜神器、易傷是什麼意思",
+    "卡牌關鍵字「消耗」「虛無」「固有」「保留」「無法打出」也一起變黃色，滑過去或點一下就知道打出後、回合結束時會發生什麼事",
+    "點黃色字只看說明，不會誤觸出牌、選牌、購買、事件選項或怪物面板；拖曳出牌、長按放大卡牌照常使用",
+    "玩法、數值與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.25.0",date:"2026-12-12",title:"無形修好了，會撐到敵人打完",notes:[
     "之前無形 1 層會在你自己回合結束時就消失，敵人還沒攻擊就沒了，等於白給；現在改為敵人整回合打完、你下一回合開始時才 -1 層，1 層就能完整擋下接下來敵人一整回合的攻擊（每一下最多扣 1 點），2 層就擋兩個敵人回合",
     "怪物的無形也有同樣的問題，一併修好：虛空巨獸、詛咒鎧甲獲得無形後會撐到牠下一回合開始，你下一回合打牠每一下最多扣 1 點，出牌前記得先看牠的狀態標籤",
@@ -1129,6 +1150,69 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* ===== 黃色關鍵字 =====
+   卡牌說明／標籤、遺物、藥水、怪物招式、事件文字裡的狀態與卡牌關鍵字，
+   統一包成黃色 .kw：電腦滑鼠停留浮出說明、手機點按開說明（事件委派見
+   STATUS_INFO 下方，與狀態標籤共用同一套浮窗／彈窗，說明內容一致）。
+   tab:true 給獨立文字（可鍵盤聚焦）；卡牌／選項按鈕內的關鍵字 tab:false，
+   避免牌組裡每張卡多出好幾個 Tab 停靠點，點按與滑鼠停留照常。
+   同字不同義的片語不標：能量「保留」、精靈瓶「自動消耗」、事件的「儀式匕首」。 */
+const KEYWORD_KEYS={
+  "力量":"str","敏捷":"dex","專注":"focus","虛弱":"weak","易傷":"vuln","脆弱":"frail",
+  "中毒":"poison","厄運":"doom","鎖定":"lockOn","再生":"regen","荊棘":"thorns",
+  "神器":"artifact","無形":"intangible","儀式":"ritual",
+  "消耗":"exhaust","虛無":"ethereal","固有":"innate","保留":"retain","無法打出":"unplayable",
+};
+const KEYWORD_SKIP=new Set(["能量保留","自動消耗","儀式匕首"]);
+const KEYWORD_SUMMARY={
+  str:"每 1 點力量，每一下攻擊傷害 +1。",
+  dex:"每 1 點敏捷，每張給格擋的牌多給 1 點格擋。",
+  focus:"每 1 層專注，元素球效果 +1。",
+  weak:"攻擊傷害 -25%，層數是剩餘回合數。",
+  vuln:"受到的攻擊傷害 +50%，層數是剩餘回合數。",
+  frail:"獲得的格擋 -25%，層數是剩餘回合數。",
+  poison:"回合開始受到等同層數的傷害，然後 -1 層。",
+  doom:"每回合開始受到等同層數的傷害，層數不消退。",
+  lockOn:"元素球對其傷害 +50%，層數是剩餘回合數。",
+  regen:"回合開始回復等同層數的生命，然後 -1 層。",
+  thorns:"被攻擊時反彈等同層數的傷害。",
+  artifact:"抵擋下一次負面狀態，層數是還能抵擋的次數。",
+  intangible:"受到的傷害變為 1，1 層擋對方一整回合攻擊。",
+  ritual:"每回合結束獲得等同層數的力量。",
+};
+const CARD_KEYWORD_INFO={
+  exhaust:{icon:"flame",name:"消耗",
+    now:"打出後進入消耗堆，本場戰鬥通常不會再回來。",
+    desc:"有「消耗」的牌打出後不會進棄牌堆，而是進消耗堆，本場戰鬥結束前通常無法再抽到（掘墓等效果可以取回）。被其他效果消耗的牌也一樣。戰鬥結束後牌組本身不會少這張牌，下一場照常抽得到。"},
+  ethereal:{icon:"ghost",name:"虛無",
+    now:"回合結束時若還在手牌中，會自動消失。",
+    desc:"回合結束時若這張牌還在手牌中，它會自動被消耗消失，不進棄牌堆。若在回合結束前打出，就照一般方式結算。狀態牌與詛咒牌若同時有「虛無」，留著不打也會在回合結束時消失。"},
+  innate:{icon:"star",name:"固有",
+    now:"每場戰鬥第一回合必定在起始手牌中。",
+    desc:"戰鬥開始時，這張牌必定直接進入第一回合的起始手牌，不用等抽到。之後若進了棄牌堆並洗回抽牌堆，就照一般抽牌規則，不會每回合都自動上手。"},
+  retain:{icon:"refresh",name:"保留",
+    now:"回合結束時不棄掉，留在手牌到下一回合。",
+    desc:"回合結束時，這張牌不會被棄掉，會留在手牌中帶到下一回合，可以等更好的時機再打出。若同時有「虛無」，回合結束時仍會先消失。"},
+  unplayable:{icon:"question",name:"無法打出",
+    now:"不能打出，只能佔手牌位置或等它消失。",
+    desc:"這張牌無法被打出，費用多少都一樣。它會佔據手牌與抽牌位置；若同時有「虛無」，回合結束時會自動消失，否則會進棄牌堆、之後再被抽回來。詛咒牌還會留在牌組裡跨戰鬥存在。"},
+};
+function kwSpan(label,tab){
+  return `<span class="kw" data-kw="${KEYWORD_KEYS[label]}" role="button" tabindex="${tab?0:-1}" aria-label="${label}，查看效果說明">${label}</span>`;
+}
+function kwWrap(text,tab){
+  return String(text).replace(/(能量保留|自動消耗|儀式匕首|無法打出|力量|敏捷|專注|虛弱|易傷|脆弱|中毒|厄運|鎖定|再生|荊棘|神器|無形|儀式|消耗|虛無|固有|保留)/g,
+    m=>KEYWORD_SKIP.has(m)?m:kwSpan(m,tab));
+}
+/* 純文字：先跳脫再標關鍵字 */
+function kwText(text,opts){ return kwWrap(esc(text),!!(opts&&opts.tab)); }
+/* 已是可信 HTML（卡牌說明含 <b>數字</b>、職業介紹含 <b>）：
+   只標標籤以外的文字，不動標籤本身 */
+function kwHTML(html,opts){
+  const tab=!!(opts&&opts.tab);
+  return String(html).split(/(<[^>]+>)/g)
+    .map(part=>part.startsWith("<")?part:kwWrap(part,tab)).join("");
+}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let UID=1; const uid=()=>UID++;
 function weightedPick(items){ // items: [value, weight]
@@ -1813,7 +1897,10 @@ function cardDesc(inst){
   const tags=[];
   if(d.inn)tags.push("固有"); if(d.ret)tags.push("保留"); if(d.eth)tags.push("虛無");
   if(d.exh)tags.push("消耗"); if(d.unp)tags.push("無法打出");
-  return {html:s,tags:tags.filter(t=>!s.includes(t+"。")).join(" · ")};
+  const shownTags=tags.filter(t=>!s.includes(t+"。"));
+  return {html:kwHTML(s),
+    tags:shownTags.map(t=>kwSpan(t,false)).join(" · "),
+    tagsText:shownTags.join(" · ")};
 }
 const TYPE_NAME={attack:"攻擊",skill:"技能",power:"能力",status:"狀態"};
 const RARITY_NAME={starter:"初始",common:"普通",uncommon:"罕見",rare:"稀有",colorless:"無色",status:"狀態",curse:"詛咒"};
@@ -1842,7 +1929,7 @@ function cardHTML(inst,opts){
     .filter((v,i,a)=>v&&a.indexOf(v)===i).join(" · ")+(inst.up?" · 已升級":"");
   return `<button type="button" class="gcard type-${d.type} rarity-${d.rarity} ${inst.up?"upgraded":""} ${opts.cls||""}"
     data-card-name="${esc(name)}" data-card-meta="${esc(meta)}"
-    ${opts.attrs||""} aria-label="${esc(name)}，費用 ${cost}，${esc(desc.html.replace(/<[^>]+>/g,""))}${desc.tags?"（"+desc.tags+"）":""}">
+    ${opts.attrs||""} aria-label="${esc(name)}，費用 ${cost}，${esc(desc.html.replace(/<[^>]+>/g,""))}${desc.tagsText?"（"+desc.tagsText+"）":""}">
     <span class="cost-orb ${cost===0?"free":""}">${cost}</span>
     <span class="card-name">${esc(name)}</span>
     <span class="card-art"><img src="${cardArt(d)}" alt="" loading="eager" decoding="async" draggable="false" onerror="this.onerror=null;this.src='${cardArtFallback(d)}'"><span class="art-icon" style="color:${clsColor}">${icon(d.icon||"star")}</span></span>
@@ -2590,7 +2677,7 @@ function confirmAbandon(){
 }
 function relicInfo(id){
   const r=RELIC[id];
-  openModal(`<h2>${icon(r.icon)} ${esc(r.name)}</h2><p class="modal-sub">${esc(r.desc)}</p>
+  openModal(`<h2>${icon(r.icon)} ${esc(r.name)}</h2><p class="modal-sub">${kwText(r.desc,{tab:true})}</p>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
 }
 function potionClick(i){
@@ -2598,7 +2685,7 @@ function potionClick(i){
   if(G.screen==="combat"&&G.combat&&!G.combat.over&&p!=="fairy"){ usePotion(i); return; }
   const pot=POTION[p];
   openModal(`<h2 style="color:${pot.color}">${icon(pot.icon)} ${esc(pot.name)}</h2>
-    <p class="modal-sub">${esc(pot.desc)}${p==="fairy"?"":"<br>在戰鬥中點擊藥水即可使用。"}</p>
+    <p class="modal-sub">${kwText(pot.desc,{tab:true})}${p==="fairy"?"":"<br>在戰鬥中點擊藥水即可使用。"}</p>
     <div class="center-actions">
       <button class="btn btn-danger" onclick="G.potions[${i}]=null;closeModal();render()">丟棄</button>
       <button class="btn btn-primary" onclick="closeModal()">保留</button></div>`);
@@ -2619,8 +2706,8 @@ function classSelectHTML(){
           <span class="chip gold">${icon("coin")} ${cls.gold}</span>
           <span class="chip">難度 ${cls.stars}</span>
         </div>
-        <div class="mech">${cls.mech}</div>
-        <div class="starter-relic">初始遺物 <b>${esc(relic.name)}</b>：${esc(relic.desc)}</div>
+        <div class="mech">${kwHTML(cls.mech)}</div>
+        <div class="starter-relic">初始遺物 <b>${esc(relic.name)}</b>：${kwText(relic.desc)}</div>
         <div class="class-actions">
           <button type="button" class="btn btn-sm btn-ghost" onclick="event.stopPropagation();showCardPool('${cls.id}')">卡牌池</button>
           <button type="button" class="btn btn-sm ${selectedClass===cls.id?"btn-gold":""}" onclick="event.stopPropagation();startRun('${cls.id}')">以${cls.name}出發</button>
@@ -2783,8 +2870,8 @@ function rewardHTML(){
   const R=G.reward;
   const items=[];
   if(R.gold>0) items.push(`<div class="reward-item">${icon("coin")}<div>${R.gold} 金幣</div></div>`);
-  if(R.potion) items.push(`<div class="reward-item" style="color:${POTION[R.potion].color}">${icon(POTION[R.potion].icon)}<div style="color:var(--ink)">${esc(POTION[R.potion].name)}<small>${esc(POTION[R.potion].desc)}${R.potionFull?"（藥水欄已滿，未能帶走）":""}</small></div></div>`);
-  if(R.relic) items.push(`<div class="reward-item">${icon(R.relic.icon)}<div>遺物「${esc(R.relic.name)}」<small>${esc(R.relic.desc)}</small></div></div>`);
+  if(R.potion) items.push(`<div class="reward-item" style="color:${POTION[R.potion].color}">${icon(POTION[R.potion].icon)}<div style="color:var(--ink)">${esc(POTION[R.potion].name)}<small>${kwText(POTION[R.potion].desc,{tab:true})}${R.potionFull?"（藥水欄已滿，未能帶走）":""}</small></div></div>`);
+  if(R.relic) items.push(`<div class="reward-item">${icon(R.relic.icon)}<div>遺物「${esc(R.relic.name)}」<small>${kwText(R.relic.desc,{tab:true})}</small></div></div>`);
   if(R.healed>0) items.push(`<div class="reward-item">${icon("heart")}<div>回復 ${R.healed} 點生命</div></div>`);
   const title=R.kind==="boss"?"Boss 擊敗！":R.kind==="elite"?"精英擊敗！":"戰鬥勝利";
   return `<div class="fade-in">
@@ -2872,13 +2959,13 @@ function shopHTML(){
     </div></div>
     <div class="shop-section"><h3>遺物</h3><div class="shop-items">
       ${S.relics.map((r,i)=>{const d=RELIC[r.id];return `<div class="shop-item ${r.sold?"sold":""}">
-        <div class="item-ic">${icon(d.icon)}</div><h4>${esc(d.name)}</h4><p>${esc(d.desc)}</p>
+        <div class="item-ic">${icon(d.icon)}</div><h4>${esc(d.name)}</h4><p>${kwText(d.desc,{tab:true})}</p>
         <button class="btn btn-sm ${G.gold>=r.price?"btn-gold":""}" ${r.sold||G.gold<r.price?"disabled":""} onclick="buyRelic(${i})">${r.sold?"已售出":"購買 · "+r.price+" 金幣"}</button>
       </div>`;}).join("")}
     </div></div>
     <div class="shop-section"><h3>藥水</h3><div class="shop-items">
       ${S.potions.map((p,i)=>{const d=POTION[p.id];return `<div class="shop-item ${p.sold?"sold":""}">
-        <div class="item-ic" style="color:${d.color}">${icon(d.icon)}</div><h4>${esc(d.name)}</h4><p>${esc(d.desc)}</p>
+        <div class="item-ic" style="color:${d.color}">${icon(d.icon)}</div><h4>${esc(d.name)}</h4><p>${kwText(d.desc,{tab:true})}</p>
         <button class="btn btn-sm ${G.gold>=p.price?"btn-gold":""}" ${p.sold||G.gold<p.price?"disabled":""} onclick="buyPotion(${i})">${p.sold?"已售出":"購買 · "+p.price+" 金幣"}</button>
       </div>`;}).join("")}
       <div class="shop-item ${S.removed?"sold":""}">
@@ -2943,15 +3030,15 @@ function eventHTML(){
   if(E.result!==null){
     return `<div class="fade-in"><div class="event-art"><div class="event-ic">${icon(ev.icon)}</div></div>
       <div class="screen-head"><h2>${esc(ev.title)}</h2></div>
-      <p class="event-text">${esc(E.result)}</p>
+      <p class="event-text">${kwText(E.result,{tab:true})}</p>
       <div class="center-actions"><button class="btn btn-gold" onclick="gotoMap()">繼續爬塔</button></div></div>`;
   }
   return `<div class="fade-in"><div class="event-art"><div class="event-ic">${icon(ev.icon)}</div></div>
     <div class="screen-head"><h2>${esc(ev.title)}</h2></div>
-    <p class="event-text">${esc(ev.text)}</p>
+    <p class="event-text">${kwText(ev.text,{tab:true})}</p>
     <div class="choice-list">
       ${ev.choices.map((c,i)=>`<button class="choice-btn" ${c.can&&!c.can()?"disabled":""} onclick="eventChoice(${i})">
-        ${esc(c.label)}${c.sub?`<small>${esc(c.sub)}</small>`:""}</button>`).join("")}
+        ${kwText(c.label)}${c.sub?`<small>${kwText(c.sub)}</small>`:""}</button>`).join("")}
     </div></div>`;
 }
 function eventChoice(i){
@@ -2976,7 +3063,7 @@ function treasureHTML(){
   }
   return `<div class="fade-in"><div class="screen-head"><h2>寶箱開啟！</h2></div>
     <div class="reward-list">
-      ${T.relic?`<div class="reward-item">${icon(T.relic.icon)}<div>遺物「${esc(T.relic.name)}」<small>${esc(T.relic.desc)}</small></div></div>`:""}
+      ${T.relic?`<div class="reward-item">${icon(T.relic.icon)}<div>遺物「${esc(T.relic.name)}」<small>${kwText(T.relic.desc,{tab:true})}</small></div></div>`:""}
       ${T.gold>0?`<div class="reward-item">${icon("coin")}<div>${T.gold} 金幣</div></div>`:""}
       ${T.cursed?`<div class="reward-item">${icon("skull")}<div>詛咒鑰匙的代價<small>一張詛咒「疑慮」加入了牌組。</small></div></div>`:""}
     </div>
@@ -3191,7 +3278,7 @@ function showHelp(){
       <div><b>專注</b>：法師元素球效果 +層數，本場戰鬥有效。</div>
       <div><b>元素球</b>：回合結束時觸發被動，引導超過欄位或用卡牌激發時觸發激發效果。閃電：隨機敵人 4+專注傷害，激發 8+專注；冰霜：格擋 2+專注，激發 5+專注；烈焰：所有敵人 3+專注傷害，激發 6+專注；電漿：下回合 +1 能量，激發立刻 +2 能量。</div>
       <div><b>骷髏</b>：死靈法師召喚物，最多 8 隻。每回合結束時每隻攻擊隨機敵人（基礎 4 點傷害，骸骨君王等可加成）。</div>
-      <div><b>神器</b>：抵擋一次負面狀態。 <b>無形</b>：受到的傷害變為 1，層數撐到對方打完、自己下一回合開始才 -1（1 層擋一整回合）。血條下方的狀態標籤（自己和怪物的都可以）點一下就能看完整說明與目前層數的意思，電腦滑鼠停留也會顯示。</div>
+      <div><b>神器</b>：抵擋一次負面狀態。 <b>無形</b>：受到的傷害變為 1，層數撐到對方打完、自己下一回合開始才 -1（1 層擋一整回合）。血條下方的狀態標籤（自己和怪物的都可以）點一下就能看完整說明與目前層數的意思，電腦滑鼠停留也會顯示。卡牌、遺物、藥水、怪物招式預告與事件文字裡的黃色關鍵字（例如<span class="kw" data-kw="artifact" role="button" tabindex="0" aria-label="神器，查看效果說明">神器</span>）也一樣：電腦滑鼠停留、手機點一下就能看效果，點關鍵字不會誤觸出牌、購買或選擇事件。</div>
       <div><b>荊棘</b>：被攻擊時反彈等量傷害，本場戰鬥有效。 <b>再生</b>：回合開始回復等量生命並 -1 層。 <b>鎖定</b>：元素球對其傷害 +50%，每回合 -1 層。</div>
       <div><b>卡牌關鍵字</b>（顯示在卡面下方）：<b>消耗</b>=打出後本場戰鬥移除，不進棄牌堆；<b>虛無</b>=回合結束時若在手牌中自動消失；<b>固有</b>=戰鬥第一回合必定抽到；<b>保留</b>=回合結束時不棄掉；<b>無法打出</b>=只能佔位置或等它消失。</div>
       <div><b>招式預告</b>：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。</div>
@@ -3672,6 +3759,7 @@ function cancelSelect(){
    卡牌飛回手牌、不消耗。移動距離太小視為點選，保留原本點選操作。 */
 let dragState=null;
 let suppressCardClickUntil=0, suppressCardClickUid=null;
+let suppressKeywordClickUntil=0; /* 拖曳／滑動手牌放開的那次點擊，不要誤開關鍵字說明 */
 function cardPointerDown(ev,cardUid){
   if(ev.isPrimary===false) return;
   if(ev.pointerType==="mouse"&&ev.button!==0) return;
@@ -3751,10 +3839,12 @@ function endDrag(ev,cancelled){
   const ds=dragState; dragState=null;
   if(!ds) return;
   if(ds.scrolling){ /* 剛滑動手牌找牌，放開時不要誤選那張牌 */
-    suppressCardClickUntil=Date.now()+400; suppressCardClickUid=ds.uid; return;
+    suppressCardClickUntil=Date.now()+400; suppressCardClickUid=ds.uid;
+    suppressKeywordClickUntil=Date.now()+400; return;
   }
   if(!ds.active) return;
   suppressCardClickUntil=Date.now()+400; suppressCardClickUid=ds.uid;
+  suppressKeywordClickUntil=Date.now()+400;
   clearDragHighlights();
   const C=G&&G.combat;
   const inst=C?C.hand.find(c=>c.uid===ds.uid):null;
@@ -4417,6 +4507,16 @@ const STATUS_INFO={
     now:n=>`目前 ${n} 層：每回合結束力量 +${n}。`},
 };
 function statusInfoData(chip){
+  if(chip.dataset.kw){
+    const key=chip.dataset.kw, cardInfo=CARD_KEYWORD_INFO[key];
+    if(cardInfo) return {icon:cardInfo.icon,cls:"keyword",name:cardInfo.name,
+      kind:"卡牌關鍵字",now:cardInfo.now,desc:cardInfo.desc};
+    const def=STATUS_DEFS.find(d=>d[0]===key), info=STATUS_INFO[key];
+    if(!def||!info) return null;
+    return {icon:def[1],cls:def[3],name:def[2],
+      kind:key==="ritual"?"敵人的強化狀態":(def[3]==="good"?"正面狀態":"負面狀態"),
+      now:KEYWORD_SUMMARY[key]||"",desc:info.desc};
+  }
   if(chip.dataset.status){
     const def=STATUS_DEFS.find(d=>d[0]===chip.dataset.status);
     const info=STATUS_INFO[chip.dataset.status];
@@ -4481,12 +4581,20 @@ function showStatusTip(chip){
   statusTipChip=chip;
 }
 function statusChipFromEvent(ev){
-  return ev.target&&ev.target.closest?ev.target.closest(".status-chip[data-status],.status-chip[data-power]"):null;
+  return ev.target&&ev.target.closest
+    ?ev.target.closest(".status-chip[data-status],.status-chip[data-power],.kw[data-kw]"):null;
 }
-/* 捕捉階段攔截：點標籤只開說明，怪物（出牌目標／招式面板）與手牌都收不到 */
+/* 捕捉階段攔截：點標籤／黃色關鍵字只開說明，怪物（出牌目標／招式面板）、
+   手牌、商店卡、事件選項都收不到，不會誤觸出牌、購買或選擇 */
 document.addEventListener("click",ev=>{
   const chip=statusChipFromEvent(ev);
   if(!chip) return;
+  if(chip.classList.contains("kw")){
+    /* 剛拖曳／滑動手牌、或長按放大卡牌放開的那次點擊，不開關鍵字說明，
+       交給原本的抑制邏輯吃掉 */
+    if(Date.now()<suppressKeywordClickUntil) return;
+    if(Date.now()<suppressZoomClickUntil&&chip.closest(".gcard")) return;
+  }
   ev.preventDefault(); ev.stopPropagation();
   showStatusInfo(chip);
 },true);
@@ -4502,12 +4610,13 @@ document.addEventListener("keydown",ev=>{
   }
 },true);
 document.addEventListener("pointerover",ev=>{
+  /* 只認滑鼠事件本身，不再加 hover/pointer 媒體查詢：
+     觸控筆電等裝置的主要指標可能是粗指標，媒體查詢會把滑鼠懸停也擋掉 */
   if(ev.pointerType!=="mouse") return;
-  if(!window.matchMedia||!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
   const chip=statusChipFromEvent(ev);
   if(!chip||chip===statusTipChip) return;
   clearTimeout(statusTipTimer);
-  statusTipTimer=setTimeout(()=>{ if(chip.isConnected) showStatusTip(chip); },200);
+  statusTipTimer=setTimeout(()=>{ if(chip.isConnected) showStatusTip(chip); },chip.classList.contains("kw")?120:200);
 });
 document.addEventListener("pointerout",ev=>{
   if(ev.pointerType!=="mouse") return;
@@ -4551,7 +4660,7 @@ function intentHTML(e){
   else if(mv.block){ cls="block"; main=icon("shield")+" "+mv.block; label="防禦"+(mv.str?" + 強化":""); }
   else if(mv.str||mv.ritual||mv.artifact||mv.intangible){ cls="buff"; main=icon("up"); label="強化"; }
   else { cls="debuff"; main=icon("down"); label=debuffs.length?debuffs.join("、"):"弱化"; }
-  return `<span class="intent ${cls}">${main}</span><div class="intent-label">「${esc(moveName(e,mv))}」${label}</div>`;
+  return `<span class="intent ${cls}">${main}</span><div class="intent-label">「${esc(moveName(e,mv))}」${kwText(label)}</div>`;
 }
 /* ===== 怪物招式面板 ===== */
 function moveTargetText(mv){
@@ -4611,7 +4720,7 @@ function showEnemyInfo(enemyUid){
         <div class="iq-slot ${i===0?"now":""}">
           <div class="iq-when">${i===0?"下一招 · ":""}${whenLabels[i]}</div>
           <div class="iq-name">「${esc(moveName(e,mv))}」</div>
-          <div class="iq-eff">${esc(moveEffectText(e,mv))}</div>
+          <div class="iq-eff">${kwText(moveEffectText(e,mv),{tab:true})}</div>
         </div>`).join("")}</div>
        <p class="info-note">預告是預先排好的佇列：本回合你結束回合後，牠必定先出「${esc(moveName(e,e.intentQueue[0]))}」，之後照上面順序發動，不會臨時改變。招式條件在排入預告時判定；同一招不會連續出現 3 次。</p>`;
   const moveRows=moves.map(mv=>{
@@ -4623,7 +4732,7 @@ function showEnemyInfo(enemyUid){
         <span class="mv-tag">${moveCondText(mv)}</span>
         ${!dome&&queuedAt.length?`<span class="mv-tag queued">已預告：${queuedAt.join("、")}</span>`:""}
       </div>
-      <div class="mv-eff">${esc(moveEffectText(e,mv))}</div>
+      <div class="mv-eff">${kwText(moveEffectText(e,mv),{tab:true})}</div>
     </div>`;
   }).join("");
   const sc=endlessScale();
@@ -4887,6 +4996,12 @@ function cardElFromEvent(ev){
 }
 document.addEventListener("pointerover",ev=>{
   if(ev.pointerType!=="mouse") return;
+  if(ev.target.closest&&ev.target.closest(".kw")){
+    /* 停在黃色關鍵字上看的是關鍵字說明，收起卡牌放大版免得兩層疊在一起 */
+    clearTimeout(zoomHoverTimer); zoomHoverTimer=null;
+    if(zoomMode==="floating") hideCardZoom(true);
+    return;
+  }
   const el=cardElFromEvent(ev);
   if(!el) return;
   if(zoomMode==="floating"&&zoomSource===el) return;
@@ -4910,7 +5025,7 @@ document.addEventListener("pointermove",ev=>{
     /* 捲動後放大版會收起，滑鼠再動時若還在卡上就重新浮出 */
     if(!zoomMode&&!zoomHoverTimer&&!(typeof dragState!=="undefined"&&dragState&&dragState.active)){
       const el=cardElFromEvent(ev);
-      if(el){
+      if(el&&!(ev.target.closest&&ev.target.closest(".kw"))){
         zoomHoverTimer=setTimeout(()=>{
           zoomHoverTimer=null;
           if(el.isConnected) showFloatingZoom(el);
@@ -4932,6 +5047,7 @@ document.addEventListener("pointerdown",ev=>{
     return;
   }
   if(!el||zoomMode==="overlay") return;
+  if(ev.target.closest&&ev.target.closest(".kw")) return; /* 長按關鍵字不放大卡牌，放開點按看說明 */
   clearTimeout(longPress&&longPress.timer);
   const lp={el:el,pointerId:ev.pointerId,x:ev.clientX,y:ev.clientY,timer:null};
   lp.timer=setTimeout(()=>{
@@ -4957,8 +5073,11 @@ document.addEventListener("contextmenu",ev=>{
 /* 長按放大後放開手指的那次點擊要吃掉，避免誤出牌／誤買／誤選 */
 document.addEventListener("click",ev=>{
   if(Date.now()<suppressZoomClickUntil){
+    /* 放大版蓋住畫面後，放開手指的點擊目標會變成放大版本身，也要吃掉，
+       不然放大版一放開就被自己的點擊關掉 */
     const el=cardElFromEvent(ev);
-    if(el){
+    const onZoom=ev.target.closest&&ev.target.closest("#card-zoom.overlay");
+    if(el||onZoom){
       ev.preventDefault(); ev.stopPropagation();
       suppressZoomClickUntil=0;
     }
@@ -4973,6 +5092,7 @@ document.addEventListener("click",ev=>{
   if(el&&!el.hasAttribute("onclick")) showOverlayZoom(el);
 });
 document.addEventListener("focusin",ev=>{
+  if(ev.target.closest&&ev.target.closest(".kw")) return; /* 聚焦關鍵字看說明浮窗，不放大卡牌 */
   const el=cardElFromEvent(ev);
   if(!el) return;
   let keyboard=false;
