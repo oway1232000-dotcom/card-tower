@@ -606,12 +606,12 @@ body.dragging-card{cursor:grabbing}
   #app:has(.combat-screen){flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding:6px 8px 0}
   .combat-screen{flex:1;min-height:0;display:flex;flex-direction:column}
   .topbar.in-combat{flex:none;margin:0 -8px;padding:6px 8px}
-  .topbar.in-combat .topbar-row{flex-wrap:nowrap;gap:6px}
+  .topbar.in-combat .topbar-row{flex-wrap:nowrap;gap:4px}
   .topbar.in-combat .cls-name{font-size:15px;white-space:nowrap}
   .topbar.in-combat .chip{padding:3px 8px;font-size:12px}
   .topbar.in-combat .act-chip{display:none}
   .topbar.in-combat .chip.gold{display:none} /* 戰鬥中用不到金幣，讓頂欄一列塞得下 */
-  .topbar.in-combat .icon-btn{min-width:38px;min-height:38px;padding:6px;font-size:0;justify-content:center}
+  .topbar.in-combat .icon-btn{min-width:34px;min-height:38px;padding:6px 4px;font-size:0;justify-content:center}
   .topbar.in-combat .relic-row{margin-top:5px;gap:4px}
   .topbar.in-combat .relic-ic{width:28px;height:28px;border-radius:8px}
   .topbar.in-combat .relic-ic svg{width:16px;height:16px}
@@ -741,10 +741,16 @@ body.dragging-card{cursor:grabbing}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.16.0";
+const GAME_VERSION="1.17.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.17.0",date:"2026-12-12",title:"新增懸疑冒險背景音樂",notes:[
+    "新增背景音樂：低沉弦樂鋪底、小調稀疏音符，加上偶爾的低鼓心跳聲，營造懸疑的冒險感；音樂由遊戲即時合成，不用下載音樂檔",
+    "職業選擇與地圖是緩慢探索的氛圍；進入戰鬥節奏會加快、低音脈動與鼓點變密，稍微緊張但不吵，回到地圖自動放緩",
+    "主畫面與頂欄都有音樂開關，設定會記住，下次打開照你的選擇；第一次點擊畫面後音樂才會開始（瀏覽器規定不能自動播放）",
+    "玩法、卡牌、怪物與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.16.0",date:"2026-12-12",title:"修復立繪與卡圖被壓扁",notes:[
     "職業選擇畫面四位角色的臉不再像被揍一拳：立繪已裁切成顯示框的比例，保留臉部與上半身，人物不再變形",
     "手牌、牌組與放大檢視的卡圖也裁成卡面比例，不再被拉寬壓扁",
@@ -914,7 +920,10 @@ function toast(msg){ const t=$("#toast"); t.innerHTML=msg; t.classList.add("show
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2600); }
 
 /* ================= audio (synth, no files) ================= */
-let AC=null, soundOn=true;
+const MUSIC_KEY="spire-music-on", SOUND_KEY="spire-sound-on";
+function storedOn(key){ try{ return localStorage.getItem(key)!=="0"; }catch(e){ return true; } }
+function storeOn(key,on){ try{ localStorage.setItem(key,on?"1":"0"); }catch(e){} }
+let AC=null, soundOn=storedOn(SOUND_KEY), musicOn=storedOn(MUSIC_KEY);
 function audio(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
   if(AC&&AC.state==="suspended") AC.resume(); return AC; }
 function tone(freq,dur,type,vol,slideTo){
@@ -939,6 +948,184 @@ const SFX={
   victory(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.3,"triangle",.1),i*130));},
   defeat(){[392,330,262,196].forEach((f,i)=>setTimeout(()=>tone(f,.35,"triangle",.1),i*170));},
 };
+/* ================= 背景音樂（WebAudio 合成，無音樂檔） =================
+   懸疑冒險感：D 小調（i–VI–iv–V）低沉弦樂鋪底 + 稀疏高音 + 偶爾低鼓心跳。
+   職業選擇／地圖等探索畫面慢而空；戰鬥加快、低音脈動與鼓點變密，但音量壓低不吵。
+   瀏覽器禁止自動播放：第一次點擊／按鍵後才開始；開關設定存在 localStorage。 */
+const MUSIC_CHORDS=[ /* root/pad/pool 皆為 MIDI 音高 */
+  {root:38,pad:[38,45,53],pool:[62,65,69,72,74]}, /* Dm */
+  {root:46,pad:[46,50,53],pool:[62,65,70,74]},    /* Bb */
+  {root:43,pad:[43,46,50],pool:[62,67,70,74]},    /* Gm */
+  {root:45,pad:[45,49,52],pool:[64,69,73,76]},    /* A（C# 導音，懸疑感來源） */
+];
+let musicMode="explore", musicPlaying=false, musicTimer=null;
+let musicStep=0, nextStepAt=0, lastMelodyStep=-99, melodyIdx=2;
+let musicMaster=null, musicWet=null, musicNoiseBuf=null;
+function midiHz(m){ return 440*Math.pow(2,(m-69)/12); }
+function ensureMusicGraph(ac){
+  if(musicMaster) return;
+  const comp=ac.createDynamicsCompressor();
+  comp.threshold.value=-20; comp.knee.value=24; comp.ratio.value=6;
+  comp.attack.value=.01; comp.release.value=.3;
+  comp.connect(ac.destination);
+  musicMaster=ac.createGain(); musicMaster.gain.value=0;
+  musicMaster.connect(comp);
+  /* 合成殘響：衰減噪聲脈衝，讓稀疏音符有洞窟／尖塔的空間感 */
+  const len=Math.floor(ac.sampleRate*2.6);
+  const imp=ac.createBuffer(2,len,ac.sampleRate);
+  for(let ch=0;ch<2;ch++){
+    const d=imp.getChannelData(ch);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);
+  }
+  const conv=ac.createConvolver(); conv.buffer=imp;
+  musicWet=ac.createGain(); musicWet.gain.value=.55;
+  musicWet.connect(conv); conv.connect(musicMaster);
+  musicNoiseBuf=ac.createBuffer(1,Math.floor(ac.sampleRate*.2),ac.sampleRate);
+  const nd=musicNoiseBuf.getChannelData(0);
+  for(let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
+}
+function musicConnect(g,wet){
+  g.connect(musicMaster);
+  if(wet>0){ const s=AC.createGain(); s.gain.value=wet; g.connect(s); s.connect(musicWet); }
+}
+/* 低沉弦樂鋪底：每音兩支微失諧鋸齒波過低通，慢起慢落，與下一和弦交疊 */
+function musicPad(chord,t,barDur,combat){
+  const ac=AC, peak=combat?.075:.06;
+  const filt=ac.createBiquadFilter(); filt.type="lowpass"; filt.Q.value=.4;
+  filt.frequency.setValueAtTime(combat?520:340,t);
+  filt.frequency.linearRampToValueAtTime(combat?900:560,t+barDur*.55);
+  filt.frequency.linearRampToValueAtTime(combat?560:360,t+barDur+1.2);
+  const g=ac.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(peak,t+1.1);
+  g.gain.setValueAtTime(peak,t+barDur*.7);
+  g.gain.linearRampToValueAtTime(0,t+barDur+1.6);
+  filt.connect(g); musicConnect(g,.35);
+  chord.pad.forEach(m=>{
+    [-5,4].forEach(det=>{
+      const o=ac.createOscillator(); o.type="sawtooth";
+      o.frequency.value=midiHz(m); o.detune.value=det;
+      o.connect(filt); o.start(t); o.stop(t+barDur+1.8);
+    });
+  });
+  const sub=ac.createOscillator(); sub.type="sine"; sub.frequency.value=midiHz(chord.root-12);
+  const sg=ac.createGain(); sg.gain.value=.5;
+  sub.connect(sg); sg.connect(filt); sub.start(t); sub.stop(t+barDur+1.8);
+}
+/* 稀疏高音：正弦＋八度泛音，長衰減送殘響，像遠處的鐘／撥弦 */
+function musicNote(m,t,combat){
+  const ac=AC, dur=combat?1.1:2.6;
+  const g=ac.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(combat?.04:.052,t+.015);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  musicConnect(g,.85);
+  const o=ac.createOscillator(); o.type="sine"; o.frequency.value=midiHz(m);
+  o.connect(g); o.start(t); o.stop(t+dur+.1);
+  const o2=ac.createOscillator(); o2.type="triangle"; o2.frequency.value=midiHz(m)*2;
+  const g2=ac.createGain(); g2.gain.value=.28;
+  o2.connect(g2); g2.connect(g); o2.start(t); o2.stop(t+dur+.1);
+}
+/* 低鼓／心跳：正弦音高下墜＋一點鼓皮噪聲 */
+function musicDrum(t,vol){
+  const ac=AC;
+  const o=ac.createOscillator(); o.type="sine";
+  o.frequency.setValueAtTime(96,t);
+  o.frequency.exponentialRampToValueAtTime(42,t+.22);
+  const g=ac.createGain();
+  g.gain.setValueAtTime(vol,t);
+  g.gain.exponentialRampToValueAtTime(.0001,t+.34);
+  o.connect(g); musicConnect(g,.06);
+  o.start(t); o.stop(t+.4);
+  const src=ac.createBufferSource(); src.buffer=musicNoiseBuf;
+  const f=ac.createBiquadFilter(); f.type="lowpass"; f.frequency.value=240;
+  const ng=ac.createGain();
+  ng.gain.setValueAtTime(vol*.35,t);
+  ng.gain.exponentialRampToValueAtTime(.0001,t+.08);
+  src.connect(f); f.connect(ng); ng.connect(musicMaster);
+  src.start(t); src.stop(t+.1);
+}
+/* 戰鬥低音脈動：短促的低弦撥奏 */
+function musicPulse(m,t,accent){
+  const ac=AC;
+  const o=ac.createOscillator(); o.type="sawtooth"; o.frequency.value=midiHz(m);
+  const f=ac.createBiquadFilter(); f.type="lowpass"; f.frequency.value=340; f.Q.value=.6;
+  const g=ac.createGain();
+  g.gain.setValueAtTime(accent?.052:.036,t);
+  g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+  o.connect(f); f.connect(g); musicConnect(g,.12);
+  o.start(t); o.stop(t+.25);
+}
+/* 以八分音符為一步排程；模式切換在下一步就生效，不必等完整小節 */
+function scheduleMusicStep(step,t){
+  const combat=musicMode==="combat";
+  const stepDur=combat?.31:.54; /* 探索約 56 BPM，戰鬥約 97 BPM */
+  const inBar=step%8, bar=Math.floor(step/8), chord=MUSIC_CHORDS[bar%4];
+  if(inBar===0) musicPad(chord,t,stepDur*8,combat);
+  if(combat){
+    const pat=[0,0,12,0,0,0,10,12];
+    musicPulse(chord.root+pat[inBar],t,inBar%4===0);
+    if(inBar===0||inBar===4) musicDrum(t,.2);
+    if(inBar===7&&bar%2===1) musicDrum(t,.09);
+  }else{
+    if(bar%2===0&&inBar===0){ musicDrum(t,.13); musicDrum(t+.34,.07); } /* 心跳：咚—咚 */
+    if(bar%4===3&&inBar===6) musicDrum(t,.08);
+  }
+  const chances=combat?{2:.5,3:.22,6:.45}:{0:.5,3:.38,5:.45,6:.22};
+  const ch=chances[inBar]||0;
+  if(ch&&Math.random()<ch&&step-lastMelodyStep>=(combat?2:3)){
+    lastMelodyStep=step;
+    melodyIdx=clamp(melodyIdx+ri(-2,2),0,chord.pool.length-1);
+    musicNote(chord.pool[melodyIdx],t,combat);
+  }
+  return stepDur;
+}
+function musicTick(){
+  if(!musicPlaying||!AC) return;
+  while(nextStepAt<AC.currentTime+.35){
+    nextStepAt+=scheduleMusicStep(musicStep,nextStepAt);
+    musicStep++;
+  }
+}
+function startMusic(){
+  if(!musicOn) return;
+  if(musicPlaying){ if(AC&&AC.state==="suspended") AC.resume(); return; }
+  const ac=audio(); if(!ac) return;
+  ensureMusicGraph(ac);
+  musicPlaying=true;
+  nextStepAt=Math.max(nextStepAt,ac.currentTime+.07);
+  const g=musicMaster.gain, now=ac.currentTime;
+  g.cancelScheduledValues(now);
+  g.setValueAtTime(g.value,now);
+  g.linearRampToValueAtTime(.85,now+1.4);
+  musicTick();
+  clearInterval(musicTimer);
+  musicTimer=setInterval(musicTick,90);
+}
+function stopMusic(fade){
+  musicPlaying=false;
+  clearInterval(musicTimer); musicTimer=null;
+  if(AC&&musicMaster){
+    const g=musicMaster.gain, now=AC.currentTime;
+    g.cancelScheduledValues(now);
+    g.setValueAtTime(g.value,now);
+    g.linearRampToValueAtTime(0,now+(fade||.45));
+  }
+}
+function setMusicMode(mode){ musicMode=mode; }
+function toggleMusic(){
+  musicOn=!musicOn; storeOn(MUSIC_KEY,musicOn);
+  if(musicOn) startMusic(); else stopMusic();
+  render();
+}
+/* 第一次點擊／按鍵才開始（瀏覽器自動播放限制）；切到背景先停，回來再續 */
+document.addEventListener("pointerdown",()=>{ if(musicOn) startMusic(); },{passive:true});
+document.addEventListener("keydown",()=>{ if(musicOn) startMusic(); });
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="hidden") stopMusic(.25);
+  else if(musicOn&&AC) startMusic();
+});
+
 
 /* ================= icons (inline SVG) ================= */
 const ICON_PATHS={
@@ -998,6 +1185,8 @@ const ICON_PATHS={
   save:'<path d="M5 3h11l5 5v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h8V3M8 21v-7h8v7"/>',
   sound:'<path d="M4 10v4h3l5 4V6l-5 4zM15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>',
   mute:'<path d="M4 10v4h3l5 4V6l-5 4zM16 9.5l6 5M22 9.5l-6 5"/>',
+  music:'<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>',
+  musicOff:'<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/><path d="M3.5 3.5l17 17"/>',
   help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5A2.8 2.8 0 1 1 12 12.5V15"/><circle cx="12" cy="18" r="1.1" fill="currentColor"/>',
   x:'<path d="M5 5l14 14M19 5L5 19"/>',
   check:'<path d="M4 12.5l5 5L20 6.5"/>',
@@ -1909,6 +2098,7 @@ document.addEventListener("pointerup",ev=>{
 });
 function render(){
   const screenKey=!G?"class":G.screen;
+  setMusicMode(screenKey==="combat"?"combat":"explore");
   const screenChanged=screenKey!==lastScreenKey;
   lastScreenKey=screenKey;
   if(!G){
@@ -1961,14 +2151,15 @@ function topbarHTML(){
       <span class="spacer"></span>
       <button type="button" class="icon-btn" onclick="saveAndLeave()" aria-label="儲存進度並離開">${icon("save")} 儲存離開</button>
       <button type="button" class="icon-btn" onclick="showDeck()" aria-label="查看牌組">${icon("cards")} 牌組 ${G.deck.length}</button>
-      <button type="button" class="icon-btn" onclick="toggleSound()" aria-label="音效開關">${icon(soundOn?"sound":"mute")}</button>
+      <button type="button" class="icon-btn" onclick="toggleMusic()" aria-label="背景音樂開關" aria-pressed="${musicOn}" title="背景音樂">${icon(musicOn?"music":"musicOff")}</button>
+      <button type="button" class="icon-btn" onclick="toggleSound()" aria-label="音效開關" aria-pressed="${soundOn}" title="音效">${icon(soundOn?"sound":"mute")}</button>
       <button type="button" class="icon-btn" onclick="showHelp()" aria-label="玩法說明">${icon("help")}</button>
       <button type="button" class="icon-btn" onclick="confirmAbandon()" aria-label="放棄本局">${icon("x")}</button>
     </div>
     <div class="relic-row">${relics}<span style="flex:1"></span>${potions}</div>
   </div>`;
 }
-function toggleSound(){ soundOn=!soundOn; if(soundOn)SFX.card(); render(); }
+function toggleSound(){ soundOn=!soundOn; storeOn(SOUND_KEY,soundOn); if(soundOn)SFX.card(); render(); }
 function confirmAbandon(){
   openModal(`<h2>放棄這一局？</h2><p class="modal-sub">目前進度與存檔將會消失，回到職業選擇。只是想休息一下的話，點頂欄的「儲存離開」就好。</p>
     <div class="center-actions"><button class="btn btn-danger" onclick="closeModal();clearSave();G=null;render()">放棄</button>
@@ -2027,7 +2218,8 @@ function classSelectHTML(){
     <div class="start-bar">
       <button type="button" class="btn btn-gold" onclick="startRun('${selectedClass}')">以${CLASSES[selectedClass].name}開始爬塔</button>
       <button type="button" class="btn" onclick="showHelp()">玩法說明</button>
-      <button type="button" class="btn btn-ghost" onclick="toggleSound()">${icon(soundOn?"sound":"mute")} 音效</button>
+      <button type="button" class="btn btn-ghost" onclick="toggleMusic()" aria-pressed="${musicOn}">${icon(musicOn?"music":"musicOff")} 音樂${musicOn?"開":"關"}</button>
+      <button type="button" class="btn btn-ghost" onclick="toggleSound()" aria-pressed="${soundOn}">${icon(soundOn?"sound":"mute")} 音效${soundOn?"開":"關"}</button>
     </div>
     <div class="rules-strip">
       <div class="rule-box"><h3>看意圖出牌</h3><p>敵人頭上顯示下回合行動：攻擊數字、強化、弱化或召喚。先算好格擋，再決定全力輸出還是防守。</p></div>
@@ -2429,7 +2621,7 @@ function pickerPick(mode,cardUid){
 }
 function showHelp(){
   openModal(`<h2>玩法說明</h2>
-    <p class="modal-sub">困難模式：三幕共 27 層，敵人生命與傷害強化，休息只回復 30%。擊敗第三幕 Boss 即通關；死亡則整局重來。進度會自動儲存在這台裝置的瀏覽器裡，隨時可以中途離開，下次打開點「繼續遊戲」接著爬；也可以點頂欄「儲存離開」。</p>
+    <p class="modal-sub">困難模式：三幕共 27 層，敵人生命與傷害強化，休息只回復 30%。擊敗第三幕 Boss 即通關；死亡則整局重來。進度會自動儲存在這台裝置的瀏覽器裡，隨時可以中途離開，下次打開點「繼續遊戲」接著爬；也可以點頂欄「儲存離開」。背景音樂會隨畫面變化（探索緩慢懸疑、戰鬥較緊張），主畫面與頂欄的音符按鈕可開關，設定會記住。</p>
     <div class="glossary">
       <div><b>能量</b>：每回合 3 點（遺物可增加）。把卡牌拖到敵人身上放開即可出牌（非指定目標的卡拖到戰場放開）；也可以點選卡牌後再點「出牌」或目標敵人打出。想看清楚卡面：電腦滑鼠移到卡上、手機長按卡牌，都會放大檢視；牌組與牌堆裡點一下卡牌也會放大。</div>
       <div><b>格擋</b>：抵擋傷害，回合開始時消失（壁壘、卡尺除外）。</div>
