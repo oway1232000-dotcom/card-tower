@@ -489,6 +489,37 @@ body.dragging-card{cursor:grabbing}
 .modal .deck-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
 .modal .deck-grid .gcard{--cw:118.8px}
 .modal .deck-grid .gcard:hover{transform:translateY(-4.5px);border-color:var(--gold)}
+/* ---------- 背景音樂音量設定 ---------- */
+.music-settings{max-width:460px;margin:0 auto}
+.music-settings h2{display:flex;align-items:center;gap:9px}
+.music-settings h2 svg{width:24px;height:24px;color:var(--gold2)}
+.music-toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;
+  padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:12px;background:#1b1f30;font-weight:900}
+.music-toggle{display:inline-flex;align-items:center;gap:9px;background:none;border:none;min-height:44px;padding:4px 6px;
+  font-size:15px;font-weight:900;color:var(--gold2)}
+.music-toggle:focus-visible,input#music-volume:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.music-toggle .switch{width:52px;height:30px;border-radius:999px;background:#333a55;border:1px solid #4a527a;
+  position:relative;flex:none;transition:background .15s,border-color .15s}
+.music-toggle .switch .knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+  background:#a7adc2;transition:left .15s,background .15s}
+.music-toggle .switch.on{background:#8a6420;border-color:var(--gold)}
+.music-toggle .switch.on .knob{left:25px;background:var(--gold2)}
+.music-volume-label{display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 4px;font-weight:900}
+#music-volume-label{color:var(--gold2);font-size:18px;font-variant-numeric:tabular-nums}
+.music-slider-row{display:flex;align-items:center;gap:10px}
+.music-slider-ic{color:var(--muted);display:grid;place-items:center;flex:none}
+.music-settings.off .music-slider-row,.music-settings.off .music-scale{opacity:.45}
+input#music-volume{flex:1;min-width:0;height:44px;margin:0;background:transparent;cursor:pointer;
+  -webkit-appearance:none;appearance:none;touch-action:pan-y}
+input#music-volume::-webkit-slider-runnable-track{height:8px;border-radius:999px;
+  background:linear-gradient(90deg,var(--gold) var(--fill,30%),#333a55 var(--fill,30%))}
+input#music-volume::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-10px;
+  border-radius:50%;background:var(--gold2);border:2px solid #fff3d6;box-shadow:0 2px 10px rgba(0,0,0,.55)}
+input#music-volume::-moz-range-track{height:8px;border-radius:999px;background:#333a55}
+input#music-volume::-moz-range-progress{height:8px;border-radius:999px;background:var(--gold)}
+input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--gold2);
+  border:2px solid #fff3d6;box-shadow:0 2px 10px rgba(0,0,0,.55)}
+.music-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;font-weight:700;padding:0 28px}
 /* ---------- 新版本提示 ---------- */
 .update-banner{
   position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:130;
@@ -741,10 +772,16 @@ body.dragging-card{cursor:grabbing}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.17.0";
+const GAME_VERSION="1.18.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.18.0",date:"2026-12-12",title:"背景音樂音量可調整",notes:[
+    "背景音樂預設音量調小，不再一打開就很大聲",
+    "點主畫面或遊戲頂欄的音樂按鈕，會開啟音量設定：拉滑桿就能調整大小，含音樂開關與靜音，調整時即時生效",
+    "音量設定會記住，下次打開遊戲維持上次的音量",
+    "玩法、卡牌、怪物與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.17.0",date:"2026-12-12",title:"新增懸疑冒險背景音樂",notes:[
     "新增背景音樂：低沉弦樂鋪底、小調稀疏音符，加上偶爾的低鼓心跳聲，營造懸疑的冒險感；音樂由遊戲即時合成，不用下載音樂檔",
     "職業選擇與地圖是緩慢探索的氛圍；進入戰鬥節奏會加快、低音脈動與鼓點變密，稍微緊張但不吵，回到地圖自動放緩",
@@ -920,10 +957,20 @@ function toast(msg){ const t=$("#toast"); t.innerHTML=msg; t.classList.add("show
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2600); }
 
 /* ================= audio (synth, no files) ================= */
-const MUSIC_KEY="spire-music-on", SOUND_KEY="spire-sound-on";
+const MUSIC_KEY="spire-music-on", SOUND_KEY="spire-sound-on", MUSIC_VOLUME_KEY="spire-music-volume";
+/* 音量 0–100；預設 30（v1.18.0 調小，之前固定是最大聲的 0.85 增益）。
+   滑桿拉到 100 才等於舊版音量，不會比以前更大聲。設定存在 localStorage。 */
+const MUSIC_DEFAULT_VOLUME=30, MUSIC_MAX_GAIN=.85;
 function storedOn(key){ try{ return localStorage.getItem(key)!=="0"; }catch(e){ return true; } }
 function storeOn(key,on){ try{ localStorage.setItem(key,on?"1":"0"); }catch(e){} }
-let AC=null, soundOn=storedOn(SOUND_KEY), musicOn=storedOn(MUSIC_KEY);
+function storedMusicVolume(){
+  try{ const v=parseFloat(localStorage.getItem(MUSIC_VOLUME_KEY));
+    return Number.isFinite(v)?clamp(Math.round(v),0,100):MUSIC_DEFAULT_VOLUME;
+  }catch(e){ return MUSIC_DEFAULT_VOLUME; }
+}
+let AC=null, soundOn=storedOn(SOUND_KEY), musicOn=storedOn(MUSIC_KEY), musicVolume=storedMusicVolume();
+function musicGainValue(){ return MUSIC_MAX_GAIN*musicVolume/100; }
+function storeMusicVolume(){ try{ localStorage.setItem(MUSIC_VOLUME_KEY,String(musicVolume)); }catch(e){} }
 function audio(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
   if(AC&&AC.state==="suspended") AC.resume(); return AC; }
 function tone(freq,dur,type,vol,slideTo){
@@ -1097,7 +1144,7 @@ function startMusic(){
   const g=musicMaster.gain, now=ac.currentTime;
   g.cancelScheduledValues(now);
   g.setValueAtTime(g.value,now);
-  g.linearRampToValueAtTime(.85,now+1.4);
+  g.linearRampToValueAtTime(musicGainValue(),now+1.4);
   musicTick();
   clearInterval(musicTimer);
   musicTimer=setInterval(musicTick,90);
@@ -1113,10 +1160,66 @@ function stopMusic(fade){
   }
 }
 function setMusicMode(mode){ musicMode=mode; }
+/* 音量即時生效：直接改主增益（短平滑避免爆音）；還沒開始播就順便開始，讓玩家邊拉邊聽 */
+function applyMusicVolume(){
+  if(AC&&musicMaster&&musicPlaying)
+    musicMaster.gain.setTargetAtTime(musicGainValue(),AC.currentTime,.03);
+}
+function setMusicVolume(v){
+  musicVolume=clamp(Math.round(+v||0),0,100);
+  storeMusicVolume();
+  if(musicVolume>0&&!musicOn){ musicOn=true; storeOn(MUSIC_KEY,true); } /* 拉高音量＝想聽，自動開啟 */
+  if(musicOn){ if(musicPlaying) applyMusicVolume(); else startMusic(); }
+  updateMusicSettingsUI(); syncMusicButtons();
+}
 function toggleMusic(){
   musicOn=!musicOn; storeOn(MUSIC_KEY,musicOn);
-  if(musicOn) startMusic(); else stopMusic();
-  render();
+  if(musicOn){
+    if(musicVolume===0){ musicVolume=MUSIC_DEFAULT_VOLUME; storeMusicVolume(); } /* 從靜音開啟時回到預設音量 */
+    startMusic();
+  }else stopMusic();
+  updateMusicSettingsUI(); syncMusicButtons();
+}
+/* 同步主畫面／頂欄的音樂按鈕（面板開著時不用整頁 render） */
+function syncMusicButtons(){
+  document.querySelectorAll("[data-music-btn]").forEach(b=>{
+    b.title="背景音樂（"+(musicOn?musicVolume+"%":"關")+"）";
+    b.innerHTML=b.dataset.musicBtn==="main"
+      ? icon(musicOn?"music":"musicOff")+" 音樂"+(musicOn?musicVolume+"%":"關")
+      : icon(musicOn?"music":"musicOff");
+  });
+}
+function updateMusicSettingsUI(){
+  const slider=document.getElementById("music-volume");
+  if(!slider) return;
+  if(+slider.value!==musicVolume) slider.value=musicVolume;
+  slider.style.setProperty("--fill",musicVolume+"%");
+  document.getElementById("music-volume-label").textContent=musicVolume===0?"靜音":musicVolume+"%";
+  const toggle=document.getElementById("music-toggle");
+  toggle.setAttribute("aria-checked",String(musicOn));
+  toggle.innerHTML='<span class="switch '+(musicOn?"on":"")+'"><span class="knob"></span></span>'
+    +'<span>'+(musicOn?"開":"關")+"</span>";
+  slider.closest(".music-settings").classList.toggle("off",!musicOn);
+}
+function showMusicSettings(){
+  openModal(`<div class="music-settings ${musicOn?"":"off"}">
+    <h2>${icon("music")} 背景音樂</h2>
+    <p class="modal-sub">預設音量已調小。拖動滑桿即時調整，設定會記住，下次打開維持上次的音量。</p>
+    <div class="music-toggle-row"><span>音樂開關</span>
+      <button type="button" id="music-toggle" class="music-toggle" role="switch" aria-checked="${musicOn}"
+        aria-label="背景音樂開關" onclick="toggleMusic()"><span class="switch ${musicOn?"on":""}"><span class="knob"></span></span><span>${musicOn?"開":"關"}</span></button>
+    </div>
+    <label class="music-volume-label" for="music-volume"><span>音量</span>
+      <span id="music-volume-label">${musicVolume===0?"靜音":musicVolume+"%"}</span></label>
+    <div class="music-slider-row">
+      <span class="music-slider-ic" aria-hidden="true">${icon("mute")}</span>
+      <input id="music-volume" type="range" min="0" max="100" step="1" value="${musicVolume}"
+        style="--fill:${musicVolume}%" aria-label="背景音樂音量" oninput="setMusicVolume(this.value)">
+      <span class="music-slider-ic" aria-hidden="true">${icon("sound")}</span>
+    </div>
+    <div class="music-scale"><span>靜音</span><span>最大</span></div>
+    <div class="center-actions"><button type="button" class="btn btn-primary" onclick="closeModal()">完成</button></div>
+  </div>`);
 }
 /* 第一次點擊／按鍵才開始（瀏覽器自動播放限制）；切到背景先停，回來再續 */
 document.addEventListener("pointerdown",()=>{ if(musicOn) startMusic(); },{passive:true});
@@ -2151,7 +2254,7 @@ function topbarHTML(){
       <span class="spacer"></span>
       <button type="button" class="icon-btn" onclick="saveAndLeave()" aria-label="儲存進度並離開">${icon("save")} 儲存離開</button>
       <button type="button" class="icon-btn" onclick="showDeck()" aria-label="查看牌組">${icon("cards")} 牌組 ${G.deck.length}</button>
-      <button type="button" class="icon-btn" onclick="toggleMusic()" aria-label="背景音樂開關" aria-pressed="${musicOn}" title="背景音樂">${icon(musicOn?"music":"musicOff")}</button>
+      <button type="button" class="icon-btn" data-music-btn="top" onclick="showMusicSettings()" aria-label="背景音樂音量設定" aria-haspopup="dialog" title="背景音樂（${musicOn?musicVolume+"%":"關"}）">${icon(musicOn?"music":"musicOff")}</button>
       <button type="button" class="icon-btn" onclick="toggleSound()" aria-label="音效開關" aria-pressed="${soundOn}" title="音效">${icon(soundOn?"sound":"mute")}</button>
       <button type="button" class="icon-btn" onclick="showHelp()" aria-label="玩法說明">${icon("help")}</button>
       <button type="button" class="icon-btn" onclick="confirmAbandon()" aria-label="放棄本局">${icon("x")}</button>
@@ -2218,7 +2321,7 @@ function classSelectHTML(){
     <div class="start-bar">
       <button type="button" class="btn btn-gold" onclick="startRun('${selectedClass}')">以${CLASSES[selectedClass].name}開始爬塔</button>
       <button type="button" class="btn" onclick="showHelp()">玩法說明</button>
-      <button type="button" class="btn btn-ghost" onclick="toggleMusic()" aria-pressed="${musicOn}">${icon(musicOn?"music":"musicOff")} 音樂${musicOn?"開":"關"}</button>
+      <button type="button" class="btn btn-ghost" data-music-btn="main" onclick="showMusicSettings()" aria-haspopup="dialog" title="背景音樂（${musicOn?musicVolume+"%":"關"}）">${icon(musicOn?"music":"musicOff")} 音樂${musicOn?musicVolume+"%":"關"}</button>
       <button type="button" class="btn btn-ghost" onclick="toggleSound()" aria-pressed="${soundOn}">${icon(soundOn?"sound":"mute")} 音效${soundOn?"開":"關"}</button>
     </div>
     <div class="rules-strip">
