@@ -255,6 +255,10 @@ svg.ic{width:18px;height:18px;flex:none}
 }
 #card-zoom.floating .gcard.zoom-card{--cw:min(239.4px,75.6vw,calc((100dvh - 24px)*148/216*0.9))}
 .gcard.zoom-card:hover{transform:none}
+/* 放大版卡面本身不吃點擊（點旁邊／卡面關閉、電腦版可點穿），
+   但卡面裡的黃色關鍵字要能點按／懸停看效果，所以只把關鍵字打開 */
+.gcard.zoom-card .kw{pointer-events:auto}
+#card-zoom.overlay .gcard.zoom-card .kw::after{inset:-10px -5px}
 .gcard.zoom-card .cost-orb{width:49px;height:49px;font-size:24px;top:9px;left:9px;border-width:3px}
 .gcard.zoom-card .card-name{font-size:23.4px;padding:14px 13px 7px 67px;min-height:58px}
 .gcard.zoom-card .card-art{margin:0 13px;flex:0 1 auto;min-height:86px;border-radius:11px}
@@ -897,10 +901,16 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.26.0";
+const GAME_VERSION="1.27.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.27.0",date:"2026-12-13",title:"放大卡片時，黃色關鍵字也能點了",notes:[
+    "手機長按卡牌放大後，卡面裡的黃色關鍵字（神器、易傷、消耗等）現在可以直接點按看效果說明，不會一點就把放大畫面關掉，也不會沒反應",
+    "關閉關鍵字說明後會回到放大卡片畫面，可以繼續看卡面或點其他關鍵字；點放大畫面的其他地方才會關閉放大檢視",
+    "電腦版也一樣：滑鼠停在卡牌上浮出放大版後，可以把滑鼠滑到放大卡的黃色字上看效果，點一下還能固定顯示說明；滑開放大卡就會收起",
+    "玩法、數值與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.26.0",date:"2026-12-13",title:"黃色關鍵字，滑過去就看效果",notes:[
     "卡牌說明與卡面下方標籤、遺物、藥水、怪物招式預告與全部招式、事件文字與選項裡，神器、易傷、虛弱、脆弱、中毒、厄運、力量、敏捷、專注、再生、無形、荊棘、鎖定、儀式等狀態關鍵字，現在統一用黃色字標出來，一眼就認得",
     "電腦把滑鼠停在黃色字上就會浮出效果說明；手機點一下黃色字也會顯示。說明內容與血條下方狀態標籤點開的說明完全一致，不用再猜神器、易傷是什麼意思",
@@ -3278,7 +3288,7 @@ function showHelp(){
       <div><b>專注</b>：法師元素球效果 +層數，本場戰鬥有效。</div>
       <div><b>元素球</b>：回合結束時觸發被動，引導超過欄位或用卡牌激發時觸發激發效果。閃電：隨機敵人 4+專注傷害，激發 8+專注；冰霜：格擋 2+專注，激發 5+專注；烈焰：所有敵人 3+專注傷害，激發 6+專注；電漿：下回合 +1 能量，激發立刻 +2 能量。</div>
       <div><b>骷髏</b>：死靈法師召喚物，最多 8 隻。每回合結束時每隻攻擊隨機敵人（基礎 4 點傷害，骸骨君王等可加成）。</div>
-      <div><b>神器</b>：抵擋一次負面狀態。 <b>無形</b>：受到的傷害變為 1，層數撐到對方打完、自己下一回合開始才 -1（1 層擋一整回合）。血條下方的狀態標籤（自己和怪物的都可以）點一下就能看完整說明與目前層數的意思，電腦滑鼠停留也會顯示。卡牌、遺物、藥水、怪物招式預告與事件文字裡的黃色關鍵字（例如<span class="kw" data-kw="artifact" role="button" tabindex="0" aria-label="神器，查看效果說明">神器</span>）也一樣：電腦滑鼠停留、手機點一下就能看效果，點關鍵字不會誤觸出牌、購買或選擇事件。</div>
+      <div><b>神器</b>：抵擋一次負面狀態。 <b>無形</b>：受到的傷害變為 1，層數撐到對方打完、自己下一回合開始才 -1（1 層擋一整回合）。血條下方的狀態標籤（自己和怪物的都可以）點一下就能看完整說明與目前層數的意思，電腦滑鼠停留也會顯示。卡牌、遺物、藥水、怪物招式預告與事件文字裡的黃色關鍵字（例如<span class="kw" data-kw="artifact" role="button" tabindex="0" aria-label="神器，查看效果說明">神器</span>）也一樣：電腦滑鼠停留、手機點一下就能看效果，點關鍵字不會誤觸出牌、購買或選擇事件。長按放大卡牌後，放大卡面裡的黃色字也一樣能點，關閉說明會回到放大畫面，點其他地方才關閉放大檢視。</div>
       <div><b>荊棘</b>：被攻擊時反彈等量傷害，本場戰鬥有效。 <b>再生</b>：回合開始回復等量生命並 -1 層。 <b>鎖定</b>：元素球對其傷害 +50%，每回合 -1 層。</div>
       <div><b>卡牌關鍵字</b>（顯示在卡面下方）：<b>消耗</b>=打出後本場戰鬥移除，不進棄牌堆；<b>虛無</b>=回合結束時若在手牌中自動消失；<b>固有</b>=戰鬥第一回合必定抽到；<b>保留</b>=回合結束時不棄掉；<b>無法打出</b>=只能佔位置或等它消失。</div>
       <div><b>招式預告</b>：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。</div>
@@ -4615,6 +4625,8 @@ document.addEventListener("pointerover",ev=>{
   if(ev.pointerType!=="mouse") return;
   const chip=statusChipFromEvent(ev);
   if(!chip||chip===statusTipChip) return;
+  /* 放大版浮在上面時，底下被蓋住的關鍵字不要跳說明（放大版裡的關鍵字照常） */
+  if(!chip.closest("#card-zoom")&&typeof mouseInFloatingZoom==="function"&&mouseInFloatingZoom(ev)) return;
   clearTimeout(statusTipTimer);
   statusTipTimer=setTimeout(()=>{ if(chip.isConnected) showStatusTip(chip); },chip.classList.contains("kw")?120:200);
 });
@@ -4900,18 +4912,21 @@ window.addEventListener("resize",()=>{
 /* ================= 卡牌放大檢視 =================
    電腦：滑鼠移到任何卡牌上（手牌、獎勵、商店、牌組、牌堆、卡牌池、
    選牌畫面），旁邊浮出放大版卡面，移開就消失，不影響點選與拖曳。
-   手機：長按卡牌 0.38 秒跳出置中放大版，點任意處關閉；長按後的
+   手機：長按卡牌 0.38 秒跳出置中放大版，點其他地方關閉；長按後的
    那次點擊會被吃掉，不會誤出牌、誤買或誤選。
+   放大版裡的黃色關鍵字可以點按／懸停看效果：點關鍵字只開說明、
+   不關閉放大版，關閉說明後回到放大畫面。
    檢視畫面（牌組／牌堆／卡牌池）裡的卡沒有其他點擊功能，點一下直接放大。
    放大版是原卡節點的複製，所以費用、傷害等當下數值都跟原卡一致。 */
 let zoomMode=null;            /* null | "floating" | "overlay" */
 let zoomSource=null;          /* 目前放大的是哪一張原卡 */
 let zoomLabel=null;           /* 放大版內容標籤，相同就不重建，避免重繪時閃爍 */
 let zoomHoverTimer=null;
+let zoomHideTimer=null;       /* 滑鼠離開原卡到放大版之間留一點緩衝，滑得過去點關鍵字 */
 let lastMousePos=null;
 let longPress=null;           /* {el,pointerId,x,y,timer} */
 let suppressZoomClickUntil=0; /* 長按放大後，吃掉放開時的那次點擊 */
-function zoomClone(el){
+function zoomClone(el,overlay){
   const clone=el.cloneNode(true);
   clone.classList.remove("selected","unplayable","unaffordable","drag-source");
   clone.classList.add("zoom-card");
@@ -4920,8 +4935,28 @@ function zoomClone(el){
   clone.removeAttribute("style");
   clone.removeAttribute("disabled");
   clone.setAttribute("tabindex","-1");
-  clone.setAttribute("aria-hidden","true");
+  /* 置中放大版的關鍵字要能點按，也能用鍵盤聚焦；浮動放大版只供滑鼠懸停 */
+  clone.querySelectorAll(".kw").forEach(kw=>kw.setAttribute("tabindex",overlay?"0":"-1"));
+  if(overlay) clone.removeAttribute("aria-hidden");
+  else clone.setAttribute("aria-hidden","true");
   return clone;
+}
+function cancelZoomHide(){ clearTimeout(zoomHideTimer); zoomHideTimer=null; }
+function scheduleZoomHide(el){
+  cancelZoomHide();
+  zoomHideTimer=setTimeout(()=>{
+    zoomHideTimer=null;
+    if(zoomMode==="floating"&&zoomSource===el) hideCardZoom(true);
+  },320);
+}
+/* 滑鼠是不是在浮動放大版的範圍內（放大版卡面本身不吃事件，
+   事件會穿到下面的元素，要用座標判斷滑鼠其實停在放大版上） */
+function mouseInFloatingZoom(ev){
+  if(zoomMode!=="floating") return false;
+  const box=$("#card-zoom");
+  if(!box||box.hidden) return false;
+  const r=box.getBoundingClientRect();
+  return ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom;
 }
 function showFloatingZoom(el){
   if(zoomMode==="overlay") return;
@@ -4930,6 +4965,7 @@ function showFloatingZoom(el){
   if(zoomMode==="floating"&&zoomSource===el&&zoomLabel===el.getAttribute("aria-label")){
     positionFloatingZoom(el); return; /* 內容沒變就只校正位置，不重建、不重播動畫 */
   }
+  cancelZoomHide();
   zoomMode="floating"; zoomSource=el; zoomLabel=el.getAttribute("aria-label");
   box.className="floating"; box.hidden=false;
   box.removeAttribute("role"); box.removeAttribute("aria-label");
@@ -4952,7 +4988,7 @@ function positionFloatingZoom(el){
   box.style.left=x+"px"; box.style.top=y+"px";
 }
 function showOverlayZoom(el){
-  clearTimeout(zoomHoverTimer); zoomHoverTimer=null;
+  clearTimeout(zoomHoverTimer); zoomHoverTimer=null; cancelZoomHide();
   const box=$("#card-zoom"); if(!box) return;
   zoomMode="overlay"; zoomSource=el; zoomLabel=el.getAttribute("aria-label");
   box.className="overlay"; box.hidden=false;
@@ -4961,7 +4997,8 @@ function showOverlayZoom(el){
   box.setAttribute("aria-label","放大檢視："+(el.dataset.cardName||"卡牌"));
   box.innerHTML="";
   const wrap=document.createElement("div"); wrap.className="zoom-wrap";
-  wrap.appendChild(zoomClone(el));
+  const clone=zoomClone(el,true);
+  wrap.appendChild(clone);
   box.appendChild(wrap);
   if(el.dataset.cardMeta){
     const meta=document.createElement("div"); meta.className="zoom-meta";
@@ -4969,13 +5006,13 @@ function showOverlayZoom(el){
     box.appendChild(meta);
   }
   const hint=document.createElement("div"); hint.className="zoom-hint";
-  hint.textContent="點任意處關閉";
+  hint.textContent=clone.querySelector(".kw")?"點黃色關鍵字看效果 · 點其他地方關閉":"點任意處關閉";
   box.appendChild(hint);
   SFX.card();
 }
 function hideCardZoom(onlyFloating){
   if(onlyFloating&&zoomMode!=="floating") return;
-  clearTimeout(zoomHoverTimer); zoomHoverTimer=null;
+  clearTimeout(zoomHoverTimer); zoomHoverTimer=null; cancelZoomHide();
   const box=$("#card-zoom");
   if(box){ box.hidden=true; box.className=""; box.innerHTML=""; box.style.left=""; box.style.top=""; }
   zoomMode=null; zoomSource=null; zoomLabel=null;
@@ -4996,14 +5033,29 @@ function cardElFromEvent(ev){
 }
 document.addEventListener("pointerover",ev=>{
   if(ev.pointerType!=="mouse") return;
-  if(ev.target.closest&&ev.target.closest(".kw")){
-    /* 停在黃色關鍵字上看的是關鍵字說明，收起卡牌放大版免得兩層疊在一起 */
+  const kw=ev.target.closest?ev.target.closest(".kw"):null;
+  if(kw&&kw.closest("#card-zoom")){
+    /* 滑到放大版裡的黃色關鍵字：放大版留著，關鍵字說明浮窗照常顯示 */
+    cancelZoomHide();
+    clearTimeout(zoomHoverTimer); zoomHoverTimer=null;
+    return;
+  }
+  if(mouseInFloatingZoom(ev)){
+    /* 滑鼠在放大版範圍內（事件穿到下面的元素）：不要換卡或收起，
+       讓人能滑到放大版的關鍵字上 */
+    cancelZoomHide();
+    clearTimeout(zoomHoverTimer); zoomHoverTimer=null;
+    return;
+  }
+  if(kw){
+    /* 停在原卡的黃色關鍵字上看的是關鍵字說明，收起卡牌放大版免得兩層疊在一起 */
     clearTimeout(zoomHoverTimer); zoomHoverTimer=null;
     if(zoomMode==="floating") hideCardZoom(true);
     return;
   }
   const el=cardElFromEvent(ev);
   if(!el) return;
+  cancelZoomHide();
   if(zoomMode==="floating"&&zoomSource===el) return;
   clearTimeout(zoomHoverTimer);
   zoomHoverTimer=setTimeout(()=>{
@@ -5013,11 +5065,22 @@ document.addEventListener("pointerover",ev=>{
 });
 document.addEventListener("pointerout",ev=>{
   if(ev.pointerType!=="mouse") return;
+  if(ev.target.closest&&ev.target.closest("#card-zoom.floating")){
+    /* 離開放大版的關鍵字：滑回原卡或還在放大版裡就留著，
+       滑去別處才延遲收起（pointerover 到放大版範圍會取消） */
+    if(ev.relatedTarget&&ev.relatedTarget.closest&&ev.relatedTarget.closest("#card-zoom")) return;
+    if(zoomSource&&ev.relatedTarget&&zoomSource.contains(ev.relatedTarget)) return;
+    if(zoomMode==="floating") scheduleZoomHide(zoomSource);
+    return;
+  }
   const el=cardElFromEvent(ev);
   if(!el) return;
   if(ev.relatedTarget&&el.contains(ev.relatedTarget)) return;
   clearTimeout(zoomHoverTimer); zoomHoverTimer=null;
-  if(zoomMode==="floating"&&zoomSource===el) hideCardZoom(true);
+  if(zoomMode==="floating"&&zoomSource===el){
+    if(ev.relatedTarget&&ev.relatedTarget.closest&&ev.relatedTarget.closest("#card-zoom")) return;
+    scheduleZoomHide(el); /* 留緩衝讓滑鼠跨過間隙滑到放大版上點關鍵字 */
+  }
 });
 document.addEventListener("pointermove",ev=>{
   if(ev.pointerType==="mouse"){
@@ -5042,6 +5105,7 @@ document.addEventListener("pointermove",ev=>{
 document.addEventListener("pointerdown",ev=>{
   const el=cardElFromEvent(ev);
   if(ev.pointerType==="mouse"){
+    if(ev.target.closest&&ev.target.closest("#card-zoom")) return; /* 點放大版的關鍵字看說明，不要先收起 */
     clearTimeout(zoomHoverTimer); zoomHoverTimer=null;
     hideCardZoom(true); /* 開始點選／拖曳時先收起，重繪後會再浮出 */
     return;
@@ -5085,6 +5149,7 @@ document.addEventListener("click",ev=>{
 },true);
 document.addEventListener("click",ev=>{
   if(ev.target.closest&&ev.target.closest("#card-zoom.overlay")){
+    if(ev.target.closest(".kw")) return; /* 點關鍵字只開說明，關閉說明後回到放大畫面 */
     hideCardZoom(); return;
   }
   const el=cardElFromEvent(ev);
