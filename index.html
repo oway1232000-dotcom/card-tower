@@ -585,6 +585,70 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
 @keyframes fadeIn{from{opacity:.55}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+/* ---------- 模式選擇 / 招式預告 / 排行榜 / 結算分數 ---------- */
+.mode-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:900px;margin:22px auto 0}
+.mode-btn{text-align:left;padding:13px 16px;border-radius:14px;border:1.5px solid #2b3049;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));font-size:16px;font-weight:900;
+  display:flex;flex-direction:column;gap:4px;transition:border-color .13s,box-shadow .13s}
+.mode-btn svg{width:19px;height:19px;vertical-align:-3px;color:var(--gold2)}
+.mode-btn small{color:var(--muted);font-weight:500;font-size:12.5px;line-height:1.55}
+.mode-btn:hover{border-color:var(--gold)}
+.mode-btn.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,179,65,.22)}
+.mode-btn.locked{opacity:.62}
+.enemy{cursor:pointer}
+.enemy-info-head{display:flex;gap:16px;align-items:center}
+.enemy-info-head .ei-art{flex:none;width:92px;height:92px;display:flex;align-items:flex-end;justify-content:center;
+  border-radius:14px;border:1px solid #333a55;background:radial-gradient(circle at 50% 85%,#262b40,#141624)}
+.enemy-info-head .ei-art img{max-height:88px;max-width:88px;object-fit:contain}
+.enemy-info-head h2{margin:0}
+.enemy-info-head .ei-sub{color:var(--muted);font-size:13.5px;line-height:1.65;margin-top:3px}
+.intent-queue{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.iq-slot{border:1.5px solid #333a55;border-radius:12px;padding:10px 11px;background:rgba(23,26,40,.8)}
+.iq-slot.now{border-color:var(--gold);background:rgba(227,179,65,.10)}
+.iq-slot .iq-when{font-size:11.5px;font-weight:900;letter-spacing:.08em;color:var(--gold2)}
+.iq-slot .iq-name{font-family:"Noto Serif TC",serif;font-weight:900;font-size:15.5px;margin:3px 0 4px}
+.iq-slot .iq-eff{color:#d8d3c4;font-size:12.5px;line-height:1.6}
+.move-list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.move-row{border:1px solid #2b3049;border-radius:12px;padding:11px 14px;background:rgba(23,26,40,.7)}
+.move-row .mv-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.move-row .mv-name{font-family:"Noto Serif TC",serif;font-weight:900;font-size:16px;margin-right:2px}
+.move-row .mv-eff{color:#d8d3c4;font-size:13.5px;line-height:1.7;margin-top:5px}
+.mv-tag{font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:999px;border:1px solid #3d4568;color:#c9cee2}
+.mv-tag.queued{border-color:var(--gold);color:var(--gold2)}
+.info-note{color:var(--muted);font-size:13px;line-height:1.75;margin-top:14px}
+.score-box{max-width:520px;margin:22px auto 0;text-align:left;border:1px solid #8a7434;border-radius:14px;
+  padding:15px 18px;background:linear-gradient(180deg,rgba(227,179,65,.12),rgba(227,179,65,.04))}
+.score-box h3{margin:0 0 9px;color:var(--gold2);font-size:17px}
+.score-row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:14px;color:#d8d3c4}
+.score-row .sr-calc{color:var(--muted);font-variant-numeric:tabular-nums}
+.score-row.total{border-top:1px dashed #8a7434;margin-top:7px;padding-top:10px;font-weight:900;color:#fff3d6;font-size:16px}
+.upload-box{max-width:520px;margin:16px auto 0;text-align:left;border:1px solid #2b3049;border-radius:14px;
+  padding:15px 18px;background:rgba(23,26,40,.85)}
+.upload-box h3{margin:0 0 6px;font-size:16px}
+.upload-box p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+.upload-row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.upload-row input{flex:1;min-width:170px;min-height:46px;padding:10px 14px;border-radius:10px;
+  border:1px solid var(--line);background:#10121d;color:var(--ink);font-size:15px;font-family:inherit}
+.upload-row input:focus{outline:2px solid var(--gold);outline-offset:1px}
+#lb-upload-status{margin-top:9px;font-size:13.5px;font-weight:700;color:var(--gold2);min-height:20px}
+.lb-list{display:flex;flex-direction:column;margin-top:14px}
+.lb-row{display:grid;grid-template-columns:44px 1fr auto;gap:4px 12px;align-items:center;
+  padding:9px 12px;border-radius:10px;font-size:14.5px}
+.lb-row:nth-child(odd){background:rgba(35,40,66,.55)}
+.lb-row .lb-rank{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--gold2);font-size:16px;text-align:center}
+.lb-row .lb-name{font-weight:900;overflow-wrap:anywhere}
+.lb-row .lb-meta{color:var(--muted);font-size:12.5px}
+.lb-row .lb-score{font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;color:#fff3d6;text-align:right}
+.lb-empty{text-align:center;padding:20px 10px 6px;color:var(--muted);line-height:1.8}
+.lb-empty .lb-empty-ic{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;
+  border:1.5px dashed #4a5170;color:var(--gold2)}
+.lb-empty .lb-empty-ic svg{width:32px;height:32px}
+@media (max-width:680px){
+  .mode-bar{grid-template-columns:1fr;gap:9px}
+  .intent-queue{grid-template-columns:1fr 1fr}
+  .enemy-info-head .ei-art{width:72px;height:72px}
+  .enemy-info-head .ei-art img{max-height:68px;max-width:68px}
+}
 @media (max-width:980px){
   .class-grid{grid-template-columns:repeat(2,1fr)}
   .rules-strip{grid-template-columns:1fr}
@@ -772,10 +836,21 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.21.0";
+const GAME_VERSION="1.22.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.22.0",date:"2026-12-12",title:"五章全開、怪物招式預告、無盡模式與本機排行榜",notes:[
+    "戰鬥中點一下怪物（或牠頭上的意圖），就能查看牠的全部招式：招名、效果與傷害、目標、發動條件與出現機率",
+    "怪物意圖改為預先排好的佇列：面板會預告本回合與未來 3 回合各出什麼招，排好的招必定照順序發動，不會臨時改變；同一招不會連續出現 3 次",
+    "一般模式擴充為五章共 45 層，章名全面更新：第一章・沉鐘地牢、第二章・腐心沼澤、第三章・倒懸尖塔、第四章・熔心深淵、第五章・無光王座",
+    "第四、五章全新怪物登場：熔火小鬼、黑曜石魔像、烈焰九頭蛇、煉獄騎士、噬魂獸、詛咒鎧甲、深淵將軍、墮落熾天使等 22 種新怪物（含精英與 Boss）各有專屬插圖與招式；第四章 Boss 是熔心炎龍，第五章最終 Boss 是無光魔王巴爾，血量低於一半會進入第二階段，解鎖滅世一擊等強力招式（招式預告照常顯示）",
+    "難度與獎勵曲線配合五章調整：後兩章怪物更強，金幣獎勵與稀有卡出現率也隨章節提高，每打完一章 Boss 回復 30% 最大生命",
+    "新增「無盡模式」：打贏第五章無光魔王巴爾破關後在主畫面解鎖。起始牌組與遺物照選一個主職業，但獎勵、商店與事件給牌時四個職業的卡池全部開放混搭",
+    "無盡模式樓層無上限，五章一輪無限循環，每進入新的一輪怪物生命 +35%、傷害 +18%；死亡結算顯示到達輪次、樓層與分數（分數算法逐項寫在結算畫面）",
+    "新增本機排行榜：無盡模式結算時輸入名字記錄成績，主畫面可查看這台裝置的前 50 名（分數、樓層、輪次、職業與日期）",
+    "存檔／繼續遊戲支援無盡模式；舊存檔照常可玩",
+  ]},
   {version:"1.21.0",date:"2026-12-12",title:"「重甲衝鋒」改為只打一次",notes:[
     "戰士能力卡「重甲衝鋒」修正：每當你獲得格擋，只對隨機敵人造成一次傷害，與卡面說明一致，不會再打兩次",
     "傷害數值不變（5 點，升級後 7 點）；其他玩法、卡牌與存檔完全不變，更新後接著玩就好",
@@ -877,12 +952,17 @@ const CHANGELOG=[
   ]},
   {version:"首發",date:"2026-12-11",title:"異界旅途上線",notes:[
     "四個職業：戰士、法師、死靈法師、瘟疫醫生，各有專屬卡牌與初始遺物",
-    "三幕共 27 層：戰鬥、精英、事件、休息、商店、寶箱與每幕 Boss",
+    "五章共 45 層：戰鬥、精英、事件、休息、商店、寶箱與每章 Boss",
     "200+ 張可升級卡牌、60+ 件遺物與 20 種藥水，手機與電腦都能玩",
   ]},
 ];
 const UPDATE_DATE=CHANGELOG[0].date;
 const UPDATE_NOTES=CHANGELOG[0].notes;
+/* ================= 本機排行榜 =================
+   無盡模式結算成績存在這台裝置的瀏覽器（localStorage），保留前 50 名：
+   名字 / 分數 / 到達樓層 / 輪次 / 職業 / 日期。主畫面可查看。 */
+const LEADERBOARD_KEY="spire-leaderboard-v1";
+const PLAYER_NAME_KEY="spire-player-name";
 /* ================= 內嵌圖片 =================
    職業立繪（4）、卡牌插圖（16）、怪物立繪（36）全部以 data URI 包進本檔，
    匯出的單一 HTML 不依賴外部圖片資料夾，架到任何免費網站空間都能完整遊玩。
@@ -951,6 +1031,28 @@ const EMBEDDED_ART={
 "mon-voidCultist":"assets/mon-voidCultist.webp",
 "mon-warden":"assets/mon-warden.webp",
 "mon-wolf":"assets/mon-wolf.webp",
+"mon-emberImp":"assets/mon-emberImp.webp",
+"mon-magmaHound":"assets/mon-magmaHound.webp",
+"mon-ashWraith":"assets/mon-ashWraith.webp",
+"mon-obsidianGolem":"assets/mon-obsidianGolem.webp",
+"mon-fireSalamander":"assets/mon-fireSalamander.webp",
+"mon-cinderCultist":"assets/mon-cinderCultist.webp",
+"mon-pyroHydra":"assets/mon-pyroHydra.webp",
+"mon-infernoKnight":"assets/mon-infernoKnight.webp",
+"mon-magmaTitan":"assets/mon-magmaTitan.webp",
+"mon-abyssDragon":"assets/mon-abyssDragon.webp",
+"mon-emberMinion":"assets/mon-emberMinion.webp",
+"mon-dreadGuard":"assets/mon-dreadGuard.webp",
+"mon-soulEater":"assets/mon-soulEater.webp",
+"mon-bloodMage":"assets/mon-bloodMage.webp",
+"mon-hellHound":"assets/mon-hellHound.webp",
+"mon-cursedArmor":"assets/mon-cursedArmor.webp",
+"mon-voidPriest":"assets/mon-voidPriest.webp",
+"mon-abyssGeneral":"assets/mon-abyssGeneral.webp",
+"mon-nightmareBeast":"assets/mon-nightmareBeast.webp",
+"mon-fallenSeraph":"assets/mon-fallenSeraph.webp",
+"mon-demonKing":"assets/mon-demonKing.webp",
+"mon-demonMinion":"assets/mon-demonMinion.webp",
 };
 function artSrc(key){ return EMBEDDED_ART[key]||key; }
 /* 分頁小圖示也用內嵌立繪，單檔開啟時不會缺圖 */
@@ -1347,10 +1449,13 @@ const CLASSES={
     deck:[["p_blade",4],["p_suit",4],["p_mist",1],["p_firstaid",1]]},
 };
 const ACTS=[
-  {name:"第一幕 · 幽暗地牢",sub:"潮濕的石牆後傳來鎖鏈聲。典獄長在最深處等你。"},
-  {name:"第二幕 · 瘟疫沼澤",sub:"毒霧瀰漫，瘟疫主母的巢穴就在沼澤中央。"},
-  {name:"第三幕 · 尖塔之巔",sub:"風在尖塔頂端尖嘯。尖塔君王親自迎戰。"},
+  {name:"第一章 · 沉鐘地牢",sub:"地牢深處的巨鐘早已沉寂，每一聲鎖鏈響都像喪鐘。典獄長在鐘樓下等你。"},
+  {name:"第二章 · 腐心沼澤",sub:"沼澤的心臟在毒霧下緩緩跳動，瘟疫主母的巢穴就在腐心中央。"},
+  {name:"第三章 · 倒懸尖塔",sub:"尖塔倒懸於雲海之上，風在塔尖尖嘯。尖塔君王親自迎戰。"},
+  {name:"第四章 · 熔心深淵",sub:"深淵之心是沸騰的熔岩海，熔心炎龍盤踞在火山口，熱浪幾乎要把盔甲熔化。"},
+  {name:"第五章 · 無光王座",sub:"王座廳裡沒有一絲光。無光魔王巴爾坐在無光王座上，等著親手終結你的旅途。"},
 ];
+const LAST_ACT=5; /* 一般模式共五章，打贏第五章大魔王才算破關 */
 
 /* ================= cards =================
    fields: dmg hits block draw energy weak vuln poison doom str dex heal loseHp
@@ -1594,6 +1699,12 @@ const CARD={}; CARD_LIST.forEach(c=>CARD[c.id]=c);
 function cardPool(cls,rarity){
   return CARD_LIST.filter(c=>c.cls===cls && (!rarity || c.rarity===rarity) && c.rarity!=="starter");
 }
+/* 無盡模式：給牌時四職業卡池全部開放混搭（起始牌組與遺物仍是主職業） */
+function mixedPool(rarity){
+  if(typeof G!=="undefined"&&G&&G.mode==="endless")
+    return CARD_LIST.filter(c=>["warrior","mage","necro","plague"].includes(c.cls)&&(!rarity||c.rarity===rarity)&&c.rarity!=="starter");
+  return cardPool(G.cls,rarity);
+}
 function makeCard(id,up){ return {uid:uid(),id:id,up:!!up,perm:0,ramp:0,costMod:0,tempCost:null}; }
 function cDef(inst){
   const base=CARD[inst.id];
@@ -1834,8 +1945,104 @@ const ENEMY_LIST=[
   MV("slash",4,{dmg:21}),MV("judgment",2,{dmg:14,vuln:2,weak:1}),
   MV("execution",2,{dmg:32,cond:"turn>=3"}),MV("ascend",1,{block:24,str:3,artifact:1})]},
 {id:"spireMinion",name:"尖塔侍衛",icon:"shield",color:"#9aa3c2",art:"humanoid",hp:[38,46],moves:[MV("slash",3,{dmg:11}),MV("guard",2,{block:10})]},
+/* act 4 · 熔心深淵 */
+{id:"emberImp",name:"熔火小鬼",icon:"demon",color:"#e8763a",art:"fly",hp:[80,94],moves:[MV("claw",3,{dmg:9,hits:2}),MV("ember",3,{dmg:17}),MV("curse",1,{weak:2,frail:1})]},
+{id:"magmaHound",name:"熔岩獵犬",icon:"wolf",color:"#d45a2a",art:"beast",hp:[96,112],moves:[MV("bite",3,{dmg:19}),MV("maul",2,{dmg:11,hits:2}),MV("howl",1,{str:3})]},
+{id:"ashWraith",name:"灰燼怨靈",icon:"ghost",color:"#b8bcc9",art:"fly",hp:[86,100],moves:[MV("touch",3,{dmg:16,weak:1}),MV("wail",2,{weak:2,vuln:1}),MV("fade",1,{block:16,str:2})]},
+{id:"obsidianGolem",name:"黑曜石魔像",icon:"golem",color:"#5a5a6e",art:"big",hp:[118,136],moves:[MV("slam",3,{dmg:22}),MV("shard",2,{dmg:13,addCard:"s_burn",addN:1}),MV("harden",2,{block:22,str:2})]},
+{id:"fireSalamander",name:"火蜥蜴",icon:"flame",color:"#e85a2a",art:"beast",hp:[92,108],moves:[MV("bite",3,{dmg:18}),MV("spit",2,{dmg:12,addCard:"s_burn",addN:2}),MV("regen",1,{heal:14})]},
+{id:"cinderCultist",name:"燼火信徒",icon:"candle",color:"#c24a3a",art:"humanoid",hp:[88,102],moves:[MV("ritual",2,{ritual:3,cond:"first"}),MV("flame",4,{dmg:17}),MV("hex",1,{vuln:2})]},
+{id:"pyroHydra",name:"烈焰九頭蛇",icon:"dragon",color:"#e8763a",art:"big",elite:1,hp:[240,265],moves:[MV("triple",3,{dmg:11,hits:3}),MV("breath",3,{dmg:24,weak:1}),MV("regen",1,{heal:26}),MV("coil",1,{block:24,str:2})]},
+{id:"infernoKnight",name:"煉獄騎士",icon:"knight",color:"#c2544a",art:"humanoid",elite:1,hp:[225,250],moves:[MV("slash",3,{dmg:26}),MV("flamewave",2,{dmg:16,weak:2}),MV("stance",2,{block:26,str:3})]},
+{id:"magmaTitan",name:"熔岩泰坦",icon:"golem",color:"#d45a2a",art:"big",elite:1,hp:[260,290],moves:[MV("slam",3,{dmg:30}),MV("erupt",2,{dmg:18,addCard:"s_burn",addN:2}),MV("core",1,{heal:30,str:2,cond:"hp<60"})]},
+{id:"abyssDragon",name:"熔心炎龍",icon:"dragon",color:"#e0524d",art:"big",boss:1,hp:[480,480],moves:[
+  MV("summon",2,{summon:"emberMinion",summonN:1,cond:"allies<2"}),
+  MV("breath",4,{dmg:27,weak:1}),MV("claw",3,{dmg:16,hits:2}),
+  MV("inferno",2,{dmg:38,cond:"turn>=3"}),MV("roar",1,{str:3,block:24})]},
+{id:"emberMinion",name:"火焰僕從",icon:"flame",color:"#f0a03a",art:"fly",hp:[50,62],moves:[MV("burn",3,{dmg:12}),MV("flare",1,{dmg:8,hits:2})]},
+/* act 5 · 無光王座 */
+{id:"dreadGuard",name:"無光衛兵",icon:"knight",color:"#7a6a9e",art:"humanoid",hp:[108,124],moves:[MV("slash",3,{dmg:22}),MV("shieldbash",2,{dmg:15,vuln:2}),MV("stance",2,{block:22,str:2})]},
+{id:"soulEater",name:"噬魂獸",icon:"ghost",color:"#9a6ae8",art:"fly",hp:[102,120],moves:[MV("devour",3,{dmg:20,healSelf:10}),MV("shriek",2,{weak:2,frail:1}),MV("bite",2,{dmg:13,hits:2})]},
+{id:"bloodMage",name:"血魔法師",icon:"drop",color:"#c23a4a",art:"humanoid",hp:[98,114],moves:[MV("bloodbolt",3,{dmg:23}),MV("drain",2,{dmg:14,healSelf:12}),MV("curse",1,{vuln:2,weak:1})]},
+{id:"hellHound",name:"地獄三頭犬",icon:"wolf",color:"#8a3a3a",art:"beast",hp:[110,128],moves:[MV("triplebite",3,{dmg:9,hits:3}),MV("maul",3,{dmg:24}),MV("howl",1,{str:3})]},
+{id:"cursedArmor",name:"詛咒鎧甲",icon:"shield",color:"#6a8ab8",art:"big",hp:[122,142],moves:[MV("slash",3,{dmg:21}),MV("curse",2,{dmg:13,addCard:"x_shame",addN:1}),MV("phase",1,{block:24,intangible:1})]},
+{id:"voidPriest",name:"虛空祭司",icon:"eye",color:"#8a6ae8",art:"humanoid",hp:[102,118],moves:[MV("ritual",2,{ritual:3,cond:"first"}),MV("voidblast",4,{dmg:21}),MV("void",2,{dmg:12,addCard:"s_void",addN:2})]},
+{id:"abyssGeneral",name:"深淵將軍",icon:"demon",color:"#b8862a",art:"humanoid",elite:1,hp:[290,320],moves:[MV("axe",3,{dmg:32}),MV("command",1,{summon:"demonMinion",summonN:1,cond:"allies<1"}),MV("warcry",2,{str:4,block:20}),MV("cleave",2,{dmg:20,vuln:2})]},
+{id:"nightmareBeast",name:"夢魘巨獸",icon:"eye",color:"#5a7a9e",art:"big",elite:1,hp:[305,340],moves:[MV("maul",3,{dmg:30}),MV("dread",2,{dmg:18,weak:2,frail:1}),MV("devour",2,{dmg:22,healSelf:14})]},
+{id:"fallenSeraph",name:"墮落熾天使",icon:"angel",color:"#c9b8e8",art:"fly",elite:1,hp:[275,305],moves:[MV("smite",3,{dmg:28}),MV("judgment",2,{dmg:19,vuln:2}),MV("grace",1,{heal:30,artifact:2}),MV("wings",2,{block:26,str:3})]},
+{id:"demonKing",name:"無光魔王・巴爾",icon:"crown",color:"#e0524d",art:"big",boss:1,hp:[650,650],moves:[
+  MV("dominion",2,{ritual:2,cond:"first"}),
+  MV("summon",2,{summon:"demonMinion",summonN:1,cond:"allies<2"}),
+  MV("slash",4,{dmg:30}),MV("hellfire",2,{dmg:20,addCard:"s_burn",addN:2,weak:1}),
+  MV("judgment",2,{dmg:24,vuln:2}),
+  MV("ascend",1,{block:30,str:4,artifact:1,cond:"hp<60"}),
+  MV("annihilation",3,{dmg:46,cond:"hp<50"}),
+  MV("drain",1,{dmg:18,healSelf:16,cond:"hp<50"})]},
+{id:"demonMinion",name:"惡魔僕從",icon:"demon",color:"#c2544a",art:"humanoid",hp:[62,76],moves:[MV("stab",3,{dmg:15}),MV("guard",1,{block:12})]},
 ];
 const ENEMY={}; ENEMY_LIST.forEach(e=>ENEMY[e.id]=e);
+/* 每隻怪物的招式名稱（點怪物看招式面板時顯示） */
+const MOVE_NAMES={
+  skel:{slash:"揮砍",heavy:"重劈",guard:"舉盾戒備"},
+  goblin:{stab:"背刺",flurry:"連刺",steal:"偷竊斬"},
+  spider:{bite:"毒牙撕咬",web:"吐絲纏繞",pounce:"飛撲"},
+  gargoyle:{slam:"石拳重擊",harden:"石化硬化",screech:"尖嘯"},
+  cultist:{ritual:"黑暗儀式",dark:"暗影箭",curse:"詛咒凝視"},
+  wolf:{bite:"撕咬",maul:"狂亂撲咬",howl:"嚎叫"},
+  slime:{tackle:"黏液衝撞",spit:"噴吐黏液",lick:"舔舐弱化"},
+  skelArcher:{shot:"射擊",aim:"瞄準射擊",volley:"連珠箭"},
+  minotaur:{charge:"蠻牛衝鋒",gore:"牛角挑刺",roar:"怒吼"},
+  darkKnight:{slash:"暗影斬",darkwave:"暗影波",stance:"暗影架勢"},
+  ogre:{club:"巨棒揮擊",sweep:"橫掃",eat:"吞食回復"},
+  warden:{summon:"召喚僕從",lash:"鞭笞",chains:"鎖鏈纏繞",execute:"處決",fortify:"要塞防禦"},
+  skelMinion:{slash:"揮砍",guard:"舉盾"},
+  ratSwarm:{swarm:"鼠群撕咬",bite:"瘟疫啃咬",scatter:"四散躲避"},
+  cursedKnight:{slash:"詛咒斬",curse:"衰敗詛咒",stance:"騎士架勢"},
+  swampWitch:{hex:"雙重詛咒",bolt:"沼澤魔彈",brew:"煉藥回復"},
+  corpseGiant:{slam:"腐屍重擊",rot:"腐爛噴吐",devour:"吞食屍體"},
+  vampBat:{drain:"吸血",screech:"超音尖嘯",flurry:"翼擊連打"},
+  libGuard:{slam:"巨書重擊",ward:"守護結界",silence:"沉默封印"},
+  shadowFiend:{claw:"影爪",fade:"遁入陰影",dread:"恐懼凝視"},
+  plagueBeast:{maul:"瘟疫撕咬",spew:"噴吐瘟疫",fester:"潰爛爪擊"},
+  deathKnight:{slash:"死亡斬",soulrend:"靈魂撕裂",raise:"召喚亡者",stance:"死亡架勢"},
+  twoHead:{double:"雙頭連擊",regen:"再生回復",crush:"粉碎重擊"},
+  plagueMother:{spawn:"產下瘟疫鼠",spew:"瘟疫噴吐",maul:"撕咬",fester:"潰爛詛咒",devour:"吞食回復"},
+  ratMinion:{bite:"啃咬",scurry:"竄逃躲避"},
+  voidCultist:{ritual:"虛空儀式",blast:"虛空爆裂",void:"虛空侵蝕"},
+  lavaGolem:{slam:"熔岩重擊",erupt:"熔岩噴發",harden:"冷卻硬化"},
+  shadowAssassin:{stab:"暗殺刺擊",flurry:"疾風連刺",vanish:"消失無蹤"},
+  boneDragon:{breath:"骨龍吐息",bite:"龍牙撕咬",roar:"龍吼"},
+  chaosMage:{bolt:"混沌魔彈",chaos:"混沌爆發",ward:"混沌結界"},
+  spireGuard:{slash:"守衛斬擊",stance:"守衛架勢",judge:"審判打擊"},
+  demonLord:{claw:"惡魔之爪",hellfire:"地獄火",dominate:"支配詛咒",rage:"狂怒"},
+  voidBeast:{devour:"虛空吞噬",voidmaw:"虛空巨口",phase:"相位偏移"},
+  fallenAngel:{smite:"神罰打擊",judgment:"審判",grace:"恩典回復",wings:"展翼防禦"},
+  spireKing:{decree:"君王敕令",slash:"君王斬擊",judgment:"君王審判",execution:"處決",ascend:"登神強化"},
+  spireMinion:{slash:"侍衛斬擊",guard:"舉盾防禦"},
+  emberImp:{claw:"熔火爪擊",ember:"餘燼衝擊",curse:"灰燼詛咒"},
+  magmaHound:{bite:"熔岩撕咬",maul:"狂亂撲咬",howl:"熔火嚎叫"},
+  ashWraith:{touch:"灰燼之觸",wail:"怨靈哀嚎",fade:"化作灰燼"},
+  obsidianGolem:{slam:"黑曜重擊",shard:"熔火碎片",harden:"黑曜硬化"},
+  fireSalamander:{bite:"火焰撕咬",spit:"噴吐熔火",regen:"火焰再生"},
+  cinderCultist:{ritual:"燼火儀式",flame:"燼火衝擊",hex:"燃燒詛咒"},
+  pyroHydra:{triple:"三首連咬",breath:"烈焰吐息",regen:"斷首再生",coil:"盤踞防禦"},
+  infernoKnight:{slash:"煉獄斬",flamewave:"煉獄火浪",stance:"煉獄架勢"},
+  magmaTitan:{slam:"泰坦重擊",erupt:"熔岩噴發",core:"核心燃燒"},
+  abyssDragon:{summon:"召喚火焰僕從",breath:"熔心龍息",claw:"龍爪連擊",inferno:"煉獄滅世焰",roar:"炎龍怒吼"},
+  emberMinion:{burn:"灼燒衝撞",flare:"火焰閃耀"},
+  dreadGuard:{slash:"衛兵斬擊",shieldbash:"盾擊",stance:"衛兵架勢"},
+  soulEater:{devour:"噬魂",shriek:"靈魂尖嘯",bite:"噬咬連擊"},
+  bloodMage:{bloodbolt:"血魔彈",drain:"鮮血汲取",curse:"血咒"},
+  hellHound:{triplebite:"三首撕咬",maul:"地獄撲咬",howl:"地獄嚎叫"},
+  cursedArmor:{slash:"詛咒斬擊",curse:"羞恥詛咒",phase:"幽體化"},
+  voidPriest:{ritual:"虛空儀式",voidblast:"虛空爆裂",void:"虛空侵蝕"},
+  abyssGeneral:{axe:"深淵巨斧",command:"將軍號令",warcry:"戰吼",cleave:"橫掃千軍"},
+  nightmareBeast:{maul:"夢魘撕咬",dread:"夢魘恐懼",devour:"吞噬夢境"},
+  fallenSeraph:{smite:"熾天使神罰",judgment:"終焉審判",grace:"墮落恩典",wings:"六翼防禦"},
+  demonKing:{dominion:"魔王君臨",summon:"召喚惡魔僕從",slash:"魔王斬",hellfire:"地獄業火",judgment:"終焉審判",ascend:"魔王覺醒",annihilation:"滅世一擊",drain:"靈魂虹吸"},
+  demonMinion:{stab:"惡魔刺擊",guard:"舉盾防禦"},
+};
+function moveName(e,mv){ return (MOVE_NAMES[e.id]&&MOVE_NAMES[e.id][mv.id])||mv.id; }
 const ENCOUNTERS=[
  {normal:[["skel"],["goblin"],["slime","slime"],["wolf"],["cultist"],["spider"],["skelArcher","skel"],["slime","goblin"],["gargoyle"],["wolf","wolf"]],
   elite:["minotaur","darkKnight","ogre"],boss:"warden"},
@@ -1843,6 +2050,10 @@ const ENCOUNTERS=[
   elite:["plagueBeast","deathKnight","twoHead"],boss:"plagueMother"},
  {normal:[["voidCultist"],["shadowAssassin"],["lavaGolem"],["chaosMage"],["boneDragon"],["spireGuard"],["voidCultist","shadowAssassin"],["chaosMage","spireGuard"]],
   elite:["demonLord","voidBeast","fallenAngel"],boss:"spireKing"},
+ {normal:[["emberImp","emberImp"],["magmaHound"],["ashWraith"],["obsidianGolem"],["fireSalamander"],["cinderCultist"],["emberImp","magmaHound"],["ashWraith","cinderCultist"]],
+  elite:["pyroHydra","infernoKnight","magmaTitan"],boss:"abyssDragon"},
+ {normal:[["dreadGuard"],["soulEater"],["bloodMage"],["hellHound"],["cursedArmor"],["voidPriest"],["dreadGuard","bloodMage"],["soulEater","voidPriest"]],
+  elite:["abyssGeneral","nightmareBeast","fallenSeraph"],boss:"demonKing"},
 ];
 
 /* ================= events ================= */
@@ -1873,7 +2084,7 @@ const EVENTS=[
  text:"無數書籍在空中緩緩漂浮，書頁自動翻動，低語著不屬於這個世界的知識。其中一本書停在你面前，自動打開。",
  choices:[
   {label:"閱讀禁書",sub:"升級 2 張隨機牌，失去 8 點生命",apply:()=>{loseHpOutside(8);upgradeRandomCards(2);return "知識如潮水湧入腦海，頭痛欲裂，但你變強了。";}},
-  {label:"抄錄咒語",sub:"獲得一張隨機無色牌",apply:()=>{const c=pick(cardPool("colorless"));addCardToDeck(c.id);return "你抄下了「"+c.name+"」的咒語。";}},
+  {label:"抄錄咒語",sub:"獲得一張隨機卡牌（一般模式為無色牌；無盡模式四職業混搭）",apply:()=>{const c=(G.mode==="endless")?pick(mixedPool().concat(cardPool("colorless"))):pick(cardPool("colorless"));addCardToDeck(c.id);return "你抄下了「"+c.name+"」的咒語。";}},
   {label:"燒掉圖書館",sub:"獲得 70 金幣",apply:()=>{gainGold(70);return "火焰吞噬書架，你在灰燼中找到融化的金幣。";}},
  ]},
 {id:"giant",title:"沉睡的巨人",icon:"moon",
@@ -1922,14 +2133,30 @@ const EVENTS=[
 /* ================= game state ================= */
 let G=null;
 let selectedClass="warrior";
+/* ===== 無盡模式 =====
+   一般模式打贏第五章無光魔王巴爾（破關）後解鎖，解鎖狀態存 localStorage。
+   無盡模式：五章一輪無限循環，起始牌組與遺物選一個主職業，
+   但獎勵／商店／事件給牌時四職業卡池全部開放混搭（mixedPool）；
+   每進入新的一輪怪物生命 +35%、傷害 +18%（endlessScale）。 */
+const ENDLESS_KEY="spire-endless-unlocked";
+let selectedMode="normal";
+function endlessUnlocked(){ try{ return localStorage.getItem(ENDLESS_KEY)==="1"; }catch(e){ return false; } }
+function unlockEndless(){ try{ localStorage.setItem(ENDLESS_KEY,"1"); }catch(e){} }
+function isEndless(){ return !!(G&&G.mode==="endless"); }
+function selectMode(m){
+  if(m==="endless"&&!endlessUnlocked()){ toast("先在一般模式破關（打贏第五章無光魔王巴爾），即可解鎖無盡模式"); return; }
+  selectedMode=m; SFX.card(); render();
+}
 function hasPower(id){ return !!(G&&G.combat&&G.combat.powers.some(p=>p.id===id)); }
 function powerStacks(id){ if(!G||!G.combat) return 0; const p=G.combat.powers.find(p=>p.id===id); return p?p.stacks:0; }
 function maxEnergy(){ return 3+(G?G.relics.filter(id=>RELIC[id].energy).length:0); }
 
-function startRun(clsId,force){
+function startRun(clsId,force,mode){
+  mode=mode||selectedMode;
+  if(mode==="endless"&&!endlessUnlocked()){ toast("無盡模式尚未解鎖：先在一般模式破關一次"); return; }
   if(!force&&readSave()){
     openModal(`<h2>開始新的一局？</h2><p class="modal-sub">你有儲存的爬塔進度，開始新局會覆蓋它。想接著玩的話，點「繼續遊戲」。</p>
-      <div class="center-actions"><button class="btn btn-danger" onclick="closeModal();startRun('${clsId}',true)">覆蓋存檔，開始新局</button>
+      <div class="center-actions"><button class="btn btn-danger" onclick="closeModal();startRun('${clsId}',true,'${mode}')">覆蓋存檔，開始新局</button>
       <button class="btn btn-primary" onclick="closeModal()">取消</button></div>`);
     return;
   }
@@ -1937,7 +2164,7 @@ function startRun(clsId,force){
   G={
     cls:clsId, hp:cls.hp, maxHp:cls.hp, gold:cls.gold,
     deck:[], relics:[], potions:[null,null,null], potionSlots:3,
-    act:1, map:null, pos:null, visited:[], floorCount:0,
+    act:1, map:null, pos:null, visited:[], floorCount:0, mode:mode, loop:1,
     screen:"map", combat:null, reward:null, shop:null, event:null, treasure:null,
     removeCost:75, usedEvents:[], lastEncounter:-1,
     counters:{nunchaku:0,ink:0,sundial:0},
@@ -1950,7 +2177,7 @@ function startRun(clsId,force){
   G.map=genMap(1);
   audio();
   render();
-  toast(ACTS[0].name+" — 選擇你的路線");
+  toast((mode==="endless"?"無盡模式第 1 輪 · ":"")+ACTS[0].name+" — 選擇你的路線");
 }
 function genMap(act){
   const floors=[], nodes={};
@@ -2048,7 +2275,7 @@ function upgradeRandomCards(n,type){
   return pool.length;
 }
 function transformInst(inst,upgrade){
-  const pool=cardPool(G.cls).filter(c=>c.rarity!=="starter");
+  const pool=mixedPool();
   const c=pick(pool); inst.id=c.id; if(upgrade) inst.up=true; inst.perm=0;
 }
 function gainRelic(id,quiet){
@@ -2061,7 +2288,7 @@ function gainRelic(id,quiet){
   if(id==="potionBelt"){G.potionSlots+=2;G.potions.push(null,null);}
   if(id==="warPaint") upgradeRandomCards(2,"skill");
   if(id==="whetstone") upgradeRandomCards(2,"attack");
-  if(id==="orrery"){ for(let i=0;i<3;i++) addCardToDeck(pick(cardPool(G.cls)).id); }
+  if(id==="orrery"){ for(let i=0;i<3;i++) addCardToDeck(pick(mixedPool()).id); }
   if(id==="tinyHouse"){ G.maxHp+=5;healPlayer(5);gainGold(50);gainPotion(pick(POTION_LIST).id);upgradeRandomCards(1); }
   if(id==="emptyCage"){ shuffle(G.deck).slice(0,2).forEach(c=>{G.deck=G.deck.filter(x=>x.uid!==c.uid);}); }
   if(id==="astrolabe"){ shuffle(G.deck.filter(c=>CARD[c.id].rarity!=="curse")).slice(0,3).forEach(c=>transformInst(c,true)); }
@@ -2136,6 +2363,11 @@ function continueGame(){
   if(g.screen==="shop"&&!g.shop) g.screen="map";
   if(g.screen==="treasure"&&!g.treasure) g.screen="map";
   g.pickerAfter=null;
+  /* 舊存檔相容：沒有 mode/loop 的存檔視為一般模式第 1 輪，照常繼續爬（現在共五章） */
+  if(!g.mode) g.mode="normal";
+  if(!g.loop) g.loop=1;
+  if(g.combat&&Array.isArray(g.combat.enemies))
+    g.combat.enemies.forEach(e=>{ if(!e.dead) fillIntentQueue(e); });
   /* uid 不能跟新產生的卡／敵人撞號：接續存檔裡最大的 uid */
   let maxUid=0;
   (function scan(o){
@@ -2148,7 +2380,7 @@ function continueGame(){
   if(g.stats&&g.stats.start&&data.savedAt) g.stats.start+=Math.max(0,Date.now()-data.savedAt);
   G=g; selectedClass=g.cls;
   audio(); render();
-  toast("已回到上次的進度 — "+CLASSES[g.cls].name+" · 第 "+g.act+" 幕");
+  toast("已回到上次的進度 — "+CLASSES[g.cls].name+(g.mode==="endless"?" · 無盡模式第 "+g.loop+" 輪":"")+" · 第 "+g.act+" 章");
 }
 function saveAndLeave(){
   if(G&&G.combat&&(G.combat.busy||G.combat.over)){ toast("等這個回合結束再儲存離開"); return; }
@@ -2168,7 +2400,7 @@ function continuePanelHTML(){
   return `<div class="continue-panel">
     <div class="cp-info">
       <h3>${icon("save")} 有儲存的進度</h3>
-      <p><b style="color:${cls.color}">${cls.name}</b> · 第 ${g.act} 幕 · 已爬 ${g.floorCount} 層 · ${SCREEN_LABEL[g.screen]}<br>
+      <p><b style="color:${cls.color}">${cls.name}</b>${g.mode==="endless"?" · 無盡模式第 "+(g.loop||1)+" 輪":""} · 第 ${g.act} 章 · 已爬 ${g.floorCount} 層 · ${SCREEN_LABEL[g.screen]}<br>
       生命 ${g.hp} / ${g.maxHp} · 金幣 ${g.gold} · 牌組 ${g.deck.length} 張 · 遺物 ${g.relics.length} 件<br>
       ${when} 儲存（存在這台裝置的瀏覽器裡）</p>
     </div>
@@ -2271,7 +2503,7 @@ function topbarHTML(){
       <span class="cls-name" style="color:${cls.color}">${cls.name}</span>
       <span class="chip hp">${icon("heart")} ${G.hp} / ${G.maxHp}</span>
       <span class="chip gold">${icon("coin")} ${G.gold}</span>
-      <span class="chip act-chip">${icon("tower")} 第 ${G.act} 幕 · 已爬 ${G.floorCount} 層</span>
+      <span class="chip act-chip">${icon("tower")} ${isEndless()?"無盡第 "+G.loop+" 輪 · ":""}第 ${G.act} 章 · 已爬 ${G.floorCount} 層</span>
       <span class="spacer"></span>
       <button type="button" class="icon-btn" onclick="saveAndLeave()" aria-label="儲存進度並離開">${icon("save")} 儲存離開</button>
       <button type="button" class="icon-btn" onclick="showDeck()" aria-label="查看牌組">${icon("cards")} 牌組 ${G.deck.length}</button>
@@ -2333,26 +2565,46 @@ function classSelectHTML(){
     <div class="hero">
       <div class="kicker">ROGUELIKE 卡牌冒險</div>
       <h1>異界旅途</h1>
-      <p>選擇職業，沿著分岔的路線爬上尖塔。用能量打出卡牌、收集遺物與藥水，在商店與休息處整備，擊敗每一幕的 Boss——死亡，就是重新開始。</p>
-      <div class="hard-badge">${icon("skull")} 困難模式 · 三幕 27 層 · 敵人強化 · 休息回復減少</div>
+      <p>選擇職業，沿著分岔的路線穿越五章：沉鐘地牢、腐心沼澤、倒懸尖塔、熔心深淵，直到無光王座。用能量打出卡牌、收集遺物與藥水，擊敗每一章的 Boss，最後打倒無光魔王巴爾——死亡，就是重新開始。</p>
+      <div class="hard-badge">${icon("skull")} 困難模式 · 五章 45 層 · 敵人強化 · 休息回復減少</div>
       <div><button type="button" class="version-line" onclick="showUpdateNotes()">${icon("bell")} 目前版本 v${GAME_VERSION} · ${UPDATE_DATE} 更新 · 查看更新紀錄</button></div>
     </div>
     ${continuePanelHTML()}
+    ${modeBarHTML()}
     <div class="class-grid">${cards}</div>
     <div class="start-bar">
-      <button type="button" class="btn btn-gold" onclick="startRun('${selectedClass}')">以${CLASSES[selectedClass].name}開始爬塔</button>
+      <button type="button" class="btn btn-gold" onclick="startRun('${selectedClass}')">${selectedMode==="endless"&&endlessUnlocked()?"以"+CLASSES[selectedClass].name+"開始無盡模式":"以"+CLASSES[selectedClass].name+"開始爬塔"}</button>
       <button type="button" class="btn" onclick="showHelp()">玩法說明</button>
       <button type="button" class="btn btn-ghost" data-music-btn="main" onclick="showMusicSettings()" aria-haspopup="dialog" title="背景音樂（${musicOn?musicVolume+"%":"關"}）">${icon(musicOn?"music":"musicOff")} 音樂${musicOn?musicVolume+"%":"關"}</button>
       <button type="button" class="btn btn-ghost" onclick="toggleSound()" aria-pressed="${soundOn}">${icon(soundOn?"sound":"mute")} 音效${soundOn?"開":"關"}</button>
     </div>
     <div class="rules-strip">
-      <div class="rule-box"><h3>看意圖出牌</h3><p>敵人頭上顯示下回合行動：攻擊數字、強化、弱化或召喚。先算好格擋，再決定全力輸出還是防守。</p></div>
+      <div class="rule-box"><h3>看招式預告出牌</h3><p>敵人頭上顯示下一招；點一下怪物，還能查看牠的全部招式與未來 3 回合的預告順序。先算好格擋，再決定全力輸出還是防守。</p></div>
       <div class="rule-box"><h3>牌組越精簡越強</h3><p>勝利後可以選一張新牌，也可以跳過。商店能移除弱牌，休息處能升級關鍵牌——不要什麼都拿。</p></div>
       <div class="rule-box"><h3>精英與遺物</h3><p>精英怪很痛，但必掉遺物。遺物能改變整局玩法；看到適合你流派的路線，就勇敢走過去。</p></div>
     </div>
   </div>`;
 }
 function selectClass(id){ selectedClass=id; SFX.card(); render(); }
+function modeBarHTML(){
+  const unlocked=endlessUnlocked();
+  if(selectedMode==="endless"&&!unlocked) selectedMode="normal";
+  const board=readLeaderboard();
+  return `<div class="mode-bar" role="group" aria-label="遊戲模式">
+    <button type="button" class="mode-btn ${selectedMode==="normal"?"sel":""}" onclick="selectMode('normal')" aria-pressed="${selectedMode==="normal"}">
+      <span>${icon("tower")} 一般模式</span>
+      <small>五章 45 層：沉鐘地牢 → 無光王座，打贏無光魔王巴爾破關</small>
+    </button>
+    <button type="button" class="mode-btn ${selectedMode==="endless"?"sel":""} ${unlocked?"":"locked"}" onclick="selectMode('endless')" aria-pressed="${selectedMode==="endless"}">
+      <span>${icon(unlocked?"refresh":"key")} 無盡模式${unlocked?"":"（未解鎖）"}</span>
+      <small>${unlocked?"四職業卡池自由混搭，五章一輪無限循環，怪物隨輪次變強":"在一般模式破關一次後解鎖"}</small>
+    </button>
+    <button type="button" class="mode-btn" onclick="showLeaderboard()">
+      <span>${icon("crown")} 本機排行榜</span>
+      <small>無盡模式前 50 名${board.length?" · 最高 "+board[0].score+" 分（"+esc(board[0].name)+"）":" · 還沒有紀錄"}</small>
+    </button>
+  </div>`;
+}
 function showCardPool(clsId){
   const cls=CLASSES[clsId];
   const pool=CARD_LIST.filter(c=>c.cls===clsId);
@@ -2392,7 +2644,7 @@ function mapHTML(){
     </button>`;
   }).join("");
   return `<div class="fade-in">
-    <div class="map-head"><h2>${act.name}</h2><span class="act-sub">${act.sub}</span></div>
+    <div class="map-head"><h2>${act.name}</h2><span class="act-sub">${isEndless()?"無盡模式第 "+G.loop+" 輪"+(G.loop>1?"（怪物生命 ×"+endlessScale().hp.toFixed(2)+"、傷害 ×"+endlessScale().dmg.toFixed(2)+"）":"")+" · ":""}${act.sub}</span></div>
     <div class="map-legend">
       <span>${icon("sword")} 戰鬥</span><span>${icon("demon")} 精英（掉遺物）</span>
       <span>${icon("question")} 事件</span><span>${icon("camp")} 休息</span>
@@ -2448,13 +2700,13 @@ function rollCardChoices(kind){
     let rarity;
     const r=Math.random();
     if(kind==="boss") rarity="rare";
-    else if(kind==="elite") rarity=r<.2?"rare":r<.6?"uncommon":"common";
-    else rarity=r<.12?"rare":r<.5?"uncommon":"common";
+    else if(kind==="elite") rarity=r<.2+.04*(G.act-1)?"rare":r<.6?"uncommon":"common";
+    else rarity=r<.12+.03*(G.act-1)?"rare":r<.5?"uncommon":"common";
     const useColorless=Math.random()<.15;
-    let pool=useColorless?cardPool("colorless"):cardPool(G.cls,rarity);
-    if(!pool.length) pool=cardPool(G.cls);
+    let pool=useColorless?cardPool("colorless"):mixedPool(rarity);
+    if(!pool.length) pool=mixedPool();
     pool=pool.filter(c=>!used.has(c.id));
-    if(!pool.length) pool=cardPool(G.cls);
+    if(!pool.length) pool=mixedPool();
     const c=pick(pool); used.add(c.id);
     choices.push(makeCard(c.id,hasRelic("toxicEgg")));
   }
@@ -2473,11 +2725,11 @@ function rewardHTML(){
     <div class="reward-list">${items.join("")}</div>
     ${R.cardTaken?"":`<div class="card-grid">${R.choices.map((c,i)=>
       `<div class="card-choice">${cardHTML(c,{attrs:`onclick="takeRewardCard(${i})"`})}
-       <span style="color:var(--muted);font-size:12.5px">${RARITY_NAME[cDef(c).rarity]}${c.up?" · 已升級":""}</span></div>`).join("")}
+       <span style="color:var(--muted);font-size:12.5px">${(CLASSES[cDef(c).cls]||{}).name?'<b style="color:'+CLASSES[cDef(c).cls].color+'">'+CLASSES[cDef(c).cls].name+'</b> · ':""}${RARITY_NAME[cDef(c).rarity]}${c.up?" · 已升級":""}</span></div>`).join("")}
     </div>`}
     <div class="center-actions">
       ${R.cardTaken?"":`<button class="btn" onclick="skipRewardCard()">跳過卡牌${hasRelic("singingBowl")?"（回復 2 生命）":""}</button>`}
-      <button class="btn btn-gold" onclick="continueAfterReward()">${R.kind==="boss"?(G.act>=3?"登上塔頂":"前往下一幕"):"繼續爬塔"}</button>
+      <button class="btn btn-gold" onclick="continueAfterReward()">${R.kind==="boss"?(G.act>=LAST_ACT?(isEndless()?"進入無盡第 "+(G.loop+1)+" 輪":"完成征服"):"前往下一章"):"繼續爬塔"}</button>
     </div>
   </div>`;
 }
@@ -2495,12 +2747,14 @@ function continueAfterReward(){
   const kind=G.reward.kind;
   G.reward=null;
   if(kind==="boss"){
-    if(G.act>=3){ gameOver(true); return; }
-    G.act++;
-    const h=healPlayer(Math.floor(G.maxHp*.3));
+    if(!isEndless()&&G.act>=LAST_ACT){ gameOver(true); return; }
+    const wrapped=G.act>=LAST_ACT;
+    G.act=wrapped?1:G.act+1;
+    if(wrapped) G.loop=(G.loop||1)+1;
+    const h=healPlayer(Math.floor(G.maxHp*.3)); /* 每過一章 Boss 回復 30% 最大生命 */
     G.map=genMap(G.act); G.pos=null; G.visited=[]; G.lastEncounter=-1;
     G.screen="map"; render();
-    toast(ACTS[G.act-1].name+(h>0?" · 回復 "+h+" 點生命":""));
+    toast((isEndless()?"無盡模式第 "+G.loop+" 輪 · ":"")+ACTS[G.act-1].name+(h>0?" · 回復 "+h+" 點生命":""));
   }else gotoMap();
 }
 
@@ -2518,7 +2772,7 @@ function genShop(){
   const used=new Set();
   for(let i=0;i<5;i++){
     const rarity=i===4?null:weightedPick([["common",5],["uncommon",3],["rare",1]]);
-    let pool=i===4?cardPool("colorless"):cardPool(G.cls,rarity);
+    let pool=i===4?cardPool("colorless"):mixedPool(rarity);
     pool=pool.filter(c=>!used.has(c.id));
     const c=pick(pool); used.add(c.id);
     const base=c.rarity==="rare"?150:c.rarity==="uncommon"?80:c.rarity==="colorless"?90:50;
@@ -2670,37 +2924,149 @@ function openTreasure(){
   SFX.coin(); render();
 }
 
+/* ================= 分數 / 本機排行榜 / 結算 =================
+   分數算法（結算畫面會逐項列出）：
+   爬升樓層 ×100 ＋ 擊殺敵人 ×10 ＋ 精英擊敗 ×150 ＋ Boss 擊敗 ×500
+   ＋ 完成輪次 ×1000（無盡模式每完成一輪五章 +1000）。 */
+function runScore(){
+  const S=G.stats;
+  const parts=[
+    ["爬升樓層",G.floorCount,100],
+    ["擊殺敵人",S.kills,10],
+    ["精英擊敗",S.elites,150],
+    ["Boss 擊敗",S.bosses,500],
+    ["完成輪次",Math.max(0,(G.loop||1)-1),1000],
+  ];
+  return {parts:parts,total:parts.reduce((sum,x)=>sum+x[1]*x[2],0)};
+}
+function scoreBoxHTML(){
+  const sc=runScore();
+  return `<div class="score-box"><h3>${icon("star")} 本局分數</h3>
+    ${sc.parts.map(([label,n,each])=>`<div class="score-row"><span>${label}</span><span class="sr-calc">${n} × ${each} = ${n*each}</span></div>`).join("")}
+    <div class="score-row total"><span>總分</span><span>${sc.total} 分</span></div>
+  </div>`;
+}
+function readLeaderboard(){
+  try{
+    const arr=JSON.parse(localStorage.getItem(LEADERBOARD_KEY));
+    return Array.isArray(arr)?arr.filter(x=>x&&typeof x.score==="number"):[];
+  }catch(e){ return []; }
+}
+function writeLeaderboard(board){
+  try{ localStorage.setItem(LEADERBOARD_KEY,JSON.stringify(board.slice(0,50))); }catch(e){}
+}
+function lastPlayerName(){
+  try{ return localStorage.getItem(PLAYER_NAME_KEY)||""; }catch(e){ return ""; }
+}
+/* 無盡模式死亡結算：先以記住的名字（或「無名旅人」）記錄成績，
+   結算畫面可改名字，改完同步更新排行榜那一筆。 */
+function recordEndlessScore(){
+  const entry={
+    id:Date.now()+"-"+Math.floor(Math.random()*1e6),
+    name:lastPlayerName()||"無名旅人",
+    score:runScore().total, floor:G.floorCount, loop:G.loop||1,
+    cls:G.cls, className:CLASSES[G.cls].name, date:new Date().toISOString(),
+  };
+  const board=readLeaderboard();
+  board.push(entry);
+  board.sort((a,b)=>b.score-a.score);
+  writeLeaderboard(board);
+  const rank=board.findIndex(x=>x.id===entry.id);
+  return {entry:entry,rank:rank>=0&&rank<50?rank+1:null};
+}
+function saveLeaderboardName(){
+  const input=$("#lb-name"), status=$("#lb-upload-status");
+  if(!input||!G||!G.lbResult) return;
+  const name=input.value.trim().slice(0,16);
+  if(!name){ if(status) status.textContent="先輸入名字，再記錄到排行榜。"; input.focus(); return; }
+  try{ localStorage.setItem(PLAYER_NAME_KEY,name); }catch(e){}
+  const board=readLeaderboard();
+  const entry=board.find(x=>x.id===G.lbResult.entry.id);
+  if(entry){ entry.name=name; writeLeaderboard(board); G.lbResult.entry.name=name; }
+  if(status) status.textContent="已記錄到本機排行榜"+(G.lbResult.rank?"，目前第 "+G.lbResult.rank+" 名":"")+"。";
+  SFX.coin();
+}
+function showLeaderboard(){
+  const board=readLeaderboard();
+  const rows=board.slice(0,50).map((x,i)=>{
+    const d=new Date(x.date);
+    const when=isNaN(d)?"":d.toLocaleDateString("zh-TW",{year:"numeric",month:"numeric",day:"numeric"});
+    return `<div class="lb-row">
+      <span class="lb-rank">${i+1}</span>
+      <span><span class="lb-name">${esc(x.name)}</span><br>
+      <span class="lb-meta">${esc(x.className||"")} · 第 ${x.loop} 輪 · 到達 ${x.floor} 層${when?" · "+when:""}</span></span>
+      <span class="lb-score">${x.score} 分</span>
+    </div>`;
+  }).join("");
+  openModal(`<h2>${icon("crown")} 本機排行榜</h2>
+    <p class="modal-sub">無盡模式成績前 50 名，存在這台裝置的瀏覽器裡。分數＝樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000。</p>
+    ${board.length?`<div class="lb-list">${rows}</div>`
+      :`<div class="lb-empty"><div class="lb-empty-ic">${icon("crown")}</div>
+        還沒有紀錄。<br>先在一般模式破關解鎖無盡模式，爬得越深，分數越高。</div>`}
+    <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">關閉</button></div>`);
+}
+
 /* ================= end screen ================= */
 function gameOver(victory){
   if(!G) return;
   clearSave();
   G.victory=victory; G.screen="end"; G.combat=null;
-  if(victory) SFX.victory(); else SFX.defeat();
+  if(victory){
+    G.justUnlocked=!endlessUnlocked();
+    unlockEndless(); /* 破關解鎖無盡模式 */
+    SFX.victory();
+  }else{
+    SFX.defeat();
+    if(isEndless()) G.lbResult=recordEndlessScore();
+  }
   render(); window.scrollTo(0,0);
 }
 function endHTML(){
-  const cls=CLASSES[G.cls], S=G.stats;
+  const cls=CLASSES[G.cls], S=G.stats, endless=isEndless();
   const secs=Math.floor((Date.now()-S.start)/1000);
   const time=Math.floor(secs/60)+" 分 "+(secs%60)+" 秒";
   const stats=[
     [G.floorCount,"爬升層數"],[S.kills,"擊殺敵人"],[S.elites,"精英擊敗"],[S.bosses,"Boss 擊敗"],
     [S.cardsPlayed,"打出卡牌"],[S.damageDealt,"造成傷害"],[S.damageTaken,"承受傷害"],[G.relics.length,"收集遺物"],
   ];
+  let title,desc;
+  if(G.victory){
+    title="無光王座征服！";
+    desc=cls.name+"擊敗了無光魔王巴爾，五章全數通關。困難模式破關——這座塔記住了你的名字。"+
+      (G.justUnlocked?"<br><b style=\"color:var(--gold2)\">無盡模式已解鎖！</b>回主畫面選擇無盡模式，四職業卡池混搭，五章一輪無限爬下去。":"");
+  }else if(endless){
+    title="無盡旅途結束";
+    desc=cls.name+"在無盡模式第 "+G.loop+" 輪的"+ACTS[G.act-1].name+"倒下，到達第 "+G.floorCount+" 層。";
+  }else{
+    title="你倒在了塔中";
+    desc=cls.name+"在"+ACTS[G.act-1].name+"倒下，爬升了 "+G.floorCount+" 層。尖塔不會消失，下一位挑戰者已經在路上了。";
+  }
+  const uploadHTML=endless&&!G.victory?`
+    <div class="upload-box">
+      <h3>${icon("crown")} 記錄到本機排行榜</h3>
+      <p>本局 ${runScore().total} 分（第 ${G.loop} 輪 · 到達 ${G.floorCount} 層 · ${cls.name}）${G.lbResult&&G.lbResult.rank?"，目前排名第 "+G.lbResult.rank+" 名":""}。輸入名字記錄成績，主畫面「本機排行榜」可查看前 50 名。</p>
+      <div class="upload-row">
+        <input id="lb-name" type="text" maxlength="16" placeholder="輸入你的名字" value="${esc(lastPlayerName())}" aria-label="排行榜名字"
+          onkeydown="if(event.key==='Enter')saveLeaderboardName()">
+        <button type="button" class="btn btn-gold" onclick="saveLeaderboardName()">記錄成績</button>
+      </div>
+      <div id="lb-upload-status" role="status"></div>
+    </div>`:"";
   return `<div class="end-screen fade-in">
-    <div class="end-ic">${icon(G.victory?"crown":"skull")}</div>
-    <h2>${G.victory?"尖塔征服！":"你倒在了塔中"}</h2>
-    <p>${G.victory
-      ? cls.name+"擊敗了尖塔君王，站在塔頂俯瞰雲海。困難模式通關——這座塔記住了你的名字。"
-      : cls.name+"在第 "+G.act+" 幕倒下，爬升了 "+G.floorCount+" 層。尖塔不會消失，下一位挑戰者已經在路上了。"}</p>
+    <div class="end-ic">${icon(G.victory?"crown":endless?"refresh":"skull")}</div>
+    <h2>${title}</h2>
+    <p>${desc}</p>
     <div class="stats-grid">${stats.map(([v,k])=>`<div class="stat-box"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("")}</div>
+    ${(endless||G.victory)?scoreBoxHTML():""}
+    ${uploadHTML}
     <p style="margin-top:16px">牌組 ${G.deck.length} 張 · 金幣 ${G.gold} · 用時 ${time}</p>
     <div class="center-actions">
-      <button class="btn btn-gold" onclick="startRun('${G.cls}')">以${cls.name}再戰一次</button>
+      <button class="btn btn-gold" onclick="startRun('${G.cls}',false,'${G.mode||"normal"}')">以${cls.name}${endless?"再戰無盡模式":"再戰一次"}</button>
+      ${endless?`<button class="btn" onclick="showLeaderboard()">查看本機排行榜</button>`:""}
       <button class="btn" onclick="G=null;render()">更換職業</button>
     </div>
   </div>`;
 }
-
 /* ================= modal / deck ================= */
 function openModal(html){
   hideCardZoom(true);
@@ -2745,7 +3111,7 @@ function pickerPick(mode,cardUid){
 }
 function showHelp(){
   openModal(`<h2>玩法說明</h2>
-    <p class="modal-sub">困難模式：三幕共 27 層，敵人生命與傷害強化，休息只回復 30%。擊敗第三幕 Boss 即通關；死亡則整局重來。進度會自動儲存在這台裝置的瀏覽器裡，隨時可以中途離開，下次打開點「繼續遊戲」接著爬；也可以點頂欄「儲存離開」。背景音樂會隨畫面變化（探索緩慢懸疑、戰鬥較緊張），主畫面與頂欄的音符按鈕可開關，設定會記住。</p>
+    <p class="modal-sub">困難模式：五章共 45 層（沉鐘地牢、腐心沼澤、倒懸尖塔、熔心深淵、無光王座），敵人生命與傷害強化，休息只回復 30%。打贏第五章無光魔王巴爾即破關，並解鎖無盡模式；死亡則整局重來。進度會自動儲存在這台裝置的瀏覽器裡，隨時可以中途離開，下次打開點「繼續遊戲」接著爬；也可以點頂欄「儲存離開」。背景音樂會隨畫面變化（探索緩慢懸疑、戰鬥較緊張），主畫面與頂欄的音符按鈕可開關，設定會記住。</p>
     <div class="glossary">
       <div><b>能量</b>：每回合 3 點（遺物可增加）。費用為 X 的牌會花費全部能量，X 就是花費的能量數。把卡牌拖到敵人身上放開即可出牌（非指定目標的卡拖到戰場放開）；也可以點選卡牌後再點「出牌」或目標敵人打出。想看清楚卡面：電腦滑鼠移到卡上、手機長按卡牌，都會放大檢視；牌組與牌堆裡點一下卡牌也會放大。</div>
       <div><b>格擋</b>：抵擋傷害，回合開始時消失（壁壘、卡尺除外）。</div>
@@ -2761,6 +3127,8 @@ function showHelp(){
       <div><b>神器</b>：抵擋一次負面狀態。 <b>無形</b>：受到的傷害變為 1。</div>
       <div><b>荊棘</b>：被攻擊時反彈等量傷害，本場戰鬥有效。 <b>再生</b>：回合開始回復等量生命並 -1 層。 <b>鎖定</b>：元素球對其傷害 +50%，每回合 -1 層。</div>
       <div><b>卡牌關鍵字</b>（顯示在卡面下方）：<b>消耗</b>=打出後本場戰鬥移除，不進棄牌堆；<b>虛無</b>=回合結束時若在手牌中自動消失；<b>固有</b>=戰鬥第一回合必定抽到；<b>保留</b>=回合結束時不棄掉；<b>無法打出</b>=只能佔位置或等它消失。</div>
+      <div><b>招式預告</b>：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。</div>
+      <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。起始牌組與遺物選一個主職業，獎勵、商店與事件給牌時四職業卡池全部混搭；五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
       <div><b>狀態牌 / 詛咒牌</b>：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。</div>
     </div>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
@@ -2768,35 +3136,65 @@ function showHelp(){
 /* ================= combat engine ================= */
 function newSt(){ return {str:0,dex:0,weak:0,vuln:0,frail:0,poison:0,doom:0,regen:0,thorns:0,artifact:0,intangible:0,focus:0,ritual:0,lockOn:0}; }
 function aliveEnemies(){ return G.combat?G.combat.enemies.filter(e=>!e.dead&&e.hp>0):[]; }
+/* 無盡模式輪次強化：第 1 輪與一般模式相同，之後每輪生命 +35%、傷害 +18% */
+function endlessScale(){
+  if(!G||G.mode!=="endless") return {loop:1,hp:1,dmg:1};
+  const l=G.loop||1;
+  return {loop:l,hp:1+0.35*(l-1),dmg:1+0.18*(l-1)};
+}
 function spawnEnemy(id){
-  const t=ENEMY[id];
-  const hp=ri(t.hp[0],t.hp[1]);
+  const t=ENEMY[id], sc=endlessScale();
+  const hp=Math.max(1,Math.round(ri(t.hp[0],t.hp[1])*sc.hp));
+  const moves=t.moves.map(m=>{
+    const c=Object.assign({},m);
+    if(c.dmg) c.dmg=Math.max(1,Math.round(c.dmg*sc.dmg));
+    ["block","heal","healSelf"].forEach(k=>{ if(c[k]) c[k]=Math.round(c[k]*sc.dmg); });
+    return c;
+  });
   const e={uid:uid(),id:id,name:t.name,icon:t.icon,color:t.color,art:t.art,
-    hp:hp,maxHp:hp,block:0,st:newSt(),dead:false,turns:0,lastMoves:[],intent:null,
-    elite:!!t.elite,boss:!!t.boss};
-  e.intent=chooseIntent(e);
+    hp:hp,maxHp:hp,block:0,st:newSt(),dead:false,turns:0,lastMoves:[],intent:null,intentQueue:[],
+    moves:moves,elite:!!t.elite,boss:!!t.boss};
+  fillIntentQueue(e);
   return e;
 }
-function condOk(e,cond){
+/* ===== 招式預告佇列 =====
+   怪物意圖不是每回合臨時抽，而是預先排好 4 招（本回合＋未來 3 回合）：
+   面板顯示的預告就是實際會發動的順序，不會臨時改變。
+   招式條件（第一回合／第 3 回合起／血量門檻／場上敵人數）在「排入佇列時」
+   依當下與佇列內已排招式模擬判定；排入後必定發動。
+   同一招不會連續出現 3 次（模擬時連同已排佇列一起算）。 */
+const INTENT_QUEUE_LEN=4;
+function enemyMoves(e){ return e.moves||ENEMY[e.id].moves; }
+function condOkSim(e,cond,turns,allies){
   if(!cond) return true;
-  const allies=G&&G.combat?aliveEnemies().length-1:0;
-  if(cond==="first") return e.turns===0;
-  if(cond==="turn>=3") return e.turns>=2;
+  if(cond==="first") return turns===0;
+  if(cond==="turn>=3") return turns>=2;
   if(cond==="hp<60") return e.hp/e.maxHp<.6;
+  if(cond==="hp<50") return e.hp/e.maxHp<.5;
   if(cond==="allies<2") return allies<2;
   if(cond==="allies<1") return allies<1;
   return true;
 }
-function chooseIntent(e){
-  const t=ENEMY[e.id];
-  let moves=t.moves.filter(m=>condOk(e,m.cond));
-  if(!moves.length) moves=t.moves;
-  const last2=e.lastMoves.slice(-2);
+function pickNextIntent(e){
+  const q=e.intentQueue||[];
+  const simTurns=e.turns+q.length;
+  const alive=G&&G.combat?aliveEnemies():[];
+  let simAllies=Math.max(0,alive.length-(alive.includes(e)?1:0));
+  q.forEach(m=>{ if(m.summon) simAllies+=m.summonN||1; });
+  let moves=enemyMoves(e).filter(m=>condOkSim(e,m.cond,simTurns,simAllies));
+  if(!moves.length) moves=enemyMoves(e);
+  const last2=e.lastMoves.concat(q.map(m=>m.id)).slice(-2);
   if(last2.length===2&&last2[0]===last2[1]){
     const alt=moves.filter(m=>m.id!==last2[0]);
     if(alt.length) moves=alt;
   }
   return weightedPick(moves.map(m=>[m,m.w||1]));
+}
+function fillIntentQueue(e){
+  if(!Array.isArray(e.intentQueue)) e.intentQueue=e.intent?[e.intent]:[];
+  if(!e.moves) e.moves=ENEMY[e.id].moves;
+  while(e.intentQueue.length<INTENT_QUEUE_LEN) e.intentQueue.push(pickNextIntent(e));
+  e.intent=e.intentQueue[0]||null;
 }
 function startCombat(kind,enemyIds,opts){
   opts=opts||{};
@@ -2988,7 +3386,7 @@ function exhaustCard(inst){
   C.exhaustPile.push(inst);
   if(hasRelic("charonAshes")) aliveEnemies().forEach(e=>damageEnemy(e,3,{}));
   if(hasRelic("deadBranch")){
-    const pool=cardPool(G.cls);
+    const pool=mixedPool();
     addToHand(makeCard(pick(pool).id));
   }
 }
@@ -3082,8 +3480,8 @@ function startPlayerTurn(){
   if(hasRelic("mercury")) aliveEnemies().forEach(e=>damageEnemy(e,3,{}));
   if(powerStacks("brutality")){ applyHpLoss(1,{}); drawCards(1,true); }
   if(hasPower("biased")) C.st.focus-=1;
-  if(hasPower("helloWorld")) addToHand(makeCard(pick(cardPool(G.cls,"common")).id));
-  if(hasPower("creative")){ const p=cardPool(G.cls).filter(c=>c.type==="power"); if(p.length) addToHand(makeCard(pick(p).id)); }
+  if(hasPower("helloWorld")) addToHand(makeCard(pick(mixedPool("common")).id));
+  if(hasPower("creative")){ const p=mixedPool().filter(c=>c.type==="power"); if(p.length) addToHand(makeCard(pick(p).id)); }
   if(hasPower("magnetism")) addToHand(makeCard(pick(cardPool("colorless")).id));
   if(hasPower("loop")&&C.orbs.length) for(let i=0;i<powerStacks("loop");i++) orbPassive(C.orbs[0]);
   checkRedSkull();
@@ -3121,7 +3519,7 @@ function combatVictory(){
   let healed=0;
   if(hasRelic("burningBlood")) healed+=healPlayer(8);
   if(hasRelic("meatBone")&&G.hp<=G.maxHp/2) healed+=healPlayer(12);
-  let gold=kind==="boss"?ri(80,110):kind==="elite"?ri(35,55):ri(18,32);
+  let gold=(kind==="boss"?ri(80,110)+(G.act-1)*25:kind==="elite"?ri(35,55)+(G.act-1)*12:ri(18,32)+(G.act-1)*8);
   gold+=C.bonusGold;
   if(hasRelic("mawBank")) gold+=8;
   gold=gainGold(gold);
@@ -3173,8 +3571,11 @@ function clickEnemy(enemyUid){
   if(C.selectedPotion!==null){ applyPotion(C.selectedPotion,e); return; }
   if(C.selectedUid!==null){
     const inst=C.hand.find(c=>c.uid===C.selectedUid);
-    if(inst&&cDef(inst).target==="enemy"&&!canPlay(inst)) playCard(inst,e);
+    if(inst&&cDef(inst).target==="enemy"&&!canPlay(inst)){ playCard(inst,e); return; }
   }
+  /* 沒有要對牠出牌時，點怪物（或牠的意圖）查看全部招式與預告；
+     面板是覆蓋層，關閉時不會誤觸手牌，選好的牌也還留著。 */
+  showEnemyInfo(enemyUid);
 }
 function playSelected(){
   const C=G.combat; if(!C) return;
@@ -3535,7 +3936,7 @@ const SPECIALS={
     } },
   tempest(inst,d,target,x){ for(let i=0;i<x;i++) channelOrb("lightning"); },
   tempestPlus(inst,d,target,x){ for(let i=0;i<x+1;i++) channelOrb("lightning"); },
-  whiteNoise(){ const p=cardPool(G.cls).filter(c=>c.type==="power");
+  whiteNoise(){ const p=mixedPool().filter(c=>c.type==="power");
     if(p.length){ const c=makeCard(pick(p).id); c.tempCost=0; addToHand(c); } },
   whiteNoise2(){ SPECIALS.whiteNoise(); SPECIALS.whiteNoise(); },
   allForOne(){ const C=G.combat;
@@ -3617,7 +4018,7 @@ const SPECIALS={
     const pool=C.hand.filter(c=>typeof cardCost(c)==="number"&&cardCost(c)>0);
     if(pool.length) pick(pool).costMod=-99; },
   chrysalis(inst,d){ const C=G.combat;
-    const skills=cardPool(G.cls).filter(c=>c.type==="skill");
+    const skills=mixedPool().filter(c=>c.type==="skill");
     for(let i=0;i<(d.draw||3);i++){ const c=makeCard(pick(skills).id); c.tempCost=0; C.draw.push(c); }
     C.draw=shuffle(C.draw); },
 };
@@ -3738,13 +4139,16 @@ async function endTurn(){
     await wait(380);
   }
   if(G.hp<=0||C.over){ C.busy=false; return; }
-  aliveEnemies().forEach(e=>{ e.intent=chooseIntent(e); });
+  aliveEnemies().forEach(e=>fillIntentQueue(e));
   C.busy=false;
   startPlayerTurn();
   renderCombat();
 }
 async function executeEnemyMove(e){
-  const C=G.combat, mv=e.intent;
+  const C=G.combat;
+  fillIntentQueue(e);
+  const mv=e.intentQueue.shift();
+  e.intent=e.intentQueue[0]||null;
   if(!mv) return;
   e.turns++; e.lastMoves.push(mv.id);
   let dealt=0;
@@ -3792,6 +4196,7 @@ async function executeEnemyMove(e){
     }
     C.log=e.name+"召喚了援軍！";
   }
+  if(!e.dead) fillIntentQueue(e); /* 補排下一招，預告永遠有未來 3 回合 */
   renderCombat();
 }
 /* ================= combat rendering ================= */
@@ -3910,7 +4315,97 @@ function intentHTML(e){
   else if(mv.block){ cls="block"; main=icon("shield")+" "+mv.block; label="防禦"+(mv.str?" + 強化":""); }
   else if(mv.str||mv.ritual||mv.artifact||mv.intangible){ cls="buff"; main=icon("up"); label="強化"; }
   else { cls="debuff"; main=icon("down"); label=debuffs.length?debuffs.join("、"):"弱化"; }
-  return `<span class="intent ${cls}">${main}</span><div class="intent-label">${label}</div>`;
+  return `<span class="intent ${cls}">${main}</span><div class="intent-label">「${esc(moveName(e,mv))}」${label}</div>`;
+}
+/* ===== 怪物招式面板 ===== */
+function moveTargetText(mv){
+  const t=[];
+  if(mv.dmg||mv.weak||mv.vuln||mv.frail||mv.poison||mv.addCard||mv.steal) t.push("玩家");
+  if(mv.block||mv.str||mv.heal||mv.healSelf||mv.ritual||mv.artifact||mv.intangible||mv.thorns) t.push("自己");
+  if(mv.summon) t.push("召喚援軍");
+  return t.join("＋")||"自己";
+}
+function moveCondText(mv){
+  switch(mv.cond){
+    case "first": return "只在第一回合發動";
+    case "turn>=3": return "第 3 回合起才會出現";
+    case "hp<60": return "生命低於 60% 時才會出現";
+    case "hp<50": return "生命低於 50%（第二階段）才會出現";
+    case "allies<2": return "場上其他敵人少於 2 隻時才會出現";
+    case "allies<1": return "場上沒有其他敵人時才會出現";
+    default: return "無條件";
+  }
+}
+function moveEffectText(e,mv){
+  const C=G.combat, parts=[];
+  if(mv.dmg){
+    const est=calcAttack(mv.dmg,e.st,C?C.st:null);
+    parts.push("造成 "+mv.dmg+" 點傷害"+((mv.hits||1)>1?" × "+mv.hits+" 下":"")+
+      (est!==mv.dmg?"（目前預估每下 "+est+" 點，已計入力量／虛弱／易傷）":""));
+  }
+  if(mv.weak) parts.push("給予玩家 "+mv.weak+" 層虛弱（攻擊傷害 -25%）");
+  if(mv.vuln) parts.push("給予玩家 "+mv.vuln+" 層易傷（受到攻擊傷害 +50%）");
+  if(mv.frail) parts.push("給予玩家 "+mv.frail+" 層脆弱（獲得格擋 -25%）");
+  if(mv.poison) parts.push("給予玩家 "+mv.poison+" 層中毒");
+  if(mv.addCard) parts.push("將 "+(mv.addN||1)+" 張「"+CARD[mv.addCard].name+"」塞進你的棄牌堆");
+  if(mv.steal) parts.push("偷走你 "+mv.steal+" 金幣");
+  if(mv.block) parts.push("獲得 "+mv.block+" 點格擋");
+  if(mv.str) parts.push("獲得 "+mv.str+" 點力量（攻擊傷害 +"+mv.str+"）");
+  if(mv.ritual) parts.push("獲得 "+mv.ritual+" 層儀式（每回合結束力量 +"+mv.ritual+"）");
+  if(mv.artifact) parts.push("獲得 "+mv.artifact+" 層神器（抵擋負面狀態）");
+  if(mv.intangible) parts.push("獲得 "+mv.intangible+" 層無形（受到傷害變為 1）");
+  if(mv.thorns) parts.push("獲得 "+mv.thorns+" 層荊棘（被攻擊時反彈）");
+  if(mv.heal) parts.push("回復 "+mv.heal+" 點生命");
+  if(mv.healSelf) parts.push("若造成傷害，回復 "+mv.healSelf+" 點生命");
+  if(mv.summon) parts.push("召喚 "+(mv.summonN||1)+" 隻「"+ENEMY[mv.summon].name+"」（場上敵人未滿 4 隻時）");
+  return parts.join("；")+"。";
+}
+function showEnemyInfo(enemyUid){
+  const C=G&&G.combat; if(!C) return;
+  const e=C.enemies.find(x=>x.uid===enemyUid);
+  if(!e||e.dead) return;
+  fillIntentQueue(e);
+  const moves=enemyMoves(e);
+  const totalW=moves.reduce((sum,m)=>sum+(m.w||1),0);
+  const dome=hasRelic("runicDome");
+  const whenLabels=["本回合發動","1 回合後","2 回合後","3 回合後"];
+  const queueHTML=dome
+    ? `<p class="info-note">${icon("eye")} 你帶著「符文圓頂」，看不到敵人的意圖預告——但牠的招式表還是可以先研究。</p>`
+    : `<div class="intent-queue">${e.intentQueue.map((mv,i)=>`
+        <div class="iq-slot ${i===0?"now":""}">
+          <div class="iq-when">${i===0?"下一招 · ":""}${whenLabels[i]}</div>
+          <div class="iq-name">「${esc(moveName(e,mv))}」</div>
+          <div class="iq-eff">${esc(moveEffectText(e,mv))}</div>
+        </div>`).join("")}</div>
+       <p class="info-note">預告是預先排好的佇列：本回合你結束回合後，牠必定先出「${esc(moveName(e,e.intentQueue[0]))}」，之後照上面順序發動，不會臨時改變。招式條件在排入預告時判定；同一招不會連續出現 3 次。</p>`;
+  const moveRows=moves.map(mv=>{
+    const queuedAt=e.intentQueue.map((q,i)=>q.id===mv.id?whenLabels[i]:null).filter(Boolean);
+    return `<div class="move-row">
+      <div class="mv-head"><span class="mv-name">「${esc(moveName(e,mv))}」</span>
+        <span class="mv-tag">目標：${moveTargetText(mv)}</span>
+        <span class="mv-tag">出現機率約 ${Math.round((mv.w||1)/totalW*100)}%</span>
+        <span class="mv-tag">${moveCondText(mv)}</span>
+        ${!dome&&queuedAt.length?`<span class="mv-tag queued">已預告：${queuedAt.join("、")}</span>`:""}
+      </div>
+      <div class="mv-eff">${esc(moveEffectText(e,mv))}</div>
+    </div>`;
+  }).join("");
+  const sc=endlessScale();
+  openModal(`
+    <div class="enemy-info-head">
+      <div class="ei-art"><img src="${artSrc("mon-"+e.id)}" alt="${esc(e.name)}" onerror="monsterImgError(this,'${e.id}')"></div>
+      <div>
+        <h2 style="color:${e.color}">${esc(e.name)}${e.elite?' <span style="color:#f0b8d4;font-size:14px">精英</span>':""}${e.boss?' <span style="color:#ffb3ae;font-size:14px">Boss</span>':""}</h2>
+        <div class="ei-sub">生命 ${Math.max(0,e.hp)} / ${e.maxHp}${e.block>0?" · 格擋 "+e.block:""}${G.mode==="endless"&&sc.loop>1?" · 無盡模式第 "+sc.loop+" 輪強化（生命 ×"+sc.hp.toFixed(2)+"、傷害 ×"+sc.dmg.toFixed(2)+"）":""}</div>
+        <div class="status-row" style="justify-content:flex-start">${statusChips(e.st,false)}</div>
+      </div>
+    </div>
+    <h3 style="margin:18px 0 0;color:var(--gold2)">招式預告（未來 3 回合）</h3>
+    ${queueHTML}
+    <h3 style="margin:18px 0 0;color:var(--gold2)">全部招式</h3>
+    <div class="move-list">${moveRows}</div>
+    <p class="info-note">出現機率是各招的權重占比，實際排入預告時還會受發動條件與「同一招不連續 3 次」影響；一旦排進上面的預告佇列，就必定照順序發動。</p>
+    <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">關閉，繼續戰鬥</button></div>`);
 }
 function combatHTML(){
   const C=G.combat, cls=CLASSES[G.cls];
@@ -3920,7 +4415,7 @@ function combatHTML(){
   const enemies=C.enemies.map(e=>{
     const hpPct=clamp(e.hp/e.maxHp*100,0,100);
     return `<button type="button" class="enemy ${e.boss?"boss":e.elite?"elite":""} ${e.dead?"dead":""} ${e.lunging&&!e.dead?"lunge":""} ${targeting&&!e.dead?"targetable":""}"
-      data-float="e${e.uid}" data-enemy-uid="${e.uid}" ${e.dead?'aria-hidden="true" tabindex="-1"':""} onclick="clickEnemy(${e.uid})" aria-label="${esc(e.name)}，生命 ${Math.max(0,e.hp)}/${e.maxHp}">
+      data-float="e${e.uid}" data-enemy-uid="${e.uid}" ${e.dead?'aria-hidden="true" tabindex="-1"':""} onclick="clickEnemy(${e.uid})" title="點一下查看${esc(e.name)}的全部招式與未來 3 回合預告" aria-label="${esc(e.name)}，生命 ${Math.max(0,e.hp)}/${e.maxHp}，點一下查看招式預告">
       ${intentHTML(e)}
       <div class="enemy-art" data-art="${e.art}">${monsterArt(e)}
         ${e.block>0?`<span class="block-badge">${e.block}</span>`:""}
@@ -3981,7 +4476,7 @@ function combatHTML(){
         :`<button class="btn btn-sm btn-gold" ${reason?"disabled":""} onclick="playSelected()">${reason?esc(reason):"出牌"}</button>`}
       <button class="btn btn-sm btn-ghost" onclick="cancelSelect()">取消</button>`;
   }else{
-    selBar=`<span class="hint">${handScrollable?"手牌較多，左右滑動手牌找牌；":""}拖卡到敵人身上出牌，或點選卡牌再點敵人；長按卡牌可放大檢視。</span>`;
+    selBar=`<span class="hint">${handScrollable?"手牌較多，左右滑動手牌找牌；":""}拖卡到敵人身上出牌，或點選卡牌再點敵人；<b>點怪物可查看全部招式與未來 3 回合預告</b>；長按卡牌可放大檢視。</span>`;
   }
   const kindName=C.kind==="boss"?"Boss 戰":C.kind==="elite"?"精英戰":"戰鬥";
   return `<div class="fade-in combat-screen">
