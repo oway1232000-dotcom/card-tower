@@ -351,7 +351,7 @@ svg.ic{width:18px;height:18px;flex:none}
   margin-top:14px;padding:10px 13px;border-radius:12px;background:rgba(227,179,65,.12);
   border:1px solid rgba(227,179,65,.45);color:#ffe9b0;font-size:15px;font-weight:800;line-height:1.65;
 }
-.si-desc{margin-top:12px;color:#e6e2d2;font-size:15px;line-height:1.85}
+.si-desc{margin-top:12px;color:#e6e2d2;font-size:15px;line-height:1.85;white-space:pre-line}
 #status-tip .si-name{font-size:17px}
 #status-tip .si-head .si-ic{width:32px;height:32px;border-radius:9px}
 #status-tip .si-head .si-ic svg{width:18px;height:18px}
@@ -366,6 +366,17 @@ svg.ic{width:18px;height:18px;flex:none}
 .orb.flame{background:radial-gradient(circle at 35% 30%,#ffc46b,#c2451e)}
 .orb.plasma{background:radial-gradient(circle at 35% 30%,#fff3a0,#c79a1e)}
 .orb.empty{background:#1a1e2e;border-style:dashed;border-color:#3d4568;color:#3d4568}
+/* 元素球可點按／懸停看說明（與狀態標籤共用浮窗／彈窗）：
+   ::after 擴大點按範圍，手機上小球也點得到，不改變排版 */
+.orb[data-orb]{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.orb[data-orb]::after{content:"";position:absolute;inset:-5px;border-radius:50%}
+.orb[data-orb]:hover{filter:brightness(1.18);border-color:#ffd83d}
+.orb[data-orb]:active{filter:brightness(1.3)}
+.orb[data-orb]:focus-visible{outline:2px solid #ffd83d;outline-offset:2px}
+.si-head .si-ic.orb-lightning{border-color:#6a3fd4;color:#c9b8ff}
+.si-head .si-ic.orb-frost{border-color:#2a7ab8;color:#b8ecff}
+.si-head .si-ic.orb-flame{border-color:#c2451e;color:#ffc46b}
+.si-head .si-ic.orb-plasma{border-color:#c79a1e;color:#fff3a0}
 .skeletons-row{display:flex;gap:4px;justify-content:center;margin-top:6px;min-height:26px;align-items:center;color:#cfe8c9;font-size:12px;font-weight:700}
 .skel-ic{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3d5a40,#1d2c20);border:1px solid #5a8a62;display:grid;place-items:center;color:#dcf5d8}
 .skel-ic svg{width:16px;height:16px}
@@ -901,10 +912,16 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.27.0";
+const GAME_VERSION="1.28.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.28.0",date:"2026-12-13",title:"法師的元素球有說明了，點球就看得到效果",notes:[
+    "戰鬥中法師身邊的元素球（閃電球、冰霜球、烈焰球、電漿球）現在可以點按看說明：手機點一下、電腦滑鼠停留或點一下，就會寫清楚這顆球回合結束的被動效果、被激發時的效果，以及專注如何影響數值，還會依你目前的專注層數算出實際數字（例如專注 2 時閃電球被動打 6、激發打 10）",
+    "空的元素球欄位也能點，會說明欄位數量、引導滿了會先激發最前面的球等規則；點球只看說明，不會誤觸出牌",
+    "卡牌、遺物與職業介紹裡的「引導」「激發」「元素球」「閃電球」「冰霜球」「烈焰球」「電漿球」也變成黃色關鍵字，滑過去或點一下就能看效果；「專注」的說明補上每種球的實際數值公式",
+    "玩法、數值與存檔完全不變，只是把元素球效果講清楚，更新後接著玩就好",
+  ]},
   {version:"1.27.0",date:"2026-12-13",title:"放大卡片時，黃色關鍵字也能點了",notes:[
     "手機長按卡牌放大後，卡面裡的黃色關鍵字（神器、易傷、消耗等）現在可以直接點按看效果說明，不會一點就把放大畫面關掉，也不會沒反應",
     "關閉關鍵字說明後會回到放大卡片畫面，可以繼續看卡面或點其他關鍵字；點放大畫面的其他地方才會關閉放大檢視",
@@ -1172,6 +1189,9 @@ const KEYWORD_KEYS={
   "中毒":"poison","厄運":"doom","鎖定":"lockOn","再生":"regen","荊棘":"thorns",
   "神器":"artifact","無形":"intangible","儀式":"ritual",
   "消耗":"exhaust","虛無":"ethereal","固有":"innate","保留":"retain","無法打出":"unplayable",
+  /* 法師元素球：說明見下方 orbInfoData／orbKeywordData（依目前專注算實際數值） */
+  "引導":"channel","激發":"evoke","元素球":"orbs",
+  "閃電球":"orbLightning","冰霜球":"orbFrost","烈焰球":"orbFlame","電漿球":"orbPlasma",
 };
 const KEYWORD_SKIP=new Set(["能量保留","自動消耗","儀式匕首"]);
 const KEYWORD_SUMMARY={
@@ -1211,7 +1231,7 @@ function kwSpan(label,tab){
   return `<span class="kw" data-kw="${KEYWORD_KEYS[label]}" role="button" tabindex="${tab?0:-1}" aria-label="${label}，查看效果說明">${label}</span>`;
 }
 function kwWrap(text,tab){
-  return String(text).replace(/(能量保留|自動消耗|儀式匕首|無法打出|力量|敏捷|專注|虛弱|易傷|脆弱|中毒|厄運|鎖定|再生|荊棘|神器|無形|儀式|消耗|虛無|固有|保留)/g,
+  return String(text).replace(/(能量保留|自動消耗|儀式匕首|無法打出|閃電球|冰霜球|烈焰球|電漿球|元素球|力量|敏捷|專注|虛弱|易傷|脆弱|中毒|厄運|鎖定|再生|荊棘|神器|無形|儀式|消耗|虛無|固有|保留|引導|激發)/g,
     m=>KEYWORD_SKIP.has(m)?m:kwSpan(m,tab));
 }
 /* 純文字：先跳脫再標關鍵字 */
@@ -4489,7 +4509,7 @@ const STATUS_INFO={
     now:n=>n>0?`目前 ${n} 點力量：每一下攻擊傷害 +${n}。`:`目前力量 ${n}：每一下攻擊傷害 ${n}，攻擊被削弱了。`},
   dex:{desc:"打出給予格擋的牌時，額外獲得格擋。本場戰鬥有效，不會隨回合減少。",
     now:n=>n>0?`目前 ${n} 點敏捷：每張給格擋的牌多給 ${n} 點格擋。`:`目前敏捷 ${n}：每張給格擋的牌少給 ${-n} 點格擋。`},
-  focus:{desc:"法師專屬。元素球的被動與激發效果增強：閃電、冰霜、烈焰球的傷害／格擋都加上專注層數（電漿球給能量，不受影響）。本場戰鬥有效，不會隨回合減少。",
+  focus:{desc:"法師專屬。元素球的被動與激發效果增強：閃電、冰霜、烈焰球的傷害／格擋都加上專注層數（電漿球給能量，不受影響）。閃電球被動 4＋專注、激發 8＋專注；冰霜球格擋被動 2＋專注、激發 5＋專注；烈焰球全體被動 3＋專注、激發 6＋專注。本場戰鬥有效，不會隨回合減少。",
     now:n=>`目前 ${n} 層專注：元素球效果 ${n>=0?"+":""}${n}。`},
   weak:{desc:"造成的攻擊傷害減少 25%（小數捨去）。層數就是剩餘回合數：每回合結束後減少 1 層，層數再高也只是持續更久，減傷幅度不變。",
     now:n=>`目前 ${n} 層：還會持續 ${n} 回合，期間攻擊傷害 -25%。`},
@@ -4516,11 +4536,78 @@ const STATUS_INFO={
   ritual:{desc:"每回合結束時獲得等同層數的力量，越拖攻擊越痛。層數不會減少，必須盡快擊殺或用降低力量的牌壓制。",
     now:n=>`目前 ${n} 層：每回合結束力量 +${n}。`},
 };
+/* ===== 法師元素球說明 =====
+   戰鬥畫面的球圖示（data-orb）與卡牌／遺物文字裡的黃色關鍵字
+   （引導／激發／元素球／四種球名）共用這份說明。數值照 orbPassive／
+   evokeOrb／channelOrb 實際機制寫，改機制時同步改這裡；
+   now 依目前專注層數（與電動力學）算出實際數字。 */
+function orbFocus(){ return (typeof G!=="undefined"&&G&&G.combat)?(G.combat.st.focus||0):0; }
+function orbElectro(){ return !!(typeof G!=="undefined"&&G&&G.combat&&hasPower("electro")); }
+const ORB_INFO={
+  lightning:{icon:"zap",name:"閃電球",
+    passive:(f,el)=>el?`對所有敵人造成 ${3+f} 點傷害（基礎 3＋專注；電動力學生效中）`
+                      :`對隨機一名敵人造成 ${4+f} 點傷害（基礎 4＋專注）`,
+    evoke:(f,el)=>el?`對所有敵人造成 ${8+f} 點傷害（基礎 8＋專注；電動力學生效中）`
+                    :`對隨機一名敵人造成 ${8+f} 點傷害（基礎 8＋專注）`,
+    extra:"有「電動力學」時，被動與激發改為攻擊所有敵人（被動基礎傷害改為 3）。被「鎖定」的敵人受到的元素球傷害 +50%。"},
+  frost:{icon:"snow",name:"冰霜球",
+    passive:f=>`獲得 ${2+f} 點格擋（基礎 2＋專注），留著抵擋接下來敵人的攻擊`,
+    evoke:f=>`立刻獲得 ${5+f} 點格擋（基礎 5＋專注）`,
+    extra:"回合結束才給的格擋不會被清掉，正好擋敵人這一回合的攻擊；到你下一回合開始時才消失。"},
+  flame:{icon:"flame",name:"烈焰球",
+    passive:f=>`對所有敵人造成 ${3+f} 點傷害（基礎 3＋專注）`,
+    evoke:f=>`對所有敵人造成 ${6+f} 點傷害（基礎 6＋專注）`,
+    extra:"敵人越多越划算；被「鎖定」的敵人受到的元素球傷害 +50%。"},
+  plasma:{icon:"sun",name:"電漿球",
+    passive:()=>"下一回合開始時多獲得 1 點能量（每顆電漿球各 +1，可以疊加）",
+    evoke:()=>"立刻獲得 2 點能量，本回合就能用",
+    extra:"電漿球給的是能量，專注不會增強它；其他三種球的傷害／格擋才會加上專注層數。"},
+};
+function orbInfoData(type,idx){
+  const f=orbFocus(), el=orbElectro();
+  if(type==="empty"){
+    const C=(typeof G!=="undefined"&&G)?G.combat:null;
+    return {icon:"gem",cls:"keyword",name:"元素球欄位",kind:"法師元素球",
+      now:C?`目前 ${C.orbs.length} 顆球／${C.orbSlots} 個欄位，這是還沒放球的空欄位。`
+           :"這是還沒放球的空欄位。",
+      desc:"用卡牌「引導」元素球時，球會依序放進欄位（預設 3 個欄位，電容等效果可以增加）。\n欄位滿了再引導新球，最前面的球會先被「激發」（觸發激發效果後消失），新球再補進最後面。\n欄位裡的每顆球，每回合結束都會自動觸發被動效果；點任何一顆球可以看它的被動與激發效果。"};
+  }
+  const info=ORB_INFO[type];
+  if(!info) return null;
+  let pos="";
+  if(idx!==undefined&&idx!==null&&typeof G!=="undefined"&&G&&G.combat&&G.combat.orbs.length)
+    pos=(idx===0?"這是最前面的球：欄位滿時再引導新球，會先激發它。":
+         `這是從前面數第 ${idx+1} 顆（共 ${G.combat.orbs.length} 顆）。`)+" ";
+  return {icon:info.icon,cls:"orb-"+type,name:info.name,kind:"法師元素球",
+    now:`${pos}目前專注 ${f} 層：被動「${info.passive(f,el)}」；激發「${info.evoke(f,el)}」。`,
+    desc:`【回合結束被動】每回合結束時自動觸發：${info.passive(f,el)}。球不會消失，每回合都觸發。\n【激發】被激發時觸發後消失：${info.evoke(f,el)}。欄位滿時引導新球會先激發最前面的球，雙重施放、多重施放、裂變等卡也能主動激發。\n【專注】${type==="plasma"?"專注不影響電漿球的能量。":`每 1 層專注，被動與激發的數值各 +1（目前專注 ${f} 層，已算進上面的數字）。`}\n${info.extra}`};
+}
+function orbKeywordData(key){
+  const f=orbFocus();
+  if(key==="orbLightning") return orbInfoData("lightning");
+  if(key==="orbFrost") return orbInfoData("frost");
+  if(key==="orbFlame") return orbInfoData("flame");
+  if(key==="orbPlasma") return orbInfoData("plasma");
+  if(key==="channel") return {icon:"gem",cls:"keyword",name:"引導",kind:"法師元素球",
+    now:`把元素球放進欄位（預設 3 個）。目前專注 ${f} 層，球的傷害／格擋會 +${f}。`,
+    desc:"「引導」就是把一顆元素球放進法師身邊的欄位。球放進去後不會消失，每回合結束自動觸發被動效果（閃電球打隨機敵人、冰霜球給格擋、烈焰球燒全體、電漿球下回合 +1 能量）。\n欄位滿了再引導新球，最前面的球會先被「激發」（觸發更強的激發效果後消失），新球補進最後面。\n點戰鬥畫面上的球，或卡牌說明裡黃色的球名，可以看每種球的詳細數值。"};
+  if(key==="evoke") return {icon:"star",cls:"keyword",name:"激發",kind:"法師元素球",
+    now:`觸發元素球的激發效果，球隨後消失。目前專注 ${f} 層，激發數值會 +${f}。`,
+    desc:"「激發」是讓一顆元素球立刻觸發比被動更強的效果，然後這顆球消失。\n激發方式：欄位滿時引導新球，會自動激發最前面的球；雙重施放、多重施放激發最前面的球（可多次）；裂變激發全部的球；吞噬減少欄位時，超過欄位的球也會被激發。\n各球激發效果：閃電球對隨機敵人 8＋專注傷害、冰霜球獲得 5＋專注格擋、烈焰球對所有敵人 6＋專注傷害、電漿球立刻 +2 能量。"};
+  if(key==="orbs") return {icon:"gem",cls:"keyword",name:"元素球",kind:"法師元素球",
+    now:`法師的自動武器：每回合結束觸發被動，被激發時觸發更強效果。目前專注 ${f} 層。`,
+    desc:`元素球放在法師身邊的欄位裡（預設 3 個欄位），用卡牌「引導」放進去。\n【閃電球】被動：隨機敵人 ${4+f} 傷害；激發：隨機敵人 ${8+f} 傷害。\n【冰霜球】被動：獲得 ${2+f} 格擋；激發：獲得 ${5+f} 格擋。\n【烈焰球】被動：所有敵人 ${3+f} 傷害；激發：所有敵人 ${6+f} 傷害。\n【電漿球】被動：下回合 +1 能量；激發：立刻 +2 能量（專注不影響）。\n上面的數字已加上目前專注 ${f} 層（每 1 層專注，傷害／格擋 +1）。欄位滿時引導新球，最前面的球會先被激發。戰鬥中點球圖示可以看單顆球的說明。`};
+  return null;
+}
 function statusInfoData(chip){
+  if(chip.dataset.orb) return orbInfoData(chip.dataset.orb,
+    chip.dataset.orbIdx!==undefined?Number(chip.dataset.orbIdx):null);
   if(chip.dataset.kw){
     const key=chip.dataset.kw, cardInfo=CARD_KEYWORD_INFO[key];
     if(cardInfo) return {icon:cardInfo.icon,cls:"keyword",name:cardInfo.name,
       kind:"卡牌關鍵字",now:cardInfo.now,desc:cardInfo.desc};
+    const orbInfo=orbKeywordData(key);
+    if(orbInfo) return orbInfo;
     const def=STATUS_DEFS.find(d=>d[0]===key), info=STATUS_INFO[key];
     if(!def||!info) return null;
     return {icon:def[1],cls:def[3],name:def[2],
@@ -4592,18 +4679,18 @@ function showStatusTip(chip){
 }
 function statusChipFromEvent(ev){
   return ev.target&&ev.target.closest
-    ?ev.target.closest(".status-chip[data-status],.status-chip[data-power],.kw[data-kw]"):null;
+    ?ev.target.closest(".status-chip[data-status],.status-chip[data-power],.kw[data-kw],.orb[data-orb]"):null;
 }
 /* 捕捉階段攔截：點標籤／黃色關鍵字只開說明，怪物（出牌目標／招式面板）、
    手牌、商店卡、事件選項都收不到，不會誤觸出牌、購買或選擇 */
 document.addEventListener("click",ev=>{
   const chip=statusChipFromEvent(ev);
   if(!chip) return;
-  if(chip.classList.contains("kw")){
-    /* 剛拖曳／滑動手牌、或長按放大卡牌放開的那次點擊，不開關鍵字說明，
+  if(chip.classList.contains("kw")||chip.classList.contains("orb")){
+    /* 剛拖曳／滑動手牌、或長按放大卡牌放開的那次點擊，不開關鍵字／元素球說明，
        交給原本的抑制邏輯吃掉 */
     if(Date.now()<suppressKeywordClickUntil) return;
-    if(Date.now()<suppressZoomClickUntil&&chip.closest(".gcard")) return;
+    if(chip.classList.contains("kw")&&Date.now()<suppressZoomClickUntil&&chip.closest(".gcard")) return;
   }
   ev.preventDefault(); ev.stopPropagation();
   showStatusInfo(chip);
@@ -4784,15 +4871,16 @@ function combatHTML(){
     </button>`;
   }).join("");
   const orbIcons={lightning:"zap",frost:"snow",flame:"flame",plasma:"sun"};
-  const orbNames={lightning:"閃電球：回合結束對隨機敵人造成傷害",frost:"冰霜球：回合結束獲得格擋",
-    flame:"烈焰球：回合結束對所有敵人造成傷害",plasma:"電漿球：下回合獲得 1 能量"};
+  const orbNames={lightning:"閃電球",frost:"冰霜球",flame:"烈焰球",plasma:"電漿球"};
   let orbsHTML="";
   if(G.cls==="mage"||C.orbs.length){
+    /* 球圖示可點按／懸停看說明（被動／激發／專注數值，見 orbInfoData），
+       捕捉階段攔截，不會誤觸出牌；不用 title，避免和自製浮窗重疊 */
     let slots="";
     for(let i=0;i<C.orbSlots;i++){
       const o=C.orbs[i];
-      slots+=o?`<span class="orb ${o}" title="${orbNames[o]}">${icon(orbIcons[o])}</span>`
-              :`<span class="orb empty">${icon("gem")}</span>`;
+      slots+=o?`<span class="orb ${o}" data-orb="${o}" data-orb-idx="${i}" role="button" tabindex="0" aria-label="${orbNames[o]}，點一下查看被動與激發效果">${icon(orbIcons[o])}</span>`
+              :`<span class="orb empty" data-orb="empty" role="button" tabindex="0" aria-label="空的元素球欄位，點一下查看說明">${icon("gem")}</span>`;
     }
     orbsHTML=`<div class="orbs-row">${slots}</div>`;
   }
