@@ -101,7 +101,9 @@ svg.ic{width:18px;height:18px;flex:none}
 }
 .class-card:hover{transform:translateY(-4px)}
 .class-card.sel{border-color:var(--gold); box-shadow:0 12px 34px rgba(0,0,0,.55), 0 0 0 3px rgba(227,179,65,.25)}
-.class-card .portrait{position:relative; aspect-ratio:3/3.4; overflow:hidden}
+/* 立繪已預裁成 12:13（臉部＋上半身），與此框同比例：img 用 fill 是 iPhone 黑圖修法，
+   比例相同就不會拉伸變形。換圖時務必先裁成 12:13，勿直接放長圖。 */
+.class-card .portrait{position:relative; aspect-ratio:12/13; overflow:hidden}
 .class-card .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
 .class-card .portrait .cls-title{position:absolute;left:14px;bottom:10px;z-index:2}
 .class-card .cls-title h2{margin:0;font-size:27px;font-weight:900;letter-spacing:.1em;text-shadow:0 2px 10px #000}
@@ -192,10 +194,11 @@ svg.ic{width:18px;height:18px;flex:none}
 }
 .gcard.upgraded .card-name{color:#9fe870}
 .gcard .card-art{
-  margin:0 7px;height:65px;border-radius:7px;position:relative;overflow:hidden;flex:none;
+  margin:0 7px;aspect-ratio:27/14;border-radius:7px;position:relative;overflow:hidden;flex:none;
   border:1px solid rgba(255,255,255,.22);background:#141624;
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.4);
 }
+/* 卡圖已預裁成 27:14，與 .card-art 框同比例，fill 不拉伸（iPhone 黑圖修法保留） */
 .gcard .card-art img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:fill;
   display:block;user-select:none;-webkit-user-drag:none;
@@ -253,11 +256,11 @@ svg.ic{width:18px;height:18px;flex:none}
 .gcard.zoom-card:hover{transform:none}
 .gcard.zoom-card .cost-orb{width:49px;height:49px;font-size:24px;top:9px;left:9px;border-width:3px}
 .gcard.zoom-card .card-name{font-size:23.4px;padding:14px 13px 7px 67px;min-height:58px}
-.gcard.zoom-card .card-art{margin:0 13px;height:auto;flex:1 1 auto;min-height:86px;border-radius:11px}
+.gcard.zoom-card .card-art{margin:0 13px;flex:0 1 auto;min-height:86px;border-radius:11px}
 .gcard.zoom-card .card-art .art-icon{width:36px;height:36px;right:7px;bottom:7px}
 .gcard.zoom-card .card-art .art-icon svg{width:22px;height:22px}
 .gcard.zoom-card .card-type{font-size:12.6px;padding:4px 20px;margin-top:-13px}
-.gcard.zoom-card .card-desc{font-size:17.1px;line-height:1.65;padding:12px 16px 5px;flex:none}
+.gcard.zoom-card .card-desc{font-size:17.1px;line-height:1.65;padding:12px 16px 5px;flex:1 1 auto}
 .gcard.zoom-card .card-tags{font-size:12.6px;padding:0 11px 14px}
 
 /* ---------- combat ---------- */
@@ -563,7 +566,6 @@ body.dragging-card{cursor:grabbing}
   #app{padding:8px 10px 24px}
   .topbar{margin:0 -10px;padding:7px 10px}
   .class-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .class-card .portrait{aspect-ratio:3/3.1}
   .class-card .cls-title h2{font-size:21px}
   .class-body{padding:10px 11px 12px}
   .class-body .mech{font-size:12.5px}
@@ -582,7 +584,7 @@ body.dragging-card{cursor:grabbing}
   .gcard{--cw:100.8px}
   .gcard .card-name{font-size:11.7px;padding-left:34px;min-height:31px}
   .gcard .cost-orb{width:25px;height:25px;font-size:12.6px}
-  .gcard .card-art{height:49px;margin:0 5px}
+  .gcard .card-art{margin:0 5px}
   .gcard .card-art .art-icon{width:20px;height:20px;right:4px;bottom:4px}
   .gcard .card-art .art-icon svg{width:13px;height:13px}
   .gcard .card-desc{font-size:10px;padding:5px 6px 2px;line-height:1.45}
@@ -654,7 +656,7 @@ body.dragging-card{cursor:grabbing}
   .hand .gcard.selected{transform:translateY(-11px) scale(1.05)}
   .hand .gcard .card-name{font-size:10.8px;padding:6px 5px 3px 31px;min-height:27px}
   .hand .gcard .cost-orb{width:23px;height:23px;font-size:11.7px;top:5px;left:5px}
-  .hand .gcard .card-art{height:40px;margin:0 5px}
+  .hand .gcard .card-art{margin:0 5px}
   .hand .gcard .card-art .art-icon{width:18px;height:18px;right:3px;bottom:3px}
   .hand .gcard .card-art .art-icon svg{width:11px;height:11px}
   .hand .gcard .card-type{font-size:8.6px;padding:1px 9px;margin-top:-6px}
@@ -684,7 +686,6 @@ body.dragging-card{cursor:grabbing}
   .sel-bar{min-height:44px}
   .hand .gcard{--cw:100.8px}
   .hand .gcard .card-name{font-size:11.7px}
-  .hand .gcard .card-art{height:47px}
   .hand .gcard .card-desc{font-size:10px}
   .energy-orb{width:54px;height:54px;font-size:19px}
   .end-turn{min-height:54px;font-size:17px}
@@ -703,7 +704,6 @@ body.dragging-card{cursor:grabbing}
   .combat-log{-webkit-line-clamp:1}
   .sel-bar{min-height:34px}
   .hand .gcard{--cw:82.8px}
-  .hand .gcard .card-art{height:34px}
   .hand .gcard .card-desc{font-size:9px}
   .energy-orb{width:44px;height:44px}
   .pile-btn{min-height:40px}
@@ -741,10 +741,15 @@ body.dragging-card{cursor:grabbing}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.15.0";
+const GAME_VERSION="1.16.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.16.0",date:"2026-12-12",title:"修復立繪與卡圖被壓扁",notes:[
+    "職業選擇畫面四位角色的臉不再像被揍一拳：立繪已裁切成顯示框的比例，保留臉部與上半身，人物不再變形",
+    "手牌、牌組與放大檢視的卡圖也裁成卡面比例，不再被拉寬壓扁",
+    "iPhone 黑圖修復保留，立繪與卡圖照常顯示；玩法與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.15.0",date:"2026-12-12",title:"遊戲改名《異界旅途》",notes:[
     "遊戲正式改名為《異界旅途》：主畫面標題、職業選擇畫面與更新紀錄都換上新名字",
     "玩法、卡牌、怪物與存檔完全不變，更新後接著玩就好",
@@ -821,7 +826,9 @@ const UPDATE_NOTES=CHANGELOG[0].notes;
 /* ================= 內嵌圖片 =================
    職業立繪（4）、卡牌插圖（16）、怪物立繪（36）全部以 data URI 包進本檔，
    匯出的單一 HTML 不依賴外部圖片資料夾，架到任何免費網站空間都能完整遊玩。
-   圖片已依實際顯示尺寸壓縮（立繪 640px、卡圖 480px、怪物 384px），畫質與原圖接近。
+   圖片已依實際顯示尺寸壓縮（立繪 600x650、卡圖 540x280、怪物 384px），畫質與原圖接近。
+   立繪預裁 12:13、卡圖預裁 27:14，與顯示框同比例：img 的 object-fit:fill 是 iPhone
+   黑圖修法，比例相同才不會把人物壓扁（v1.16.0 修復）；換圖時先裁到同比例再內嵌。
    ⚠️ key 必須用短代號（hero-* / card-* / mon-*），絕對不能寫成圖片檔案路徑：
    匯出單一 HTML 時，匯出工具會把檔案裡出現的圖片路徑字串換成 data URI，
    key 若是路徑就會被換掉，動態組出來的卡圖／怪物圖查詢全部落空、圖片全黑
