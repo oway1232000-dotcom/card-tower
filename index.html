@@ -937,10 +937,16 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.31.1";
+const GAME_VERSION="1.32.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.32.0",date:"2026-12-14",title:"防誤觸補完：戰鬥藥水與精英／Boss 節點先確認",notes:[
+    "戰鬥中點藥水不再直接用掉：先跳出說明視窗顯示藥水效果，按「使用」才生效；按取消、點視窗外或按 Esc 都不消耗。指定目標的藥水（火焰藥水、毒藥水）按使用後再點敵人，選目標前按取消一樣不消耗；煙霧彈在精英／Boss 戰會先提醒無效。戰鬥外點藥水維持看說明（可以丟棄），精靈瓶照常自動觸發",
+    "地圖上點精英或 Boss 節點先跳確認，寫明節點類型，Boss 還會寫名字；按「確認前往」才前進，按取消留在地圖改走其他路線，不會誤觸隔壁的精英或 Boss。一般節點維持點了直接前進，不拖慢節奏",
+    "結束回合不加確認，維持一按就結束；說明視窗裡的黃色關鍵字照樣可以點按／滑鼠停留看效果，關閉說明後回到確認視窗",
+    "玩法、數值與存檔不變，更新後接著玩就好",
+  ]},
   {version:"1.31.0",date:"2026-12-13",title:"防誤觸補齊：鍛造、事件選牌、跳過卡牌、直接出發都先確認",notes:[
     "休息處鍛造與事件的升級／移除／複製選牌補上確認：點卡牌後先跳出放大確認視窗（升級顯示的是升級後的卡面），按確認才生效；按取消、點視窗外或按 Esc 回到選牌畫面重選，不會升級錯、刪錯或複製錯牌",
     "戰鬥獎勵「跳過卡牌」也要確認了：點了先跳確認視窗，寫明要放棄哪幾張（有歌唱碗時回復 2 生命也在確認後才給），按確認才放棄，取消回選卡畫面重選",
@@ -2761,10 +2767,35 @@ function relicInfo(id){
 }
 function potionClick(i){
   const p=G.potions[i]; if(!p) return;
-  if(G.screen==="combat"&&G.combat&&!G.combat.over&&p!=="fairy"){ usePotion(i); return; }
   const pot=POTION[p];
+  if(G.screen==="combat"&&G.combat&&!G.combat.over&&p!=="fairy"){
+    const C=G.combat;
+    if(C.busy) return; /* 敵人回合中不能用藥水（維持原本行為） */
+    if(C.selectedPotion===i){ C.selectedPotion=null; renderCombat(); return; } /* 選目標中再點一次＝取消，不消耗 */
+    /* 防誤觸：戰鬥中點藥水先跳說明，按「使用」才生效；
+       按取消、點視窗外或 Esc 都不消耗。指定目標的藥水按使用後再選敵人，
+       選敵前按取消（提示列按鈕或再點一次藥水）一樣不消耗。
+       煙霧彈在精英／Boss 戰先提醒無效，按了使用也不消耗（usePotion 擋下）。
+       說明裡的黃色關鍵字照樣可點（openConfirm 共用機制）。 */
+    const smokeUseless=p==="smoke"&&C.kind!=="battle";
+    const barkDoubles=hasRelic("sacredBark")&&!["duplication","liquid","gambler","smoke","fairy"].includes(p);
+    const note=smokeUseless
+      ?"這場是"+(C.kind==="boss"?"Boss":"精英")+"戰，煙霧彈對精英與 Boss 無效，就算按使用也不會消耗。說明裡的黃色關鍵字可以點按看效果。"
+      :pot.target==="enemy"
+        ?"按「使用」後再點擊一個敵人作為目標；選目標前按「取消」就不會消耗。說明裡的黃色關鍵字可以點按看效果。"
+        :"按「使用」才會生效；按取消不消耗。說明裡的黃色關鍵字可以點按看效果。";
+    openConfirm({
+      title:"使用藥水「"+pot.name+"」？",
+      bodyHTML:confirmItemHTML(pot.icon,pot.color,pot.desc+(barkDoubles?"（神聖樹皮：效果翻倍）":""))+
+        `<p class="confirm-desc">${note}</p>`,
+      confirmLabel:"使用",
+      onConfirm:()=>{ if(G.potions[i]===p) usePotion(i); }
+    });
+    return;
+  }
+  /* 戰鬥外（與精靈瓶）：維持看說明，可丟棄 */
   openModal(`<h2 style="color:${pot.color}">${icon(pot.icon)} ${esc(pot.name)}</h2>
-    <p class="modal-sub">${kwText(pot.desc,{tab:true})}${p==="fairy"?"":"<br>在戰鬥中點擊藥水即可使用。"}</p>
+    <p class="modal-sub">${kwText(pot.desc,{tab:true})}${p==="fairy"?"":"<br>在戰鬥中點擊藥水會先顯示說明，按「使用」才生效。"}</p>
     <div class="center-actions">
       <button class="btn btn-danger" onclick="G.potions[${i}]=null;closeModal();render()">丟棄</button>
       <button class="btn btn-primary" onclick="closeModal()">保留</button></div>`);
@@ -2883,7 +2914,7 @@ function mapHTML(){
       <span>${icon("question")} 事件</span><span>${icon("camp")} 休息</span>
       <span>${icon("shop")} 商店</span><span>${icon("chest")} 寶箱</span><span>${icon("crown")} Boss</span>
     </div>
-    <p style="color:var(--muted);font-size:13.5px;margin:10px 2px 0">點擊發光的節點前進。路線一旦選定就不能回頭。</p>
+    <p style="color:var(--muted);font-size:13.5px;margin:10px 2px 0">點擊發光的節點前進，路線一旦選定就不能回頭；精英與 Boss 節點會先跳確認，不怕誤觸。</p>
     <div class="map-wrap" style="height:${H}px">
       <svg class="map-lines" viewBox="0 0 640 ${H}" preserveAspectRatio="none">${lines}</svg>
       ${nodes}
@@ -2892,7 +2923,31 @@ function mapHTML(){
 }
 function enterNode(id){
   const node=G.map.nodes[id];
-  if(!availableNodes().includes(id)) return;
+  if(!node||!availableNodes().includes(id)) return;
+  /* 防誤觸：精英與 Boss 節點先跳確認，寫明節點類型（Boss 附名字），
+     按「確認前往」才前進，按取消留在地圖改走其他路線；
+     一般節點維持直接前進，不拖慢節奏。 */
+  if(node.type==="elite"||node.type==="boss"){
+    const isBoss=node.type==="boss";
+    const bossName=isBoss?ENEMY[ENCOUNTERS[G.act-1].boss].name:"";
+    openConfirm({
+      title:isBoss?"前往 Boss 節點？":"前往精英節點？",
+      bodyHTML:confirmItemHTML(NODE_ICON[node.type],isBoss?"#ffb3ae":"#f0b8d4",
+        isBoss
+          ?"這是"+ACTS[G.act-1].name+"的 Boss 節點，「"+bossName+"」在等你。擊敗後掉落 Boss 遺物。"
+          :"這是精英節點：敵人比一般戰鬥強，擊敗後必定掉落一件遺物。")+
+        `<p class="confirm-desc">按「確認前往」才會前進；按取消留在地圖，可以改走其他路線。路線一旦選定就不能回頭。</p>`,
+      confirmLabel:"確認前往",
+      cancelLabel:"取消，留在地圖",
+      onConfirm:()=>doEnterNode(id)
+    });
+    return;
+  }
+  doEnterNode(id);
+}
+function doEnterNode(id){
+  const node=G.map.nodes[id];
+  if(!node||!availableNodes().includes(id)) return;
   G.pos=id; G.visited.push(id); G.floorCount++; G.stats.floors=G.floorCount;
   audio();
   if(node.type==="battle"){
@@ -3382,8 +3437,9 @@ function modalBackdropClick(ev){
 }
 function closeModal(){ hideCardZoom(true); modalBackdropHandler=null; $("#modal-root").innerHTML=""; }
 /* 防誤觸確認視窗：戰鬥獎勵選卡／跳過卡牌、商店買卡／遺物／藥水／刪牌、
-   休息處鍛造選牌／直接出發、事件升級／移除／複製選牌共用。
-   休息回復與一般事件選項不走這裡，點了直接生效。
+   休息處鍛造選牌／直接出發、事件升級／移除／複製選牌、
+   戰鬥中使用藥水、地圖精英／Boss 節點共用。
+   休息回復、一般事件選項、一般地圖節點與結束回合不走這裡，點了直接生效。
    按確認才執行 onConfirm；按取消、點視窗外或按 Esc 執行 onCancel（沒有就只是關閉），
    不加入牌組、不扣錢。視窗裡的黃色關鍵字照常可點按／懸停看效果（全域委派），
    關閉說明後回到確認視窗。預設聚焦「取消」，鍵盤誤按 Enter 不會直接確認。 */
@@ -3505,7 +3561,7 @@ function showHelp(){
     <p class="modal-sub">五章共 45 層（沉鐘地牢、腐心沼澤、倒懸尖塔、熔心深淵、無光王座），休息回復 30% 生命。打贏第五章無光魔王巴爾即破關，並解鎖無盡模式；死亡則整局重來。進度會自動儲存在這台裝置的瀏覽器裡，隨時可以中途離開，下次打開點「繼續遊戲」接著爬；也可以點頂欄「儲存離開」。背景音樂會隨畫面變化（探索緩慢懸疑、戰鬥較緊張），主畫面與頂欄的音符按鈕可開關，設定會記住。</p>
     <div class="glossary">
       <div><b>能量</b>：每回合 3 點（遺物可增加）。費用為 X 的牌會花費全部能量，X 就是花費的能量數。把卡牌拖到敵人身上放開即可出牌（非指定目標的卡拖到戰場放開）；也可以點選卡牌後再點「出牌」或目標敵人打出。想看清楚卡面：電腦滑鼠移到卡上、手機長按卡牌，都會放大檢視；牌組與牌堆裡點一下卡牌也會放大。</div>
-      <div><b>選卡與購買確認</b>：戰鬥勝利選卡與「跳過卡牌」、商店買卡／遺物／藥水／刪牌、休息處鍛造與「直接出發」、事件升級／移除／複製選牌，點了都會先跳出確認視窗，顯示放大卡片或物品與價格／代價，按確認才生效；按取消、點視窗外或按 Esc 都會回到原本畫面重選，不會扣錢或扣血。休息回復與一般事件選項點了直接生效，不跳確認。確認視窗裡的黃色關鍵字一樣可以點按看效果。</div>
+      <div><b>防誤觸確認</b>：戰鬥勝利選卡與「跳過卡牌」、商店買卡／遺物／藥水／刪牌、休息處鍛造與「直接出發」、事件升級／移除／複製選牌，點了都會先跳出確認視窗，顯示放大卡片或物品與價格／代價，按確認才生效；按取消、點視窗外或按 Esc 都會回到原本畫面重選，不會扣錢或扣血。戰鬥中點藥水也先跳說明，按「使用」才生效，指定目標的藥水選敵前可取消、不消耗；地圖上點精英或 Boss 節點先確認才前進。休息回復、一般事件選項、一般地圖節點與結束回合點了直接生效，不跳確認。確認視窗裡的黃色關鍵字一樣可以點按看效果。</div>
       <div><b>格擋</b>：抵擋傷害，回合開始時消失（壁壘、卡尺除外）。</div>
       <div><b>易傷</b>：受到的攻擊傷害 +50%，每回合 -1 層。</div>
       <div><b>虛弱</b>：造成的攻擊傷害 -25%，每回合 -1 層。</div>
@@ -5118,7 +5174,7 @@ function combatHTML(){
   }).join("");
   let selBar="";
   if(selPotion){
-    selBar=`<span class="sel-desc">使用「<b>${esc(selPotion.name)}</b>」：點擊一個敵人作為目標。</span>
+    selBar=`<span class="sel-desc">使用「<b>${esc(selPotion.name)}</b>」：點擊一個敵人作為目標；按「取消」就不會消耗。</span>
       <button class="btn btn-sm" onclick="cancelSelect()">取消</button>`;
   }else if(selected){
     const d=cDef(selected), reason=canPlay(selected);
