@@ -91,8 +91,8 @@ svg.ic{width:18px;height:18px;flex:none}
 .hero h1{font-size:clamp(38px,7vw,64px); margin:8px 0 4px; font-weight:900; letter-spacing:.08em;
   background:linear-gradient(180deg,#fff6dd,#e3b341 70%,#9a742a); -webkit-background-clip:text; background-clip:text; color:transparent}
 .hero p{color:var(--muted); margin:6px auto 0; max-width:640px; line-height:1.7; font-size:15px}
-.hard-badge{display:inline-flex; gap:8px; align-items:center; margin-top:14px; padding:7px 16px; border-radius:999px;
-  border:1px solid #7c2a28; background:rgba(124,42,40,.18); color:#ffb3ae; font-weight:900; font-size:13.5px; letter-spacing:.12em}
+.journey-badge{display:inline-flex; gap:8px; align-items:center; margin-top:14px; padding:7px 16px; border-radius:999px;
+  border:1px solid rgba(227,179,65,.45); background:rgba(227,179,65,.08); color:var(--gold2); font-weight:900; font-size:13.5px; letter-spacing:.12em}
 .class-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:26px}
 .class-card{
   text-align:left; padding:0; overflow:hidden; border-radius:18px; border:2px solid #2b3049;
@@ -937,7 +937,7 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.31.0";
+const GAME_VERSION="1.31.1";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
@@ -2799,7 +2799,7 @@ function classSelectHTML(){
       <div class="kicker">ROGUELIKE 卡牌冒險</div>
       <h1>異界旅途</h1>
       <p>選擇職業，沿著分岔的路線穿越五章：沉鐘地牢、腐心沼澤、倒懸尖塔、熔心深淵，直到無光王座。用能量打出卡牌、收集遺物與藥水，擊敗每一章的 Boss，最後打倒無光魔王巴爾——死亡，就是重新開始。</p>
-      <div class="hard-badge">${icon("skull")} 困難模式 · 五章 45 層 · 敵人強化 · 休息回復減少</div>
+      <div class="journey-badge">${icon("tower")} 五章 45 層</div>
       <div><button type="button" class="version-line" onclick="showUpdateNotes()">${icon("bell")} 目前版本 v${GAME_VERSION} · ${UPDATE_DATE} 更新 · 查看更新紀錄</button></div>
     </div>
     ${continuePanelHTML()}
@@ -3332,7 +3332,7 @@ function endHTML(){
   let title,desc;
   if(G.victory){
     title="無光王座征服！";
-    desc=cls.name+"擊敗了無光魔王巴爾，五章全數通關。困難模式破關——這座塔記住了你的名字。"+
+    desc=cls.name+"擊敗了無光魔王巴爾，五章全數通關。這座塔記住了你的名字。"+
       (G.justUnlocked?"<br><b style=\"color:var(--gold2)\">無盡模式已解鎖！</b>回主畫面選擇無盡模式，四職業卡池混搭，五章一輪無限爬下去。":"");
   }else if(endless){
     title="無盡旅途結束";
@@ -3502,7 +3502,7 @@ function pickerPick(mode,cardUid){
 }
 function showHelp(){
   openModal(`<h2>玩法說明</h2>
-    <p class="modal-sub">困難模式：五章共 45 層（沉鐘地牢、腐心沼澤、倒懸尖塔、熔心深淵、無光王座），敵人生命與傷害強化，休息只回復 30%。打贏第五章無光魔王巴爾即破關，並解鎖無盡模式；死亡則整局重來。進度會自動儲存在這台裝置的瀏覽器裡，隨時可以中途離開，下次打開點「繼續遊戲」接著爬；也可以點頂欄「儲存離開」。背景音樂會隨畫面變化（探索緩慢懸疑、戰鬥較緊張），主畫面與頂欄的音符按鈕可開關，設定會記住。</p>
+    <p class="modal-sub">五章共 45 層（沉鐘地牢、腐心沼澤、倒懸尖塔、熔心深淵、無光王座），休息回復 30% 生命。打贏第五章無光魔王巴爾即破關，並解鎖無盡模式；死亡則整局重來。進度會自動儲存在這台裝置的瀏覽器裡，隨時可以中途離開，下次打開點「繼續遊戲」接著爬；也可以點頂欄「儲存離開」。背景音樂會隨畫面變化（探索緩慢懸疑、戰鬥較緊張），主畫面與頂欄的音符按鈕可開關，設定會記住。</p>
     <div class="glossary">
       <div><b>能量</b>：每回合 3 點（遺物可增加）。費用為 X 的牌會花費全部能量，X 就是花費的能量數。把卡牌拖到敵人身上放開即可出牌（非指定目標的卡拖到戰場放開）；也可以點選卡牌後再點「出牌」或目標敵人打出。想看清楚卡面：電腦滑鼠移到卡上、手機長按卡牌，都會放大檢視；牌組與牌堆裡點一下卡牌也會放大。</div>
       <div><b>選卡與購買確認</b>：戰鬥勝利選卡與「跳過卡牌」、商店買卡／遺物／藥水／刪牌、休息處鍛造與「直接出發」、事件升級／移除／複製選牌，點了都會先跳出確認視窗，顯示放大卡片或物品與價格／代價，按確認才生效；按取消、點視窗外或按 Esc 都會回到原本畫面重選，不會扣錢或扣血。休息回復與一般事件選項點了直接生效，不跳確認。確認視窗裡的黃色關鍵字一樣可以點按看效果。</div>
