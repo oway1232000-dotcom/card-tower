@@ -563,6 +563,31 @@ body.dragging-card{cursor:grabbing}
 .modal .deck-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
 .modal .deck-grid .gcard{--cw:118.8px}
 .modal .deck-grid .gcard:hover{transform:translateY(-4.5px);border-color:var(--gold)}
+/* ---------- 選卡／購買確認（防誤觸） ----------
+   戰鬥獎勵選卡、商店買卡／遺物／藥水／刪牌，點了先跳確認視窗，
+   按確認才加入牌組／扣錢；取消、點視窗外或按 Esc 回到原本畫面重選。
+   確認視窗裡的卡用放大版樣式（.zoom-card）：卡面本身不吃點擊，
+   但黃色關鍵字照常可點按／懸停看效果，關閉說明後回到確認視窗。 */
+.modal.confirm-modal{max-width:480px}
+.modal-back:has(>.confirm-modal){align-items:center;padding-bottom:max(26px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.confirm-box{text-align:center}
+.confirm-box h2{font-size:23px}
+.confirm-card-wrap{display:flex;justify-content:center;margin:16px 0 6px}
+.gcard.zoom-card.confirm-card{--cw:min(252px,74vw,max(168px,calc((100dvh - 320px)*148/216)))}
+.gcard.zoom-card.confirm-card .kw::after{inset:-10px -5px}
+.confirm-meta{display:inline-block;margin-top:10px;padding:5px 16px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2);background:rgba(20,18,10,.85);font-size:13.5px;font-weight:900;letter-spacing:.1em}
+.confirm-item-ic{width:84px;height:84px;margin:18px auto 4px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3a3320,#211d12);border:2px solid #6b551f;color:var(--gold2)}
+.confirm-item-ic svg{width:44px;height:44px}
+.confirm-desc{color:#e6e2d2;line-height:1.85;font-size:15.5px;margin:12px auto 0;max-width:400px}
+.confirm-price{margin-top:14px;font-size:17px;font-weight:900;color:var(--gold2);display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap}
+.confirm-price svg{width:20px;height:20px}
+.confirm-price small{color:var(--muted);font-size:13px;font-weight:700}
+.confirm-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;
+  position:sticky;bottom:0;padding:14px 0 2px;
+  background:linear-gradient(180deg,rgba(21,24,38,0),#151826 34%)}
+.confirm-actions .btn{flex:1 1 140px;max-width:270px;min-height:54px;padding:12px 14px;font-size:16.5px;font-weight:900}
+/* 矮螢幕（小手機／橫向）：確認視窗靠上並可捲動，標題與按鈕都到得了 */
+@media (max-height:780px){.modal-back:has(>.confirm-modal){align-items:flex-start}}
 /* ---------- 背景音樂音量設定 ---------- */
 .music-settings{max-width:460px;margin:0 auto}
 .music-settings h2{display:flex;align-items:center;gap:9px}
@@ -912,10 +937,17 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.29.0";
+const GAME_VERSION="1.30.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.30.0",date:"2026-12-13",title:"選卡與商店購買加確認，不怕誤觸",notes:[
+    "戰鬥勝利選卡獎勵：點卡片後先跳出確認視窗，顯示放大卡片，按「確認要這張卡片」才加入牌組；按取消（或點視窗外、按 Esc）回到選卡畫面，可以重選或跳過，誤觸選錯牌不用再整局將就",
+    "商店買任何東西都要確認：卡牌、遺物、藥水點了先跳確認視窗，顯示物品與價格、目前金幣與買完剩多少，按確認才扣錢，取消不扣錢",
+    "商店刪牌也一樣：選好要移除的牌後先跳確認，顯示放大卡片與移除價格，確認才扣錢移除，取消回選牌畫面重選",
+    "確認視窗裡卡面與說明中的黃色關鍵字一樣可以點按／滑鼠停留看效果，關閉說明後回到確認視窗；確認與取消按鈕都加大，手機電腦都好點",
+    "玩法、數值與存檔不變，更新後接著玩就好",
+  ]},
   {version:"1.29.0",date:"2026-12-13",title:"四職業卡池精修：全部約 30 張，公平了",notes:[
     "之前四個職業的卡池大小差很多：法師 60 張、戰士 49 張、死靈法師 33 張、瘟疫醫生 29 張。卡池越大，獎勵三選一越容易刷到情境卡，核心牌越湊不齊，法師就是這樣被拖垮的。這次四職業一起精修到約 30 張：法師 31 張、戰士 30 張、死靈法師 30 張、瘟疫醫生維持 29 張（本來就剛好，不亂加湊數）",
     "每個職業的稀有度比例也對齊了：普通牌都是 10 張、稀有牌都是 7 張，罕見 12–14 張，獎勵刷到核心牌的機率四職業接近",
@@ -2915,7 +2947,7 @@ function rewardHTML(){
   if(R.healed>0) items.push(`<div class="reward-item">${icon("heart")}<div>回復 ${R.healed} 點生命</div></div>`);
   const title=R.kind==="boss"?"Boss 擊敗！":R.kind==="elite"?"精英擊敗！":"戰鬥勝利";
   return `<div class="fade-in">
-    <div class="screen-head"><h2>${title}</h2><p>${R.cardTaken?"已將卡牌加入牌組。":"選擇一張卡牌加入牌組，或跳過以保持牌組精簡。滑鼠移到卡上、或長按卡牌可放大檢視。"}</p></div>
+    <div class="screen-head"><h2>${title}</h2><p>${R.cardTaken?"已將卡牌加入牌組。":"選擇一張卡牌加入牌組，或跳過以保持牌組精簡。點卡牌會先跳出確認，確認後才加入牌組，不怕誤觸；滑鼠移到卡上、或長按卡牌可放大檢視。"}</p></div>
     <div class="reward-list">${items.join("")}</div>
     ${R.cardTaken?"":`<div class="card-grid">${R.choices.map((c,i)=>
       `<div class="card-choice">${cardHTML(c,{attrs:`onclick="takeRewardCard(${i})"`})}
@@ -2928,10 +2960,21 @@ function rewardHTML(){
   </div>`;
 }
 function takeRewardCard(i){
-  const c=G.reward.choices[i];
-  G.deck.push(makeCard(c.id,c.up));
-  G.reward.cardTaken=true; SFX.card(); render();
-  toast("「"+cDef(c).name+"」加入牌組");
+  const c=G.reward&&G.reward.choices[i];
+  if(!c||G.reward.cardTaken) return;
+  const d=cDef(c);
+  openConfirm({
+    title:"確認要這張卡片？",
+    bodyHTML:confirmCardHTML(c)+
+      `<p class="confirm-desc">按「確認要這張卡片」才會加入牌組；按取消回到選卡畫面，可以重選或跳過。卡面上的黃色關鍵字可以點按看效果。</p>`,
+    confirmLabel:"確認要這張卡片",
+    onConfirm:()=>{
+      if(!G.reward||G.reward.cardTaken) return;
+      G.deck.push(makeCard(c.id,c.up));
+      G.reward.cardTaken=true; SFX.card(); render();
+      toast("「"+d.name+"」加入牌組");
+    }
+  });
 }
 function skipRewardCard(){
   if(hasRelic("singingBowl")) healPlayer(2);
@@ -2991,7 +3034,7 @@ function shopHTML(){
   const S=G.shop;
   const priceTag=p=>`<span class="price-tag" style="color:${G.gold>=p?"var(--gold2)":"#ff9d99"}">${icon("coin")} ${p}</span>`;
   return `<div class="fade-in">
-    <div class="screen-head"><h2>商店</h2><p>「歡迎光臨，爬塔者。看看有什麼需要的——命只有一條，錢留著也沒用。」滑鼠移到卡上、或長按卡牌可放大檢視。</p></div>
+    <div class="screen-head"><h2>商店</h2><p>「歡迎光臨，爬塔者。看看有什麼需要的——命只有一條，錢留著也沒用。」點任何商品都會先跳出確認，確認後才扣錢，誤觸不用怕；滑鼠移到卡上、或長按卡牌可放大檢視。</p></div>
     <div class="shop-section"><h3>卡牌</h3><div class="card-grid" style="justify-content:flex-start">
       ${S.cards.map((c,i)=>`<div class="card-choice ${c.sold?"sold":""}">
         ${cardHTML(c.inst,{cls:(c.sold||G.gold<c.price)?"unaffordable":"",attrs:`onclick="buyCard(${i})"`})}
@@ -3018,22 +3061,54 @@ function shopHTML(){
 }
 function buyCard(i){
   const c=G.shop.cards[i];
-  if(c.sold||G.gold<c.price) return;
-  G.gold-=c.price; c.sold=true;
-  G.deck.push(makeCard(c.inst.id,c.inst.up));
-  SFX.coin(); render(); toast("「"+cDef(c.inst).name+"」加入牌組");
+  if(c.sold) return;
+  if(G.gold<c.price){ toast("金幣不夠買這張卡（需要 "+c.price+" 金幣）"); return; }
+  const d=cDef(c.inst);
+  openConfirm({
+    title:"購買「"+d.name+"」？",
+    bodyHTML:confirmCardHTML(c.inst)+confirmPriceHTML(c.price)+
+      `<p class="confirm-desc">按確認才扣錢並加入牌組；按取消不扣錢。卡面上的黃色關鍵字可以點按看效果。</p>`,
+    confirmLabel:"確認購買 · "+c.price+" 金幣",
+    onConfirm:()=>{
+      if(c.sold||G.gold<c.price) return;
+      G.gold-=c.price; c.sold=true;
+      G.deck.push(makeCard(c.inst.id,c.inst.up));
+      SFX.coin(); render(); toast("「"+d.name+"」加入牌組");
+    }
+  });
 }
 function buyRelic(i){
   const r=G.shop.relics[i];
   if(r.sold||G.gold<r.price) return;
-  G.gold-=r.price; r.sold=true;
-  gainRelic(r.id); SFX.coin(); render();
+  const d=RELIC[r.id];
+  openConfirm({
+    title:"購買遺物「"+d.name+"」？",
+    bodyHTML:confirmItemHTML(d.icon,null,d.desc)+confirmPriceHTML(r.price)+
+      `<p class="confirm-desc">按確認才扣錢；按取消不扣錢。說明裡的黃色關鍵字可以點按看效果。</p>`,
+    confirmLabel:"確認購買 · "+r.price+" 金幣",
+    onConfirm:()=>{
+      if(r.sold||G.gold<r.price) return;
+      G.gold-=r.price; r.sold=true;
+      gainRelic(r.id); SFX.coin(); render();
+    }
+  });
 }
 function buyPotion(i){
   const p=G.shop.potions[i];
   if(p.sold||G.gold<p.price) return;
-  if(!gainPotion(p.id)){ toast("藥水欄已滿！先用掉或丟棄一瓶。"); return; }
-  G.gold-=p.price; p.sold=true; SFX.coin(); render();
+  if(hasRelic("sozu")||G.potions.indexOf(null)<0){ toast("藥水欄已滿！先用掉或丟棄一瓶。"); return; }
+  const d=POTION[p.id];
+  openConfirm({
+    title:"購買藥水「"+d.name+"」？",
+    bodyHTML:confirmItemHTML(d.icon,d.color,d.desc)+confirmPriceHTML(p.price)+
+      `<p class="confirm-desc">按確認才扣錢；按取消不扣錢。說明裡的黃色關鍵字可以點按看效果。</p>`,
+    confirmLabel:"確認購買 · "+p.price+" 金幣",
+    onConfirm:()=>{
+      if(p.sold||G.gold<p.price) return;
+      if(!gainPotion(p.id)){ toast("藥水欄已滿！先用掉或丟棄一瓶。"); return; }
+      G.gold-=p.price; p.sold=true; SFX.coin(); render();
+    }
+  });
 }
 function buyRemove(){
   const S=G.shop;
@@ -3041,7 +3116,8 @@ function buyRemove(){
   openDeckPicker("remove","選擇要移除的牌（"+S.removePrice+" 金幣）",()=>{
     G.gold-=S.removePrice; S.removed=true; G.removeCost+=25;
     G.screen="shop"; render(); toast("卡牌已移除");
-  });
+  },{confirmPrice:S.removePrice,confirmTitle:"確認移除這張牌？",confirmLabel:"確認移除這張牌",
+     sub:"點擊卡牌後會先跳出確認視窗，按「確認移除這張牌」才扣錢移除；按取消可以回來重選，不會扣錢。想先看清楚，滑鼠移到卡上、或長按卡牌可放大檢視。"});
 }
 
 /* ================= rest / event / treasure ================= */
@@ -3262,12 +3338,65 @@ function endHTML(){
   </div>`;
 }
 /* ================= modal / deck ================= */
-function openModal(html){
+let modalBackdropHandler=null;
+function openModal(html,cls,onBackdrop){
   hideCardZoom(true);
-  $("#modal-root").innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()">
-    <div class="modal fade-in" role="dialog" aria-modal="true">${html}</div></div>`;
+  modalBackdropHandler=onBackdrop||null;
+  $("#modal-root").innerHTML=`<div class="modal-back" onclick="modalBackdropClick(event)">
+    <div class="modal fade-in ${cls||""}" role="dialog" aria-modal="true">${html}</div></div>`;
 }
-function closeModal(){ hideCardZoom(true); $("#modal-root").innerHTML=""; }
+function modalBackdropClick(ev){
+  if(ev.target!==ev.currentTarget) return;
+  const h=modalBackdropHandler;
+  if(h) h(); else closeModal();
+}
+function closeModal(){ hideCardZoom(true); modalBackdropHandler=null; $("#modal-root").innerHTML=""; }
+/* 防誤觸確認視窗：戰鬥獎勵選卡、商店買卡／遺物／藥水／刪牌共用。
+   按確認才執行 onConfirm；按取消、點視窗外或按 Esc 執行 onCancel（沒有就只是關閉），
+   不加入牌組、不扣錢。視窗裡的黃色關鍵字照常可點按／懸停看效果（全域委派），
+   關閉說明後回到確認視窗。預設聚焦「取消」，鍵盤誤按 Enter 不會直接確認。 */
+let pendingConfirm=null;
+function openConfirm(opts){
+  pendingConfirm={onConfirm:opts.onConfirm||null,onCancel:opts.onCancel||null};
+  openModal(`<div class="confirm-box">
+    <h2>${esc(opts.title)}</h2>
+    ${opts.bodyHTML||""}
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-gold" id="confirm-yes" onclick="confirmPending()">${esc(opts.confirmLabel||"確認")}</button>
+      <button type="button" class="btn" id="confirm-no" onclick="cancelConfirm()">${esc(opts.cancelLabel||"取消")}</button>
+    </div></div>`,"confirm-modal",cancelConfirm);
+  document.querySelectorAll(".confirm-modal .kw").forEach(kw=>kw.setAttribute("tabindex","0"));
+  const no=$("#confirm-no"); if(no) no.focus({preventScroll:true});
+}
+function confirmPending(){
+  const p=pendingConfirm; pendingConfirm=null; closeModal();
+  if(p&&p.onConfirm) p.onConfirm();
+}
+function cancelConfirm(){
+  const p=pendingConfirm; pendingConfirm=null; closeModal();
+  if(p&&p.onCancel) p.onCancel();
+}
+document.addEventListener("keydown",ev=>{
+  if(pendingConfirm&&ev.key==="Escape"&&!statusInfoOpen()){
+    ev.preventDefault(); cancelConfirm();
+  }
+});
+/* 確認視窗裡的放大卡片（卡面不吃點擊，黃色關鍵字可點按看效果）＋職業／稀有度標籤 */
+function confirmCardHTML(inst){
+  const d=cDef(inst);
+  const meta=[(CLASSES[d.cls]||{}).name,RARITY_NAME[d.rarity],TYPE_NAME[d.type]||d.type]
+    .filter((v,i,a)=>v&&a.indexOf(v)===i).join(" · ")+(inst.up?" · 已升級":"");
+  return `<div class="confirm-card-wrap">${cardHTML(inst,{cls:"zoom-card confirm-card",attrs:'tabindex="-1"'})}</div>
+    <span class="confirm-meta">${esc(meta)}</span>`;
+}
+/* 確認視窗裡的遺物／藥水圖示與說明（黃色關鍵字可點按） */
+function confirmItemHTML(iconName,color,desc){
+  return `<div class="confirm-item-ic"${color?` style="color:${color}"`:""}>${icon(iconName)}</div>
+    <p class="confirm-desc">${kwText(desc,{tab:true})}</p>`;
+}
+function confirmPriceHTML(price){
+  return `<div class="confirm-price">${icon("coin")} ${price} 金幣<small>目前 ${G.gold} 金幣 · 購買後剩 ${G.gold-price} 金幣</small></div>`;
+}
 function sortedDeck(){
   const order={attack:0,skill:1,power:2,status:3};
   return G.deck.slice().sort((a,b)=>{
@@ -3282,20 +3411,41 @@ function showDeck(){
     <div class="deck-grid">${deck.map(c=>cardHTML(c)).join("")}</div>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">關閉</button></div>`);
 }
-function openDeckPicker(mode,title,after){
+let pickerOpts=null,pickerTitle="";
+function openDeckPicker(mode,title,after,opts){
   G.pickerAfter=after||null; G.pickerMode=mode;
+  pickerOpts=opts||null; pickerTitle=title;
   let pool=sortedDeck();
   if(mode==="upgrade") pool=pool.filter(c=>!c.up&&CARD[c.id].rarity!=="curse"&&CARD[c.id].rarity!=="status");
   if(mode==="duplicate") pool=pool.filter(c=>CARD[c.id].rarity!=="curse"&&CARD[c.id].rarity!=="status");
   if(!pool.length){ toast("沒有可以選擇的牌"); if(after) after(null); return; }
   openModal(`<h2>${esc(title)}</h2>
-    <p class="modal-sub">點擊卡牌即選擇它；想先看清楚，滑鼠移到卡上、或長按卡牌可放大檢視。</p>
+    <p class="modal-sub">${esc((opts&&opts.sub)||"點擊卡牌即選擇它；想先看清楚，滑鼠移到卡上、或長按卡牌可放大檢視。")}</p>
     <div class="deck-grid">${pool.map(c=>cardHTML(c,{attrs:`onclick="pickerPick('${mode}',${c.uid})"`})).join("")}</div>
     <div class="center-actions"><button class="btn" onclick="closeModal()">取消</button></div>`);
 }
 function pickerPick(mode,cardUid){
   const inst=G.deck.find(c=>c.uid===cardUid);
   if(!inst){ closeModal(); return; }
+  /* 商店刪牌：選好牌先跳確認，確認才扣錢移除；取消回選牌畫面重選 */
+  if(pickerOpts&&pickerOpts.confirmPrice!=null){
+    const price=pickerOpts.confirmPrice, title=pickerTitle, opts=pickerOpts, after=G.pickerAfter;
+    openConfirm({
+      title:opts.confirmTitle||"確認要這張卡片？",
+      bodyHTML:confirmCardHTML(inst)+confirmPriceHTML(price)+
+        `<p class="confirm-desc">按確認才會扣錢並把這張牌從牌組移除；按取消回到選牌畫面重選，不扣錢。卡面上的黃色關鍵字可以點按看效果。</p>`,
+      confirmLabel:(opts.confirmLabel||"確認")+" · "+price+" 金幣",
+      onConfirm:()=>{
+        if(G.gold<price){ toast("金幣不夠，無法移除這張牌"); return; }
+        G.deck=G.deck.filter(c=>c.uid!==cardUid);
+        closeModal(); SFX.card();
+        G.pickerAfter=null; pickerOpts=null;
+        if(after) after(inst); else render();
+      },
+      onCancel:()=>openDeckPicker(mode,title,after,opts)
+    });
+    return;
+  }
   if(mode==="upgrade") inst.up=true;
   else if(mode==="remove") G.deck=G.deck.filter(c=>c.uid!==cardUid);
   else if(mode==="duplicate") G.deck.push(makeCard(inst.id,inst.up));
@@ -3308,6 +3458,7 @@ function showHelp(){
     <p class="modal-sub">困難模式：五章共 45 層（沉鐘地牢、腐心沼澤、倒懸尖塔、熔心深淵、無光王座），敵人生命與傷害強化，休息只回復 30%。打贏第五章無光魔王巴爾即破關，並解鎖無盡模式；死亡則整局重來。進度會自動儲存在這台裝置的瀏覽器裡，隨時可以中途離開，下次打開點「繼續遊戲」接著爬；也可以點頂欄「儲存離開」。背景音樂會隨畫面變化（探索緩慢懸疑、戰鬥較緊張），主畫面與頂欄的音符按鈕可開關，設定會記住。</p>
     <div class="glossary">
       <div><b>能量</b>：每回合 3 點（遺物可增加）。費用為 X 的牌會花費全部能量，X 就是花費的能量數。把卡牌拖到敵人身上放開即可出牌（非指定目標的卡拖到戰場放開）；也可以點選卡牌後再點「出牌」或目標敵人打出。想看清楚卡面：電腦滑鼠移到卡上、手機長按卡牌，都會放大檢視；牌組與牌堆裡點一下卡牌也會放大。</div>
+      <div><b>選卡與購買確認</b>：戰鬥勝利選卡、商店買卡／遺物／藥水／刪牌，點了都會先跳出確認視窗，顯示放大卡片或物品與價格，按確認才加入牌組／扣錢；按取消、點視窗外或按 Esc 都會回到原本畫面重選，不會扣錢。確認視窗裡的黃色關鍵字一樣可以點按看效果。</div>
       <div><b>格擋</b>：抵擋傷害，回合開始時消失（壁壘、卡尺除外）。</div>
       <div><b>易傷</b>：受到的攻擊傷害 +50%，每回合 -1 層。</div>
       <div><b>虛弱</b>：造成的攻擊傷害 -25%，每回合 -1 層。</div>
