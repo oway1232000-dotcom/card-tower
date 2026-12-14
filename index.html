@@ -14,7 +14,7 @@
   --bg:#0b0d14; --bg2:#12141f; --panel:#171a28; --panel2:#1e2233; --line:#333a55;
   --ink:#ece7d9; --muted:#a7adc2; --gold:#e3b341; --gold2:#f5d67b; --red:#e0524d;
   --green:#58c472; --blue:#5aa7e8; --purple:#a678e8; --poison:#8fd94f;
-  --warrior:#d64541; --mage:#6f7df0; --necro:#3fae6a; --plague:#a8b83a;
+  --warrior:#d64541; --mage:#6f7df0; --necro:#3fae6a; --plague:#a8b83a; --plaguef:#e06aa0;
   --radius:14px;
 }
 *{box-sizing:border-box}
@@ -44,7 +44,7 @@ button:disabled{cursor:not-allowed; opacity:.45}
 .btn:active:not(:disabled){transform:translateY(1px)}
 .btn-primary{background:linear-gradient(180deg,#8a6420,#6b4c14); border-color:#c79a3a; color:#fff3d6}
 .btn-gold{background:linear-gradient(180deg,#e3b341,#b9862a); border-color:#f5d67b; color:#2a1e05}
-.btn-danger{background:linear-gradient(180deg,#7c2a28,#5c1d1b); border-color:#b04a45}
+.btn-alert{background:linear-gradient(180deg,#7c2a28,#5c1d1b); border-color:#b04a45}
 .btn-ghost{background:transparent}
 .btn-sm{min-height:38px; padding:7px 14px; font-size:13.5px}
 .icon-btn{
@@ -553,6 +553,62 @@ body.dragging-card{cursor:grabbing}
 .treasure-chest svg{width:96px;height:96px}
 .treasure-chest:hover{border-color:var(--gold)}
 
+
+/* ---------- 大廳商店 / 性轉外觀 / Admin ---------- */
+.variant-toggle{display:flex;gap:6px}
+.variant-toggle .btn{flex:1;padding:7px 6px;font-size:12.5px;min-height:38px}
+.variant-toggle .btn.sel{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 0 2px rgba(227,179,65,.25)}
+.lobby-balance{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;padding:12px 16px;
+  border:1px solid #8a7434;border-radius:13px;background:linear-gradient(180deg,rgba(227,179,65,.14),rgba(227,179,65,.04));
+  font-weight:900;color:var(--gold2)}
+.lobby-balance svg{width:22px;height:22px}
+.lobby-balance small{color:var(--muted);font-weight:600}
+.skin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.skin-card{border:1.5px solid #333a55;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,var(--panel2),var(--panel));
+  display:flex;flex-direction:column;text-align:left}
+.skin-card.owned{border-color:var(--gold)}
+.skin-card .skin-portrait{position:relative;aspect-ratio:16/10;overflow:hidden}
+.skin-card .skin-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.skin-card.coming .skin-portrait img{filter:grayscale(.85) brightness(.55)}
+.skin-card .skin-badge{position:absolute;top:10px;right:10px;z-index:2;padding:4px 12px;border-radius:999px;
+  background:rgba(10,11,18,.85);border:1px solid var(--gold);color:var(--gold2);font-size:12px;font-weight:900;letter-spacing:.08em}
+.skin-card .skin-body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.skin-card h3{margin:0;font-size:19px}
+.skin-card .skin-desc{color:#d8d3c4;font-size:13.5px;line-height:1.7;flex:1}
+.skin-card .skin-price{font-weight:900;color:var(--gold2);display:flex;align-items:center;gap:6px}
+.skin-card .btn{width:100%}
+.admin-panel h3{margin:20px 0 8px;color:var(--gold2);font-size:16px}
+.admin-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.admin-row .btn{min-height:42px;padding:8px 14px;font-size:14px}
+.admin-row input[type=number],.admin-row input[type=text],.admin-row select{
+  min-height:42px;padding:8px 11px;border-radius:10px;border:1px solid var(--line);
+  background:#10121d;color:var(--ink);font-size:14.5px;font-family:inherit}
+.admin-row input[type=number]{width:104px}
+.admin-row select{flex:1;min-width:190px}
+.admin-note{color:var(--muted);font-size:13px;line-height:1.7;margin-top:6px}
+.admin-check{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;min-height:42px}
+.admin-check input{width:20px;height:20px;accent-color:var(--gold)}
+.admin-login-fields{display:flex;flex-direction:column;gap:12px;margin-top:14px;max-width:360px}
+.admin-login-fields label{display:flex;flex-direction:column;gap:5px;font-weight:800;font-size:14px;color:var(--muted)}
+.admin-login-fields input{min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);
+  background:#10121d;color:var(--ink);font-size:16px;font-family:inherit}
+.admin-login-error{margin:12px 0 0;padding:10px 13px;border:1px solid #b04a45;border-radius:10px;
+  background:rgba(124,42,40,.25);color:#ffb4ae;font-weight:800;font-size:14.5px}
+.admin-entry{opacity:.45;font-size:12.5px}
+.admin-entry:hover,.admin-entry:focus-visible{opacity:1}
+.dummy-fields{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.dummy-fields label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.dummy-fields input{min-height:42px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);
+  background:#10121d;color:var(--ink);font-size:15px;font-family:inherit;width:100%}
+.dummy-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:10px;
+  padding:9px 12px;border:1px dashed #8a7434;border-radius:12px;background:rgba(227,179,65,.07);
+  font-size:13.5px;font-weight:800;color:#ffe9b0}
+.dummy-bar .btn{min-height:38px;padding:6px 13px;font-size:13.5px}
+@media (max-width:680px){
+  .skin-grid{grid-template-columns:1fr}
+  .dummy-fields{grid-template-columns:repeat(2,1fr)}
+}
+
 /* ---------- modal / toast ---------- */
 .modal-back{position:fixed;inset:0;z-index:80;background:rgba(5,6,10,.78);backdrop-filter:blur(3px);
   display:flex;align-items:flex-start;justify-content:center;padding:26px 14px;overflow-y:auto}
@@ -703,7 +759,7 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* ---------- 模式選擇 / 招式預告 / 排行榜 / 結算分數 ---------- */
-.mode-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:900px;margin:22px auto 0}
+.mode-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:1080px;margin:22px auto 0}
 .mode-btn{text-align:left;padding:13px 16px;border-radius:14px;border:1.5px solid #2b3049;
   background:linear-gradient(180deg,var(--panel2),var(--panel));font-size:16px;font-weight:900;
   display:flex;flex-direction:column;gap:4px;transition:border-color .13s,box-shadow .13s}
@@ -955,10 +1011,18 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.33.0";
+const GAME_VERSION="1.34.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.34.0",date:"2026-12-14",title:"大廳商店開張：女瘟疫醫生登場，蠱蟲寄生吸血爆發",notes:[
+    "新增「大廳金幣」：跟局內金幣分開、跨局保存。每一局失敗或通關結算時，依爬升層數（每層 3）、擊殺敵人（每隻 2）、精英擊敗（每隻 15）、Boss 擊敗（每隻 40）發大廳金幣，通關再加 100；結算畫面會逐項寫明這局拿到多少、目前共有多少",
+    "主畫面新增「大廳商店」：用大廳金幣購買職業的性轉外觀。第一批上架女瘟疫醫生，價格 500 大廳金幣（通關一次約可買到，打幾局也存得到）；購買前會跳確認，買了永久解鎖。戰士、法師、死靈法師的性轉外觀顯示「即將推出」，之後分批上架",
+    "女瘟疫醫生不是換皮：她有自己的立繪（鳥嘴面具推上額頭、抱著母蠱甕）、起始牌組、起始遺物「母蠱甕」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。機制是「蠱蟲寄生」：給敵人疊寄生層數，寄生不消退，每回合開始造成等同層數一半（向上取整）的傷害並吸血回復你；疊高之後可用「引爆蠱蟲」「蠱王降臨」移除寄生打爆發、大量回血",
+    "「寄生」是黃色關鍵字：卡牌說明裡點按／滑鼠停留可看效果，敵人身上的寄生標籤也能點開看目前層數每回合扣多少、吸多少。神器可以擋下寄生（跟中毒、虛弱一樣）",
+    "解鎖後在選角畫面的瘟疫醫生卡片上可切換「原版／女版」，兩邊的牌組、遺物與機制完全不同；無盡模式卡池也會加入女瘟疫醫生的卡（未解鎖時不會出現）",
+    "存檔碼一併包含大廳金幣與已解鎖外觀，換手機匯入後商店進度一起帶走；舊存檔與舊存檔碼照常可用（舊存檔碼匯入時大廳金幣與外觀維持現狀，不會被清掉）",
+  ]},
   {version:"1.33.0",date:"2026-12-14",title:"存檔碼上線換機接著玩，精英與 Boss 戰音樂熱血化",notes:[
     "主畫面新增「存檔碼」（在一般模式／無盡模式／本機排行榜旁邊）：按「複製存檔碼」把目前儲存的爬塔進度、無盡模式解鎖狀態與本機排行榜包成一串文字碼，貼到備忘錄或傳給自己保存；換手機、換瀏覽器時，在主畫面打開存檔碼貼上匯入，就能接著玩，不用重爬",
     "匯入存檔碼會先跳出確認視窗，寫明這串碼裡有什麼（哪個職業、爬到第幾章、無盡模式有沒有解鎖、排行榜幾筆），並警告會覆蓋這台裝置現有的進度與紀錄；按確認才套用，按取消什麼都不動。存檔碼格式錯誤、少複製一段或內容損壞時會明確提示原因，現有存檔完全不受影響",
@@ -1169,6 +1233,7 @@ const EMBEDDED_ART={
 "hero-warrior":"assets/hero-warrior.webp",
 "hero-mage":"assets/hero-mage.webp",
 "hero-necro":"assets/hero-necro.webp",
+"hero-plague-f":"assets/hero-plague-f.webp",
 "hero-plague":"assets/hero-plague.webp",
 "card-colorless-attack":"assets/card-colorless-attack.webp",
 "card-colorless-skill":"assets/card-colorless-skill.webp",
@@ -1264,14 +1329,14 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
    同字不同義的片語不標：能量「保留」、精靈瓶「自動消耗」、事件的「儀式匕首」。 */
 const KEYWORD_KEYS={
   "力量":"str","敏捷":"dex","專注":"focus","虛弱":"weak","易傷":"vuln","脆弱":"frail",
-  "中毒":"poison","厄運":"doom","鎖定":"lockOn","再生":"regen","荊棘":"thorns",
+  "中毒":"poison","寄生":"parasite","厄運":"doom","鎖定":"lockOn","再生":"regen","荊棘":"thorns",
   "神器":"artifact","無形":"intangible","儀式":"ritual",
   "消耗":"exhaust","虛無":"ethereal","固有":"innate","保留":"retain","無法打出":"unplayable",
   /* 法師元素球：說明見下方 orbInfoData／orbKeywordData（依目前專注算實際數值） */
   "引導":"channel","激發":"evoke","元素球":"orbs",
   "閃電球":"orbLightning","冰霜球":"orbFrost","烈焰球":"orbFlame","電漿球":"orbPlasma",
 };
-const KEYWORD_SKIP=new Set(["能量保留","自動消耗","儀式匕首"]);
+const KEYWORD_SKIP=new Set(["能量保留","自動消耗","儀式匕首","寄生蟲"]);
 const KEYWORD_SUMMARY={
   str:"每 1 點力量，每一下攻擊傷害 +1。",
   dex:"每 1 點敏捷，每張給格擋的牌多給 1 點格擋。",
@@ -1280,6 +1345,7 @@ const KEYWORD_SUMMARY={
   vuln:"受到的攻擊傷害 +50%，層數是剩餘回合數。",
   frail:"獲得的格擋 -25%，層數是剩餘回合數。",
   poison:"回合開始受到等同層數的傷害，然後 -1 層。",
+  parasite:"不消退。每回合開始受到層數一半（向上取整）傷害，你回復其一半。",
   doom:"每回合開始受到等同層數的傷害，層數不消退。",
   lockOn:"元素球對其傷害 +50%，層數是剩餘回合數。",
   regen:"回合開始回復等同層數的生命，然後 -1 層。",
@@ -1309,7 +1375,7 @@ function kwSpan(label,tab){
   return `<span class="kw" data-kw="${KEYWORD_KEYS[label]}" role="button" tabindex="${tab?0:-1}" aria-label="${label}，查看效果說明">${label}</span>`;
 }
 function kwWrap(text,tab){
-  return String(text).replace(/(能量保留|自動消耗|儀式匕首|無法打出|閃電球|冰霜球|烈焰球|電漿球|元素球|力量|敏捷|專注|虛弱|易傷|脆弱|中毒|厄運|鎖定|再生|荊棘|神器|無形|儀式|消耗|虛無|固有|保留|引導|激發)/g,
+  return String(text).replace(/(能量保留|自動消耗|儀式匕首|寄生蟲|無法打出|閃電球|冰霜球|烈焰球|電漿球|元素球|力量|敏捷|專注|虛弱|易傷|脆弱|中毒|寄生|厄運|鎖定|再生|荊棘|神器|無形|儀式|消耗|虛無|固有|保留|引導|激發)/g,
     m=>KEYWORD_SKIP.has(m)?m:kwSpan(m,tab));
 }
 /* 純文字：先跳脫再標關鍵字 */
@@ -1743,6 +1809,13 @@ const CLASSES={
     mech:"<b>中毒</b>層層疊加、催化翻倍、屍爆清場；同時用解毒與輸血把敵人的毒轉化成自己的生命。",
     relic:"plagueMask",stars:"★★★",
     deck:[["p_blade",4],["p_suit",4],["p_mist",1],["p_firstaid",1]]},
+  /* 性轉外觀（大廳商店解鎖）：獨立職業，自己的牌組／遺物／卡池，
+     選角畫面在瘟疫醫生卡片上切換原版／女版（見 classSelectHTML） */
+  plagueF:{id:"plagueF",name:"女瘟疫醫生",en:"PLAGUE DOCTOR · GU",img:artSrc("hero-plague-f"),color:"#e06aa0",hp:68,gold:80,
+    skinOf:"plague",
+    mech:"<b>蠱蟲寄生</b>：給敵人疊寄生層數，寄生不消退，每回合啃食宿主並吸血回復你；疊高後<b>引爆</b>，把寄生一次換成爆發傷害與大量回血。",
+    relic:"guJar",stars:"★★★",
+    deck:[["pf_blade",4],["pf_cloak",4],["pf_seed",1],["pf_drain",1]]},
 };
 const ACTS=[
   {name:"第一章 · 沉鐘地牢",sub:"地牢深處的巨鐘早已沉寂，每一聲鎖鏈響都像喪鐘。典獄長在鐘樓下等你。"},
@@ -1966,6 +2039,41 @@ const CARD_LIST=[
 {id:"p_epidemic",cls:"plague",name:"疫情爆發",cost:2,type:"skill",rarity:"rare",target:"all",icon:"bug",poison:8,draw:2,desc:"所有敵人獲得 {poison} 層中毒。抽 {draw} 張牌。",up:{poison:11}},
 {id:"p_oath",cls:"plague",name:"醫者誓言",cost:1,type:"power",rarity:"rare",target:"none",icon:"heart",regen:3,pow:"oath",powN:1,desc:"獲得 {regen} 層再生。你打出的牌回復生命時，額外回復 {powN} 點。",up:{regen:4,powN:2}},
 {id:"p_finaldose",cls:"plague",name:"最終劑量",cost:2,type:"skill",rarity:"rare",target:"enemy",icon:"flask",poison:15,exh:1,desc:"給予 {poison} 層中毒。",up:{poison:22}},
+/* ---- 女瘟疫醫生（性轉外觀，蠱蟲寄生）：起始 4 + 卡池 30（普通10/罕見13/稀有7） ---- */
+{id:"pf_blade",cls:"plagueF",name:"蠱刃",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"sword",dmg:5,parasite:2,desc:"造成 {dmg} 點傷害。給予 {parasite} 層寄生。",up:{dmg:7,parasite:3}},
+{id:"pf_cloak",cls:"plagueF",name:"蠱紋斗篷",cost:1,type:"skill",rarity:"starter",target:"none",icon:"shield",block:5,desc:"獲得 {block} 點格擋。",up:{block:8}},
+{id:"pf_seed",cls:"plagueF",name:"播蠱",cost:1,type:"skill",rarity:"starter",target:"all",icon:"bug",parasite:3,desc:"所有敵人獲得 {parasite} 層寄生。",up:{parasite:5}},
+{id:"pf_drain",cls:"plagueF",name:"汲血",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"drop",dmg:6,sp:"pfDrain",desc:"造成 {dmg} 點傷害。若目標有寄生，回復 3 點生命。",up:{dmg:9}},
+{id:"pf_needle",cls:"plagueF",name:"蠱針",cost:0,type:"skill",rarity:"common",target:"enemy",icon:"target",parasite:3,desc:"給予 {parasite} 層寄生。",up:{parasite:5}},
+{id:"pf_bite",cls:"plagueF",name:"蠱咬",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"bug",dmg:6,parasite:3,desc:"造成 {dmg} 點傷害。給予 {parasite} 層寄生。",up:{dmg:8,parasite:4}},
+{id:"pf_leech",cls:"plagueF",name:"血蛭噬",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"drop",dmg:7,heal:2,desc:"造成 {dmg} 點傷害。回復 {heal} 點生命。",up:{dmg:9,heal:4}},
+{id:"pf_shell",cls:"plagueF",name:"蠱殼",cost:1,type:"skill",rarity:"common",target:"none",icon:"shield",block:8,sp:"pfShell",desc:"獲得 {block} 點格擋。若任一敵人有寄生，抽 1 張牌。",up:{block:11}},
+{id:"pf_spore",cls:"plagueF",name:"蠱粉",cost:1,type:"skill",rarity:"common",target:"all",icon:"wind",parasite:2,weak:1,desc:"所有敵人獲得 {parasite} 層寄生與 {weak} 層虛弱。",up:{parasite:3,weak:2}},
+{id:"pf_scalpel",cls:"plagueF",name:"剖蠱刀",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"sword",dmg:10,sp:"pfScalpel",desc:"造成 {dmg} 點傷害。若目標寄生至少 5 層，抽 1 張牌。",up:{dmg:13}},
+{id:"pf_guard",cls:"plagueF",name:"守蠱",cost:1,type:"skill",rarity:"common",target:"enemy",icon:"shield",block:9,parasite:2,desc:"獲得 {block} 點格擋。給予 {parasite} 層寄生。",up:{block:12,parasite:3}},
+{id:"pf_burn",cls:"plagueF",name:"燃血蠱",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"flame",dmg:12,loseHp:2,desc:"失去 {loseHp} 點生命。造成 {dmg} 點傷害。",up:{dmg:16}},
+{id:"pf_herb",cls:"plagueF",name:"養蠱膏",cost:1,type:"skill",rarity:"common",target:"none",icon:"leaf",block:6,regen:3,desc:"獲得 {block} 點格擋與 {regen} 層再生。",up:{block:8,regen:4}},
+{id:"pf_acid",cls:"plagueF",name:"腐血瓶",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"flask",dmg:8,vuln:1,parasite:2,desc:"造成 {dmg} 點傷害。給予 {vuln} 層易傷與 {parasite} 層寄生。",up:{dmg:11,parasite:3}},
+{id:"pf_burst",cls:"plagueF",name:"引爆蠱蟲",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"flame",sp:"pfBurst",mult:2,desc:"移除目標所有寄生，造成等同該層數 {mult} 倍的傷害（無視格擋），並回復等同該層數的生命（最多 12 點）。",up:{mult:3}},
+{id:"pf_transfer",cls:"plagueF",name:"轉移宿主",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"refresh",sp:"pfTransfer",desc:"移除目標所有寄生，給予其他所有敵人等量寄生。抽 1 張牌。",up:{cost:0}},
+{id:"pf_feed",cls:"plagueF",name:"餵蠱",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"bug",exh:1,sp:"pfFeed",mult:2,desc:"使敵人的寄生層數變為 {mult} 倍。",up:{mult:3}},
+{id:"pf_siphon",cls:"plagueF",name:"虹吸",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"drop",sp:"pfSiphon",desc:"移除目標所有寄生。回復等量生命（最多 15 點），並獲得等量格擋。",up:{cost:0}},
+{id:"pf_resonate",cls:"plagueF",name:"蠱鳴",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"wind",sp:"pfResonate",desc:"若目標有寄生，獲得 2 點能量並抽 2 張牌。",up:{cost:0}},
+{id:"pf_spread",cls:"plagueF",name:"蔓延",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"bug",sp:"pfSpread",desc:"使所有敵人的寄生層數都變為場上最高的寄生層數。",up:{cost:1}},
+{id:"pf_nest",cls:"plagueF",name:"蠱巢",cost:2,type:"power",rarity:"uncommon",target:"none",icon:"bug",pow:"guNest",powN:2,desc:"每回合開始時，所有敵人獲得 {powN} 層寄生。",up:{powN:3}},
+{id:"pf_mask",cls:"plagueF",name:"蠱面",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"mask",artifact:1,parasite:3,sp:"pfMask",desc:"獲得 {artifact} 層神器。所有敵人獲得 {parasite} 層寄生。",up:{parasite:5}},
+{id:"pf_bloodblade",cls:"plagueF",name:"血蠱刃",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"sword",sp:"pfBloodBlade",desc:"造成等同目標寄生層數的傷害。",up:{cost:0}},
+{id:"pf_bloodlet",cls:"plagueF",name:"放蠱療法",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"drop",loseHp:4,heal:9,exh:1,desc:"失去 {loseHp} 點生命。回復 {heal} 點生命。",up:{heal:13}},
+{id:"pf_zone",cls:"plagueF",name:"蠱域",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"shield",block:14,thorns:3,desc:"獲得 {block} 點格擋與 {thorns} 層荊棘。",up:{block:18,thorns:5}},
+{id:"pf_fever",cls:"plagueF",name:"蠱熱",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"flame",dmg:6,parasite:4,weak:1,desc:"造成 {dmg} 點傷害。給予 {parasite} 層寄生與 {weak} 層虛弱。",up:{dmg:8,parasite:6}},
+{id:"pf_incubator",cls:"plagueF",name:"溫蠱爐",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"flask",pow:"guMother",powN:1,desc:"敵人寄生結算時，額外受到 {powN} 點傷害，你額外回復 {powN} 點生命。",up:{powN:2}},
+{id:"pf_king",cls:"plagueF",name:"蠱王降臨",cost:3,type:"attack",rarity:"rare",target:"all",icon:"crown",sp:"pfKing",desc:"對所有敵人造成等同其各自寄生層數 2 倍的傷害（無視格擋），回復等同總傷害三分之一的生命（最多 15 點）。",up:{cost:2}},
+{id:"pf_heart",cls:"plagueF",name:"母蠱之心",cost:2,type:"power",rarity:"rare",target:"none",icon:"heart",pow:"guHeart",powN:1,desc:"每當一名敵人因寄生受到傷害，你額外回復 {powN} 點生命。",up:{powN:2}},
+{id:"pf_form",cls:"plagueF",name:"蠱蟲形態",cost:3,type:"power",rarity:"rare",target:"none",icon:"ghost",pow:"guNest",powN:3,sp:"pfForm",desc:"每回合開始時，所有敵人獲得 {powN} 層寄生。敵人寄生結算時額外受到 2 點傷害，你額外回復 2 點生命。",up:{cost:2}},
+{id:"pf_miracle",cls:"plagueF",name:"還魂蠱",cost:2,type:"skill",rarity:"rare",target:"none",icon:"flask",heal:16,artifact:1,exh:1,desc:"回復 {heal} 點生命。獲得 {artifact} 層神器。移除虛弱、易傷、脆弱與中毒。",up:{heal:22},sp:"cleanse"},
+{id:"pf_tide",cls:"plagueF",name:"蠱潮爆發",cost:2,type:"skill",rarity:"rare",target:"all",icon:"bug",parasite:8,draw:2,desc:"所有敵人獲得 {parasite} 層寄生。抽 {draw} 張牌。",up:{parasite:11}},
+{id:"pf_oath",cls:"plagueF",name:"共生誓約",cost:1,type:"power",rarity:"rare",target:"none",icon:"heart",regen:3,pow:"guOath",powN:1,desc:"獲得 {regen} 層再生。你打出的牌回復生命時，額外回復 {powN} 點。",up:{regen:4,powN:2}},
+{id:"pf_final",cls:"plagueF",name:"萬蠱噬心",cost:2,type:"skill",rarity:"rare",target:"enemy",icon:"bug",parasite:15,exh:1,desc:"給予 {parasite} 層寄生。",up:{parasite:22}},
 
 /* ---- colorless ---- */
 {id:"c_bandage",cls:"colorless",name:"繃帶",cost:0,type:"skill",rarity:"colorless",target:"none",icon:"heart",heal:4,exh:1,desc:"回復 {heal} 點生命。",up:{heal:6}},
@@ -1999,8 +2107,12 @@ function cardPool(cls,rarity){
 }
 /* 無盡模式：給牌時四職業卡池全部開放混搭（起始牌組與遺物仍是主職業） */
 function mixedPool(rarity){
-  if(typeof G!=="undefined"&&G&&G.mode==="endless")
-    return CARD_LIST.filter(c=>["warrior","mage","necro","plague"].includes(c.cls)&&(!rarity||c.rarity===rarity)&&c.rarity!=="starter"&&!c.retired);
+  if(typeof G!=="undefined"&&G&&G.mode==="endless"){
+    /* 女瘟疫醫生卡池：解鎖後（或正用她爬無盡時）才混入，未解鎖不出現 */
+    const classes=["warrior","mage","necro","plague"];
+    if(skinUnlocked("plagueF")||G.cls==="plagueF") classes.push("plagueF");
+    return CARD_LIST.filter(c=>classes.includes(c.cls)&&(!rarity||c.rarity===rarity)&&c.rarity!=="starter"&&!c.retired);
+  }
   return cardPool(G.cls,rarity);
 }
 function makeCard(id,up){ return {uid:uid(),id:id,up:!!up,perm:0,ramp:0,costMod:0,tempCost:null}; }
@@ -2062,7 +2174,7 @@ function cardArtFallback(d){
   if(d.cls==="status") return artSrc("card-status");
   if(d.cls==="curse") return artSrc("card-curse");
   if(d.cls==="colorless") return artSrc(d.type==="attack"?"card-colorless-attack":"card-colorless-skill");
-  return artSrc("card-"+d.cls+"-"+d.type);
+  return artSrc("card-"+(d.cls==="plagueF"?"plague":d.cls)+"-"+d.type);
 }
 /* 閒置時只預載四職業起始牌的圖（開局手牌立刻用到）；其餘卡圖用到才載入，省手機流量 */
 function preloadCardArt(){
@@ -2093,6 +2205,7 @@ const RELIC_LIST=[
 {id:"crackedCore",name:"破裂核心",icon:"gem",tier:"starter",desc:"每場戰鬥開始時引導 1 個閃電球與 1 個冰霜球。"},
 {id:"boneWhisper",name:"亡者低語",icon:"skull",tier:"starter",desc:"每場戰鬥開始時召喚 1 隻骷髏。"},
 {id:"plagueMask",name:"鳥嘴面具",icon:"mask",tier:"starter",desc:"每場戰鬥開始時獲得 1 層神器，所有敵人獲得 2 層中毒。"},
+{id:"guJar",name:"母蠱甕",icon:"flask",tier:"starter",desc:"每場戰鬥開始時所有敵人獲得 3 層寄生。每當敵人因寄生受到傷害，你額外回復 1 點生命。"},
 {id:"vajra",name:"金剛杵",icon:"zap",tier:"common",desc:"每場戰鬥開始時獲得 1 點力量。"},
 {id:"oddlySmooth",name:"光滑石",icon:"gem",tier:"common",desc:"每場戰鬥開始時獲得 1 點敏捷。"},
 {id:"anchor",name:"船錨",icon:"anchor",tier:"common",desc:"戰鬥第一回合開始時，獲得 10 點格擋。"},
@@ -2282,6 +2395,8 @@ const ENEMY_LIST=[
   MV("annihilation",3,{dmg:46,cond:"hp<50"}),
   MV("drain",1,{dmg:18,healSelf:16,cond:"hp<50"})]},
 {id:"demonMinion",name:"惡魔僕從",icon:"demon",color:"#c2544a",art:"humanoid",hp:[62,76],moves:[MV("stab",3,{dmg:15}),MV("guard",1,{block:12})]},
+/* 測試人偶：只在 Admin 人偶測試戰出現，不進任何遭遇表 */
+{id:"dummy",name:"測試人偶",icon:"target",color:"#c9b8a8",art:"humanoid",hp:[999,999],moves:[MV("wait",1,{})]},
 ];
 const ENEMY={}; ENEMY_LIST.forEach(e=>ENEMY[e.id]=e);
 /* 每隻怪物的招式名稱（點怪物看招式面板時顯示） */
@@ -2344,6 +2459,7 @@ const MOVE_NAMES={
   fallenSeraph:{smite:"熾天使神罰",judgment:"終焉審判",grace:"墮落恩典",wings:"六翼防禦"},
   demonKing:{dominion:"魔王君臨",summon:"召喚惡魔僕從",slash:"魔王斬",hellfire:"地獄業火",judgment:"終焉審判",ascend:"魔王覺醒",annihilation:"滅世一擊",drain:"靈魂虹吸"},
   demonMinion:{stab:"惡魔刺擊",guard:"舉盾防禦"},
+  dummy:{wait:"待機"},
 };
 function moveName(e,mv){ return (MOVE_NAMES[e.id]&&MOVE_NAMES[e.id][mv.id])||mv.id; }
 const ENCOUNTERS=[
@@ -2387,7 +2503,7 @@ const EVENTS=[
  text:"無數書籍在空中緩緩漂浮，書頁自動翻動，低語著不屬於這個世界的知識。其中一本書停在你面前，自動打開。",
  choices:[
   {label:"閱讀禁書",sub:"升級 2 張隨機牌，失去 8 點生命",apply:()=>{loseHpOutside(8);upgradeRandomCards(2);return "知識如潮水湧入腦海，頭痛欲裂，但你變強了。";}},
-  {label:"抄錄咒語",sub:"獲得一張隨機卡牌（一般模式為無色牌；無盡模式四職業混搭）",apply:()=>{const c=(G.mode==="endless")?pick(mixedPool().concat(cardPool("colorless"))):pick(cardPool("colorless"));addCardToDeck(c.id);return "你抄下了「"+c.name+"」的咒語。";}},
+  {label:"抄錄咒語",sub:"獲得一張隨機卡牌（一般模式為無色牌；無盡模式各職業混搭）",apply:()=>{const c=(G.mode==="endless")?pick(mixedPool().concat(cardPool("colorless"))):pick(cardPool("colorless"));addCardToDeck(c.id);return "你抄下了「"+c.name+"」的咒語。";}},
   {label:"燒掉圖書館",sub:"獲得 70 金幣",apply:()=>{gainGold(70);return "火焰吞噬書架，你在灰燼中找到融化的金幣。";}},
  ]},
 {id:"giant",title:"沉睡的巨人",icon:"moon",
@@ -2450,6 +2566,72 @@ function selectMode(m){
   if(m==="endless"&&!endlessUnlocked()){ toast("先在一般模式破關（打贏第五章無光魔王巴爾），即可解鎖無盡模式"); return; }
   selectedMode=m; SFX.card(); render();
 }
+/* ===== 大廳金幣 / 性轉外觀商店 =====
+   大廳金幣與局內金幣分開：失敗或通關結算時依表現發放（lobbyRewardFor），
+   跨局存在 localStorage，也包進存檔碼。性轉外觀買了永久解鎖，
+   每個外觀是獨立職業（自己的牌組／遺物／卡池），選角畫面切換。 */
+const LOBBY_KEY="spire-lobby-v1";
+const SKIN_CATALOG=[
+  {id:"plagueF",base:"plague",price:500,
+   desc:"蠱蟲寄生：疊寄生層數，每回合啃食宿主並吸血回復，疊高後引爆打爆發。自己的起始牌組、起始遺物「母蠱甕」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版中毒屍爆完全不同。"},
+  {id:"warriorSkin",base:"warrior",price:null,desc:"戰士的性轉外觀與專屬卡池製作中，敬請期待。"},
+  {id:"mageSkin",base:"mage",price:null,desc:"法師的性轉外觀與專屬卡池製作中，敬請期待。"},
+  {id:"necroSkin",base:"necro",price:null,desc:"死靈法師的性轉外觀與專屬卡池製作中，敬請期待。"},
+];
+function readLobby(){
+  const dflt={coins:0,skins:{},variant:{plague:"plague"}};
+  try{
+    const raw=JSON.parse(localStorage.getItem(LOBBY_KEY));
+    if(!raw||typeof raw!=="object") return dflt;
+    return {
+      coins:Math.max(0,Math.floor(Number(raw.coins)||0)),
+      skins:(raw.skins&&typeof raw.skins==="object")?raw.skins:{},
+      variant:(raw.variant&&typeof raw.variant==="object")?raw.variant:{plague:"plague"},
+    };
+  }catch(e){ return dflt; }
+}
+function writeLobby(data){
+  try{ localStorage.setItem(LOBBY_KEY,JSON.stringify(data)); }catch(e){}
+}
+function lobbyCoins(){ return readLobby().coins; }
+function addLobbyCoins(n){
+  const data=readLobby();
+  data.coins=Math.max(0,data.coins+Math.floor(n||0));
+  writeLobby(data);
+  return data.coins;
+}
+function skinUnlocked(id){ return !!readLobby().skins[id]; }
+function setSkinUnlocked(id,on){
+  const data=readLobby();
+  if(on) data.skins[id]=true; else delete data.skins[id];
+  if(id==="plagueF"&&!on&&data.variant.plague==="plagueF") data.variant.plague="plague";
+  writeLobby(data);
+}
+function plagueVariant(){
+  const v=readLobby().variant.plague;
+  return (v==="plagueF"&&skinUnlocked("plagueF"))?"plagueF":"plague";
+}
+function setPlagueVariant(v){
+  if(v==="plagueF"&&!skinUnlocked("plagueF")){ showLobbyShop(); return; }
+  const data=readLobby();
+  data.variant.plague=v;
+  writeLobby(data);
+  selectedClass=v;
+  SFX.card(); render();
+}
+/* 結算大廳金幣：層數×3＋擊殺×2＋精英×15＋Boss×40，通關再 +100。
+   通關一局約 500 上下，剛好買得起第一個外觀；打幾局失敗也存得到。 */
+function lobbyRewardFor(victory){
+  const S=G.stats;
+  const parts=[
+    ["爬升樓層",G.floorCount,3],
+    ["擊殺敵人",S.kills,2],
+    ["精英擊敗",S.elites,15],
+    ["Boss 擊敗",S.bosses,40],
+  ];
+  if(victory) parts.push(["通關獎勵",1,100]);
+  return {parts:parts,total:parts.reduce((sum,x)=>sum+x[1]*x[2],0)};
+}
 function hasPower(id){ return !!(G&&G.combat&&G.combat.powers.some(p=>p.id===id)); }
 function powerStacks(id){ if(!G||!G.combat) return 0; const p=G.combat.powers.find(p=>p.id===id); return p?p.stacks:0; }
 function maxEnergy(){ return 3+(G?G.relics.filter(id=>RELIC[id].energy).length:0); }
@@ -2457,9 +2639,12 @@ function maxEnergy(){ return 3+(G?G.relics.filter(id=>RELIC[id].energy).length:0
 function startRun(clsId,force,mode){
   mode=mode||selectedMode;
   if(mode==="endless"&&!endlessUnlocked()){ toast("無盡模式尚未解鎖：先在一般模式破關一次"); return; }
+  if(CLASSES[clsId]&&CLASSES[clsId].skinOf&&!skinUnlocked(clsId)&&!adminUnlocked){
+    toast("這個外觀還沒解鎖，先到大廳商店購買"); showLobbyShop(); return;
+  }
   if(!force&&readSave()){
     openModal(`<h2>開始新的一局？</h2><p class="modal-sub">你有儲存的爬塔進度，開始新局會覆蓋它。想接著玩的話，點「繼續遊戲」。</p>
-      <div class="center-actions"><button class="btn btn-danger" onclick="closeModal();startRun('${clsId}',true,'${mode}')">覆蓋存檔，開始新局</button>
+      <div class="center-actions"><button class="btn btn-alert" onclick="closeModal();startRun('${clsId}',true,'${mode}')">覆蓋存檔，開始新局</button>
       <button class="btn btn-primary" onclick="closeModal()">取消</button></div>`);
     return;
   }
@@ -2620,7 +2805,7 @@ function tryRevive(){
 const SAVE_KEY="spire-save-v1";
 const SCREEN_LABEL={map:"地圖",combat:"戰鬥中",reward:"戰鬥獎勵",shop:"商店",rest:"休息處",event:"事件",treasure:"寶箱"};
 function saveGame(manual){
-  if(!G||G.screen==="end"||G.hp<=0) return false;
+  if(!G||G.adminTest||G.screen==="end"||G.hp<=0) return false; /* 人偶測試不寫存檔，不覆蓋正常進度 */
   if(G.combat&&(G.combat.busy||G.combat.over)) return false;
   try{
     const clone=JSON.parse(JSON.stringify(G));
@@ -2686,6 +2871,7 @@ function continueGame(){
   toast("已回到上次的進度 — "+CLASSES[g.cls].name+(g.mode==="endless"?" · 無盡模式第 "+g.loop+" 輪":"")+" · 第 "+g.act+" 章");
 }
 function saveAndLeave(){
+  if(G&&G.adminTest){ toast("人偶測試中：按戰場下方的「結束測試」離開"); return; }
   if(G&&G.combat&&(G.combat.busy||G.combat.over)){ toast("等這個回合結束再儲存離開"); return; }
   if(!saveGame(true)) return;
   G=null; render();
@@ -2693,7 +2879,7 @@ function saveAndLeave(){
 }
 function confirmDeleteSave(){
   openModal(`<h2>刪除存檔？</h2><p class="modal-sub">儲存的爬塔進度將會消失，無法復原。</p>
-    <div class="center-actions"><button class="btn btn-danger" onclick="clearSave();closeModal();render()">刪除存檔</button>
+    <div class="center-actions"><button class="btn btn-alert" onclick="clearSave();closeModal();render()">刪除存檔</button>
     <button class="btn" onclick="closeModal()">取消</button></div>`);
 }
 function continuePanelHTML(){
@@ -2738,6 +2924,7 @@ function buildSaveCodePayload(){
     app:"spire-save-code", v:1, exportedAt:Date.now(), fromVersion:GAME_VERSION,
     save:readSave(), endless:endlessUnlocked(),
     leaderboard:readLeaderboard(), playerName:lastPlayerName(),
+    lobby:readLobby(),
   };
 }
 /* 驗證存檔碼：成功回 {ok:true,payload}，失敗回 {ok:false,error:給玩家看的原因}。
@@ -2769,6 +2956,20 @@ function parseSaveCode(text){
   }
   if(typeof payload.endless!=="boolean"||!Array.isArray(payload.leaderboard))
     return {ok:false,error:"存檔碼內容不完整，無法匯入；現有存檔沒有被更動。"};
+  /* 大廳金幣／外觀：舊版存檔碼沒有 lobby 欄位，匯入時維持現狀不清除 */
+  if(payload.lobby!==undefined&&payload.lobby!==null){
+    const L=payload.lobby;
+    if(!L||typeof L!=="object"||typeof L.coins!=="number")
+      return {ok:false,error:"存檔碼裡的大廳資料已損壞，無法匯入；現有存檔沒有被更動。"};
+    const skins={};
+    if(L.skins&&typeof L.skins==="object")
+      SKIN_CATALOG.forEach(item=>{ if(L.skins[item.id]) skins[item.id]=true; });
+    payload.lobby={
+      coins:Math.max(0,Math.floor(L.coins)),
+      skins:skins,
+      variant:{plague:(L.variant&&L.variant.plague==="plagueF"&&skins.plagueF)?"plagueF":"plague"},
+    };
+  }else payload.lobby=null;
   payload.save=payload.save||null;
   payload.leaderboard=payload.leaderboard.filter(x=>x&&typeof x.score==="number").slice(0,50);
   payload.playerName=typeof payload.playerName==="string"?payload.playerName.slice(0,16):"";
@@ -2785,16 +2986,17 @@ function saveCodeSummaryHTML(payload){
   return `<div class="sc-summary">
     爬塔進度：${progress}<br>
     無盡模式：${payload.endless?"<b>已解鎖</b>":"未解鎖"}<br>
-    本機排行榜：${board.length?"<b>"+board.length+" 筆</b>（最高 "+board[0].score+" 分）":"無紀錄"}
+    本機排行榜：${board.length?"<b>"+board.length+" 筆</b>（最高 "+board[0].score+" 分）":"無紀錄"}<br>
+    大廳商店：${payload.lobby?"<b>"+payload.lobby.coins+" 大廳金幣</b>"+(payload.lobby.skins.plagueF?" · 女瘟疫醫生已解鎖":" · 尚未解鎖外觀"):"舊版存檔碼，未包含（匯入後維持現狀）"}
   </div>`;
 }
 function showSaveCode(importText){
   const payload=buildSaveCodePayload();
   const code=saveCodeEncode(payload);
-  const empty=!payload.save&&!payload.endless&&!payload.leaderboard.length;
+  const empty=!payload.save&&!payload.endless&&!payload.leaderboard.length&&!payload.lobby.coins&&!payload.lobby.skins.plagueF;
   openModal(`<div class="save-code">
     <h2>${icon("save")} 存檔碼</h2>
-    <p class="modal-sub">把目前進度、無盡模式解鎖與本機排行榜包成一串文字碼保存起來；換手機或換瀏覽器時，在主畫面貼上匯入，就能接著玩。</p>
+    <p class="modal-sub">把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀包成一串文字碼保存起來；換手機或換瀏覽器時，在主畫面貼上匯入，就能接著玩。</p>
     <h3>${icon("copy")} 匯出存檔碼</h3>
     <p class="sc-desc">下面這串碼包含：</p>
     ${saveCodeSummaryHTML(payload)}
@@ -2852,7 +3054,7 @@ function importSaveCode(){
     title:"匯入這串存檔碼？",
     bodyHTML:`<p class="confirm-desc" style="text-align:left">這串存檔碼的內容：</p>
       ${saveCodeSummaryHTML(payload)}
-      <p class="confirm-desc"><b style="color:#ff9d8a">警告：匯入後，這台裝置現有的爬塔進度、無盡模式解鎖狀態與本機排行榜將被上面的內容取代，無法復原。</b>${payload.save?"":"這串存檔碼裡沒有進行中的進度，匯入後目前的進度會被清除。"}</p>`,
+      <p class="confirm-desc"><b style="color:#ff9d8a">警告：匯入後，這台裝置現有的爬塔進度、無盡模式解鎖狀態、本機排行榜${payload.lobby?"與大廳金幣／已解鎖外觀":""}將被上面的內容取代，無法復原。</b>${payload.save?"":"這串存檔碼裡沒有進行中的進度，匯入後目前的進度會被清除。"}</p>`,
     confirmLabel:"確認匯入並覆蓋",
     cancelLabel:"取消",
     onConfirm:()=>applySaveCode(payload),
@@ -2874,6 +3076,7 @@ function applySaveCode(payload){
     if(payload.endless) localStorage.setItem(ENDLESS_KEY,"1");
     else localStorage.removeItem(ENDLESS_KEY);
     writeLeaderboard(payload.leaderboard);
+    if(payload.lobby) writeLobby(payload.lobby); /* 舊版存檔碼沒有大廳資料，維持現狀 */
     if(payload.playerName) localStorage.setItem(PLAYER_NAME_KEY,payload.playerName);
     else localStorage.removeItem(PLAYER_NAME_KEY);
   }catch(e){
@@ -2882,6 +3085,7 @@ function applySaveCode(payload){
     return;
   }
   if(!payload.endless) selectedMode="normal";
+  if(selectedClass==="plagueF"&&!skinUnlocked("plagueF")) selectedClass="plague";
   pendingImportText="";
   render();
   SFX.coin();
@@ -2988,6 +3192,7 @@ function topbarHTML(){
       <span class="chip gold">${icon("coin")} ${G.gold}</span>
       <span class="chip act-chip">${icon("tower")} ${isEndless()?"無盡第 "+G.loop+" 輪 · ":""}第 ${G.act} 章 · 已爬 ${G.floorCount} 層</span>
       <span class="spacer"></span>
+      ${adminUnlocked?`<button type="button" class="icon-btn" onclick="showAdminPanel()" aria-label="Admin 工具">${icon("key")} Admin</button>`:""}
       <button type="button" class="icon-btn" onclick="saveAndLeave()" aria-label="儲存進度並離開">${icon("save")} 儲存離開</button>
       <button type="button" class="icon-btn" onclick="showDeck()" aria-label="查看牌組">${icon("cards")} 牌組 ${G.deck.length}</button>
       <button type="button" class="icon-btn" data-music-btn="top" onclick="showMusicSettings()" aria-label="背景音樂音量設定" aria-haspopup="dialog" title="背景音樂（${musicOn?musicVolume+"%":"關"}）">${icon(musicOn?"music":"musicOff")}</button>
@@ -3000,8 +3205,9 @@ function topbarHTML(){
 }
 function toggleSound(){ soundOn=!soundOn; storeOn(SOUND_KEY,soundOn); if(soundOn)SFX.card(); render(); }
 function confirmAbandon(){
+  if(G&&G.adminTest){ adminEndDummy(); return; }
   openModal(`<h2>放棄這一局？</h2><p class="modal-sub">目前進度與存檔將會消失，回到職業選擇。只是想休息一下的話，點頂欄的「儲存離開」就好。</p>
-    <div class="center-actions"><button class="btn btn-danger" onclick="closeModal();clearSave();G=null;render()">放棄</button>
+    <div class="center-actions"><button class="btn btn-alert" onclick="closeModal();clearSave();G=null;render()">放棄</button>
     <button class="btn" onclick="closeModal()">繼續爬塔</button></div>`);
 }
 function relicInfo(id){
@@ -3041,15 +3247,27 @@ function potionClick(i){
   openModal(`<h2 style="color:${pot.color}">${icon(pot.icon)} ${esc(pot.name)}</h2>
     <p class="modal-sub">${kwText(pot.desc,{tab:true})}${p==="fairy"?"":"<br>在戰鬥中點擊藥水會先顯示說明，按「使用」才生效。"}</p>
     <div class="center-actions">
-      <button class="btn btn-danger" onclick="G.potions[${i}]=null;closeModal();render()">丟棄</button>
+      <button class="btn btn-alert" onclick="G.potions[${i}]=null;closeModal();render()">丟棄</button>
       <button class="btn btn-primary" onclick="closeModal()">保留</button></div>`);
 }
 
 /* ================= class select ================= */
 function classSelectHTML(){
-  const cards=Object.values(CLASSES).map(cls=>{
+  const cards=Object.values(CLASSES).filter(c=>!c.skinOf).map(base=>{
+    /* 瘟疫醫生卡片依大廳商店解鎖狀態切換原版／女版（獨立職業） */
+    const cls=base.id==="plague"?CLASSES[plagueVariant()]:base;
     const relic=RELIC[cls.relic];
-    return `<div class="class-card ${selectedClass===cls.id?"sel":""}" onclick="selectClass('${cls.id}')" role="button" tabindex="0"
+    const isSel=selectedClass===cls.id||(base.id==="plague"&&["plague","plagueF"].includes(selectedClass));
+    const variantHTML=base.id!=="plague"?"":skinUnlocked("plagueF")
+      ?`<div class="variant-toggle" role="group" aria-label="瘟疫醫生外觀切換">
+          <button type="button" class="btn btn-sm ${cls.id==="plague"?"sel":""}" aria-pressed="${cls.id==="plague"}" onclick="event.stopPropagation();setPlagueVariant('plague')">原版・中毒屍爆</button>
+          <button type="button" class="btn btn-sm ${cls.id==="plagueF"?"sel":""}" aria-pressed="${cls.id==="plagueF"}" onclick="event.stopPropagation();setPlagueVariant('plagueF')">女版・蠱蟲寄生</button>
+        </div>`
+      :`<div class="variant-toggle" role="group" aria-label="瘟疫醫生外觀切換">
+          <button type="button" class="btn btn-sm sel" aria-pressed="true" onclick="event.stopPropagation();selectClass('plague')">原版・中毒屍爆</button>
+          <button type="button" class="btn btn-sm" onclick="event.stopPropagation();showLobbyShop()">${icon("key")} 女版（商店解鎖）</button>
+        </div>`;
+    return `<div class="class-card ${isSel?"sel":""}" onclick="selectClass('${cls.id}')" role="button" tabindex="0"
       onkeydown="if(event.key==='Enter')selectClass('${cls.id}')" aria-label="選擇${cls.name}">
       <div class="portrait"><img src="${cls.img}" alt="${cls.name}立繪">
         <div class="cls-title"><div class="en">${cls.en}</div><h2 style="color:${cls.color}">${cls.name}</h2></div>
@@ -3062,9 +3280,10 @@ function classSelectHTML(){
         </div>
         <div class="mech">${kwHTML(cls.mech)}</div>
         <div class="starter-relic">初始遺物 <b>${esc(relic.name)}</b>：${kwText(relic.desc)}</div>
+        ${variantHTML}
         <div class="class-actions">
           <button type="button" class="btn btn-sm btn-ghost" onclick="event.stopPropagation();showCardPool('${cls.id}')">卡牌池</button>
-          <button type="button" class="btn btn-sm ${selectedClass===cls.id?"btn-gold":""}" onclick="event.stopPropagation();startRun('${cls.id}')">以${cls.name}出發</button>
+          <button type="button" class="btn btn-sm ${isSel?"btn-gold":""}" onclick="event.stopPropagation();startRun('${cls.id}')">以${cls.name}出發</button>
         </div>
       </div>
     </div>`;
@@ -3075,7 +3294,7 @@ function classSelectHTML(){
       <h1>異界旅途</h1>
       <p>選擇職業，沿著分岔的路線穿越五章：沉鐘地牢、腐心沼澤、倒懸尖塔、熔心深淵，直到無光王座。用能量打出卡牌、收集遺物與藥水，擊敗每一章的 Boss，最後打倒無光魔王巴爾——死亡，就是重新開始。</p>
       <div class="journey-badge">${icon("tower")} 五章 45 層</div>
-      <div><button type="button" class="version-line" onclick="showUpdateNotes()">${icon("bell")} 目前版本 v${GAME_VERSION} · ${UPDATE_DATE} 更新 · 查看更新紀錄</button></div>
+      <div><button type="button" class="version-line" onclick="versionLineClick()">${icon("bell")} 目前版本 v${GAME_VERSION} · ${UPDATE_DATE} 更新 · 查看更新紀錄</button></div>
     </div>
     ${continuePanelHTML()}
     ${modeBarHTML()}
@@ -3085,6 +3304,7 @@ function classSelectHTML(){
       <button type="button" class="btn" onclick="showHelp()">玩法說明</button>
       <button type="button" class="btn btn-ghost" data-music-btn="main" onclick="showMusicSettings()" aria-haspopup="dialog" title="背景音樂（${musicOn?musicVolume+"%":"關"}）">${icon(musicOn?"music":"musicOff")} 音樂${musicOn?musicVolume+"%":"關"}</button>
       <button type="button" class="btn btn-ghost" onclick="toggleSound()" aria-pressed="${soundOn}">${icon(soundOn?"sound":"mute")} 音效${soundOn?"開":"關"}</button>
+      <button type="button" class="btn btn-ghost admin-entry" onclick="adminEntryClick()" aria-haspopup="dialog">${icon("key")} ${adminUnlocked?"Admin 工具":"Admin"}</button>
     </div>
     <div class="rules-strip">
       <div class="rule-box"><h3>看招式預告出牌</h3><p>敵人頭上顯示下一招；點一下怪物，還能查看牠的全部招式與未來 3 回合的預告順序。先算好格擋，再決定全力輸出還是防守。</p></div>
@@ -3105,7 +3325,7 @@ function modeBarHTML(){
     </button>
     <button type="button" class="mode-btn ${selectedMode==="endless"?"sel":""} ${unlocked?"":"locked"}" onclick="selectMode('endless')" aria-pressed="${selectedMode==="endless"}">
       <span>${icon(unlocked?"refresh":"key")} 無盡模式${unlocked?"":"（未解鎖）"}</span>
-      <small>${unlocked?"四職業卡池自由混搭，五章一輪無限循環，怪物隨輪次變強":"在一般模式破關一次後解鎖"}</small>
+      <small>${unlocked?(skinUnlocked("plagueF")?"五職業卡池自由混搭（含女瘟疫醫生），五章一輪無限循環":"四職業卡池自由混搭，五章一輪無限循環，怪物隨輪次變強"):"在一般模式破關一次後解鎖"}</small>
     </button>
     <button type="button" class="mode-btn" onclick="showLeaderboard()">
       <span>${icon("crown")} 本機排行榜</span>
@@ -3113,7 +3333,11 @@ function modeBarHTML(){
     </button>
     <button type="button" class="mode-btn" onclick="showSaveCode()">
       <span>${icon("save")} 存檔碼</span>
-      <small>匯出／匯入進度、無盡解鎖與排行榜，換手機接著玩</small>
+      <small>匯出／匯入進度、無盡解鎖、排行榜與大廳金幣，換手機接著玩</small>
+    </button>
+    <button type="button" class="mode-btn" onclick="showLobbyShop()">
+      <span>${icon("shop")} 大廳商店</span>
+      <small>${lobbyCoins()} 大廳金幣 · ${skinUnlocked("plagueF")?"女瘟疫醫生已解鎖":"購買性轉外觀，女瘟疫醫生 500 金幣"}</small>
     </button>
   </div>`;
 }
@@ -3612,7 +3836,13 @@ function showLeaderboard(){
 /* ================= end screen ================= */
 function gameOver(victory){
   if(!G) return;
+  if(G.adminTest){ adminEndDummy(); return; } /* 人偶測試不結算、不動存檔 */
   clearSave();
+  if(!G.lobbyAwarded){
+    G.lobbyAwarded=true;
+    G.lobbyReward=lobbyRewardFor(victory);
+    G.lobbyBalance=addLobbyCoins(G.lobbyReward.total);
+  }
   G.victory=victory; G.screen="end"; G.combat=null;
   if(victory){
     G.justUnlocked=!endlessUnlocked();
@@ -3661,15 +3891,377 @@ function endHTML(){
     <p>${desc}</p>
     <div class="stats-grid">${stats.map(([v,k])=>`<div class="stat-box"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("")}</div>
     ${(endless||G.victory)?scoreBoxHTML():""}
+    ${G.lobbyReward?`<div class="score-box"><h3>${icon("coin")} 大廳金幣結算</h3>
+      ${G.lobbyReward.parts.map(([label,n,each])=>`<div class="score-row"><span>${label}</span><span class="sr-calc">${n} × ${each} = ${n*each}</span></div>`).join("")}
+      <div class="score-row total"><span>本局獲得</span><span>+${G.lobbyReward.total} 大廳金幣</span></div>
+      <div class="score-row"><span>目前共有</span><span>${G.lobbyBalance} 大廳金幣${skinUnlocked("plagueF")?" · 女瘟疫醫生已解鎖":" · 女瘟疫醫生外觀 500 金幣"}</span></div>
+    </div>`:""}
     ${uploadHTML}
     <p style="margin-top:16px">牌組 ${G.deck.length} 張 · 金幣 ${G.gold} · 用時 ${time}</p>
     <div class="center-actions">
       <button class="btn btn-gold" onclick="startRun('${G.cls}',false,'${G.mode||"normal"}')">以${cls.name}${endless?"再戰無盡模式":"再戰一次"}</button>
+      <button class="btn" onclick="showLobbyShop()">${icon("shop")} 大廳商店</button>
       ${endless?`<button class="btn" onclick="showLeaderboard()">查看本機排行榜</button>`:""}
       <button class="btn" onclick="G=null;render()">更換職業</button>
     </div>
   </div>`;
 }
+/* ================= 大廳商店 ================= */
+function showLobbyShop(){
+  const coins=lobbyCoins();
+  const cards=SKIN_CATALOG.map(item=>{
+    const base=CLASSES[item.base], skin=CLASSES[item.id];
+    const owned=skinUnlocked(item.id), coming=item.price===null;
+    const name=skin?skin.name:base.name+"・性轉外觀";
+    const badge=owned?"已解鎖":coming?"即將推出":"性轉外觀";
+    const btn=owned
+      ?`<button type="button" class="btn btn-gold" onclick="useSkinFromShop('${item.id}')">以${esc(name)}出發</button>`
+      :coming
+        ?`<button type="button" class="btn" disabled>即將推出</button>`
+        :coins>=item.price
+          ?`<button type="button" class="btn btn-gold" onclick="buySkin('${item.id}')">${icon("coin")} 購買 · ${item.price} 大廳金幣</button>`
+          :`<button type="button" class="btn" disabled>大廳金幣不足（還差 ${item.price-coins}）</button>`;
+    return `<div class="skin-card ${owned?"owned":""} ${coming?"coming":""}">
+      <div class="skin-portrait"><img src="${skin?skin.img:base.img}" alt="${esc(name)}立繪">
+        <span class="skin-badge">${badge}</span></div>
+      <div class="skin-body">
+        <h3 style="color:${skin?skin.color:base.color}">${esc(name)}</h3>
+        <div class="skin-desc">${kwText(item.desc,{tab:true})}</div>
+        ${coming?"":`<div class="skin-price">${icon("coin")} ${owned?"已永久解鎖":item.price+" 大廳金幣"}</div>`}
+        ${btn}
+      </div>
+    </div>`;
+  }).join("");
+  openModal(`<h2>${icon("shop")} 大廳商店</h2>
+    <p class="modal-sub">每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發大廳金幣（通關再加 100）。外觀買了永久解鎖，每個外觀都是獨立職業：自己的牌組、遺物、卡池與機制，在選角畫面切換。</p>
+    <div class="lobby-balance">${icon("coin")} ${coins} 大廳金幣<small>與局內金幣分開，跨局保存，也會包進存檔碼</small></div>
+    <div class="skin-grid">${cards}</div>
+    <div class="center-actions"><button type="button" class="btn btn-primary" onclick="closeModal()">關閉</button></div>`);
+}
+function buySkin(id){
+  const item=SKIN_CATALOG.find(x=>x.id===id);
+  if(!item||item.price===null||skinUnlocked(id)) return;
+  const coins=lobbyCoins();
+  if(coins<item.price){ toast("大廳金幣不足，還差 "+(item.price-coins)+" 金幣"); return; }
+  const name=CLASSES[id].name;
+  openConfirm({
+    title:"購買「"+name+"」？",
+    bodyHTML:`<p class="confirm-desc">${kwText(item.desc,{tab:true})}</p>
+      <div class="confirm-price">${icon("coin")} ${item.price} 大廳金幣<small>目前 ${coins} · 購買後剩 ${coins-item.price} · 永久解鎖</small></div>`,
+    confirmLabel:"確認購買 · "+item.price+" 金幣",
+    cancelLabel:"取消",
+    onConfirm:()=>{
+      if(lobbyCoins()<item.price){ toast("大廳金幣不足"); showLobbyShop(); return; }
+      addLobbyCoins(-item.price);
+      setSkinUnlocked(id,true);
+      const data=readLobby(); data.variant.plague=id; writeLobby(data);
+      selectedClass=id;
+      SFX.victory();
+      showLobbyShop();
+      toast("已解鎖「"+name+"」！選角畫面已切換為女版");
+      if(!G) render();
+    },
+    onCancel:()=>showLobbyShop(),
+  });
+}
+function useSkinFromShop(id){
+  closeModal();
+  if(G&&G.screen!=="end"){ toast("已解鎖，下一局在選角畫面切換使用"); return; }
+  G=null;
+  setPlagueVariant(id);
+}
+
+/* ================= Admin 工具（帳號密碼登入） =================
+   主畫面低調的 Admin 入口，輸入帳號密碼正確才開啟（公告不提）。
+   帳密不以明文寫在程式碼裡：只存亂數鹽與加鹽 SHA-256 雜湊，
+   登入時把輸入值同樣加鹽雜湊後比對。解鎖後本次開啟期間，
+   主畫面與頂欄會出現 Admin 按鈕。人偶測試戰不寫存檔、不結算、
+   結束後還原原本進度，不影響正常玩家流程。 */
+let adminUnlocked=false, adminBackup=null;
+const ADMIN_SALT="e5b2fceb9131a355e63a62473a23fdbee2336c3df9b683a8";
+const ADMIN_HASH="26bae4914a9e9344bca2776891a9178e9f82b71bb1bbc30c0b16ec0b4c9e0621";
+function versionLineClick(){ showUpdateNotes(); }
+function sha256Hex(input){
+  const primes=[];
+  for(let n=2;primes.length<64;n++){ if(primes.every(p=>n%p)) primes.push(n); }
+  const K=primes.map(p=>Math.floor((Math.cbrt(p)%1)*4294967296));
+  let H=primes.slice(0,8).map(p=>Math.floor((Math.sqrt(p)%1)*4294967296));
+  const bytes=Array.from(new TextEncoder().encode(input));
+  const bitLen=bytes.length*8;
+  bytes.push(0x80);
+  while(bytes.length%64!==56) bytes.push(0);
+  bytes.push(0,0,0,0,(bitLen>>>24)&255,(bitLen>>>16)&255,(bitLen>>>8)&255,bitLen&255);
+  const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let off=0;off<bytes.length;off+=64){
+    const w=new Array(64);
+    for(let i=0;i<16;i++) w[i]=(bytes[off+i*4]<<24)|(bytes[off+i*4+1]<<16)|(bytes[off+i*4+2]<<8)|bytes[off+i*4+3];
+    for(let i=16;i<64;i++){
+      const s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+      const s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+      w[i]=(w[i-16]+s0+w[i-7]+s1)|0;
+    }
+    let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(let i=0;i<64;i++){
+      const S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
+      const ch=(e&f)^(~e&g);
+      const t1=(h+S1+ch+K[i]+w[i])|0;
+      const S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
+      const maj=(a&b)^(a&c)^(b&c);
+      const t2=(S0+maj)|0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+    }
+    H=H.map((v,i)=>(v+[a,b,c,d,e,f,g,h][i])|0);
+  }
+  return H.map(v=>(v>>>0).toString(16).padStart(8,"0")).join("");
+}
+function adminEntryClick(){
+  if(adminUnlocked) showAdminPanel();
+  else showAdminLogin();
+}
+function showAdminLogin(){
+  openModal(`<div class="admin-panel">
+    <h2>Admin 登入</h2>
+    <p class="modal-sub">輸入帳號與密碼，正確才會開啟 Admin 工具。</p>
+    <form onsubmit="return adminLoginSubmit(event)">
+      <div class="admin-login-fields">
+        <label>帳號<input type="text" id="admin-login-user" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+        <label>密碼<input type="password" id="admin-login-pass" autocomplete="current-password"></label>
+      </div>
+      <p class="admin-login-error" id="admin-login-error" role="alert" hidden></p>
+      <div class="admin-row" style="margin-top:14px">
+        <button type="submit" class="btn btn-gold">登入</button>
+        <button type="button" class="btn btn-ghost" onclick="closeModal()">取消</button>
+      </div>
+    </form>
+  </div>`);
+  const u=$("#admin-login-user"); if(u) u.focus();
+}
+function adminLoginSubmit(ev){
+  ev.preventDefault();
+  const uEl=$("#admin-login-user"), pEl=$("#admin-login-pass");
+  const u=uEl?uEl.value.trim():"", p=pEl?pEl.value:"";
+  if(sha256Hex(ADMIN_SALT+":"+u+":"+p)===ADMIN_HASH){
+    adminUnlocked=true;
+    SFX.power();
+    toast("Admin 工具已開啟");
+    render();
+    showAdminPanel();
+  }else{
+    const err=$("#admin-login-error");
+    if(err){ err.textContent="帳號或密碼錯誤，請再試一次。"; err.hidden=false; }
+    if(pEl){ pEl.value=""; pEl.focus(); }
+  }
+  return false;
+}
+function adminCardOptions(filter){
+  const q=String(filter||"").trim();
+  return CARD_LIST
+    .filter(c=>!q||c.name.includes(q)||c.id.includes(q)||((CLASSES[c.cls]||{}).name||"").includes(q))
+    .map(c=>`<option value="${c.id}">${esc(c.name)}（${esc((CLASSES[c.cls]||{}).name||RARITY_NAME[c.rarity])}・${RARITY_NAME[c.rarity]}・${TYPE_NAME[c.type]||c.type}・費用 ${c.cost}）</option>`)
+    .join("");
+}
+function adminFilterCards(q){
+  const sel=$("#admin-card"); if(!sel) return;
+  const cur=sel.value;
+  sel.innerHTML=adminCardOptions(q);
+  if([...sel.options].some(o=>o.value===cur)) sel.value=cur;
+}
+function showAdminPanel(){
+  if(!adminUnlocked) return;
+  const inCombat=!!(G&&G.combat&&!G.combat.over);
+  const classOpts=Object.values(CLASSES).map(c=>
+    `<option value="${c.id}" ${selectedClass===c.id?"selected":""}>${esc(c.name)}</option>`).join("");
+  openModal(`<div class="admin-panel">
+    <h2>Admin 工具</h2>
+    <p class="modal-sub">測試用：加金幣、能量、發測試卡、人偶測傷害。人偶測試戰不會寫入存檔，結束後還原原本進度。</p>
+    <div class="lobby-balance">${icon("coin")} 大廳金幣 ${lobbyCoins()}
+      <small>${G?"局內金幣 "+G.gold+" · 生命 "+G.hp+" / "+G.maxHp+(inCombat?" · 能量 "+G.combat.energy:" · 不在戰鬥中"):"目前沒有進行中的一局"}</small></div>
+    <h3>大廳金幣</h3>
+    <div class="admin-row">
+      <button type="button" class="btn" onclick="adminAddLobby(100)">+100</button>
+      <button type="button" class="btn" onclick="adminAddLobby(500)">+500</button>
+      <button type="button" class="btn" onclick="adminAddLobby(1000)">+1000</button>
+      <input type="number" id="admin-lobby-n" value="500" aria-label="自訂大廳金幣數量">
+      <button type="button" class="btn btn-gold" onclick="adminAddLobby()">加入自訂數量</button>
+      <button type="button" class="btn btn-ghost" onclick="adminToggleSkin()">${skinUnlocked("plagueF")?"鎖定女瘟疫醫生":"解鎖女瘟疫醫生"}</button>
+    </div>
+    <h3>局內資源${G?"":"（需先開始一局或開人偶戰）"}</h3>
+    <div class="admin-row">
+      <button type="button" class="btn" onclick="adminAddGold(100)">局內金幣 +100</button>
+      <button type="button" class="btn" onclick="adminAddGold(500)">局內金幣 +500</button>
+      <button type="button" class="btn" onclick="adminAddEnergy(1)">能量 +1</button>
+      <button type="button" class="btn" onclick="adminAddEnergy(3)">能量 +3</button>
+      <input type="number" id="admin-energy-n" value="10" aria-label="自訂能量數量">
+      <button type="button" class="btn btn-gold" onclick="adminAddEnergy()">加入自訂能量</button>
+      <button type="button" class="btn btn-ghost" onclick="adminHealFull()">回滿生命</button>
+      <button type="button" class="btn btn-ghost" onclick="adminSettle()">立即結算本局（失敗，測大廳金幣）</button>
+    </div>
+    <h3>測試卡片</h3>
+    <div class="admin-row">
+      <input type="text" id="admin-card-q" placeholder="搜尋卡名／職業" aria-label="搜尋卡片" oninput="adminFilterCards(this.value)">
+      <select id="admin-card" aria-label="選擇測試卡">${adminCardOptions("")}</select>
+      <label class="admin-check"><input type="checkbox" id="admin-card-up"> 升級版</label>
+    </div>
+    <div class="admin-row" style="margin-top:9px">
+      <button type="button" class="btn btn-gold" onclick="adminGiveCard('hand')">加入手牌（戰鬥中）</button>
+      <button type="button" class="btn" onclick="adminGiveCard('deck')">加入牌組</button>
+      <span class="admin-note" id="admin-status" role="status"></span>
+    </div>
+    <h3>人偶測試戰</h3>
+    <p class="admin-note">${G?"用目前這一局的職業、牌組與遺物打人偶，結束後還原到現在的進度（生命、金幣、牌組都不受影響）。":"目前沒有進行中的一局：選一個職業，用起始牌組與起始遺物打人偶，不會覆蓋存檔。"}</p>
+    ${G?"":`<div class="admin-row" style="margin-bottom:9px"><select id="admin-dummy-cls" aria-label="人偶戰職業">${classOpts}</select></div>`}
+    <div class="dummy-fields">
+      <label>人偶生命<input type="number" id="dummy-hp" value="999" min="1"></label>
+      <label>人偶格擋<input type="number" id="dummy-block" value="0" min="0"></label>
+      <label>寄生層數<input type="number" id="dummy-parasite" value="0" min="0"></label>
+      <label>中毒層數<input type="number" id="dummy-poison" value="0" min="0"></label>
+      <label>易傷層數<input type="number" id="dummy-vuln" value="0" min="0"></label>
+      <label>虛弱層數<input type="number" id="dummy-weak" value="0" min="0"></label>
+      <label>神器層數<input type="number" id="dummy-artifact" value="0" min="0"></label>
+      <label>荊棘層數<input type="number" id="dummy-thorns" value="0" min="0"></label>
+    </div>
+    <div class="admin-row" style="margin-top:12px">
+      <button type="button" class="btn btn-gold" onclick="adminStartDummy()">開啟人偶測試戰</button>
+      <button type="button" class="btn" onclick="showLobbyShop()">大廳商店</button>
+      <button type="button" class="btn btn-ghost" onclick="closeModal()">關閉</button>
+    </div>
+  </div>`);
+}
+function adminNum(id,fallback){
+  const el=$(id), v=el?parseInt(el.value,10):NaN;
+  return Number.isFinite(v)?v:fallback;
+}
+function adminAddLobby(n){
+  if(n===undefined) n=adminNum("#admin-lobby-n",0);
+  addLobbyCoins(n);
+  SFX.coin(); showAdminPanel(); if(!G) render();
+  toast("大廳金幣 "+(n>=0?"+":"")+n+"，目前 "+lobbyCoins());
+}
+function adminToggleSkin(){
+  setSkinUnlocked("plagueF",!skinUnlocked("plagueF"));
+  if(selectedClass==="plagueF"&&!skinUnlocked("plagueF")) selectedClass="plague";
+  showAdminPanel(); if(!G) render();
+}
+function adminAddGold(n){
+  if(!G){ toast("目前沒有進行中的一局，先開始一局或開人偶戰"); return; }
+  G.gold+=n; SFX.coin(); showAdminPanel(); render();
+}
+function adminAddEnergy(n){
+  if(n===undefined) n=adminNum("#admin-energy-n",0);
+  if(!G||!G.combat||G.combat.over){ toast("不在戰鬥中，無法加能量"); return; }
+  G.combat.energy+=n; SFX.power(); closeModal(); renderCombat();
+  toast("能量 +"+n+"，目前 "+G.combat.energy);
+}
+function adminSettle(){
+  if(!G||G.adminTest){ toast("目前沒有可結算的一局（人偶測試不結算）"); return; }
+  closeModal(); gameOver(false);
+}
+function adminHealFull(){
+  if(!G){ toast("目前沒有進行中的一局"); return; }
+  G.hp=G.maxHp; SFX.heal(); showAdminPanel(); render();
+}
+function adminGiveCard(dest){
+  const sel=$("#admin-card"), upEl=$("#admin-card-up"), status=$("#admin-status");
+  if(!sel||!CARD[sel.value]) return;
+  const inst=makeCard(sel.value,!!(upEl&&upEl.checked));
+  const name=CARD[sel.value].name+(inst.up?"+":"");
+  if(dest==="hand"){
+    if(!G||!G.combat||G.combat.over){ toast("不在戰鬥中，無法加入手牌；先開人偶戰或進戰鬥"); return; }
+    addToHand(inst); SFX.card(); closeModal(); renderCombat();
+    toast("測試卡「"+name+"」已加入手牌");
+  }else{
+    if(!G){ toast("目前沒有進行中的一局，無法加入牌組"); return; }
+    G.deck.push(inst); SFX.card(); render();
+    if(status) status.textContent="已加入牌組：「"+name+"」（牌組共 "+G.deck.length+" 張）";
+  }
+}
+function adminMakeTempRun(clsId){
+  const cls=CLASSES[clsId]||CLASSES.warrior;
+  G={
+    cls:cls.id, hp:cls.hp, maxHp:cls.hp, gold:cls.gold,
+    deck:[], relics:[cls.relic], potions:[null,null,null], potionSlots:3,
+    act:1, map:genMap(1), pos:null, visited:[], floorCount:0, mode:"normal", loop:1,
+    screen:"map", combat:null, reward:null, shop:null, event:null, treasure:null,
+    removeCost:75, usedEvents:[], lastEncounter:-1,
+    counters:{nunchaku:0,ink:0,sundial:0},
+    stats:{kills:0,elites:0,bosses:0,cardsPlayed:0,damageDealt:0,damageTaken:0,goldEarned:0,start:Date.now()},
+    pickerAfter:null, victory:false,
+  };
+  cls.deck.forEach(([id,n])=>{ for(let i=0;i<n;i++) G.deck.push(makeCard(id)); });
+}
+function adminStartDummy(){
+  const cfg={
+    hp:clamp(adminNum("#dummy-hp",999),1,999999),
+    block:clamp(adminNum("#dummy-block",0),0,9999),
+    parasite:clamp(adminNum("#dummy-parasite",0),0,9999),
+    poison:clamp(adminNum("#dummy-poison",0),0,9999),
+    vuln:clamp(adminNum("#dummy-vuln",0),0,9999),
+    weak:clamp(adminNum("#dummy-weak",0),0,9999),
+    artifact:clamp(adminNum("#dummy-artifact",0),0,9999),
+    thorns:clamp(adminNum("#dummy-thorns",0),0,9999),
+  };
+  adminBackup=G?JSON.parse(JSON.stringify(G)):null;
+  if(adminBackup){ adminBackup.pickerAfter=null; adminBackup.pickerMode=null; }
+  if(!G){
+    const sel=$("#admin-dummy-cls");
+    adminMakeTempRun(sel?sel.value:selectedClass);
+  }
+  G.adminTest=true;
+  G.hp=G.maxHp;
+  startCombat("battle",["dummy"]);
+  const C=G.combat, e=C.enemies[0];
+  e.hp=cfg.hp; e.maxHp=cfg.hp; e.block=cfg.block;
+  e.st.parasite=cfg.parasite; e.st.poison=cfg.poison;
+  e.st.vuln=cfg.vuln; e.st.weak=cfg.weak;
+  e.st.artifact=cfg.artifact; e.st.thorns=cfg.thorns;
+  C.adminDummy=true;
+  C.adminStats={total:0,maxHit:0,turnDamage:0,cards:0,turns:1};
+  C.log="人偶測試戰：人偶不會攻擊，你不會死。打牌測傷害，統計在戰場下方。";
+  closeModal();
+  renderCombat();
+}
+function dummyBarHTML(){
+  const AS=G.combat.adminStats||{total:0,maxHit:0,turnDamage:0,cards:0,turns:1};
+  return `<div class="dummy-bar">
+    <span>人偶統計：累計傷害 ${AS.total} · 本回合 ${AS.turnDamage} · 最高單次 ${AS.maxHit} · 出牌 ${AS.cards} 張 · 第 ${AS.turns} 回合</span>
+    <button type="button" class="btn" onclick="showAdminPanel()">Admin 面板</button>
+    <button type="button" class="btn" onclick="adminResetDummyStats()">重置統計</button>
+    <button type="button" class="btn btn-gold" onclick="adminEndDummy()">結束測試</button>
+  </div>`;
+}
+function adminResetDummyStats(){
+  if(G&&G.combat&&G.combat.adminStats)
+    G.combat.adminStats={total:0,maxHit:0,turnDamage:0,cards:0,turns:G.combat.turn};
+  renderCombat();
+}
+function adminEndDummy(killed){
+  const AS=(G&&G.combat&&G.combat.adminStats)?Object.assign({},G.combat.adminStats):null;
+  /* 備份是 JSON 深拷貝：事件定義裡的 apply 函式會遺失，還原時依 id 接回去 */
+  if(adminBackup&&adminBackup.event&&adminBackup.event.def&&adminBackup.event.def.id){
+    const ev=EVENTS.find(e=>e.id===adminBackup.event.def.id);
+    if(ev) adminBackup.event.def=ev;
+  }
+  G=adminBackup; adminBackup=null;
+  if(G) selectedClass=G.cls;
+  closeModal();
+  render();
+  if(AS&&(killed||AS.total>0)){
+    openModal(`<h2>人偶測試${killed?"完成（人偶已被打死）":"結束"}</h2>
+      <div class="score-box" style="margin-top:14px">
+        <div class="score-row"><span>累計傷害</span><span>${AS.total}</span></div>
+        <div class="score-row"><span>最高單次傷害</span><span>${AS.maxHit}</span></div>
+        <div class="score-row"><span>打出卡牌</span><span>${AS.cards} 張</span></div>
+        <div class="score-row"><span>回合數</span><span>${AS.turns} 回合</span></div>
+        <div class="score-row total"><span>平均每回合傷害</span><span>${AS.turns?Math.round(AS.total/AS.turns*10)/10:0}</span></div>
+      </div>
+      <p class="modal-sub" style="margin-top:12px">測試結束，原本的進度已還原，存檔未被更動。</p>
+      <div class="center-actions">
+        <button type="button" class="btn btn-gold" onclick="showAdminPanel()">開 Admin 面板</button>
+        <button type="button" class="btn" onclick="closeModal()">關閉</button>
+      </div>`);
+  }else toast("人偶測試結束，原本進度已還原");
+}
+
 /* ================= modal / deck ================= */
 let modalBackdropHandler=null;
 function openModal(html,cls,onBackdrop){
@@ -3816,6 +4408,7 @@ function showHelp(){
       <div><b>脆弱</b>：獲得的格擋 -25%，每回合 -1 層。</div>
       <div><b>中毒</b>：回合開始時受到等量傷害，然後 -1 層。無視格擋。</div>
       <div><b>厄運</b>：死靈法師專屬，回合開始受等量傷害且不消退。</div>
+      <div><b>寄生</b>：女瘟疫醫生專屬，層數不消退。敵人回合開始時受到等同層數一半（向上取整）的傷害（無視格擋），你回復等同該傷害一半（向下取整）的生命。疊高後用「引爆蠱蟲」等牌移除寄生，打出等同層數倍數的爆發傷害並大量回血。神器可以擋下寄生。</div>
       <div><b>力量 / 敏捷</b>：攻擊傷害 / 格擋 +層數，本場戰鬥有效。</div>
       <div><b>專注</b>：法師元素球效果 +層數，本場戰鬥有效。</div>
       <div><b>元素球</b>：回合結束時觸發被動，引導超過欄位或用卡牌激發時觸發激發效果。閃電：隨機敵人 4+專注傷害，激發 8+專注；冰霜：格擋 2+專注，激發 5+專注；烈焰：所有敵人 3+專注傷害，激發 6+專注；電漿：下回合 +1 能量，激發立刻 +2 能量。</div>
@@ -3825,13 +4418,14 @@ function showHelp(){
       <div><b>卡牌關鍵字</b>（顯示在卡面下方）：<b>消耗</b>=打出後本場戰鬥移除，不進棄牌堆；<b>虛無</b>=回合結束時若在手牌中自動消失；<b>固有</b>=戰鬥第一回合必定抽到；<b>保留</b>=回合結束時不棄掉；<b>無法打出</b>=只能佔位置或等它消失。</div>
       <div><b>招式預告</b>：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。</div>
       <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。起始牌組與遺物選一個主職業，獎勵、商店與事件給牌時四職業卡池全部混搭；五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
-      <div><b>存檔碼</b>：主畫面「存檔碼」可以把目前進度、無盡模式解鎖與本機排行榜匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。</div>
+      <div><b>存檔碼</b>：主畫面「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。</div>
+      <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（第一批：女瘟疫醫生 500 金幣，蠱蟲寄生機制與專屬卡池）；買了永久解鎖，在選角畫面切換原版／女版，其他職業外觀陸續推出。</div>
       <div><b>狀態牌 / 詛咒牌</b>：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。</div>
     </div>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
 }
 /* ================= combat engine ================= */
-function newSt(){ return {str:0,dex:0,weak:0,vuln:0,frail:0,poison:0,doom:0,regen:0,thorns:0,artifact:0,intangible:0,focus:0,ritual:0,lockOn:0}; }
+function newSt(){ return {str:0,dex:0,weak:0,vuln:0,frail:0,poison:0,parasite:0,doom:0,regen:0,thorns:0,artifact:0,intangible:0,focus:0,ritual:0,lockOn:0}; }
 function aliveEnemies(){ return G.combat?G.combat.enemies.filter(e=>!e.dead&&e.hp>0):[]; }
 /* 無盡模式輪次強化：第 1 輪與一般模式相同，之後每輪生命 +35%、傷害 +18% */
 function endlessScale(){
@@ -3918,6 +4512,7 @@ function startCombat(kind,enemyIds,opts){
   if(hasRelic("bagMarbles")) C.enemies.forEach(e=>e.st.vuln+=1);
   if(hasRelic("philosopher")) C.enemies.forEach(e=>e.st.str+=1);
   if(hasRelic("plagueMask")){ C.st.artifact+=1; C.enemies.forEach(e=>e.st.poison+=2); }
+  if(hasRelic("guJar")) C.enemies.forEach(e=>e.st.parasite=(e.st.parasite||0)+3);
   if(hasRelic("crackedCore")){ channelOrb("lightning"); channelOrb("frost"); }
   if(hasRelic("boneWhisper")) C.skeletons=Math.min(8,C.skeletons+1);
   C.log=kind==="boss"?"Boss 戰！看清意圖，活下去。":kind==="elite"?"精英敵人出現！擊敗它可獲得遺物。":"敵人出現了！";
@@ -3962,7 +4557,7 @@ function calcAttack(base,atkSt,defSt){
 }
 function applyStatus(st,key,n){
   if(!n) return;
-  const debuffs=["weak","vuln","frail","poison","doom","lockOn"];
+  const debuffs=["weak","vuln","frail","poison","parasite","doom","lockOn"];
   if(n>0&&debuffs.includes(key)&&st.artifact>0){ st.artifact--; return; }
   if(key==="str"&&n<0&&st.artifact>0){ st.artifact--; return; }
   st[key]=(st[key]||0)+n;
@@ -3981,6 +4576,10 @@ function damageEnemy(e,raw,opts){
   if(dmg<=0){ SFX.block(); if(G.combat) G.combat.shakeQueue.push("e"+e.uid+":block"); return 0; }
   e.hp-=dmg;
   G.stats.damageDealt+=dmg;
+  if(G.combat&&G.combat.adminDummy&&G.combat.adminStats&&e.id==="dummy"){
+    const AS=G.combat.adminStats;
+    AS.total+=dmg; AS.turnDamage+=dmg; AS.maxHit=Math.max(AS.maxHit,dmg);
+  }
   queueFloat("e"+e.uid,"-"+dmg,opts.cls||"dmg");
   G.combat.shakeQueue.push("e"+e.uid);
   SFX.hit();
@@ -4016,6 +4615,7 @@ function applyHpLoss(n,opts){
     }
     checkRedSkull();
   }
+  if(C&&C.adminDummy&&G.hp<1) G.hp=1; /* 人偶測試：玩家不會死，專心測傷害 */
   if(G.hp<=0){
     if(tryRevive()){ queueFloat("player","復活！","heal"); }
     else if(C&&!C.over){ C.over=true; clearSave(); setTimeout(()=>gameOver(false),750); }
@@ -4093,16 +4693,17 @@ function addPower(id,stacks,def,up){
     corruption:"腐化",juggernaut:"重甲衝鋒",heatsinks:"散熱器",helloWorld:"你好世界",loop:"迴圈",static:"靜電釋放",
     storm:"風暴",biased:"偏見認知",creative:"創意 AI",echo:"回聲形態",electro:"電動力學",machine:"機器學習",
     boneLord:"骸骨君王",soulHarvest:"靈魂收穫",undying:"不死意志",noxious:"毒氣",miasma:"培養皿",
-    plagueHeart:"瘟疫之心",oath:"醫者誓言",magnetism:"磁力"};
+    plagueHeart:"瘟疫之心",oath:"醫者誓言",magnetism:"磁力",guNest:"蠱巢",guMother:"溫蠱爐",guHeart:"母蠱之心",guOath:"共生誓約"};
   const icons={demon:"demon",metal:"shield",rupture:"drop",barricade:"shield",berserk:"flame",brutality:"drop",
     corruption:"skull",juggernaut:"shield",heatsinks:"flame",helloWorld:"book",loop:"refresh",static:"zap",
     storm:"wind",biased:"eye",creative:"book",echo:"refresh",electro:"zap",machine:"book",
     boneLord:"crown",soulHarvest:"ghost",undying:"heart",noxious:"wind",miasma:"flask",
-    plagueHeart:"heart",oath:"heart",magnetism:"magnet"};
+    plagueHeart:"heart",oath:"heart",magnetism:"magnet",guNest:"bug",guMother:"flask",guHeart:"heart",guOath:"heart"};
   /* 說明文在獲得能力時就把 {powN} 等佔位符換成實際數值，
      之後點狀態標籤看說明時顯示的才是真的效果（升級版用 descUp） */
   const fallbackDesc={boneLord:"本場戰鬥你的骷髏傷害 +"+stacks+"。",
-    miasma:"敵人中毒結算時，額外受到 "+stacks+" 點傷害。"};
+    miasma:"敵人中毒結算時，額外受到 "+stacks+" 點傷害。",
+    guMother:"敵人寄生結算時，額外受到 "+stacks+" 點傷害，你額外回復 "+stacks+" 點生命。"};
   let desc=fallbackDesc[id]||"";
   if(def){
     desc=((up&&def.descUp)?def.descUp:(def.desc||""))
@@ -4160,6 +4761,7 @@ function skeletonAttack(){
 function startPlayerTurn(){
   const C=G.combat;
   C.turn++;
+  if(C.adminDummy&&C.adminStats){ C.adminStats.turnDamage=0; C.adminStats.turns=C.turn; }
   C.cardsPlayedTurn=0; C.echoUsed=false; C.necroUsed=false; C.noDraw=false; C.retainHand=false;
   C.rageBlock=0; C.selectedUid=null; C.selectedPotion=null;
   // 無形：撐過敵人整回合，到自己下一回合開始才 -1 層。必須在下方香爐
@@ -4187,6 +4789,7 @@ function startPlayerTurn(){
   // powers at turn start
   if(powerStacks("demon")) C.st.str+=powerStacks("demon");
   if(powerStacks("noxious")) aliveEnemies().forEach(e=>applyStatus(e.st,"poison",powerStacks("noxious")));
+  if(powerStacks("guNest")) aliveEnemies().forEach(e=>applyStatus(e.st,"parasite",powerStacks("guNest")));
   if(hasRelic("mercury")) aliveEnemies().forEach(e=>damageEnemy(e,3,{}));
   if(powerStacks("brutality")){ applyHpLoss(1,{}); drawCards(1,true); }
   if(hasPower("biased")) C.st.focus-=1;
@@ -4223,6 +4826,7 @@ function checkCombatEnd(){
 }
 function combatVictory(){
   const C=G.combat; if(!C) return;
+  if(C.adminDummy){ adminEndDummy(true); return; } /* 人偶被打死：顯示統計，不發獎勵 */
   const kind=C.kind;
   if(kind==="elite") G.stats.elites++;
   if(kind==="boss") G.stats.bosses++;
@@ -4449,7 +5053,7 @@ window.addEventListener("pointercancel",ev=>{
 window.addEventListener("blur",()=>{
   if(dragState&&dragState.active) endDrag({clientX:dragState.startX,clientY:dragState.startY},true);
 });
-const NO_GENERIC_DMG=new Set(["bodySlam","whirlwind","fiendFire","sacrifice","boneExplosion","blackBile","blackDeath","soulStorm","randomHits","blizzard"]);
+const NO_GENERIC_DMG=new Set(["bodySlam","whirlwind","fiendFire","sacrifice","boneExplosion","blackBile","blackDeath","soulStorm","randomHits","blizzard","pfBloodBlade"]);
 const NO_GENERIC_BLOCK=new Set(["autoShield","stack","boneArmor","soulShield"]);
 function playCard(inst,target){
   const C=G.combat, d=cDef(inst);
@@ -4461,6 +5065,7 @@ function playCard(inst,target){
   C.hand=C.hand.filter(c=>c.uid!==inst.uid);
   C.selectedUid=null;
   C.cardsPlayedTurn++; G.stats.cardsPlayed++;
+  if(C.adminDummy&&C.adminStats) C.adminStats.cards++;
   G.counters.ink++;
   if(hasRelic("inkBottle")&&G.counters.ink%10===0) drawCards(1);
   // replay determination
@@ -4552,6 +5157,7 @@ function resolveCard(inst,target,x){
     if(d.weak&&d.sp!=="goForEyes") applyStatus(e.st,"weak",d.weak);
     if(d.vuln) applyStatus(e.st,"vuln",d.vuln);
     if(d.poison&&d.sp!=="maskPower") applyStatus(e.st,"poison",d.poison);
+    if(d.parasite&&d.sp!=="pfMask") applyStatus(e.st,"parasite",d.parasite);
     if(d.doom) applyStatus(e.st,"doom",d.doom);
     if(d.lockOn) applyStatus(e.st,"lockOn",d.lockOn);
     if(d.enemyStr) applyStatus(e.st,"str",d.enemyStr);
@@ -4561,7 +5167,7 @@ function resolveCard(inst,target,x){
     for(let i=0;i<n;i++) channelOrb(d.channel);
   }
   if(d.heal){
-    const bonus=powerStacks("oath");
+    const bonus=powerStacks("oath")+powerStacks("guOath");
     const healed=healPlayer(d.heal+bonus);
     if(healed>0){ queueFloat("player","+"+healed,"heal"); SFX.heal(); }
   }
@@ -4734,6 +5340,37 @@ const SPECIALS={
     const skills=mixedPool().filter(c=>c.type==="skill");
     for(let i=0;i<(d.draw||3);i++){ const c=makeCard(pick(skills).id); c.tempCost=0; C.draw.push(c); }
     C.draw=shuffle(C.draw); },
+  /* 女瘟疫醫生：蠱蟲寄生 */
+  pfDrain(inst,d,target){ if(target&&(target.st.parasite||0)>0){
+    const healed=healPlayer(3); if(healed>0) queueFloat("player","+"+healed,"heal"); } },
+  pfShell(){ if(aliveEnemies().some(e=>(e.st.parasite||0)>0)) drawCards(1); },
+  pfScalpel(inst,d,target){ if(target&&(target.st.parasite||0)>=5) drawCards(1); },
+  pfBurst(inst,d,target){ if(!target) return;
+    const amt=target.st.parasite||0; target.st.parasite=0;
+    if(amt>0){ damageEnemy(target,amt*(d.mult||2),{ignoreBlock:true,cls:"poison"});
+      const healed=healPlayer(Math.min(12,amt));
+      if(healed>0) queueFloat("player","+"+healed,"heal"); } },
+  pfTransfer(inst,d,target){ if(!target) return;
+    const amt=target.st.parasite||0; target.st.parasite=0;
+    if(amt>0) aliveEnemies().forEach(e=>{ if(e!==target) e.st.parasite=(e.st.parasite||0)+amt; });
+    drawCards(1); },
+  pfFeed(inst,d,target){ if(target) target.st.parasite=(target.st.parasite||0)*(d.mult||2); },
+  pfSiphon(inst,d,target){ if(!target) return;
+    const amt=target.st.parasite||0; target.st.parasite=0;
+    if(amt>0){ const healed=healPlayer(Math.min(15,amt));
+      if(healed>0) queueFloat("player","+"+healed,"heal"); gainBlock(amt); } },
+  pfResonate(inst,d,target){ if(target&&(target.st.parasite||0)>0){ G.combat.energy+=2; drawCards(2); } },
+  pfSpread(){ const max=Math.max(0,...aliveEnemies().map(e=>e.st.parasite||0));
+    if(max>0) aliveEnemies().forEach(e=>{ e.st.parasite=Math.max(e.st.parasite||0,max); }); },
+  pfMask(inst,d){ aliveEnemies().forEach(e=>applyStatus(e.st,"parasite",d.parasite)); },
+  pfBloodBlade(inst,d,target){ if(target)
+    damageEnemy(target,calcAttack((target.st.parasite||0)-(G.combat.st.str||0),G.combat.st,target.st),{isAttack:true}); },
+  pfForm(){ addPower("guMother",2,null); },
+  pfKing(){ let total=0;
+    aliveEnemies().slice().forEach(e=>{ const amt=e.st.parasite||0;
+      if(amt>0) total+=damageEnemy(e,amt*2,{ignoreBlock:true,cls:"poison"}); });
+    if(total>0){ const healed=healPlayer(Math.min(15,Math.floor(total/3)));
+      if(healed>0) queueFloat("player","+"+healed,"heal"); } },
 };
 
 /* ================= potions in combat ================= */
@@ -4757,6 +5394,7 @@ function applyPotion(i,target){
   const m=hasRelic("sacredBark")?2:1;
   SFX.potion();
   if(pot.sp==="smoke"){
+    if(C.adminDummy){ adminEndDummy(); return; }
     C.over=true; toast("你丟出煙霧彈，成功逃離戰鬥。");
     gotoMap(); return;
   }
@@ -4846,6 +5484,20 @@ async function endTurn(){
       await wait(420);
       if(e.dead) continue;
     }
+    /* 寄生結算：不消退，扣層數一半（向上取整）無視格擋，
+       玩家回復該傷害一半（向下取整）；母蠱甕／溫蠱爐／母蠱之心再額外回復 */
+    if((e.st.parasite||0)>0){
+      const amt=Math.ceil(e.st.parasite/2)+powerStacks("guMother");
+      const dealt=damageEnemy(e,amt,{ignoreBlock:true,cls:"poison"});
+      if(dealt>0&&G.hp>0){
+        const healAmt=Math.floor(dealt/2)+(hasRelic("guJar")?1:0)+powerStacks("guHeart")+powerStacks("guMother");
+        if(healAmt>0){ const healed=healPlayer(healAmt);
+          if(healed>0) queueFloat("player","+"+healed,"heal"); }
+      }
+      renderCombat();
+      await wait(420);
+      if(e.dead) continue;
+    }
     e.block=0;
     if(e.st.regen>0){ e.hp=Math.min(e.maxHp,e.hp+e.st.regen); e.st.regen--; }
     await executeEnemyMove(e);
@@ -4921,6 +5573,9 @@ async function executeEnemyMove(e){
 /* 怪物插圖：36 種怪物各一張去背立繪（已內嵌，見 EMBEDDED_ART）。
    待機浮動延遲依 uid 錯開，同一場的怪物不會整齊劃一地晃。 */
 function monsterArt(e){
+  /* 沒有內嵌立繪的怪物（測試人偶）直接畫 SVG，不發出注定失敗的圖片請求 */
+  if(!EMBEDDED_ART["mon-"+e.id])
+    return `<span class="monster-figure" style="animation-delay:-${(e.uid%9)*0.41}s">${monsterSVG(ENEMY[e.id]||e)}</span>`;
   return `<span class="monster-figure" style="animation-delay:-${(e.uid%9)*0.41}s">`+
     `<img class="monster-img" src="${artSrc("mon-"+e.id)}" alt="" draggable="false" decoding="async" `+
     `onerror="monsterImgError(this,'${e.id}')"></span>`;
@@ -4998,7 +5653,7 @@ function monsterSVG(e){
 const STATUS_DEFS=[
   ["str","up","力量","good"],["dex","wind","敏捷","good"],["focus","gem","專注","good"],
   ["weak","down","虛弱","bad"],["vuln","target","易傷","bad"],["frail","shield","脆弱","bad"],
-  ["poison","flask","中毒","poison"],["doom","moon","厄運","poison"],["lockOn","target","鎖定","bad"],
+  ["poison","flask","中毒","poison"],["parasite","bug","寄生","poison"],["doom","moon","厄運","poison"],["lockOn","target","鎖定","bad"],
   ["regen","heart","再生","good"],["thorns","leaf","荊棘","good"],
   ["artifact","gem","神器","good"],["intangible","ghost","無形","good"],["ritual","candle","儀式","bad"],
 ];
@@ -5033,6 +5688,8 @@ const STATUS_INFO={
   poison:{desc:"回合開始時受到等同層數的傷害（無視格擋），然後減少 1 層。層數越高，每回合扣得越多，拖越久總傷害越高。",
     now:n=>n>1?`目前 ${n} 層：下次回合開始扣 ${n} 點，之後每回合少扣 1 點直到消失；若不被移除，總共扣 ${n*(n+1)/2} 點。`
               :`目前 1 層：下次回合開始扣 1 點，之後中毒就消失。`},
+  parasite:{desc:"女瘟疫醫生專屬。寄生層數不會減少：宿主回合開始時受到等同層數一半（向上取整）的傷害（無視格擋），女瘟疫醫生回復等同該傷害一半（向下取整）的生命。疊得越高，每回合扣得越多、吸得越多；也可以用「引爆蠱蟲」等牌移除寄生，一次換成爆發傷害與大量回血。神器可以擋下寄生。",
+    now:n=>`目前 ${n} 層：宿主每回合開始扣 ${Math.ceil(n/2)} 點（無視格擋），女瘟疫醫生回復 ${Math.floor(Math.ceil(n/2)/2)} 點；引爆可造成 ${n*2} 點傷害（引爆蠱蟲）。`},
   doom:{desc:"死靈法師專屬。回合開始時受到等同層數的傷害（無視格擋），而且層數不會減少，每回合都扣一樣多，直到戰鬥結束或目標死亡。",
     now:n=>`目前 ${n} 層：每回合固定扣 ${n} 點，不會消退。`},
   lockOn:{desc:"法師專屬。元素球對這個目標造成的傷害增加 50%。層數就是剩餘回合數：每回合結束後減少 1 層。",
@@ -5042,7 +5699,7 @@ const STATUS_INFO={
               :`目前 1 層：下次回合開始回復 1 點，之後再生就消失。`},
   thorns:{desc:"被攻擊時，攻擊者受到等同層數的反彈傷害，多段攻擊每一下都反彈。本場戰鬥有效，不會隨回合減少。",
     now:n=>`目前 ${n} 層：每次被攻擊，反彈 ${n} 點傷害給攻擊者。`},
-  artifact:{desc:"抵擋負面狀態的神器護盾。當即將獲得虛弱、易傷、脆弱、中毒、厄運或鎖定，或被降低力量時，消耗 1 層神器，完全擋下這一次——不管對方一次給幾層，都整批擋掉。層數不會隨回合減少，沒被觸發就一直留著。",
+  artifact:{desc:"抵擋負面狀態的神器護盾。當即將獲得虛弱、易傷、脆弱、中毒、寄生、厄運或鎖定，或被降低力量時，消耗 1 層神器，完全擋下這一次——不管對方一次給幾層，都整批擋掉。層數不會隨回合減少，沒被觸發就一直留著。",
     now:n=>`目前 ${n} 層：還可以抵擋 ${n} 次負面狀態。`},
   intangible:{desc:"受到的傷害變為 1 點：不管原本多痛，每一下最多扣 1 點（格擋照常先抵擋這 1 點）。層數會撐到對方整回合打完，到自己下一回合開始時才減少 1 層，所以 1 層就能完整擋下對方接下來一整回合的攻擊。",
     now:n=>`目前 ${n} 層：受到的傷害變為 1 點，可擋下對方接下來 ${n} 個回合的攻擊（每到自己回合開始 -1 層）。`},
@@ -5254,6 +5911,7 @@ function intentHTML(e){
   const C=G.combat, mv=e.intent;
   if(hasRelic("runicDome"))
     return `<span class="intent">${icon("question")} ?</span><div class="intent-label">意圖未知</div>`;
+  if(e.id==="dummy") return `<span class="intent">${icon("target")}</span><div class="intent-label">「待機」不會攻擊</div>`;
   if(!mv) return `<span class="intent">${icon("question")}</span><div class="intent-label"></div>`;
   let cls="",main="",label="";
   const debuffs=[];
@@ -5294,6 +5952,7 @@ function moveCondText(mv){
   }
 }
 function moveEffectText(e,mv){
+  if(e.id==="dummy") return "測試人偶不會攻擊，只會待機挨打，方便測傷害。";
   const C=G.combat, parts=[];
   if(mv.dmg){
     const est=calcAttack(mv.dmg,e.st,C?C.st:null);
@@ -5350,7 +6009,7 @@ function showEnemyInfo(enemyUid){
   const sc=endlessScale();
   openModal(`
     <div class="enemy-info-head">
-      <div class="ei-art"><img src="${artSrc("mon-"+e.id)}" alt="${esc(e.name)}" onerror="monsterImgError(this,'${e.id}')"></div>
+      <div class="ei-art">${EMBEDDED_ART["mon-"+e.id]?`<img src="${artSrc("mon-"+e.id)}" alt="${esc(e.name)}" onerror="monsterImgError(this,'${e.id}')">`:monsterSVG(ENEMY[e.id]||e)}</div>
       <div>
         <h2 style="color:${e.color}">${esc(e.name)}${e.elite?' <span style="color:#f0b8d4;font-size:14px">精英</span>':""}${e.boss?' <span style="color:#ffb3ae;font-size:14px">Boss</span>':""}</h2>
         <div class="ei-sub">生命 ${Math.max(0,e.hp)} / ${e.maxHp}${e.block>0?" · 格擋 "+e.block:""}${G.mode==="endless"&&sc.loop>1?" · 無盡模式第 "+sc.loop+" 輪強化（生命 ×"+sc.hp.toFixed(2)+"、傷害 ×"+sc.dmg.toFixed(2)+"）":""}</div>
@@ -5459,6 +6118,7 @@ function combatHTML(){
         <div class="enemies">${enemies}</div>
       </div>
       <div class="combat-log">${esc(C.log)}</div>
+      ${C.adminDummy?dummyBarHTML():""}
     </div>
     <div class="hand-zone">
       <div class="sel-bar">${selBar}</div>
@@ -5841,10 +6501,8 @@ function checkForNewerVersion(){
   if(!/^https?:$/.test(location.protocol)) return;
   if(Date.now()-lastVersionCheck<60000) return;
   lastVersionCheck=Date.now();
-  let url;
-  try{ url=new URL(location.href); url.searchParams.set("_vcheck",String(Date.now())); }
-  catch(e){ return; }
-  fetch(url.toString(),{cache:"no-store",headers:{Range:"bytes=0-98303"}})
+  const url=location.pathname+"?_vcheck="+Date.now();
+  fetch(url,{cache:"no-store",headers:{Range:"bytes=0-98303"}})
     .then(r=>r.ok?r.text():"")
     .then(text=>{
       const m=text.match(/GAME_VERSION\s*=\s*"([0-9][^"]*)"/);
