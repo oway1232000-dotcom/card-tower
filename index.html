@@ -619,6 +619,24 @@ input#music-volume::-moz-range-progress{height:8px;border-radius:999px;backgroun
 input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--gold2);
   border:2px solid #fff3d6;box-shadow:0 2px 10px rgba(0,0,0,.55)}
 .music-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;font-weight:700;padding:0 28px}
+/* ---------- 存檔碼（主畫面匯出／匯入） ---------- */
+.save-code{max-width:560px;margin:0 auto}
+.save-code h2{display:flex;align-items:center;gap:9px}
+.save-code h2 svg{width:24px;height:24px;color:var(--gold2)}
+.save-code h3{margin:22px 0 6px;font-size:16.5px;color:#f3ead2;display:flex;align-items:center;gap:8px}
+.save-code h3 svg{width:19px;height:19px;color:var(--gold2)}
+.save-code .sc-desc{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+.save-code textarea{width:100%;box-sizing:border-box;margin-top:10px;padding:11px 12px;border-radius:10px;
+  border:1px solid var(--line);background:#10121d;color:#e8e3d3;font-size:12.5px;line-height:1.55;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all;resize:vertical}
+.save-code textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.save-code .sc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.save-code .sc-actions .btn{flex:1 1 160px;min-height:50px;font-size:15.5px;font-weight:900}
+.save-code .sc-status{margin-top:10px;font-size:13.5px;font-weight:700;color:var(--gold2);min-height:20px;line-height:1.6}
+.save-code .sc-status.err{color:#ff9d8a}
+.sc-summary{margin-top:10px;padding:11px 14px;border-radius:11px;border:1px solid #2b3049;
+  background:rgba(23,26,40,.85);font-size:13.5px;line-height:1.75;color:#d8d3c4;text-align:left}
+.sc-summary b{color:#fff3d6}
 /* ---------- 新版本提示 ---------- */
 .update-banner{
   position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:130;
@@ -685,7 +703,7 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* ---------- 模式選擇 / 招式預告 / 排行榜 / 結算分數 ---------- */
-.mode-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:900px;margin:22px auto 0}
+.mode-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:900px;margin:22px auto 0}
 .mode-btn{text-align:left;padding:13px 16px;border-radius:14px;border:1.5px solid #2b3049;
   background:linear-gradient(180deg,var(--panel2),var(--panel));font-size:16px;font-weight:900;
   display:flex;flex-direction:column;gap:4px;transition:border-color .13s,box-shadow .13s}
@@ -937,10 +955,17 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.32.0";
+const GAME_VERSION="1.33.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.33.0",date:"2026-12-14",title:"存檔碼上線換機接著玩，精英與 Boss 戰音樂熱血化",notes:[
+    "主畫面新增「存檔碼」（在一般模式／無盡模式／本機排行榜旁邊）：按「複製存檔碼」把目前儲存的爬塔進度、無盡模式解鎖狀態與本機排行榜包成一串文字碼，貼到備忘錄或傳給自己保存；換手機、換瀏覽器時，在主畫面打開存檔碼貼上匯入，就能接著玩，不用重爬",
+    "匯入存檔碼會先跳出確認視窗，寫明這串碼裡有什麼（哪個職業、爬到第幾章、無盡模式有沒有解鎖、排行榜幾筆），並警告會覆蓋這台裝置現有的進度與紀錄；按確認才套用，按取消什麼都不動。存檔碼格式錯誤、少複製一段或內容損壞時會明確提示原因，現有存檔完全不受影響",
+    "精英戰與 Boss 戰的背景音樂熱血化，不再跟探索一樣壓抑：探索與一般戰鬥維持原本的懸疑音樂；精英戰節奏加快、鼓點變密；Boss 戰最熱血，急促弦樂加上低音鼓連打。戰鬥結束自動切回原本的音樂",
+    "音樂音量沿用你原本的開關與音量設定，預設音量不變、不會比以前大聲；覺得太吵一樣在主畫面或頂欄的音樂按鈕調整",
+    "玩法、數值與既有存檔不變，更新後接著玩就好",
+  ]},
   {version:"1.32.0",date:"2026-12-14",title:"防誤觸補完：戰鬥藥水與精英／Boss 節點先確認",notes:[
     "戰鬥中點藥水不再直接用掉：先跳出說明視窗顯示藥水效果，按「使用」才生效；按取消、點視窗外或按 Esc 都不消耗。指定目標的藥水（火焰藥水、毒藥水）按使用後再點敵人，選目標前按取消一樣不消耗；煙霧彈在精英／Boss 戰會先提醒無效。戰鬥外點藥水維持看說明（可以丟棄），精靈瓶照常自動觸發",
     "地圖上點精英或 Boss 節點先跳確認，寫明節點類型，Boss 還會寫名字；按「確認前往」才前進，按取消留在地圖改走其他路線，不會誤觸隔壁的精英或 Boss。一般節點維持點了直接前進，不拖慢節奏",
@@ -1348,7 +1373,10 @@ const SFX={
 };
 /* ================= 背景音樂（WebAudio 合成，無音樂檔） =================
    懸疑冒險感：D 小調（i–VI–iv–V）低沉弦樂鋪底 + 稀疏高音 + 偶爾低鼓心跳。
-   職業選擇／地圖等探索畫面慢而空；戰鬥加快、低音脈動與鼓點變密，但音量壓低不吵。
+   四段強度（musicMode）：explore 探索慢而空；combat 一般戰鬥加快、低音脈動；
+   elite 精英戰再快一點、鼓點變密、弦樂短音點綴；boss Boss 戰最熱血，
+   急促弦樂連打 + 低音鼓連打。戰鬥結束（回到獎勵／地圖等畫面）自動切回探索。
+   各段單音音量都不超過一般戰鬥，總音量沿用玩家的開關與音量設定，不會更大聲。
    瀏覽器禁止自動播放：第一次點擊／按鍵後才開始；開關設定存在 localStorage。 */
 const MUSIC_CHORDS=[ /* root/pad/pool 皆為 MIDI 音高 */
   {root:38,pad:[38,45,53],pool:[62,65,69,72,74]}, /* Dm */
@@ -1386,13 +1414,15 @@ function musicConnect(g,wet){
   g.connect(musicMaster);
   if(wet>0){ const s=AC.createGain(); s.gain.value=wet; g.connect(s); s.connect(musicWet); }
 }
-/* 低沉弦樂鋪底：每音兩支微失諧鋸齒波過低通，慢起慢落，與下一和弦交疊 */
-function musicPad(chord,t,barDur,combat){
-  const ac=AC, peak=combat?.075:.06;
+/* 低沉弦樂鋪底：每音兩支微失諧鋸齒波過低通，慢起慢落，與下一和弦交疊。
+   level 0 探索／1 一般戰鬥／2 精英／3 Boss：強度越高濾波越開（越亮），
+   但鋪底峰值反而略降，留空間給鼓與弦樂，總音量不比一般戰鬥大。 */
+function musicPad(chord,t,barDur,level){
+  const ac=AC, peak=[.06,.075,.072,.068][level];
   const filt=ac.createBiquadFilter(); filt.type="lowpass"; filt.Q.value=.4;
-  filt.frequency.setValueAtTime(combat?520:340,t);
-  filt.frequency.linearRampToValueAtTime(combat?900:560,t+barDur*.55);
-  filt.frequency.linearRampToValueAtTime(combat?560:360,t+barDur+1.2);
+  filt.frequency.setValueAtTime([340,520,640,760][level],t);
+  filt.frequency.linearRampToValueAtTime([560,900,1100,1300][level],t+barDur*.55);
+  filt.frequency.linearRampToValueAtTime([360,560,680,800][level],t+barDur+1.2);
   const g=ac.createGain();
   g.gain.setValueAtTime(0,t);
   g.gain.linearRampToValueAtTime(peak,t+1.1);
@@ -1454,22 +1484,55 @@ function musicPulse(m,t,accent){
   o.connect(f); f.connect(g); musicConnect(g,.12);
   o.start(t); o.stop(t+.25);
 }
+/* 急促弦樂短音：微失諧鋸齒波過低通、快起快落，像弦樂群的短弓連打（精英／Boss 用） */
+function musicStrings(m,t,vol){
+  const ac=AC;
+  const f=ac.createBiquadFilter(); f.type="lowpass"; f.frequency.value=1900; f.Q.value=.5;
+  const g=ac.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vol,t+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,t+.17);
+  f.connect(g); musicConnect(g,.18);
+  [-6,5].forEach(det=>{
+    const o=ac.createOscillator(); o.type="sawtooth";
+    o.frequency.value=midiHz(m); o.detune.value=det;
+    o.connect(f); o.start(t); o.stop(t+.22);
+  });
+}
 /* 以八分音符為一步排程；模式切換在下一步就生效，不必等完整小節 */
 function scheduleMusicStep(step,t){
-  const combat=musicMode==="combat";
-  const stepDur=combat?.31:.54; /* 探索約 56 BPM，戰鬥約 97 BPM */
+  const level={explore:0,combat:1,elite:2,boss:3}[musicMode]||0;
+  const combat=level>=1;
+  const stepDur=[.54,.31,.26,.22][level]; /* 探索約 56、一般戰鬥 97、精英 115、Boss 136 BPM */
   const inBar=step%8, bar=Math.floor(step/8), chord=MUSIC_CHORDS[bar%4];
-  if(inBar===0) musicPad(chord,t,stepDur*8,combat);
-  if(combat){
+  if(inBar===0) musicPad(chord,t,stepDur*8,level);
+  if(level===1){
     const pat=[0,0,12,0,0,0,10,12];
     musicPulse(chord.root+pat[inBar],t,inBar%4===0);
     if(inBar===0||inBar===4) musicDrum(t,.2);
     if(inBar===7&&bar%2===1) musicDrum(t,.09);
+  }else if(level===2){ /* 精英：節奏更快、鼓點加密、弦樂短音點綴重拍 */
+    const pat=[0,0,12,0,0,12,10,12];
+    musicPulse(chord.root+pat[inBar],t,inBar%4===0);
+    if(inBar===0||inBar===4) musicDrum(t,.19);
+    if(inBar===2||inBar===6) musicDrum(t,.10);
+    if(inBar===7&&bar%2===1) musicDrum(t,.08);
+    if(inBar===0||inBar===4) musicStrings(chord.pad[(bar+inBar/4)%3]+12,t,.02);
+  }else if(level===3){ /* Boss：急促弦樂每步連打（偶數步加半步）＋低音鼓連打 */
+    const pat=[0,0,0,12,0,0,10,12];
+    musicPulse(chord.root+pat[inBar],t,inBar%4===0);
+    if(inBar===0||inBar===4) musicDrum(t,.2);
+    if(inBar===2||inBar===6) musicDrum(t,.13);
+    if(inBar===7&&bar%2===1) musicDrum(t,.1);
+    if(inBar===3&&bar%4===3) musicDrum(t,.07);
+    musicStrings(chord.pad[inBar%3]+12,t,inBar%4===0?.028:.023);
+    if(inBar%2===0) musicStrings(chord.pad[(inBar+1)%3]+12,t+stepDur/2,.016);
   }else{
     if(bar%2===0&&inBar===0){ musicDrum(t,.13); musicDrum(t+.34,.07); } /* 心跳：咚—咚 */
     if(bar%4===3&&inBar===6) musicDrum(t,.08);
   }
-  const chances=combat?{2:.5,3:.22,6:.45}:{0:.5,3:.38,5:.45,6:.22};
+  const chances=[{0:.5,3:.38,5:.45,6:.22},{2:.5,3:.22,6:.45},
+    {0:.4,2:.5,3:.25,6:.5},{0:.45,2:.5,4:.35,6:.5}][level];
   const ch=chances[inBar]||0;
   if(ch&&Math.random()<ch&&step-lastMelodyStep>=(combat?2:3)){
     lastMelodyStep=step;
@@ -1555,7 +1618,7 @@ function updateMusicSettingsUI(){
 function showMusicSettings(){
   openModal(`<div class="music-settings ${musicOn?"":"off"}">
     <h2>${icon("music")} 背景音樂</h2>
-    <p class="modal-sub">預設音量已調小。拖動滑桿即時調整，設定會記住，下次打開維持上次的音量。</p>
+    <p class="modal-sub">預設音量已調小。拖動滑桿即時調整，設定會記住，下次打開維持上次的音量。探索與一般戰鬥是懸疑音樂，精英戰節奏更快，Boss 戰最熱血，戰鬥結束自動切回。</p>
     <div class="music-toggle-row"><span>音樂開關</span>
       <button type="button" id="music-toggle" class="music-toggle" role="switch" aria-checked="${musicOn}"
         aria-label="背景音樂開關" onclick="toggleMusic()"><span class="switch ${musicOn?"on":""}"><span class="knob"></span></span><span>${musicOn?"開":"關"}</span></button>
@@ -1637,6 +1700,7 @@ const ICON_PATHS={
   witch:'<path d="M12 3l4 9H8zM5 15c4.5-2 9.5-2 14 0M9 18a3.5 3.5 0 0 0 6 0"/>',
   tower:'<path d="M9 21V8M15 21V8M7 8h10M8 8V4h3v2h2V4h3v4M10.5 21v-4a1.5 1.5 0 0 1 3 0v4"/>',
   save:'<path d="M5 3h11l5 5v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h8V3M8 21v-7h8v7"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   sound:'<path d="M4 10v4h3l5 4V6l-5 4zM15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>',
   mute:'<path d="M4 10v4h3l5 4V6l-5 4zM16 9.5l6 5M22 9.5l-6 5"/>',
   music:'<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>',
@@ -2650,6 +2714,182 @@ function continuePanelHTML(){
   </div>`;
 }
 
+/* ================= 存檔碼（主畫面匯出／匯入） =================
+   把儲存的爬塔進度、無盡模式解鎖、本機排行榜（與記住的名字）包成一串文字碼：
+   SPIRE1.<base64url(JSON)>.<檢查碼>。檢查碼（FNV-1a）能抓出少複製一段、
+   貼錯字等損壞；匯入先完整驗證、再跳確認警告會覆蓋，格式錯誤只提示原因、
+   完全不動現有存檔。換手機／換瀏覽器貼上匯入就能接著玩。 */
+const SAVE_CODE_PREFIX="SPIRE1";
+function saveCodeChecksum(s){
+  let h=0x811c9dc5;
+  for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,0x01000193); }
+  return ("0000000"+(h>>>0).toString(16)).slice(-8);
+}
+function saveCodeEncode(payload){
+  const bytes=new TextEncoder().encode(JSON.stringify(payload));
+  let bin="";
+  for(let i=0;i<bytes.length;i+=8192)
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  const b64=btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  return SAVE_CODE_PREFIX+"."+b64+"."+saveCodeChecksum(b64);
+}
+function buildSaveCodePayload(){
+  return {
+    app:"spire-save-code", v:1, exportedAt:Date.now(), fromVersion:GAME_VERSION,
+    save:readSave(), endless:endlessUnlocked(),
+    leaderboard:readLeaderboard(), playerName:lastPlayerName(),
+  };
+}
+/* 驗證存檔碼：成功回 {ok:true,payload}，失敗回 {ok:false,error:給玩家看的原因}。
+   這裡只讀不寫，驗證不過現有存檔保證不被動到。 */
+function parseSaveCode(text){
+  const code=String(text||"").replace(/\s+/g,"");
+  if(!code) return {ok:false,error:"請先把存檔碼貼到上面的框框裡，再按匯入。"};
+  const parts=code.split(".");
+  if(parts.length!==3||parts[0]!==SAVE_CODE_PREFIX||!/^[A-Za-z0-9_-]+$/.test(parts[1])||!/^[0-9a-f]{8}$/.test(parts[2]))
+    return {ok:false,error:"這不是有效的存檔碼（格式不符）。請確認貼上的是完整的一串存檔碼，不要多貼或少貼字。"};
+  if(saveCodeChecksum(parts[1])!==parts[2])
+    return {ok:false,error:"存檔碼不完整或已損壞（檢查碼對不上），可能少複製了一段。請重新複製完整的存檔碼再貼一次；現有存檔沒有被更動。"};
+  let payload;
+  try{
+    const b64=parts[1].replace(/-/g,"+").replace(/_/g,"/");
+    const bin=atob(b64+"=".repeat((4-b64.length%4)%4));
+    const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    payload=JSON.parse(new TextDecoder().decode(bytes));
+  }catch(e){
+    return {ok:false,error:"存檔碼內容損壞，無法讀取。請重新複製完整的存檔碼再貼一次；現有存檔沒有被更動。"};
+  }
+  if(!payload||payload.app!=="spire-save-code"||payload.v!==1)
+    return {ok:false,error:"這串碼不是《異界旅途》的存檔碼（或版本不符），無法匯入；現有存檔沒有被更動。"};
+  if(payload.save!==null&&payload.save!==undefined){
+    const g=payload.save&&payload.save.game;
+    if(!g||!CLASSES[g.cls]||!(g.hp>0)||!Array.isArray(g.deck)||!g.map||!SCREEN_LABEL[g.screen])
+      return {ok:false,error:"存檔碼裡的爬塔進度已損壞，無法匯入；現有存檔沒有被更動。"};
+  }
+  if(typeof payload.endless!=="boolean"||!Array.isArray(payload.leaderboard))
+    return {ok:false,error:"存檔碼內容不完整，無法匯入；現有存檔沒有被更動。"};
+  payload.save=payload.save||null;
+  payload.leaderboard=payload.leaderboard.filter(x=>x&&typeof x.score==="number").slice(0,50);
+  payload.playerName=typeof payload.playerName==="string"?payload.playerName.slice(0,16):"";
+  return {ok:true,payload:payload};
+}
+function saveCodeSummaryHTML(payload){
+  const g=payload.save&&payload.save.game;
+  const board=payload.leaderboard||[];
+  const progress=g
+    ?"<b>"+esc(CLASSES[g.cls].name)+"</b>"+(g.mode==="endless"?" · 無盡模式第 "+(g.loop||1)+" 輪":"")
+      +" · 第 "+g.act+" 章 · 已爬 "+g.floorCount+" 層 · "+SCREEN_LABEL[g.screen]
+      +"（生命 "+g.hp+" / "+g.maxHp+" · 牌組 "+g.deck.length+" 張）"
+    :"無進行中的進度";
+  return `<div class="sc-summary">
+    爬塔進度：${progress}<br>
+    無盡模式：${payload.endless?"<b>已解鎖</b>":"未解鎖"}<br>
+    本機排行榜：${board.length?"<b>"+board.length+" 筆</b>（最高 "+board[0].score+" 分）":"無紀錄"}
+  </div>`;
+}
+function showSaveCode(importText){
+  const payload=buildSaveCodePayload();
+  const code=saveCodeEncode(payload);
+  const empty=!payload.save&&!payload.endless&&!payload.leaderboard.length;
+  openModal(`<div class="save-code">
+    <h2>${icon("save")} 存檔碼</h2>
+    <p class="modal-sub">把目前進度、無盡模式解鎖與本機排行榜包成一串文字碼保存起來；換手機或換瀏覽器時，在主畫面貼上匯入，就能接著玩。</p>
+    <h3>${icon("copy")} 匯出存檔碼</h3>
+    <p class="sc-desc">下面這串碼包含：</p>
+    ${saveCodeSummaryHTML(payload)}
+    ${empty?`<p class="sc-desc" style="margin-top:8px">目前還沒有進度、解鎖或排行榜紀錄，這串碼是空的——先爬一局再來匯出吧。</p>`:""}
+    <textarea id="sc-export-code" rows="4" readonly aria-label="你的存檔碼" onclick="this.select()">${esc(code)}</textarea>
+    <div class="sc-actions">
+      <button type="button" class="btn btn-gold" onclick="copySaveCode()">${icon("copy")} 複製存檔碼</button>
+    </div>
+    <div class="sc-status" id="sc-export-status" role="status"></div>
+    <h3>${icon("down")} 匯入存檔碼</h3>
+    <p class="sc-desc">把之前保存的存檔碼貼到下面，按匯入後會先顯示內容並跳出確認，確認了才會覆蓋這台裝置現有的進度與紀錄。</p>
+    <textarea id="sc-import-code" rows="4" placeholder="在這裡貼上存檔碼（SPIRE1. 開頭的一長串）" aria-label="貼上要匯入的存檔碼">${esc(importText||"")}</textarea>
+    <div class="sc-actions">
+      <button type="button" class="btn btn-primary" onclick="importSaveCode()">匯入存檔碼</button>
+      <button type="button" class="btn" onclick="closeModal()">關閉</button>
+    </div>
+    <div class="sc-status" id="sc-import-status" role="status"></div>
+  </div>`);
+}
+function copySaveCode(){
+  const ta=$("#sc-export-code"), status=$("#sc-export-status");
+  if(!ta) return;
+  const done=ok=>{
+    if(status){
+      status.classList.toggle("err",!ok);
+      status.textContent=ok
+        ?"已複製！貼到備忘錄或傳給自己保存；到另一台裝置的主畫面打開存檔碼，貼上匯入就能接著玩。"
+        :"自動複製失敗，請長按（或全選）上方文字，手動複製整串存檔碼。";
+    }
+    if(ok) SFX.coin();
+  };
+  const fallback=()=>{
+    try{
+      ta.focus(); ta.select(); ta.setSelectionRange(0,ta.value.length);
+      done(document.execCommand("copy"));
+    }catch(e){ done(false); }
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(ta.value).then(()=>done(true),fallback);
+  else fallback();
+}
+let pendingImportText="";
+function importSaveCode(){
+  const ta=$("#sc-import-code"), status=$("#sc-import-status");
+  const text=ta?ta.value:"";
+  const result=parseSaveCode(text);
+  if(!result.ok){
+    if(status){ status.classList.add("err"); status.textContent=result.error; }
+    if(ta) ta.focus();
+    return;
+  }
+  const payload=result.payload;
+  pendingImportText=text;
+  openConfirm({
+    title:"匯入這串存檔碼？",
+    bodyHTML:`<p class="confirm-desc" style="text-align:left">這串存檔碼的內容：</p>
+      ${saveCodeSummaryHTML(payload)}
+      <p class="confirm-desc"><b style="color:#ff9d8a">警告：匯入後，這台裝置現有的爬塔進度、無盡模式解鎖狀態與本機排行榜將被上面的內容取代，無法復原。</b>${payload.save?"":"這串存檔碼裡沒有進行中的進度，匯入後目前的進度會被清除。"}</p>`,
+    confirmLabel:"確認匯入並覆蓋",
+    cancelLabel:"取消",
+    onConfirm:()=>applySaveCode(payload),
+    onCancel:()=>showSaveCode(pendingImportText),
+  });
+}
+function applySaveCode(payload){
+  try{ /* 先確認這台裝置能寫入，寫不了就什麼都不動 */
+    localStorage.setItem("spire-save-code-test","1");
+    localStorage.removeItem("spire-save-code-test");
+  }catch(e){
+    toast("匯入失敗：這個瀏覽器封鎖了本機儲存，現有存檔沒有被更動");
+    showSaveCode(pendingImportText);
+    return;
+  }
+  try{
+    if(payload.save) localStorage.setItem(SAVE_KEY,JSON.stringify(payload.save));
+    else localStorage.removeItem(SAVE_KEY);
+    if(payload.endless) localStorage.setItem(ENDLESS_KEY,"1");
+    else localStorage.removeItem(ENDLESS_KEY);
+    writeLeaderboard(payload.leaderboard);
+    if(payload.playerName) localStorage.setItem(PLAYER_NAME_KEY,payload.playerName);
+    else localStorage.removeItem(PLAYER_NAME_KEY);
+  }catch(e){
+    toast("匯入時寫入失敗，存檔可能不完整，請再匯入一次");
+    render();
+    return;
+  }
+  if(!payload.endless) selectedMode="normal";
+  pendingImportText="";
+  render();
+  SFX.coin();
+  toast(payload.save
+    ?"存檔碼匯入完成 — 點「繼續遊戲」就能接著爬"
+    :"存檔碼匯入完成 — 無盡模式解鎖與排行榜已更新");
+}
+
 /* ================= rendering shell =================
    畫面更新不用 innerHTML 整頁重建：那會讓圖片重新解碼、淡入動畫重播、
    hover/捲動狀態全部重置，電腦版每點一下就閃一下。
@@ -2693,7 +2933,11 @@ document.addEventListener("pointerup",ev=>{
 });
 function render(){
   const screenKey=!G?"class":G.screen;
-  setMusicMode(screenKey==="combat"?"combat":"explore");
+  /* 音樂強度跟著畫面走：精英／Boss 戰熱血化，一般戰鬥維持懸疑戰鬥曲，
+     戰鬥結束回到獎勵／地圖等畫面就自動切回探索曲 */
+  setMusicMode(screenKey==="combat"&&G.combat
+    ?(G.combat.kind==="boss"?"boss":G.combat.kind==="elite"?"elite":"combat")
+    :"explore");
   const screenChanged=screenKey!==lastScreenKey;
   lastScreenKey=screenKey;
   if(!G){
@@ -2866,6 +3110,10 @@ function modeBarHTML(){
     <button type="button" class="mode-btn" onclick="showLeaderboard()">
       <span>${icon("crown")} 本機排行榜</span>
       <small>無盡模式前 50 名${board.length?" · 最高 "+board[0].score+" 分（"+esc(board[0].name)+"）":" · 還沒有紀錄"}</small>
+    </button>
+    <button type="button" class="mode-btn" onclick="showSaveCode()">
+      <span>${icon("save")} 存檔碼</span>
+      <small>匯出／匯入進度、無盡解鎖與排行榜，換手機接著玩</small>
     </button>
   </div>`;
 }
@@ -3577,6 +3825,7 @@ function showHelp(){
       <div><b>卡牌關鍵字</b>（顯示在卡面下方）：<b>消耗</b>=打出後本場戰鬥移除，不進棄牌堆；<b>虛無</b>=回合結束時若在手牌中自動消失；<b>固有</b>=戰鬥第一回合必定抽到；<b>保留</b>=回合結束時不棄掉；<b>無法打出</b>=只能佔位置或等它消失。</div>
       <div><b>招式預告</b>：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。</div>
       <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。起始牌組與遺物選一個主職業，獎勵、商店與事件給牌時四職業卡池全部混搭；五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
+      <div><b>存檔碼</b>：主畫面「存檔碼」可以把目前進度、無盡模式解鎖與本機排行榜匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。</div>
       <div><b>狀態牌 / 詛咒牌</b>：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。</div>
     </div>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
