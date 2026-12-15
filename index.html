@@ -69,6 +69,18 @@ svg.ic{width:18px;height:18px;flex:none}
 .topbar .cls-name{font-family:"Noto Serif TC",serif; font-weight:900; font-size:17px; margin-right:2px}
 .topbar .spacer{flex:1}
 .relic-row{display:flex; gap:5px; flex-wrap:wrap; margin-top:7px; align-items:center}
+.topbar.in-combat .topbar-row{flex-wrap:nowrap}
+.topbar.in-combat .cls-name{white-space:nowrap;flex:none}
+.topbar.in-combat .chip{flex:none}
+.topbar.in-combat .chip.hp{min-width:98px;justify-content:center}
+.topbar.in-combat .chip.gold{min-width:86px;justify-content:center}
+.topbar.in-combat .icon-btn{flex:none;white-space:nowrap}
+.topbar.in-combat .deck-btn{min-width:92px;justify-content:center}
+@media (max-width:1180px){.topbar.in-combat .act-chip{display:none}}
+@media (max-width:900px){
+  .topbar.in-combat .chip.gold{display:none}
+  .topbar.in-combat .icon-btn{font-size:0;min-width:38px;justify-content:center;padding:6px 4px}
+}
 .relic-row:empty{display:none}
 .relic-ic{
   width:34px;height:34px;border-radius:9px;border:1px solid #4a4230;background:radial-gradient(circle at 35% 30%,#3a3320,#211d12);
@@ -283,22 +295,27 @@ svg.ic{width:18px;height:18px;flex:none}
 .gcard.zoom-card .card-desc{font-size:17.1px;line-height:1.65;padding:12px 16px 5px;flex:1 1 auto}
 .gcard.zoom-card .card-tags{font-size:12.6px;padding:0 11px 14px}
 
-/* ---------- combat ---------- */
+/* ---------- combat ----------
+   戰鬥畫面固定不跳：每一區都預留固定高度，出牌／抽牌／狀態增減／
+   格擋血量變化／怪物死亡召喚／球槽骷髏出現／意圖文字長短／飄字，
+   都只在自己那一格裡變化，不推擠怪物、手牌與結束回合按鈕。
+   狀態標籤超過預留列數時往下溢出蓋在預留空位上（仍可點），不撐高版面。 */
 .battlefield{
   position:relative;margin-top:12px;border-radius:18px;overflow:hidden;border:1px solid #2b3049;
   background:
     radial-gradient(700px 300px at 78% 0%, rgba(120,90,200,.16), transparent 60%),
     radial-gradient(600px 320px at 12% 10%, rgba(227,179,65,.10), transparent 60%),
     linear-gradient(180deg,#191d2e 0%,#12141f 62%,#0d0f16 100%);
-  padding:16px 16px 14px; min-height:300px;
+  padding:14px 16px 12px; height:414px; display:flex; flex-direction:column;
 }
+.battlefield.admin-dummy{height:auto;min-height:414px}
 .battlefield .tower-bg{position:absolute;right:2%;bottom:0;height:96%;opacity:.16;pointer-events:none}
-.battle-row{position:relative;display:flex;gap:14px;align-items:flex-end;z-index:2;min-width:0}
-.player-side{flex:none;width:172px;text-align:center}
-.player-portrait{position:relative;width:132px;height:168px;margin:0 auto;border-radius:70px 70px 14px 14px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.6)}
+.battle-row{position:relative;display:flex;gap:14px;align-items:flex-start;z-index:2;min-width:0;flex:none;height:360px}
+.player-side{flex:none;width:172px;height:322px;text-align:center}
+.player-portrait{position:relative;width:114px;height:144px;margin:0 auto;border-radius:70px 70px 14px 14px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.6)}
 .player-portrait img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.combatant-name{font-family:"Noto Serif TC",serif;font-weight:900;font-size:16px;margin-top:8px;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hpbar{position:relative;height:20px;border-radius:6px;background:#2a1420;border:1px solid #59303c;overflow:hidden;margin-top:5px}
+.combatant-name{font-family:"Noto Serif TC",serif;font-weight:900;font-size:16px;margin-top:6px;height:24px;line-height:24px;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpbar{position:relative;height:20px;border-radius:6px;background:#2a1420;border:1px solid #59303c;overflow:hidden;margin-top:3px}
 .hpbar .fill{position:absolute;inset:0;background:linear-gradient(180deg,#e0524d,#a82e2e);transition:width .35s}
 .hpbar .hp-text{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;font-weight:900;text-shadow:0 1px 3px #000}
 .block-badge{
@@ -307,8 +324,10 @@ svg.ic{width:18px;height:18px;flex:none}
   display:grid;place-items:center;font-weight:900;font-size:15px;box-shadow:0 4px 10px rgba(0,0,0,.5);
 }
 .status-row{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:7px;min-height:24px}
+/* 戰場內的狀態列預留兩列：標籤增減不撐高；超過兩列往下溢出（z-index 蓋在預留空位上，照常可點） */
+.battlefield .status-row{height:52px;min-height:52px;align-content:flex-start;position:relative;z-index:3;width:calc(100% + 32px);margin-left:-16px}
 .status-chip{
-  position:relative;display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:900;
+  position:relative;display:inline-flex;align-items:center;gap:3px;height:24px;padding:2px 6px;border-radius:999px;font-size:11px;font-weight:900;line-height:1;white-space:nowrap;
   background:#22273c;border:1px solid #3d4568;color:#d8dcef;
   cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
 }
@@ -373,7 +392,8 @@ svg.ic{width:18px;height:18px;flex:none}
 #status-tip .si-now{margin-top:9px;padding:7px 10px;font-size:13.5px}
 #status-tip .si-desc{margin-top:8px;font-size:13.5px;line-height:1.7}
 .si-hint{margin-top:10px;color:var(--muted);font-size:12.5px;text-align:center}
-.orbs-row{display:flex;gap:6px;justify-content:center;margin-top:8px;min-height:30px;align-items:center}
+/* 球槽／骷髏列永遠預留一列高度（沒球沒骷髏時是空的，不顯示空槽）：出現時不推擠畫面 */
+.orbs-row{display:flex;gap:6px;justify-content:center;margin-top:6px;height:30px;flex-wrap:nowrap;align-items:center}
 .orb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.5);color:#fff}
 .orb svg{width:17px;height:17px}
 .orb.lightning{background:radial-gradient(circle at 35% 30%,#c9b8ff,#6a3fd4)}
@@ -392,15 +412,16 @@ svg.ic{width:18px;height:18px;flex:none}
 .si-head .si-ic.orb-frost{border-color:#2a7ab8;color:#b8ecff}
 .si-head .si-ic.orb-flame{border-color:#c2451e;color:#ffc46b}
 .si-head .si-ic.orb-plasma{border-color:#c79a1e;color:#fff3a0}
-.skeletons-row{display:flex;gap:4px;justify-content:center;margin-top:6px;min-height:26px;align-items:center;color:#cfe8c9;font-size:12px;font-weight:700}
-.skel-ic{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3d5a40,#1d2c20);border:1px solid #5a8a62;display:grid;place-items:center;color:#dcf5d8}
+.skeletons-row{display:flex;gap:4px;justify-content:flex-start;margin-top:4px;height:26px;flex-wrap:nowrap;align-items:center;color:#cfe8c9;font-size:12px;font-weight:700;white-space:nowrap}
+.skel-ic{flex:none;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3d5a40,#1d2c20);border:1px solid #5a8a62;display:grid;place-items:center;color:#dcf5d8}
 .skel-ic svg{width:16px;height:16px}
 /* 敵人列永不換行：人多時自動縮小寬度，Boss 的血量與意圖永遠看得到，不會被擠出戰場 */
-.enemies{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:16px;justify-content:center;align-items:flex-end}
-.enemy{width:168px;flex:0 1 auto;min-width:0;text-align:center;position:relative;padding:4px 4px 2px;border-radius:16px;border:2px solid transparent;background:none;transition:border-color .12s, background .12s, transform .12s, box-shadow .12s}
+/* 敵人列高度以 Boss 為準固定：召喚／死亡時其他怪物的上下位置都不動 */
+.enemies{flex:1;min-width:0;height:360px;display:flex;flex-wrap:nowrap;gap:16px;justify-content:center;align-items:flex-start}
+.enemy{width:168px;height:320px;flex:0 1 auto;min-width:0;text-align:center;position:relative;padding:4px 4px 2px;border-radius:16px;border:2px solid transparent;background:none;transition:border-color .12s, background .12s, transform .12s, box-shadow .12s}
 .enemy .intent{
   display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;font-weight:900;font-size:14px;
-  background:rgba(16,18,29,.9);border:1px solid #4a5170;margin-bottom:2px;min-height:30px;max-width:100%;
+  background:rgba(16,18,29,.9);border:1px solid #4a5170;margin-bottom:2px;height:30px;max-width:100%;white-space:nowrap;overflow:hidden;
 }
 .enemy .intent svg{width:16px;height:16px}
 .enemy .intent.atk{color:#ffb3ae;border-color:#8a4a45}
@@ -409,11 +430,13 @@ svg.ic{width:18px;height:18px;flex:none}
 .enemy .intent.block{color:#a8d4ff;border-color:#3d6390}
 .enemy .intent.heal{color:#9fe870;border-color:#3f6a45}
 .enemy .intent.summon{color:#c4f08a;border-color:#5a7a2e}
-.enemy .intent-label{font-size:11px;color:var(--muted);font-weight:700}
-.enemy-art{height:150px;position:relative}
-.enemy-art svg{height:132px;width:auto;max-width:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.65))}
-.enemy.boss .enemy-art{height:192px}.enemy.boss .enemy-art svg{height:172px}
-.enemy.elite .enemy-art{height:168px}.enemy.elite .enemy-art svg{height:150px}
+/* 意圖標籤預留兩行：招式名與附加效果長短不一，高度永遠一樣 */
+.enemy .intent-label{font-size:11px;line-height:15px;height:30px;color:var(--muted);font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.enemy-art{height:140px;position:relative}
+.enemy-art svg{height:124px;width:auto;max-width:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.65))}
+.enemy.elite{height:336px}.enemy.boss{height:360px}
+.enemy.boss .enemy-art{height:180px}.enemy.boss .enemy-art svg{height:164px}
+.enemy.elite .enemy-art{height:156px}.enemy.elite .enemy-art svg{height:140px}
 .enemy .block-badge{left:2px;bottom:34px}
 /* 怪物插圖（去背立繪）＋待機／受擊／死亡動畫。
    只動 transform / opacity / filter，手機不卡；意圖與血量不在動畫範圍內。 */
@@ -477,8 +500,10 @@ body.dragging-card{cursor:grabbing}
   box-shadow:0 24px 48px rgba(0,0,0,.7),0 0 0 3px rgba(227,179,65,.55)}
 .hand .gcard.drag-source{opacity:.3}
 /* 死掉的敵人寬度收起、不佔版面：Boss 一直召小弟也不會把自己擠出畫面 */
+/* 死亡只收寬度、高度維持原樣：內容在 0 寬下換行變高曾把整個戰場撐高 */
 .enemy.dead{opacity:0;transform:translateY(14px) scale(.92);pointer-events:none;transition:all .55s;
   width:0!important;min-width:0;padding-left:0;padding-right:0;border-width:0;margin-right:-16px;overflow:hidden}
+.enemy.dead .intent-label,.enemy.dead .status-row{overflow:hidden}
 .shake{animation:shake .32s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
 .float-num{
@@ -492,21 +517,26 @@ body.dragging-card{cursor:grabbing}
   16%{opacity:1;transform:translate(-50%,-50%) scale(1.28)}
   32%{transform:translate(-50%,-50%) scale(1)}
   100%{opacity:0;margin-top:-56px;transform:translate(-50%,-50%) scale(1)}}
-.combat-log{position:relative;z-index:2;margin-top:12px;text-align:center;color:var(--muted);font-size:13px;min-height:20px;line-height:1.5}
+.combat-log{position:relative;z-index:2;flex:none;margin-top:8px;text-align:center;color:var(--muted);font-size:13px;height:20px;line-height:20px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
 .combat-log b{color:#e8e3d3}
 
-/* hand */
+/* hand：選牌列、手牌、按鈕列全部固定高度，選牌／出牌／抽牌／手牌空了都不跳 */
 .hand-zone{margin-top:10px;min-width:0;max-width:100%}
 .sel-bar{
-  min-height:52px;display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;
+  height:52px;display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:nowrap;overflow:hidden;
   padding:6px 10px;border-radius:12px;background:rgba(23,26,40,.8);border:1px solid #2b3049;
 }
-.sel-bar .hint{color:var(--muted);font-size:13.5px}
-.sel-bar .sel-desc{font-size:13.5px;line-height:1.5}
+.sel-bar .hint{color:var(--muted);font-size:13.5px;line-height:1.45;flex:1 1 auto;min-width:0;max-width:720px;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sel-bar .sel-desc{font-size:13.5px;line-height:1.45;flex:1 1 auto;min-width:0;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sel-bar .sel-desc + .hint{flex:0 1 auto;max-width:340px}
+.sel-bar .btn{flex:none;white-space:nowrap}
 .sel-bar .sel-desc b{color:var(--gold2)}
-.hand{display:flex;justify-content:center;align-items:flex-end;padding:14px 4px 5px;min-height:211px;max-width:100%}
+.hand{display:flex;justify-content:center;align-items:flex-end;padding:22px 4px 5px;height:222px;max-width:100%}
+.hand>span{align-self:center}
 /* 手牌太多放不下：整排可左右滑動找牌（橫滑找牌、上拖出牌），不再有牌被擠到畫面外 */
-.hand.scrollable{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:30px 12px 6px;
+.hand.scrollable{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:22px 12px 5px;
   scrollbar-width:none;-webkit-overflow-scrolling:touch;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);
   mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
@@ -516,7 +546,7 @@ body.dragging-card{cursor:grabbing}
 .hand .gcard.selected{transform:translateY(-23px) scale(1.07);border-color:#fff;z-index:30!important;box-shadow:0 18px 36px rgba(0,0,0,.65),0 0 0 3px rgba(227,179,65,.5)}
 .hand .gcard.unplayable{filter:saturate(.35) brightness(.62)}
 .hand .gcard.unplayable:hover{transform:translateY(-7px)}
-.combat-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.combat-controls{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;margin-top:8px;height:64px}
 .energy-orb{
   width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;text-align:center;
   background:radial-gradient(circle at 35% 28%,#ffe9a8,#e3a51e 55%,#9a6a10);border:3px solid #fff0bc;color:#3a2805;
@@ -524,13 +554,13 @@ body.dragging-card{cursor:grabbing}
 }
 .energy-orb small{display:block;font-size:9.5px;letter-spacing:.2em}
 .pile-btn{
-  min-height:48px;padding:7px 13px;border-radius:11px;border:1px solid var(--line);background:#1b1f30;
-  display:inline-flex;flex-direction:column;align-items:center;gap:1px;font-weight:900;font-size:15px;line-height:1.15;
+  flex:none;width:72px;height:48px;padding:7px 4px;border-radius:11px;border:1px solid var(--line);background:#1b1f30;
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:900;font-size:15px;line-height:1.15;
 }
-.pile-btn small{font-size:10.5px;color:var(--muted);letter-spacing:.14em}
+.pile-btn small{font-size:10.5px;color:var(--muted);letter-spacing:.14em;white-space:nowrap}
 .pile-btn:hover{border-color:var(--gold)}
-.end-turn{margin-left:auto;font-size:17px;padding:15px 34px;border-radius:14px}
-.turn-chip{color:var(--muted);font-size:13px;font-weight:700}
+.end-turn{margin-left:auto;flex:none;height:57px;font-size:17px;padding:15px 34px;border-radius:14px;white-space:nowrap}
+.turn-chip{color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 
 /* ---------- reward / shop / event ---------- */
 .reward-list{display:flex;flex-direction:column;gap:9px;max-width:520px;margin:18px auto 0}
@@ -658,10 +688,11 @@ body.lang-en .vs-label small{font-size:9.5px;letter-spacing:0}
 .dummy-fields label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:800;color:var(--muted)}
 .dummy-fields input{min-height:42px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);
   background:#10121d;color:var(--ink);font-size:15px;font-family:inherit;width:100%}
-.dummy-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:10px;
+.dummy-bar{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:center;margin-top:10px;height:44px;flex:none;
   padding:9px 12px;border:1px dashed #8a7434;border-radius:12px;background:rgba(227,179,65,.07);
   font-size:13.5px;font-weight:800;color:#ffe9b0}
-.dummy-bar .btn{min-height:38px;padding:6px 13px;font-size:13.5px}
+.dummy-bar .btn{min-height:38px;padding:6px 13px;font-size:13.5px;flex:none;white-space:nowrap}
+.dummy-bar span{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:680px){
   .skin-grid{grid-template-columns:1fr}
   .dummy-fields{grid-template-columns:repeat(2,1fr)}
@@ -761,6 +792,8 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
   animation:bannerIn .3s ease;
 }
 .update-banner[hidden]{display:none}
+body:has(.combat-screen) .update-banner{position:fixed;left:50%;transform:translateX(-50%);
+  top:calc(10px + env(safe-area-inset-top,0px));margin:0;max-height:calc(100dvh - 24px);overflow-y:auto}
 @keyframes bannerIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 .update-banner .ub-ic{
   flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#2a1e05;
@@ -988,7 +1021,7 @@ body.lang-zh-cn .ed-count,body.lang-zh-cn .ed-section{font-family:"Noto Serif SC
   .class-actions .va-stack{flex:1.28}
   .class-actions .btn{padding:7px 6px;font-size:12.5px}
   .starter-relic{display:none}
-  .battlefield{padding:12px 8px 10px;min-height:0}
+  .battlefield{padding:12px 8px 10px}
   .battle-row{gap:6px}
   .player-side{width:104px}
   .player-portrait{width:82px;height:108px}
@@ -1008,9 +1041,9 @@ body.lang-zh-cn .ed-count,body.lang-zh-cn .ed-section{font-family:"Noto Serif SC
   .gcard .card-desc{font-size:10px;padding:5px 6px 2px;line-height:1.45}
   .card-grid .gcard{--cw:100.8px}
   .modal .deck-grid .gcard{--cw:93.6px}
-  .hand{min-height:169px;padding-top:11px}
+  .hand{padding-top:11px}
   .energy-orb{width:54px;height:54px;font-size:18px}
-  .end-turn{padding:13px 22px;font-size:15.5px}
+  .end-turn{padding:13px 22px;font-size:15.5px;height:52px}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
   .glossary{grid-template-columns:1fr}
   .shop-item{width:calc(50% - 7px)}
@@ -1027,47 +1060,52 @@ body.lang-zh-cn .ed-count,body.lang-zh-cn .ed-section{font-family:"Noto Serif SC
   .topbar.in-combat .topbar-row{flex-wrap:nowrap;gap:4px}
   .topbar.in-combat .cls-name{font-size:15px;white-space:nowrap}
   .topbar.in-combat .chip{padding:3px 8px;font-size:12px}
+  .topbar.in-combat .chip.hp{min-width:82px}
   .topbar.in-combat .act-chip{display:none}
   .topbar.in-combat .chip.gold{display:none} /* 戰鬥中用不到金幣，讓頂欄一列塞得下 */
-  .topbar.in-combat .icon-btn{min-width:34px;min-height:38px;padding:6px 4px;font-size:0;justify-content:center}
+  .topbar.in-combat .icon-btn{width:34px;min-width:34px;min-height:38px;padding:6px 0;font-size:0;justify-content:center}
   .topbar.in-combat .relic-row{margin-top:5px;gap:4px}
   .topbar.in-combat .relic-ic{width:28px;height:28px;border-radius:8px}
   .topbar.in-combat .relic-ic svg{width:16px;height:16px}
   .topbar.in-combat .potion-ic{width:30px;height:30px}
   .topbar.in-combat .potion-ic svg{width:16px;height:16px}
-  .battlefield{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:6px;padding:8px 6px 6px;border-radius:14px}
-  .battle-row{flex:1;min-height:0;width:100%;gap:4px;align-items:center}
-  .player-side{width:78px}
+  .battlefield{flex:1 1 auto;min-height:0;height:auto;display:flex;flex-direction:column;margin-top:6px;padding:8px 6px 6px;border-radius:14px}
+  .battle-row{flex:1;min-height:0;height:auto;width:100%;gap:4px;align-items:center}
+  .player-side{width:78px;height:241px}
   .player-portrait{width:68px;height:88px}
-  .enemies{gap:6px}
-  .enemy{width:92px;padding:2px}
+  .enemies{gap:6px;height:calc(157px + clamp(70px,12dvh,92px))}
+  /* 怪物欄高度固定（立繪隨螢幕高微縮，欄高同步計算）：召喚／死亡不推擠其他人 */
+  .enemy{width:92px;padding:2px;height:calc(157px + clamp(52px,9dvh,64px))}
   .enemy.dead{margin-right:-6px}
-  .enemy.boss{width:132px}.enemy.elite{width:104px}
-  .enemy-art{height:64px}.enemy-art svg{height:60px}
-  .enemy.boss .enemy-art{height:92px}.enemy.boss .enemy-art svg{height:88px}
-  .enemy.elite .enemy-art{height:76px}.enemy.elite .enemy-art svg{height:72px}
-  .enemy .intent{font-size:11.5px;padding:2px 8px;min-height:24px}
+  .enemy.boss{width:132px;height:calc(157px + clamp(70px,12dvh,92px))}
+  .enemy.elite{width:104px;height:calc(157px + clamp(58px,10dvh,76px))}
+  .enemy-art{height:clamp(52px,9dvh,64px)}.enemy-art svg{height:60px}
+  .enemy.boss .enemy-art{height:clamp(70px,12dvh,92px)}.enemy.boss .enemy-art svg{height:88px}
+  .enemy.elite .enemy-art{height:clamp(58px,10dvh,76px)}.enemy.elite .enemy-art svg{height:72px}
+  .enemy .intent{font-size:11.5px;padding:2px 8px;height:24px}
   .enemy .intent svg{width:13px;height:13px}
-  .enemy .intent-label{font-size:10px;line-height:1.2}
-  .combatant-name{font-size:12.5px;margin-top:4px}
+  .enemy .intent-label{font-size:10px;line-height:12px;height:24px}
+  .combatant-name{font-size:12.5px;margin-top:4px;height:19px;line-height:19px}
   .hpbar{height:16px;margin-top:3px}
   .hpbar .hp-text{font-size:11px}
   .block-badge{min-width:30px;height:30px;font-size:13px;left:-4px;bottom:4px}
   .enemy .block-badge{left:0;bottom:24px}
-  .status-row{margin-top:4px;min-height:0;gap:3px}
-  .status-chip{font-size:10.5px;padding:1px 6px}
-  .status-chip svg{width:11px;height:11px}
-  .orbs-row{margin-top:4px;min-height:0;gap:4px}
+  /* 手機欄位窄、標籤一列放得少，狀態列預留三列 */
+  .battlefield .status-row{margin-top:4px;height:57px;min-height:57px;gap:3px;width:calc(100% + 28px);margin-left:-14px}
+  .status-chip{font-size:9.5px;padding:1px 4px;height:17px;gap:2px}
+  .status-chip svg{width:10px;height:10px}
+  .orbs-row{margin-top:4px;height:22px;gap:4px}
   .orb{width:22px;height:22px}.orb svg{width:13px;height:13px}
-  .skeletons-row{margin-top:4px;min-height:0;font-size:11px}
+  .skeletons-row{margin-top:4px;height:20px;font-size:11px}
   .skel-ic{width:20px;height:20px}.skel-ic svg{width:13px;height:13px}
-  .combat-log{margin-top:6px;font-size:12px;line-height:1.45;min-height:0;
+  .combat-log{margin-top:6px;font-size:12px;line-height:17.5px;height:35px;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .hand-zone{flex:none;margin-top:6px}
-  .sel-bar{min-height:38px;padding:4px 8px;gap:8px;border-radius:10px}
+  .sel-bar{height:56px;padding:4px 8px;gap:8px;border-radius:10px}
+  .sel-bar .sel-desc + .hint{max-width:150px}
   .sel-bar .hint,.sel-bar .sel-desc{font-size:12.5px}
   .sel-bar .btn-sm{min-height:34px;padding:5px 12px}
-  .hand{padding:10px 2px 2px;min-height:0}
+  .hand{padding:16px 2px 2px;height:149px}
   .hand.scrollable{padding:16px 10px 2px}
   .hand .gcard{--cw:90px}
   .hand .gcard:hover{transform:none}
@@ -1082,67 +1120,108 @@ body.lang-zh-cn .ed-count,body.lang-zh-cn .ed-section{font-family:"Noto Serif SC
   .hand .gcard .card-tags{font-size:8.6px;padding:0 4px 4px;line-height:1.25}
   .combat-controls{flex-wrap:nowrap;gap:8px;margin-top:4px;position:sticky;bottom:0;z-index:45;
     background:rgba(11,13,20,.94);backdrop-filter:blur(8px);border-top:1px solid #262c44;
+    height:calc(61px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     padding:6px 2px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .energy-orb{width:48px;height:48px;font-size:17px;border-width:2px}
-  .pile-btn{min-height:44px;padding:5px 9px;font-size:14px}
+  .pile-btn{width:54px;height:44px;padding:5px 2px;font-size:14px}
   .pile-btn small{font-size:9.5px}
   .turn-chip{display:none}
-  .end-turn{flex:1;margin-left:0;min-height:50px;padding:12px 16px;font-size:16px;white-space:nowrap}
+  .end-turn{flex:1;margin-left:0;height:50px;padding:12px 16px;font-size:16px;white-space:nowrap}
   #toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 /* 高螢幕手機：戰場與手牌放大一點，填滿畫面 */
 @media (max-width:680px) and (min-height:760px){
-  .player-side{width:106px}
+  .player-side{width:106px;height:286px}
   .player-portrait{width:100px;height:128px}
-  .enemy{width:116px}.enemy.boss{width:158px}.enemy.elite{width:128px}
-  .enemy-art{height:clamp(112px,16.5dvh,150px)}.enemy-art svg{height:108px}
-  .enemy.boss .enemy-art{height:clamp(140px,20.5dvh,188px)}.enemy.boss .enemy-art svg{height:136px}
-  .enemy.elite .enemy-art{height:clamp(124px,18.5dvh,170px)}.enemy.elite .enemy-art svg{height:120px}
-  .combatant-name{font-size:14.5px}
+  .enemies{height:calc(165px + clamp(132px,19dvh,176px))}
+  .enemy{width:116px;height:calc(165px + clamp(104px,15dvh,140px))}
+  .enemy.boss{width:158px;height:calc(165px + clamp(132px,19dvh,176px))}
+  .enemy.elite{width:128px;height:calc(165px + clamp(116px,17dvh,160px))}
+  .enemy-art{height:clamp(104px,15dvh,140px)}.enemy-art svg{height:108px}
+  .enemy.boss .enemy-art{height:clamp(132px,19dvh,176px)}.enemy.boss .enemy-art svg{height:136px}
+  .enemy.elite .enemy-art{height:clamp(116px,17dvh,160px)}.enemy.elite .enemy-art svg{height:120px}
+  .combatant-name{font-size:14.5px;height:21px;line-height:21px}
   .hpbar{height:19px}
-  .enemy .intent{font-size:13px;min-height:27px}
-  .sel-bar{min-height:44px}
+  .enemy .intent{font-size:13px;height:27px}
+  .hand{height:165px}
   .hand .gcard{--cw:100.8px}
   .hand .gcard .card-name{font-size:11.7px}
   .hand .gcard .card-desc{font-size:10px}
+  .combat-controls{height:calc(67px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .energy-orb{width:54px;height:54px;font-size:19px}
-  .end-turn{min-height:54px;font-size:17px}
+  .end-turn{height:54px;font-size:17px}
 }
 /* 矮螢幕手機：再壓一級，確保一屏塞得下 */
 @media (max-width:680px) and (max-height:640px){
   .topbar.in-combat .relic-ic{width:24px;height:24px}
   .topbar.in-combat .potion-ic{width:26px;height:26px}
-  .player-side{width:64px}
+  .player-side{width:64px;height:223px}
   .player-portrait{width:54px;height:70px}
-  .enemy{width:84px}.enemy.boss{width:116px}.enemy.elite{width:96px}
+  .enemies{height:225px}
+  .enemy{width:84px;height:203px}.enemy.boss{width:116px;height:225px}.enemy.elite{width:96px;height:213px}
   .enemy-art{height:50px}.enemy-art svg{height:47px}
   .enemy.boss .enemy-art{height:72px}.enemy.boss .enemy-art svg{height:69px}
   .enemy.elite .enemy-art{height:60px}.enemy.elite .enemy-art svg{height:57px}
-  .enemy .intent{min-height:20px;font-size:11px}
-  .combat-log{-webkit-line-clamp:1}
-  .sel-bar{min-height:34px}
+  .enemy .intent{height:20px;font-size:11px}
+  .combat-log{-webkit-line-clamp:1;height:17px;line-height:17px}
+  .sel-bar{height:48px}
+  .hand{height:139px}
   .hand .gcard{--cw:82.8px}
   .hand .gcard .card-desc{font-size:9px}
+  .combat-controls{height:calc(59px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .energy-orb{width:44px;height:44px}
-  .pile-btn{min-height:40px}
-  .end-turn{min-height:46px}
+  .pile-btn{height:40px}
+  .end-turn{height:46px}
+}
+@media (max-width:360px){
+  .topbar.in-combat .topbar-row{gap:2px}
+  .topbar.in-combat .cls-name{font-size:13px}
+  .topbar.in-combat .chip.hp{min-width:68px;padding:2px 4px;font-size:11px}
+  .topbar.in-combat .icon-btn{width:26px;min-width:26px}
+  .combat-controls{gap:5px}
+  .pile-btn{width:46px}
+  .end-turn{padding:12px 8px;font-size:14.5px}
+}
+/* 更矮的手機：狀態列改預留兩列、立繪與手牌再縮一級，一屏仍塞得下且不跳 */
+@media (max-width:680px) and (max-height:580px){
+  .player-side{height:190px}
+  .player-portrait{width:44px;height:56px}
+  .enemies{height:191px}
+  .enemy{height:173px}.enemy.boss{height:191px}.enemy.elite{height:181px}
+  .enemy-art{height:40px}.enemy-art svg{height:38px}
+  .enemy.boss .enemy-art{height:58px}.enemy.boss .enemy-art svg{height:55px}
+  .enemy.elite .enemy-art{height:48px}.enemy.elite .enemy-art svg{height:45px}
+  .battlefield .status-row{height:37px;min-height:37px}
+  .sel-bar{height:44px}
+  .hand{height:129px}
+  .hand .gcard{--cw:76px}
+  .combat-controls{height:calc(54px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .energy-orb{width:40px;height:40px}
+  .end-turn{height:42px}
 }
 /* 橫向矮螢幕：一屏塞不下就恢復捲動，但結束回合列黏在下方 */
 @media (max-width:680px) and (max-height:500px){
   body:has(.combat-screen){height:auto;overflow:visible;display:block}
   #app:has(.combat-screen){display:block;padding:6px 8px 0}
   .combat-screen{display:block}
-  .battlefield{flex:none}
+  .battlefield{flex:none;height:auto}
+  .battle-row{flex:none;height:196px}
 }
 @media (min-width:681px) and (max-height:500px){
-  .battlefield{padding:10px 12px;min-height:0}
+  .battlefield{padding:10px 12px;height:312px}
+  .battle-row{height:264px}
+  .player-side{height:286px}
   .player-portrait{width:84px;height:108px}
-  .enemy-art{height:84px}.enemy-art svg{height:80px}
-  .sel-bar{min-height:40px}
-  .hand{padding-top:10px;min-height:0}
+  .enemies{height:264px}
+  .enemy,.enemy.elite,.enemy.boss{height:264px}
+  .enemy-art,.enemy.elite .enemy-art,.enemy.boss .enemy-art{height:84px}
+  .enemy-art svg,.enemy.elite .enemy-art svg,.enemy.boss .enemy-art svg{height:80px}
+  .sel-bar{height:48px}
+  .hand{height:164px}
   .hand .gcard{--cw:93.6px}
   .combat-controls{position:sticky;bottom:0;z-index:45;background:rgba(11,13,20,.94);
     backdrop-filter:blur(8px);border-top:1px solid #262c44;
+    height:calc(81px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     padding:8px 4px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 /* ---------- 語言切換（主畫面） ---------- */
@@ -1173,14 +1252,20 @@ body.lang-en .gcard .card-tags{font-size:8.8px;letter-spacing:.01em}
 body.lang-en .gcard.zoom-card .card-name{font-size:20px}
 body.lang-en .gcard.zoom-card .card-desc{font-size:15.5px;line-height:1.55}
 body.lang-en .gcard.zoom-card .card-tags{font-size:11.5px}
-body.lang-en .enemy .intent-label{font-size:10.5px;line-height:1.35}
-body.lang-en .status-chip{font-size:11px}
+body.lang-en .enemy .intent-label{font-size:10.5px;line-height:15px}
+body.lang-en .status-chip{font-size:10.5px;padding:2px 6px}
 body.lang-en .turn-chip{font-size:12.5px}
-body.lang-en .end-turn{white-space:normal;line-height:1.2}
+body.lang-en .pile-btn small{font-size:9.5px;letter-spacing:.02em}
+body.lang-en .end-turn{white-space:nowrap;line-height:1.2}
 body.lang-en .mode-btn small{line-height:1.5}
 body.lang-en .map-node .node-label{font-size:10.5px}
 body.lang-en .screen-head h2{letter-spacing:.01em}
 @media (max-width:680px){
+  body.lang-en .status-chip{font-size:9.5px;padding:1px 4px}
+  body.lang-en .enemy .intent-label{line-height:12px}
+  body.lang-en .end-turn{font-size:15px}
+  body.lang-en .pile-btn small{font-size:8px;letter-spacing:0}
+  body.lang-en .sel-bar .hint,body.lang-en .sel-bar .sel-desc{font-size:11.5px}
   body.lang-en .hand .gcard .card-desc{font-size:8.7px;line-height:1.38}
   body.lang-en .hand .gcard .card-name{font-size:10.8px}
   body.lang-en .gcard .card-desc{font-size:9.4px}
@@ -1215,10 +1300,15 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.37.0";
+const GAME_VERSION="1.37.1";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.37.1",date:"2026-12-15",title:"戰鬥畫面固定不跳了",notes:[
+    "戰鬥中出牌、抽牌、選牌、獲得格擋、狀態增減、意圖改變、怪物死亡或召喚援軍、元素球與骷髏出現時，怪物、玩家、手牌、能量與「結束回合」按鈕的位置都不再上上下下跳動，每一區都預留了固定空間",
+    "修好怪物死亡後把戰場撐高的問題：死掉的怪物只收起寬度，高度維持原樣，其他怪物與手牌不會被推走",
+    "手機維持一屏戰鬥，桌面版同樣固定；玩法、數值、卡池與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.37.0",date:"2026-12-15",title:"戰士新卡「翻屍體」登場，融合之錘退場",notes:[
     "戰士新增罕見技能「翻屍體」（1 費）：隨機將一張「武器卡」「防具卡」或「生命藥水」加入手牌，翻到的卡都是 0 費、帶消耗——武器卡造成 10 點傷害，防具卡獲得 10 點格擋，生命藥水回復 6 點生命。升級「翻屍體」後翻到的會是升級版戰利品（13 點傷害／13 點格擋／回復 8 點生命）。四張卡都有專屬插圖；「翻屍體」會出現在戰士的戰鬥獎勵、商店與無盡模式選卡池，三張戰利品卡只會由「翻屍體」翻出來，不會直接出現在獎勵或商店",
     "戰士起始牌組調整：移出 1 張「防禦」，換入 1 張「翻屍體」，維持 10 張（打擊 5、防禦 3、重擊 1、翻屍體 1）。開局就能翻屍體，翻到防具卡補防禦、武器卡補傷害、生命藥水補血，前期不再只有打擊和防禦來回。進行中的一局牌組不變，新開的戰士局才用新起始牌組",
@@ -2568,6 +2658,12 @@ const EN={
 "戰士起始牌組調整：移出 1 張「防禦」，換入 1 張「翻屍體」，維持 10 張（打擊 5、防禦 3、重擊 1、翻屍體 1）。開局就能翻屍體，翻到防具卡補防禦、武器卡補傷害、生命藥水補血，前期不再只有打擊和防禦來回。進行中的一局牌組不變，新開的戰士局才用新起始牌組":"Warrior starting deck adjusted: one Defend is replaced by one Loot the Corpse, still 10 cards (5 Strike, 3 Defend, 1 Bash, 1 Loot the Corpse). You can loot from the very first fight — Armor Card for defense, Weapon Card for damage, Life Potion for healing — so the early game is no longer just Strike and Defend back and forth. Decks in runs already in progress are unchanged; only new Warrior runs use the new starting deck.",
 "遺物「融合之錘」（每回合能量 +1，但不能在休息處升級卡牌）正式退場：之後不會再出現在 Boss 遺物、商店或事件，休息處鍛造不再被它擋下。已經持有融合之錘的舊存檔照常接著玩——這局保留每回合 +1 能量，但休息處可以正常升級卡牌了":"The Fusion Hammer relic (Gain 1 Energy each turn, but you cannot Upgrade cards at Rest Sites) is officially retired: it will no longer appear as a Boss relic, in shops, or in events, and Rest Site smithing is no longer blocked by it. Old saves that already hold the Fusion Hammer keep playing as usual — you keep the +1 Energy for this run, and Rest Sites can Upgrade your cards again.",
 "其他職業、怪物與存檔不變，更新後接著玩就好":"Other classes, monsters, and saves are unchanged — just update and keep playing",
+
+/* 戰鬥畫面固定不跳（v1.37.1） */
+"戰鬥畫面固定不跳了":"The Battle Screen No Longer Jumps Around",
+"戰鬥中出牌、抽牌、選牌、獲得格擋、狀態增減、意圖改變、怪物死亡或召喚援軍、元素球與骷髏出現時，怪物、玩家、手牌、能量與「結束回合」按鈕的位置都不再上上下下跳動，每一區都預留了固定空間":"Playing or drawing cards, selecting a card, gaining Block, statuses coming and going, intents changing, monsters dying or summoning allies, and Orbs or Skeletons appearing no longer make the monsters, your character, your hand, your Energy, or the End Turn button jump up and down — every part of the battle screen now reserves its own fixed space.",
+"修好怪物死亡後把戰場撐高的問題：死掉的怪物只收起寬度，高度維持原樣，其他怪物與手牌不會被推走":"Fixed dead monsters stretching the battlefield taller: a dead monster now only collapses its width and keeps its height, so the other monsters and your hand are never pushed away.",
+"手機維持一屏戰鬥，桌面版同樣固定；玩法、數值、卡池與存檔完全不變，更新後接著玩就好":"Mobile combat still fits one screen, and desktop is just as steady. Gameplay, numbers, card pools, and saves are completely unchanged — just update and keep playing",
 
 };
 /* 帶數字／名稱的句型：[正則, (match, tr)=>英文]，tr 可遞迴翻譯擷取到的名稱 */
@@ -5286,7 +5382,7 @@ function topbarHTML(){
       <span class="spacer"></span>
       ${adminUnlocked?`<button type="button" class="icon-btn" onclick="showAdminPanel()" aria-label="Admin 工具">${icon("key")} Admin</button>`:""}
       <button type="button" class="icon-btn" onclick="saveAndLeave()" aria-label="儲存進度並離開">${icon("save")} 儲存離開</button>
-      <button type="button" class="icon-btn" onclick="showDeck()" aria-label="查看牌組">${icon("cards")} 牌組 ${G.deck.length}</button>
+      <button type="button" class="icon-btn deck-btn" onclick="showDeck()" aria-label="查看牌組">${icon("cards")} 牌組 ${G.deck.length}</button>
       <button type="button" class="icon-btn" data-music-btn="top" onclick="showMusicSettings()" aria-label="背景音樂音量設定" aria-haspopup="dialog" title="背景音樂（${musicOn?musicVolume+"%":"關"}）">${icon(musicOn?"music":"musicOff")}</button>
       <button type="button" class="icon-btn" onclick="toggleSound()" aria-label="音效開關" aria-pressed="${soundOn}" title="音效">${icon(soundOn?"sound":"mute")}</button>
       <button type="button" class="icon-btn" onclick="showHelp()" aria-label="玩法說明">${icon("help")}</button>
@@ -8197,7 +8293,9 @@ function combatHTML(){
   }).join("");
   const orbIcons={lightning:"zap",frost:"snow",flame:"flame",plasma:"sun"};
   const orbNames={lightning:"閃電球",frost:"冰霜球",flame:"烈焰球",plasma:"電漿球"};
-  let orbsHTML="";
+  /* 球槽／骷髏列永遠留一列空位（沒球沒骷髏時不顯示任何東西）：
+     無盡模式非本職引導出球、召喚出骷髏時，畫面不會被往下推 */
+  let orbsHTML='<div class="orbs-row" aria-hidden="true"></div>';
   if(G.cls==="mage"||C.orbs.length){
     /* 球圖示可點按／懸停看說明（被動／激發／專注數值，見 orbInfoData），
        捕捉階段攔截，不會誤觸出牌；不用 title，避免和自製浮窗重疊 */
@@ -8209,10 +8307,10 @@ function combatHTML(){
     }
     orbsHTML=`<div class="orbs-row">${slots}</div>`;
   }
-  let skelHTML="";
+  let skelHTML='<div class="skeletons-row" aria-hidden="true"></div>';
   if(G.cls==="necro"||C.skeletons>0){
     let icons="";
-    for(let i=0;i<C.skeletons;i++) icons+=`<span class="skel-ic">${icon("skull")}</span>`;
+    for(let i=0;i<Math.min(C.skeletons,3);i++) icons+=`<span class="skel-ic">${icon("skull")}</span>`; /* 圖示最多 3 個，總數看文字：骷髏再多也不溢出畫面 */
     skelHTML=`<div class="skeletons-row">${icons}<span>骷髏 × ${C.skeletons}（傷害 ${4+powerStacks("boneLord")}）</span></div>`;
   }
   // 手牌排版：放得下就扇形重疊塞滿一排；每張露出不到 36px 時改成可左右滑動，
@@ -8250,7 +8348,7 @@ function combatHTML(){
   }
   const kindName=C.kind==="boss"?"Boss 戰":C.kind==="elite"?"精英戰":"戰鬥";
   return `<div class="fade-in combat-screen">
-    <div class="battlefield">
+    <div class="battlefield${C.adminDummy?" admin-dummy":""}">
       <svg class="tower-bg" viewBox="0 0 200 400" aria-hidden="true">
         <path d="M70 400 V120 M130 400 V120 M55 120 H145 M65 120 V70 h25 v22 h20 V70 h25 v50
                  M92 400 v-55 a8 8 0 0 1 16 0 v55 M92 200 h16 M92 260 h16"
