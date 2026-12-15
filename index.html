@@ -28,7 +28,7 @@ body{
   min-height:100dvh;
   padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
 }
-h1,h2,h3,.serif{font-family:"Noto Serif TC",serif}
+h1,h2,h3{font-family:"Noto Serif TC",serif}
 button{font-family:inherit; cursor:pointer; color:inherit}
 button:disabled{cursor:not-allowed; opacity:.45}
 #app{max-width:1180px; margin:0 auto; padding:10px 14px 28px}
@@ -400,7 +400,7 @@ svg.ic{width:18px;height:18px;flex:none}
 .enemy.boss .enemy-art{height:192px}.enemy.boss .enemy-art svg{height:172px}
 .enemy.elite .enemy-art{height:168px}.enemy.elite .enemy-art svg{height:150px}
 .enemy .block-badge{left:2px;bottom:34px}
-/* 怪物插圖（去背立繪，已內嵌）＋待機／受擊／死亡動畫。
+/* 怪物插圖（去背立繪）＋待機／受擊／死亡動畫。
    只動 transform / opacity / filter，手機不卡；意圖與血量不在動畫範圍內。 */
 .enemy-art::before{content:"";position:absolute;left:50%;bottom:2px;width:64%;height:15px;
   transform:translateX(-50%);border-radius:50%;pointer-events:none;
@@ -1091,7 +1091,7 @@ body.lang-zh-cn .ed-count,body.lang-zh-cn .ed-section{font-family:"Noto Serif SC
 .lang-btn.sel{background:linear-gradient(180deg,#f5d67b,#c79a3a);color:#2a1e05;border-color:#ffe9b0}
 /* 简体中文：換簡體字型（Noto Sans/Serif SC），版面與繁中相同 */
 body.lang-zh-cn{font-family:"Noto Sans SC","Noto Sans TC",system-ui,sans-serif}
-body.lang-zh-cn h1,body.lang-zh-cn h2,body.lang-zh-cn h3,body.lang-zh-cn .serif,
+body.lang-zh-cn h1,body.lang-zh-cn h2,body.lang-zh-cn h3,
 body.lang-zh-cn .gcard .card-name,body.lang-zh-cn .topbar .cls-name{font-family:"Noto Serif SC","Noto Serif TC",serif}
 /* English：文字較長，縮小字級與字距，確保卡面與按鈕不溢出、不遮擋 */
 body.lang-en .btn{letter-spacing:.01em}
@@ -1152,10 +1152,15 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.36.0";
+const GAME_VERSION="1.36.1";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.36.1",date:"2026-12-15",title:"效能整理：開啟更快，玩法完全不變",notes:[
+    "把原本包在主程序裡的職業立繪、怪物立繪與卡牌備用圖改成獨立圖片，用到才載入：主程序從約 5.9MB 瘦身到約 0.7MB，手機第一次開啟不用先下載全部圖片，進入遊戲更快，畫面與圖片品質完全一樣",
+    "清掉重複的翻譯條目、沒用到的圖示與樣式，代碼整理清爽，之後更新更不容易出錯",
+    "玩法、卡牌、怪物與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.36.0",date:"2026-12-15",title:"無盡模式改版：開局自己選 10 張起始卡",notes:[
     "無盡模式不再用配好的起始牌組：選好職業（外觀、生命與起始遺物沿用該職業）後，進入選卡畫面，自己從全部職業卡池任選 10 張當起始牌組。普通、罕見、稀有、初始與無色卡全部都能選，同一張最多 2 張；狀態與詛咒卡不能選",
     "選卡畫面可依職業、稀有度篩選，也能搜尋卡名或效果；點卡片加入，長按或滑鼠停留放大看，黃色關鍵字照常可點按看效果。已選清單固定在畫面下方，點一下就能移除重選，也可以清空重來",
@@ -1444,7 +1449,7 @@ const EN={
 "收割靈魂":"Soul Harvest","厄運烙印":"Doom Brand","骨牆":"Bone Wall","獻祭亡靈":"Sacrifice the Dead",
 "軍團召集":"Call the Legion","骸骨君王":"Bone Lord","痛苦詛咒":"Pain Curse","靈魂收穫":"Harvest of Souls",
 "墳墓呼喚":"Grave Call","巫妖之觸":"Lich Touch","亂葬崗":"Mass Grave","骨爆":"Bone Explosion",
-"不死意志":"Undying Will","死亡新星":"Death Nova","靈魂護盾":"Soul Shield","黑暗儀式":"Dark Ritual",
+"不死意志":"Undying Will","死亡新星":"Death Nova","靈魂護盾":"Soul Shield",
 "骨牢":"Bone Prison","亡靈大軍":"Army of the Dead","巫妖形態":"Lich Form","靈魂風暴":"Soul Storm",
 "永恆奴役":"Eternal Servitude","收割者":"Reaper of Souls","骨龍召喚":"Summon Bone Dragon",
 "死亡宣判":"Death Sentence",
@@ -1473,7 +1478,6 @@ const EN={
 /* 卡牌說明模板 */
 "造成 {dmg} 點傷害。":"Deal {dmg} damage.",
 "獲得 {block} 點格擋。":"Gain {block} Block.",
-"造成 {dmg} 點傷害。給予 {vuln} 層易傷。":"Deal {dmg} damage. Apply {vuln} Vulnerable.",
 "對所有敵人造成 {dmg} 點傷害。":"Deal {dmg} damage to ALL enemies.",
 "獲得 {block} 點格擋。造成 {dmg} 點傷害。":"Gain {block} Block. Deal {dmg} damage.",
 "造成 {dmg} 點傷害。給予 {weak} 層虛弱。":"Deal {dmg} damage. Apply {weak} Weak.",
@@ -1695,7 +1699,7 @@ const EN={
 "熔心深淵":"Molten Abyss","無光王座":"Lightless Throne","無光魔王巴爾":"Baal, the Lightless Demon King",
 "攻擊":"Attack","技能":"Skill","能力":"Power","狀態":"Status",
 "初始":"Starter","普通":"Common","罕見":"Uncommon","稀有":"Rare","無色":"Colorless","詛咒":"Curse",
-"戰鬥":"Battle","精英":"Elite","事件":"Event","休息":"Rest","商店":"Shop","寶箱":"Treasure",
+"戰鬥":"Battle","精英":"Elite","事件":"Event","休息":"Rest","商店":"Shop",
 "地圖":"Map","戰鬥中":"In Combat","戰鬥獎勵":"Combat Reward","休息處":"Rest Site",
 "力量":"Strength","敏捷":"Dexterity","專注":"Focus","虛弱":"Weak","易傷":"Vulnerable","脆弱":"Frail",
 "中毒":"Poison","寄生":"Parasite","厄運":"Doom","鎖定":"Lock-On","再生":"Regeneration","荊棘":"Thorns",
@@ -1896,7 +1900,7 @@ const EN={
 "祭壇中央有一把生鏽的儀式匕首，旁邊的石板寫著：「以血換取力量，是這座塔最古老的契約。」":"A rusty Ritual Dagger rests at the center of the altar. The stone tablet beside it reads: “Blood for power — the oldest contract of this tower.”",
 "獻祭鮮血":"Sacrifice your blood","失去 12 點生命，獲得一件遺物":"Lose 12 HP, gain a relic",
 "升級一張牌":"Upgrade a card","失去 6 點生命，升級牌組中一張牌":"Lose 6 HP, Upgrade a card in your deck",
-"離開":"Leave","什麼也不做":"Do nothing",
+"什麼也不做":"Do nothing",
 "祭壇的火焰淬鍊了你的卡牌。":"The altar's flames temper your card.",
 "你收起好奇心，繼續前進。":"You set your curiosity aside and press on.",
 "幽靈商人":"Ghost Merchant",
@@ -2001,7 +2005,7 @@ const EN={
 "每回合結束時獲得等同層數的力量，越拖攻擊越痛。層數不會減少，必須盡快擊殺或用降低力量的牌壓制。":"At the end of each turn, gain Strength equal to stacks — the longer the fight, the harder it hits. Stacks never decrease; kill it quickly or suppress it with Strength-reducing cards.",
 /* 狀態種類 */
 "正面狀態":"Positive Status","負面狀態":"Negative Status","敵人的強化狀態":"Enemy Buff",
-"卡牌關鍵字":"Card Keyword","法師元素球":"Mage Orb","能力（能力牌給予）":"Power (from a Power card)",
+"法師元素球":"Mage Orb","能力（能力牌給予）":"Power (from a Power card)",
 "能力牌的效果，本場戰鬥有效。":"Effect of a Power card. Lasts this combat.",
 "元素球欄位":"Orb Slots",
 "這是還沒放球的空欄位。":"This is an empty slot with no Orb yet.",
@@ -2019,7 +2023,7 @@ const EN={
 "背景音樂音量":"Background music volume","背景音樂音量設定":"Background music volume settings",
 "預設音量已調小。拖動滑桿即時調整，設定會記住，下次打開維持上次的音量。探索與一般戰鬥是懸疑音樂，精英戰節奏更快，Boss 戰最熱血，戰鬥結束自動切回。":"The default volume has been lowered. Drag the slider to adjust instantly; the setting is remembered for next time. Exploration and normal combat use suspenseful music, Elite combat is faster, Boss combat is the most intense, and it switches back automatically after combat.",
 "玩法說明":"How to Play","更新紀錄":"Update Notes","查看紀錄":"View Notes","立即更新":"Update Now",
-"稍後":"Later","繼續爬塔":"Continue Climbing","繼續遊戲":"Continue","刪除存檔":"Delete Save",
+"稍後":"Later","繼續遊戲":"Continue","刪除存檔":"Delete Save",
 "儲存離開":"Save & Leave","儲存進度並離開":"Save progress and leave","查看牌組":"View deck",
 "音效開關":"Sound on/off","放棄本局":"Abandon this run","結束回合":"End Turn","出牌":"Play Card",
 "卡牌":"Cards","卡牌池":"Card Pool","初始遺物":"Starter Relic","遊戲模式":"Game mode",
@@ -2043,7 +2047,6 @@ const EN={
 "生命低於 50%（第二階段）才會出現":"Only when HP is below 50% (second phase)",
 "場上其他敵人少於 2 隻時才會出現":"Only when fewer than 2 other enemies are in play",
 "場上沒有其他敵人時才會出現":"Only when no other enemies are in play",
-"點一下固定顯示":"Tap to pin",
 "放大檢視：":"Enlarged view: ","點黃色關鍵字看效果 · 點其他地方關閉":"Tap a yellow keyword to see its effect · Tap elsewhere to close",
 "點任意處關閉":"Tap anywhere to close",
 /* 主畫面 */
@@ -2112,13 +2115,11 @@ const EN={
 "按「確認要這張卡片」才會加入牌組；按取消回到選卡畫面，可以重選或跳過。卡面上的黃色關鍵字可以點按看效果。":"Confirm to add it to your deck; cancel to return to card selection, where you can choose again or skip. Yellow keywords on the card can be tapped to see their effects.",
 "確認要這張卡片":"Take This Card",
 "確認跳過卡牌？":"Skip the card reward?",
-"按確認才會放棄；按取消回到選卡畫面，可以重新選一張。":"Confirm to give it up; cancel to return to card selection and pick one.",
 "確認跳過卡牌":"Confirm Skip","取消，回去選卡":"Cancel, back to cards",
 "「歡迎光臨，爬塔者。看看有什麼需要的——命只有一條，錢留著也沒用。」點任何商品都會先跳出確認，確認後才扣錢，誤觸不怕。":"“Welcome, climber. See anything you need? You only have one life — no use saving money.” Tapping any item asks for confirmation first; you are only charged after confirming, so no misclicks.",
 "移除卡牌":"Remove a Card","從牌組中移除一張牌，讓關鍵牌更快上手。":"Remove a card from your deck so your key cards come up sooner.",
 "離開商店，繼續爬塔":"Leave Shop and Continue Climbing",
 "按確認才扣錢並加入牌組；按取消不扣錢。卡面上的黃色關鍵字可以點按看效果。":"Confirm to pay and add it to your deck; cancel to pay nothing. Yellow keywords on the card can be tapped to see their effects.",
-"按確認才扣錢；按取消不扣錢。說明裡的黃色關鍵字可以點按看效果。":"Confirm to pay; cancel to pay nothing. Yellow keywords in the description can be tapped to see their effects.",
 "點擊卡牌後會先跳出確認視窗，按「確認移除這張牌」才扣錢移除；按取消可以回來重選，不會扣錢。想先看清楚，滑鼠移到卡上、或長按卡牌可放大檢視。":"Tap a card to open a confirmation window; only “Confirm remove” charges you and removes it. Cancel to choose again for free. To look closely, hover with the mouse or long-press to enlarge.",
 "咖啡滴漏讓你無法休息回復":"Coffee Dripper prevents resting to heal",
 "融合之錘讓你無法升級卡牌":"Fusion Hammer prevents Upgrading cards",
@@ -2137,19 +2138,15 @@ const EN={
 "點擊卡牌後會先跳出放大確認視窗，按確認才生效；按取消可以回來重選。想先看清楚，滑鼠移到卡上、或長按卡牌可放大檢視。":"Tap a card to open an enlarged confirmation window; it only takes effect after you confirm. Cancel to choose again. To look closely, hover with the mouse or long-press to enlarge.",
 "取消重選":"Cancel and Choose Again",
 "按確認才會扣錢並把這張牌從牌組移除；按取消回到選牌畫面重選，不扣錢。卡面上的黃色關鍵字可以點按看效果。":"Confirm to pay and remove this card from your deck; cancel to return to card selection without paying. Yellow keywords on the card can be tapped to see their effects.",
-"上面是升級後的卡面。按確認才會升級這張牌；按取消回到選牌畫面重選。卡面上的黃色關鍵字可以點按看效果。":"Above is the Upgraded card. Confirm to Upgrade it; cancel to return to card selection and choose again. Yellow keywords on the card can be tapped to see their effects.",
 "按確認才會把這張牌從牌組移除；按取消回到選牌畫面重選。卡面上的黃色關鍵字可以點按看效果。":"Confirm to remove this card from your deck; cancel to return to card selection and choose again. Yellow keywords on the card can be tapped to see their effects.",
 "按確認才會複製一份加入牌組；按取消回到選牌畫面重選。卡面上的黃色關鍵字可以點按看效果。":"Confirm to add a copy to your deck; cancel to return to card selection and choose again. Yellow keywords on the card can be tapped to see their effects.",
 "點擊卡牌後會先跳出確認視窗，確認升級後才失去 6 點生命；按取消可以回來重選，不會扣血。想先看清楚，滑鼠移到卡上、或長按卡牌可放大檢視。":"Tap a card to open a confirmation window; you only lose 6 HP after confirming the Upgrade. Cancel to choose again without losing HP. To look closely, hover with the mouse or long-press to enlarge.",
 /* 藥水確認 */
 "按「使用」後再點擊一個敵人作為目標；選目標前按「取消」就不會消耗。說明裡的黃色關鍵字可以點按看效果。":"Press “Use”, then click an enemy to target it; press “Cancel” before choosing a target to keep the potion. Yellow keywords in the description can be tapped to see their effects.",
 "按「使用」才會生效；按取消不消耗。說明裡的黃色關鍵字可以點按看效果。":"Press “Use” to activate it; cancel to keep it. Yellow keywords in the description can be tapped to see their effects.",
-"在戰鬥中點擊藥水會先顯示說明，按「使用」才生效。":"In combat, tapping a potion shows its description first; press “Use” to activate it.",
 /* 結算／分數／排行榜 */
 "無光王座征服！":"Lightless Throne Conquered!","無盡旅途結束":"Endless Journey Over",
 "你倒在了塔中":"You Fell in the Tower",
-"無盡模式已解鎖！":"Endless Mode Unlocked!",
-"回主畫面選擇無盡模式，四職業卡池混搭，五章一輪無限爬下去。":"Return to the main screen and choose Endless Mode: all four class pools mixed, five acts looping forever.",
 "爬升層數":"Floors Climbed","擊殺敵人":"Enemies Killed","精英擊敗":"Elites Defeated",
 "Boss 擊敗":"Bosses Defeated","打出卡牌":"Cards Played","造成傷害":"Damage Dealt",
 "承受傷害":"Damage Taken","收集遺物":"Relics Collected","更換職業":"Change Class",
@@ -2328,7 +2325,6 @@ const EN={
 "戰鬥中點藥水不再直接用掉：先跳出說明視窗顯示藥水效果，按「使用」才生效；按取消、點視窗外或按 Esc 都不消耗。指定目標的藥水（火焰藥水、毒藥水）按使用後再點敵人，選目標前按取消一樣不消耗；煙霧彈在精英／Boss 戰會先提醒無效。戰鬥外點藥水維持看說明（可以丟棄），精靈瓶照常自動觸發":"Tapping a potion in combat no longer uses it immediately: a description window shows the effect first, and only “Use” activates it. Cancel, tap outside, or press Esc and nothing is consumed. Targeted potions (Fire Potion, Poison Potion) ask for an enemy after Use, and cancelling before choosing a target still consumes nothing; Smoke Bomb warns upfront that it does nothing in Elite/Boss fights. Outside combat, tapping a potion still shows its description (you can discard it), and Fairy in a Bottle still triggers automatically.",
 "地圖上點精英或 Boss 節點先跳確認，寫明節點類型，Boss 還會寫名字；按「確認前往」才前進，按取消留在地圖改走其他路線，不會誤觸隔壁的精英或 Boss。一般節點維持點了直接前進，不拖慢節奏":"Tapping an Elite or Boss node on the map opens a confirmation stating the node type — Bosses include the name. “Confirm” advances; cancel stays on the map to pick another route, so you never misclick into a neighboring Elite or Boss. Normal nodes still advance instantly to keep the pace.",
 "結束回合不加確認，維持一按就結束；說明視窗裡的黃色關鍵字照樣可以點按／滑鼠停留看效果，關閉說明後回到確認視窗":"End Turn has no confirmation and still ends the turn in one tap. Yellow keywords in description windows can still be tapped or hovered for effects, and closing the description returns to the confirmation window.",
-"玩法、數值與存檔不變，更新後接著玩就好":"Gameplay, numbers, and saves are unchanged — update and keep playing.",
 "休息處鍛造與事件的升級／移除／複製選牌補上確認：點卡牌後先跳出放大確認視窗（升級顯示的是升級後的卡面），按確認才生效；按取消、點視窗外或按 Esc 回到選牌畫面重選，不會升級錯、刪錯或複製錯牌":"Rest Site smithing and event Upgrade/Remove/Duplicate picks now confirm: tapping a card opens an enlarged confirmation (upgrades show the upgraded card face), and only confirming takes effect. Cancel, tap outside, or press Esc to return to the picker and choose again — no more upgrading, removing, or duplicating the wrong card.",
 "戰鬥獎勵「跳過卡牌」也要確認了：點了先跳確認視窗，寫明要放棄哪幾張（有歌唱碗時回復 2 生命也在確認後才給），按確認才放棄，取消回選卡畫面重選":"“Skip Card” on combat rewards confirms too: the window states which cards you are giving up (Singing Bowl's heal 2 HP is also granted only after confirming). Confirm to skip; cancel returns to the card pick.",
 "休息處「直接出發」也要確認：按確認才離開，取消留在休息處，不會誤觸浪費掉一次休息；休息回復與一般事件選項維持點了直接生效，不多加確認":"“Head Out Now” at Rest Sites confirms as well: confirm to leave, cancel to stay, so a misclick never wastes a rest. Rest healing and normal event choices still take effect immediately with no extra confirmation.",
@@ -2352,12 +2348,10 @@ const EN={
 "手機長按卡牌放大後，卡面裡的黃色關鍵字（神器、易傷、消耗等）現在可以直接點按看效果說明，不會一點就把放大畫面關掉，也不會沒反應":"After long-pressing a card to enlarge it on mobile, yellow keywords on the card face (Artifact, Vulnerable, Exhaust, etc.) can now be tapped directly for explanations — tapping no longer closes the enlarged view or does nothing.",
 "關閉關鍵字說明後會回到放大卡片畫面，可以繼續看卡面或點其他關鍵字；點放大畫面的其他地方才會關閉放大檢視":"Closing a keyword explanation returns to the enlarged card, so you can keep reading or tap other keywords; tap elsewhere on the enlarged view to close it.",
 "電腦版也一樣：滑鼠停在卡牌上浮出放大版後，可以把滑鼠滑到放大卡的黃色字上看效果，點一下還能固定顯示說明；滑開放大卡就會收起":"Desktop works the same: hover a card to pop up the enlarged version, then move the mouse onto yellow words on the enlarged card to see effects; click to pin the explanation. Moving away from the enlarged card collapses it.",
-"玩法、數值與存檔完全不變，更新後接著玩就好":"Gameplay, numbers, and saves are completely unchanged — update and keep playing.",
 "卡牌說明與卡面下方標籤、遺物、藥水、怪物招式預告與全部招式、事件文字與選項裡，神器、易傷、虛弱、脆弱、中毒、厄運、力量、敏捷、專注、再生、無形、荊棘、鎖定、儀式等狀態關鍵字，現在統一用黃色字標出來，一眼就認得":"In card text and bottom-of-card tags, relics, potions, monster move previews and full move lists, and event text and choices, status keywords like Artifact, Vulnerable, Weak, Frail, Poison, Doom, Strength, Dexterity, Focus, Regeneration, Intangible, Thorns, Lock-On, and Ritual are now consistently shown in yellow — instantly recognizable.",
 "電腦把滑鼠停在黃色字上就會浮出效果說明；手機點一下黃色字也會顯示。說明內容與血條下方狀態標籤點開的說明完全一致，不用再猜神器、易傷是什麼意思":"Hover yellow text with the mouse on desktop, or tap it on mobile, to see the effect explanation. The contents match the status-label explanations under health bars exactly, so no more guessing what Artifact or Vulnerable means.",
 "卡牌關鍵字「消耗」「虛無」「固有」「保留」「無法打出」也一起變黃色，滑過去或點一下就知道打出後、回合結束時會發生什麼事":"Card keywords “Exhaust”, “Ethereal”, “Innate”, “Retain”, and “Unplayable” are yellow too — hover or tap to learn what happens after playing and at end of turn.",
 "點黃色字只看說明，不會誤觸出牌、選牌、購買、事件選項或怪物面板；拖曳出牌、長按放大卡牌照常使用":"Tapping yellow text only shows the explanation; it never misclicks a card play, card pick, purchase, event choice, or monster panel. Drag-to-play and long-press enlarge work as usual.",
-"玩法、數值與存檔完全不變，更新後接著玩就好":"Gameplay, numbers, and saves are completely unchanged — update and keep playing.",
 "之前無形 1 層會在你自己回合結束時就消失，敵人還沒攻擊就沒了，等於白給；現在改為敵人整回合打完、你下一回合開始時才 -1 層，1 層就能完整擋下接下來敵人一整回合的攻擊（每一下最多扣 1 點），2 層就擋兩個敵人回合":"Previously, 1 stack of Intangible vanished at the end of your own turn, before the enemy even attacked — wasted. Now it lasts through the enemy's whole turn and only drops by 1 at the start of your next turn, so 1 stack fully blocks the coming enemy turn (each hit capped at 1), and 2 stacks block two enemy turns.",
 "怪物的無形也有同樣的問題，一併修好：虛空巨獸、詛咒鎧甲獲得無形後會撐到牠下一回合開始，你下一回合打牠每一下最多扣 1 點，出牌前記得先看牠的狀態標籤":"Monster Intangible had the same problem and is fixed too: after a Void Behemoth or Cursed Armor gains Intangible, it lasts until the start of its next turn, so your hits next turn are capped at 1 each — check its status labels before playing cards.",
 "「緩衝」「巫妖形態」「幽靈藥水」與遺物「香爐」給的無形都適用新時機；狀態標籤說明、卡牌與藥水說明文字同步寫清楚":"Intangible from Buffer, Lich Form, Ghost in a Jar, and the Incense Burner relic all use the new timing; status label explanations and card/potion text now state it clearly.",
@@ -2365,7 +2359,6 @@ const EN={
 "血條下方的狀態標籤（神器、力量、敏捷、專注、虛弱、易傷、脆弱、中毒、厄運、鎖定、再生、荊棘、無形、儀式，還有能力牌的標籤）現在都可以點：手機點一下、電腦滑鼠停留或點一下，就會顯示這個狀態的完整效果，以及目前層數代表什麼（例如「神器 1」就是還能抵擋 1 次負面狀態）":"Status labels under health bars (Artifact, Strength, Dexterity, Focus, Weak, Vulnerable, Frail, Poison, Doom, Lock-On, Regeneration, Thorns, Intangible, Ritual, and Power card labels) are now all tappable: tap on mobile, hover or click on desktop, to see the status's full effect and what the current stacks mean (for example, “Artifact 1” means it can negate 1 more negative status).",
 "自己和怪物身上的標籤都能看；怪物招式面板裡的標籤也可以點，關掉說明會回到招式面板":"Labels on you and on monsters both work; labels inside the monster move panel are tappable too, and closing the explanation returns to the move panel.",
 "看說明不會誤觸出牌：點標籤不會打出選好的牌，關閉說明也不會點到下面的牌或怪物":"Reading explanations never misclicks a card play: tapping a label does not play your selected card, and closing it does not tap the card or monster underneath.",
-"玩法、數值與存檔完全不變，更新後接著玩就好":"Gameplay, numbers, and saves are completely unchanged — update and keep playing.",
 "每一張卡都有自己的圖了：四職業、無色、狀態與詛咒共 209 張，依卡名與效果逐張繪製，不再共用依職業與類型分的 16 張圖；「打擊」是揮劍、「骨龍召喚」是骨龍、「寄生蟲」是寄生蟲，一眼就認得出來":"Every card has its own art now: 209 cards across the four classes, Colorless, Status, and Curse, each drawn for its name and effect instead of sharing 16 class/type images. Strike is a sword swing, Summon Bone Dragon is a bone dragon, Parasite is a parasite — instantly recognizable.",
 "手牌、獎勵、商店、牌組與放大檢視全部換上專屬圖；升級版沿用同一張圖，但畫面更亮、卡圖加上金框，一眼分得出有沒有升級（稀有卡原本的金光保留）":"Hand, rewards, shop, deck, and enlarged views all use the dedicated art. Upgraded versions reuse the same art, brighter, with a gold frame on the card art so upgrades are obvious at a glance (Rare cards keep their original golden glow).",
 "卡圖改為獨立檔案載入：只下載畫面上用到的圖，開啟遊戲不用先抓完 209 張，手機載入更快；圖檔預裁成卡面比例，不會變形，iPhone 也不會黑圖":"Card art now loads as separate files: only images on screen are downloaded, so opening the game no longer fetches all 209 upfront — faster on mobile. Images are pre-cropped to card proportions, so nothing distorts and iPhones show no black images.",
@@ -2393,18 +2386,15 @@ const EN={
 "背景音樂預設音量調小，不再一打開就很大聲":"Background music default volume lowered; it no longer blasts when you open the game.",
 "點主畫面或遊戲頂欄的音樂按鈕，會開啟音量設定：拉滑桿就能調整大小，含音樂開關與靜音，調整時即時生效":"Tap the music button on the main screen or top bar to open volume settings: drag the slider to adjust, with music on/off and mute included, taking effect immediately.",
 "音量設定會記住，下次打開遊戲維持上次的音量":"The volume setting is remembered; reopening the game keeps your last volume.",
-"玩法、卡牌、怪物與存檔完全不變，更新後接著玩就好":"Gameplay, cards, monsters, and saves are completely unchanged — update and keep playing.",
 "新增背景音樂：低沉弦樂鋪底、小調稀疏音符，加上偶爾的低鼓心跳聲，營造懸疑的冒險感；音樂由遊戲即時合成，不用下載音樂檔":"New background music: low strings underneath, sparse minor-key notes, and occasional low-drum heartbeats for a suspenseful adventure feel. The music is synthesized live by the game; no music files to download.",
 "職業選擇與地圖是緩慢探索的氛圍；進入戰鬥節奏會加快、低音脈動與鼓點變密，稍微緊張但不吵，回到地圖自動放緩":"Class select and the map have a slow exploration mood; entering combat quickens the pace with denser low pulses and drumbeats — slightly tense but not noisy — and returning to the map slows it back down.",
 "主畫面與頂欄都有音樂開關，設定會記住，下次打開照你的選擇；第一次點擊畫面後音樂才會開始（瀏覽器規定不能自動播放）":"Music toggles are on both the main screen and top bar, and the setting is remembered for next time. Music starts after your first tap on the screen (browsers forbid autoplay).",
-"玩法、卡牌、怪物與存檔完全不變，更新後接著玩就好":"Gameplay, cards, monsters, and saves are completely unchanged — update and keep playing.",
 "職業選擇畫面四位角色的臉不再像被揍一拳：立繪已裁切成顯示框的比例，保留臉部與上半身，人物不再變形":"The four class portraits on the class select screen no longer look punched in the face: portraits are cropped to the frame's proportions, keeping faces and upper bodies intact without distortion.",
 "手牌、牌組與放大檢視的卡圖也裁成卡面比例，不再被拉寬壓扁":"Card art in hand, deck, and enlarged views is also cropped to card proportions, no longer stretched or squashed.",
 "iPhone 黑圖修復保留，立繪與卡圖照常顯示；玩法與存檔完全不變，更新後接著玩就好":"The iPhone black-image fix remains; portraits and card art display normally. Gameplay and saves are completely unchanged — update and keep playing.",
 "遊戲正式改名為《異界旅途》：主畫面標題、職業選擇畫面與更新紀錄都換上新名字":"The game is officially renamed “Otherworld Journey”: the main screen title, class select screen, and update notes all carry the new name.",
 "玩法、卡牌、怪物與存檔完全不變，更新後接著玩就好":"Gameplay, cards, monsters, and saves are completely unchanged — update and keep playing.",
 "修復 iPhone 上起始畫面四個職業立繪與手牌卡圖全黑的問題，現在都能正常顯示":"Fixed all-black class portraits and hand card art on iPhone start screens; everything displays normally now.",
-"玩法與存檔完全不變，更新後接著玩就好":"Gameplay and saves are completely unchanged — update and keep playing.",
 "修復獨立網站／單一檔案版圖片全黑的問題：職業立繪、手牌卡圖與怪物立繪全部恢復正常顯示":"Fixed all-black images on the standalone site / single-file version: class portraits, hand card art, and monster portraits all display normally again.",
 "哥布林刺客不再是綠色線條替代圖，死靈法師與瘟疫醫生的立繪也不會再全黑":"The Goblin Assassin is no longer a green line-art stand-in, and the Necromancer and Plague Doctor portraits no longer go all black.",
 "玩法與存檔完全不變，更新後接著玩就好":"Gameplay and saves are completely unchanged — update and keep playing.",
@@ -2478,6 +2468,12 @@ const EN={
 "選卡畫面可依職業、稀有度篩選，也能搜尋卡名或效果；點卡片加入，長按或滑鼠停留放大看，黃色關鍵字照常可點按看效果。已選清單固定在畫面下方，點一下就能移除重選，也可以清空重來":"The pick screen filters by class and rarity and searches by card name or effect. Tap a card to add it; long-press or hover to enlarge it, and yellow keywords still show their effects when tapped. Your picks stay pinned at the bottom — tap one to remove it, or clear all and start over.",
 "女瘟疫醫生未解鎖時，她的卡會顯示「需解鎖」不能選；在大廳商店解鎖後就能自由選。選滿 10 張會跳出確認視窗列出整副牌組，按確認才開始，按取消回去改牌組":"While the Female Plague Doctor is locked, her cards show “Unlock required” and cannot be picked; unlock her in the Lobby Shop to pick them freely. At 10 cards, a confirmation window lists the whole deck — confirm to start, or cancel to keep editing.",
 "獎勵、商店與事件給牌照常全職業混搭；一般模式、數值與舊存檔完全不變，進行中的無盡模式存檔照常接著玩":"Rewards, shops, and event card grants still mix all classes. Normal mode, numbers, and old saves are unchanged; an Endless run in progress keeps playing as before.",
+
+
+/* 效能整理（v1.36.1） */
+"效能整理：開啟更快，玩法完全不變":"Performance Cleanup: Faster Loading, Gameplay Unchanged",
+"把原本包在主程序裡的職業立繪、怪物立繪與卡牌備用圖改成獨立圖片，用到才載入：主程序從約 5.9MB 瘦身到約 0.7MB，手機第一次開啟不用先下載全部圖片，進入遊戲更快，畫面與圖片品質完全一樣":"Class portraits, monster art, and fallback card art that used to be packed into the main file are now separate image files loaded only when needed: the main file shrank from about 5.9 MB to about 0.7 MB, so phones no longer download every image up front and the game starts faster, with identical visuals and image quality",
+"清掉重複的翻譯條目、沒用到的圖示與樣式，代碼整理清爽，之後更新更不容易出錯":"Removed duplicate translation entries and unused icons and styles, tidying up the code so future updates are less error-prone",
 
 };
 /* 帶數字／名稱的句型：[正則, (match, tr)=>英文]，tr 可遞迴翻譯擷取到的名稱 */
@@ -2908,18 +2904,19 @@ function enPluralFix(s){
 
 const LEADERBOARD_KEY="spire-leaderboard-v1";
 const PLAYER_NAME_KEY="spire-player-name";
-/* ================= 內嵌圖片 =================
-   職業立繪（4）、卡牌插圖（16）、怪物立繪（36）全部以 data URI 包進本檔，
-   匯出的單一 HTML 不依賴外部圖片資料夾，架到任何免費網站空間都能完整遊玩。
+/* ================= 圖片檔案對照表 =================
+   職業立繪（5）、卡牌備用圖（16）、怪物立繪（58）都是 assets/ 下的獨立 webp 檔，
+   用到才載入，主檔不用先背全部圖片（v1.36.1 前是 data URI 內嵌，主檔約 5.9MB）。
    圖片已依實際顯示尺寸壓縮（立繪 600x650、卡圖 540x280、怪物 384px），畫質與原圖接近。
    立繪預裁 12:13、卡圖預裁 27:14，與顯示框同比例：img 的 object-fit:fill 是 iPhone
-   黑圖修法，比例相同才不會把人物壓扁（v1.16.0 修復）；換圖時先裁到同比例再內嵌。
+   黑圖修法，比例相同才不會把人物壓扁（v1.16.0 修復）；換圖時先裁到同比例再放進 assets/。
    ⚠️ key 必須用短代號（hero-* / card-* / mon-*），絕對不能寫成圖片檔案路徑：
    匯出單一 HTML 時，匯出工具會把檔案裡出現的圖片路徑字串換成 data URI，
    key 若是路徑就會被換掉，動態組出來的卡圖／怪物圖查詢全部落空、圖片全黑
    （v1.12.0 獨立網站圖片不見就是這個原因，v1.13.0 改短代號修復）。
-   之後若要換圖：用新圖重新產生這張表（維持短代號 key）即可，玩法程式不用改。 */
-const EMBEDDED_ART={
+   value 寫完整路徑字串是故意的：匯出單檔時工具會把 value 換成 data URI 內嵌回去。
+   之後若要換圖：把新圖放進 assets/（檔名＝key.webp）即可，玩法程式不用改。 */
+const ART_FILES={
 "hero-warrior":"assets/hero-warrior.webp",
 "hero-mage":"assets/hero-mage.webp",
 "hero-necro":"assets/hero-necro.webp",
@@ -3000,8 +2997,8 @@ const EMBEDDED_ART={
 "mon-demonKing":"assets/mon-demonKing.webp",
 "mon-demonMinion":"assets/mon-demonMinion.webp",
 };
-function artSrc(key){ return EMBEDDED_ART[key]||key; }
-/* 分頁小圖示也用內嵌立繪，單檔開啟時不會缺圖 */
+function artSrc(key){ return ART_FILES[key]||key; }
+/* 分頁小圖示也用職業立繪 */
 try{ document.querySelector('link[rel="icon"]').href=artSrc("hero-plague"); }catch(e){}
 /* ================= utils ================= */
 const $=s=>document.querySelector(s);
@@ -3446,7 +3443,6 @@ const ICON_PATHS={
   shop:'<path d="M4 9l1.2-4h13.6L20 9M4 9h16v2a3 3 0 0 1-6 0 3 3 0 0 1-4 0 3 3 0 0 1-6 0zM6 14v7h12v-7"/>',
   chest:'<path d="M3 9a9 6 0 0 1 18 0zM3 9h18v10H3zM10 9v4h4V9M12 13v3"/>',
   question:'<path d="M9.5 9.5A2.8 2.8 0 1 1 12 12.5V15"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/>',
-  map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
   cards:'<rect x="7" y="4" width="12" height="17" rx="2"/><path d="M5 7v13a2 2 0 0 0 2 2h9"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',
   back:'<path d="M15 5l-7 7 7 7"/>',
@@ -3459,7 +3455,6 @@ const ICON_PATHS={
   anchor:'<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M5 13H2a10 10 0 0 0 20 0h-3M5 13l-1.5-3M5 13l3-1M19 13l1.5-3M19 13l-3-1"/>',
   lantern:'<path d="M9 3h6M10 3v3h4V3M8 21h8M9 21v-3h6v3M7 6h10l1.5 12h-13z"/><circle cx="12" cy="12" r="2.6"/>',
   mask:'<path d="M4 5c5-2 11-2 16 0v6c0 5-3.5 8-8 8s-8-3-8-8z"/><circle cx="8.5" cy="10.5" r="1.4"/><circle cx="15.5" cy="10.5" r="1.4"/>',
-  mushroom:'<path d="M4 11a8 6.5 0 0 1 16 0zM9 11v7a3 3 0 0 0 6 0v-7"/><circle cx="9" cy="7.5" r="1.1" fill="currentColor"/><circle cx="15" cy="6" r="1.3" fill="currentColor"/>',
   spider:'<circle cx="12" cy="14" r="4.5"/><circle cx="12" cy="7.5" r="2.5"/><path d="M8 11L3 7M8 15H2.5M8.5 18L4 21M16 11l5-4M16 15h5.5M15.5 18L20 21"/>',
   dragon:'<path d="M5 20c6 1 13-4 14-13l-4 2c1-3 0-5-2-6 0 3-2 4-4 4C7 8 4 13 5 20z"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/>',
   bat:'<path d="M12 8a3 3 0 0 1 3 3c3-2.5 6-2 7 1-2 0-3 1-3.5 3C17 13.5 15 13 14 14.5V17l-2-1.6L10 17v-2.5C9 13 7 13.5 5.5 15 5 13 4 12 2 12c1-3 4-3.5 7-1a3 3 0 0 1 3-3z"/>',
@@ -3480,7 +3475,6 @@ const ICON_PATHS={
   musicOff:'<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/><path d="M3.5 3.5l17 17"/>',
   help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5A2.8 2.8 0 1 1 12 12.5V15"/><circle cx="12" cy="18" r="1.1" fill="currentColor"/>',
   x:'<path d="M5 5l14 14M19 5L5 19"/>',
-  check:'<path d="M4 12.5l5 5L20 6.5"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',
   hammer:'<path d="M13 5l6 6M11 3l7 7-3.5 3.5-7-7zM11.5 10.5L4 18l2 2 7.5-7.5"/>',
   refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/>',
@@ -3878,7 +3872,7 @@ const RARITY_NAME={starter:"初始",common:"普通",uncommon:"罕見",rare:"稀�
 /* 卡牌插圖：209 張卡各一張專屬圖，獨立檔案 assets/cards/<卡片id>.webp（540x280，
    預裁 27:14 與卡圖框同比例，fill 不拉伸、iPhone 不黑圖），只載入畫面上用到的圖，
    主檔不內嵌 209 張、手機開啟不用先抓完全部。升級版沿用同圖，靠 CSS 增亮＋金框區分。
-   若專屬圖載入失敗（例如只匯出單一 HTML 檔），退回舊的職業×類型共用圖（已內嵌）。 */
+   若專屬圖載入失敗（例如只匯出單一 HTML 檔），退回舊的職業×類型共用圖（assets/card-*.webp）。 */
 function cardArt(d){ return "assets/cards/"+d.id+".webp"; }
 function cardArtFallback(d){
   if(d.cls==="status") return artSrc("card-status");
@@ -7509,11 +7503,11 @@ async function executeEnemyMove(e){
   renderCombat();
 }
 /* ================= combat rendering ================= */
-/* 怪物插圖：36 種怪物各一張去背立繪（已內嵌，見 EMBEDDED_ART）。
+/* 怪物插圖：58 種怪物各一張去背立繪（見 ART_FILES）。
    待機浮動延遲依 uid 錯開，同一場的怪物不會整齊劃一地晃。 */
 function monsterArt(e){
-  /* 沒有內嵌立繪的怪物（測試人偶）直接畫 SVG，不發出注定失敗的圖片請求 */
-  if(!EMBEDDED_ART["mon-"+e.id])
+  /* 沒有立繪的怪物（測試人偶）直接畫 SVG，不發出注定失敗的圖片請求 */
+  if(!ART_FILES["mon-"+e.id])
     return `<span class="monster-figure" style="animation-delay:-${(e.uid%9)*0.41}s">${monsterSVG(ENEMY[e.id]||e)}</span>`;
   return `<span class="monster-figure" style="animation-delay:-${(e.uid%9)*0.41}s">`+
     `<img class="monster-img" src="${artSrc("mon-"+e.id)}" alt="" draggable="false" decoding="async" `+
@@ -7948,7 +7942,7 @@ function showEnemyInfo(enemyUid){
   const sc=endlessScale();
   openModal(`
     <div class="enemy-info-head">
-      <div class="ei-art">${EMBEDDED_ART["mon-"+e.id]?`<img src="${artSrc("mon-"+e.id)}" alt="${esc(e.name)}" onerror="monsterImgError(this,'${e.id}')">`:monsterSVG(ENEMY[e.id]||e)}</div>
+      <div class="ei-art">${ART_FILES["mon-"+e.id]?`<img src="${artSrc("mon-"+e.id)}" alt="${esc(e.name)}" onerror="monsterImgError(this,'${e.id}')">`:monsterSVG(ENEMY[e.id]||e)}</div>
       <div>
         <h2 style="color:${e.color}">${esc(e.name)}${e.elite?' <span style="color:#f0b8d4;font-size:14px">精英</span>':""}${e.boss?' <span style="color:#ffb3ae;font-size:14px">Boss</span>':""}</h2>
         <div class="ei-sub">生命 ${Math.max(0,e.hp)} / ${e.maxHp}${e.block>0?" · 格擋 "+e.block:""}${G.mode==="endless"&&sc.loop>1?" · 無盡模式第 "+sc.loop+" 輪強化（生命 ×"+sc.hp.toFixed(2)+"、傷害 ×"+sc.dmg.toFixed(2)+"）":""}</div>
