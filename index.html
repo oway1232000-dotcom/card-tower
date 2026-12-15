@@ -758,6 +758,93 @@ input#music-volume::-moz-range-thumb{width:24px;height:24px;border-radius:50%;ba
 @keyframes fadeIn{from{opacity:.55}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* ---------- 無盡模式選卡（自己選 10 張起始卡） ---------- */
+.endless-draft{max-width:1080px;margin:0 auto}
+.ed-head{padding:20px 4px 4px}
+.ed-head h2{margin:10px 0 6px;font-size:clamp(25px,4.5vw,34px);font-weight:900;letter-spacing:.05em;color:#f3ead2}
+.ed-sub{color:var(--muted);line-height:1.75;font-size:14.5px;margin:0;max-width:760px}
+.ed-sub b{color:var(--gold2)}
+.ed-hint{color:#d8d3c4;line-height:1.7;font-size:13.5px;margin:8px 0 0;max-width:760px}
+.ed-controls{position:sticky;top:8px;z-index:40;margin-top:16px;border:1px solid var(--line);border-radius:14px;
+  background:rgba(18,20,31,.96);backdrop-filter:blur(8px);padding:12px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.ed-search-row{display:flex;gap:9px;align-items:center}
+.ed-search-ic{color:var(--gold2);display:grid;place-items:center;flex:none;padding-left:4px}
+.ed-search-ic svg{width:20px;height:20px}
+#ed-search{flex:1;min-width:0;min-height:46px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);
+  background:#10121d;color:var(--ink);font-size:15px;font-family:inherit}
+#ed-search:focus{outline:2px solid var(--gold);outline-offset:1px}
+.ed-filter-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;align-items:center}
+.ed-filter-label{font-size:12.5px;font-weight:900;color:var(--muted);letter-spacing:.1em;margin-right:2px}
+.ed-chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#1b1f30;
+  font-weight:800;font-size:13.5px;display:inline-flex;align-items:center;gap:7px}
+.ed-chip:hover{border-color:var(--gold)}
+.ed-chip.sel{background:linear-gradient(180deg,#f5d67b,#c79a3a);color:#2a1e05;border-color:#ffe9b0}
+.ed-chip .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.ed-result{color:var(--muted);font-size:13px;font-weight:700;margin:14px 2px 0}
+.ed-grid{display:flex;flex-wrap:wrap;gap:14px 12px;justify-content:center;margin-top:10px;padding-bottom:16px}
+.ed-grid .gcard{--cw:118.8px}
+.ed-grid .gcard:hover{transform:translateY(-4.5px);border-color:var(--gold)}
+.ed-section{flex:0 0 100%;display:flex;align-items:center;gap:12px;margin-top:12px;
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;letter-spacing:.06em}
+.ed-section::after{content:"";flex:1;border-top:1px dashed #333a55}
+.ed-card-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px}
+.ed-badge{position:absolute;top:-7px;right:-5px;z-index:4;padding:3px 9px;border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,#f5d67b,#c79a3a);color:#2a1e05;font-size:11.5px;font-weight:900;
+  border:1.5px solid #ffe9b0;box-shadow:0 4px 12px rgba(0,0,0,.55)}
+.ed-badge.locked{background:#3a2430;color:#f0b8d4;border-color:#8a4a6b}
+.ed-badge svg{width:12px;height:12px;vertical-align:-2px}
+.ed-card-meta{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.ed-card-wrap.is-locked .gcard{filter:grayscale(.55) brightness(.62)}
+.ed-card-wrap.is-picked .gcard{border-color:var(--gold)}
+.ed-card-wrap.is-maxed .gcard{box-shadow:0 0 0 3px rgba(227,179,65,.6),0 6px 16px rgba(0,0,0,.45)}
+.ed-empty{text-align:center;color:var(--muted);line-height:1.8;padding:34px 10px;font-size:14.5px}
+.ed-tray{position:sticky;bottom:0;z-index:40;margin-top:4px;border:1.5px solid #8a7434;border-radius:16px;
+  background:linear-gradient(180deg,#282213,#151826);
+  padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  box-shadow:0 -14px 36px rgba(0,0,0,.55)}
+.ed-tray-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ed-count{font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;color:var(--gold2);letter-spacing:.04em}
+.ed-tray-hint{color:var(--muted);font-size:12.5px;font-weight:700}
+.ed-picked{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.ed-picked-chip{min-height:40px;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);
+  background:#1b1f30;font-weight:900;font-size:13.5px;display:inline-flex;gap:7px;align-items:center}
+.ed-picked-chip:hover{border-color:#b04a45}
+.ed-picked-chip .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.ed-picked-chip .x{color:#ff9d8a;font-weight:900}
+.ed-picked-empty{color:var(--muted);font-size:13.5px;line-height:1.7}
+.ed-tray-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.ed-tray-actions .btn{flex:1 1 130px;min-height:52px;font-weight:900}
+.ed-tray-actions .btn-gold{flex:2 1 210px;font-size:16.5px}
+.modal.confirm-modal.ed-confirm{max-width:760px}
+/* 10 張卡的確認視窗比一般確認高：靠上對齊，標題不會被裁掉，內容可捲動 */
+.modal-back:has(>.ed-confirm){align-items:flex-start}
+.ed-confirm-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.ed-confirm-grid .gcard{--cw:93.6px}
+.ed-confirm-grid .gcard:hover{transform:translateY(-4px);border-color:var(--gold)}
+@media (max-width:680px){
+  .ed-head{padding-top:12px}
+  /* 手機篩選列不黏：跟下方已選列同時黏住會把卡片擠到只剩一條；
+     已選列的「回到搜尋／篩選」可隨時跳回頂部改篩選 */
+  .ed-controls{position:static;padding:10px}
+  .ed-chip{min-height:38px;padding:7px 11px;font-size:13px}
+  .ed-grid{gap:12px 8px}
+  .ed-grid .gcard{--cw:93.6px}
+  .ed-tray{padding-left:11px;padding-right:11px}
+  .ed-count{font-size:17px}
+  .ed-tray-hint{display:none}
+  .ed-confirm-grid{gap:8px}
+  .ed-confirm-grid .gcard{--cw:84px}
+  .ed-picked-chip{min-height:37px;padding:6px 11px}
+  .ed-tray-actions{margin-top:10px}
+  .ed-tray-actions .btn{flex:1 1 100px;min-height:48px;padding:9px 8px}
+  .ed-tray-actions .btn-gold{flex:2 1 160px;font-size:15.5px}
+}
+body.lang-en .ed-chip{font-size:12.5px;padding:7px 11px}
+body.lang-en .ed-tray-actions .btn{font-size:14px;letter-spacing:0}
+body.lang-en .ed-count{font-family:"Noto Serif TC",serif}
+body.lang-zh-cn .ed-count,body.lang-zh-cn .ed-section{font-family:"Noto Serif SC","Noto Serif TC",serif}
+
 /* ---------- 模式選擇 / 招式預告 / 排行榜 / 結算分數 ---------- */
 .mode-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:1080px;margin:22px auto 0}
 .mode-btn{text-align:left;padding:13px 16px;border-radius:14px;border:1.5px solid #2b3049;
@@ -1065,10 +1152,16 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.35.0";
+const GAME_VERSION="1.36.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.36.0",date:"2026-12-15",title:"無盡模式改版：開局自己選 10 張起始卡",notes:[
+    "無盡模式不再用配好的起始牌組：選好職業（外觀、生命與起始遺物沿用該職業）後，進入選卡畫面，自己從全部職業卡池任選 10 張當起始牌組。普通、罕見、稀有、初始與無色卡全部都能選，同一張最多 2 張；狀態與詛咒卡不能選",
+    "選卡畫面可依職業、稀有度篩選，也能搜尋卡名或效果；點卡片加入，長按或滑鼠停留放大看，黃色關鍵字照常可點按看效果。已選清單固定在畫面下方，點一下就能移除重選，也可以清空重來",
+    "女瘟疫醫生未解鎖時，她的卡會顯示「需解鎖」不能選；在大廳商店解鎖後就能自由選。選滿 10 張會跳出確認視窗列出整副牌組，按確認才開始，按取消回去改牌組",
+    "獎勵、商店與事件給牌照常全職業混搭；一般模式、數值與舊存檔完全不變，進行中的無盡模式存檔照常接著玩",
+  ]},
   {version:"1.35.0",date:"2026-12-14",title:"三語上線：繁體中文、English、简体中文自由切換",notes:[
     "主畫面新增語言切換：繁體中文（預設）、English、简体中文，點了立刻生效不用重開，選擇會記住，下次打開維持上次的語言",
     "全部玩家看得到的文字都翻譯了：介面、職業、全部卡片名稱與效果（含女瘟疫醫生）、遺物、藥水、怪物名稱與招式預告、事件、狀態與黃色關鍵字說明、商店、大廳商店、排行榜、存檔碼、結算、玩法說明與更新紀錄",
@@ -2179,7 +2272,7 @@ const EN={
 "=只能佔位置或等它消失。":" = only takes up space, or waits to disappear.",
 "：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。":": In combat, tap a monster (or the intent above it) to view all its moves, targets, conditions, and chances, with a preview of this turn and the next 3 turns. The preview is a pre-queued sequence that will definitely happen in order; the same move never appears 3 times in a row. If you have selected a card to play, tapping a monster plays it directly instead of opening the panel.",
 "無盡模式 / 本機排行榜":"Endless Mode / Local Leaderboard",
-"：破關後在主畫面解鎖。起始牌組與遺物選一個主職業，獎勵、商店與事件給牌時四職業卡池全部混搭；五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。":": Unlocked on the main screen after clearing the game. Pick one main class for your starting deck and relic, but rewards, shops, and event card grants mix all four class pools. Five acts loop endlessly; each loop enemies gain +35% HP and +18% damage, and you heal 30% after each act Boss. Death settlement scores by formula (floors×100 + kills×10 + Elites×150 + Bosses×500 + loops completed×1000); enter your name to record it in the local leaderboard top 50.",
+"：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；女瘟疫醫生未解鎖時她的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。":": Unlocked on the main screen after clearing the game. Pick a class first (look, HP, and starting relic come from that class), then choose any 10 cards from all class pools plus Colorless as your starting deck — every rarity is available, up to 2 copies of the same card, and Female Plague Doctor cards cannot be picked until she is unlocked. A confirmation pops up at 10 cards before the run starts. Rewards, shops, and event card grants mix all class pools. Five acts loop endlessly; each loop enemies gain +35% HP and +18% damage, and you heal 30% after each act Boss. Death settlement scores by formula (floors×100 + kills×10 + Elites×150 + Bosses×500 + loops completed×1000); enter your name to record it in the local leaderboard top 50.",
 "：主畫面「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。":": “Save Code” on the main screen exports your current progress, Endless unlock, local leaderboard, and Lobby Coins / unlocked looks as a text code to keep; switch phones or browsers, paste to import (with a confirmation warning about overwriting), and keep playing. A malformed code never touches your current save.",
 "：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（第一批：女瘟疫醫生 500 金幣，蠱蟲寄生機制與專屬卡池）；買了永久解鎖，在選角畫面切換原版／女版，其他職業外觀陸續推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (first batch: Female Plague Doctor for 500 coins, with Gu Parasite mechanics and her own card pool). Purchases are permanently unlocked; switch between original/female on the class select screen. Other class looks are coming in batches.",
 "狀態牌 / 詛咒牌":"Status Cards / Curse Cards",
@@ -2355,6 +2448,37 @@ const EN={
 "玩法、數值與存檔完全不變：切換語言不會影響進行中的一局、存檔碼與排行榜，舊存檔照常接著玩":"Gameplay, numbers, and saves are completely unchanged: switching language does not affect a run in progress, save codes, or the leaderboard, and old saves keep playing as usual.",
 "Admin 工具維持繁體中文":"The Admin tool remains in Traditional Chinese",
 
+/* 無盡模式選卡（v1.36.0） */
+"無盡模式：自己選 10 張起始卡":"Endless Mode: Pick Your 10 Starting Cards",
+"返回（保留已選）":"Back (keep picks)",
+"點卡片加入已選清單；長按卡片（電腦滑鼠停留）放大檢視，黃色關鍵字可點按看效果。選滿 10 張會跳出確認，確認後才開始。":"Tap a card to add it to your picks. Long-press a card (or hover with the mouse) to enlarge it; yellow keywords can be tapped for their effects. When you reach 10 cards, a confirmation pops up — the run only starts after you confirm.",
+"搜尋卡名或效果（例如：中毒、抽牌）":"Search card name or effect (e.g. Poison, draw)",
+"搜尋卡牌":"Search cards","清除搜尋":"Clear search",
+"職業":"Class","稀有度":"Rarity",
+"全部職業":"All Classes","全部稀有度":"All Rarities","無色卡":"Colorless",
+"依職業篩選":"Filter by class","依稀有度篩選":"Filter by rarity",
+"沒有符合的卡，換個關鍵字或篩選試試。":"No cards match. Try another keyword or filter.",
+"需解鎖":"Unlock required",
+"點已選卡片移除一張":"Tap a picked card to remove one copy",
+"還沒選卡，點上方卡片加入。":"No cards picked yet — tap cards above to add them.",
+"清空重選":"Clear All","回到搜尋／篩選":"Back to Search / Filters",
+"確認這 10 張，開始無盡模式":"Confirm These 10 and Start Endless",
+"清空已選的卡？":"Clear your picked cards?",
+"女瘟疫醫生的卡需先在大廳商店解鎖（500 大廳金幣）才能選":"Female Plague Doctor cards must be unlocked in the Lobby Shop first (500 Lobby Coins)",
+"已選滿 10 張，先在下方已選清單移除一張再換":"You already have 10 cards. Remove one from your picks below first, then swap.",
+"用這 10 張開始無盡模式？":"Start Endless Mode with these 10 cards?",
+"注意：開始後會覆蓋目前儲存的爬塔進度。":"Note: starting will overwrite your currently saved climbing progress.",
+"確認開始無盡模式":"Confirm and Start Endless",
+"回去改牌組":"Back to Edit Deck",
+"開局自己選 10 張起始卡，五職業＋無色自由混搭，五章一輪無限循環":"Pick your own 10 starting cards; all five classes plus Colorless freely mixed; five acts loop endlessly",
+"開局自己選 10 張起始卡，四職業＋無色自由混搭，五章一輪無限循環，怪物隨輪次變強":"Pick your own 10 starting cards; four classes plus Colorless freely mixed; five acts loop endlessly and enemies grow stronger each loop",
+"回主畫面選擇無盡模式，開局自己從全部職業卡池選 10 張起始卡，五章一輪無限爬下去。":"Return to the main screen and choose Endless Mode: pick your own 10 starting cards from all class pools, then climb the five acts forever.",
+"無盡模式改版：開局自己選 10 張起始卡":"Endless Mode Reworked: Pick Your Own 10 Starting Cards",
+"無盡模式不再用配好的起始牌組：選好職業（外觀、生命與起始遺物沿用該職業）後，進入選卡畫面，自己從全部職業卡池任選 10 張當起始牌組。普通、罕見、稀有、初始與無色卡全部都能選，同一張最多 2 張；狀態與詛咒卡不能選":"Endless Mode no longer uses a pre-made starting deck. Pick a class (look, HP, and starting relic come from that class), then choose any 10 cards from all class pools as your starting deck. Common, Uncommon, Rare, Starter, and Colorless cards are all available, up to 2 copies of the same card; Status and Curse cards cannot be picked.",
+"選卡畫面可依職業、稀有度篩選，也能搜尋卡名或效果；點卡片加入，長按或滑鼠停留放大看，黃色關鍵字照常可點按看效果。已選清單固定在畫面下方，點一下就能移除重選，也可以清空重來":"The pick screen filters by class and rarity and searches by card name or effect. Tap a card to add it; long-press or hover to enlarge it, and yellow keywords still show their effects when tapped. Your picks stay pinned at the bottom — tap one to remove it, or clear all and start over.",
+"女瘟疫醫生未解鎖時，她的卡會顯示「需解鎖」不能選；在大廳商店解鎖後就能自由選。選滿 10 張會跳出確認視窗列出整副牌組，按確認才開始，按取消回去改牌組":"While the Female Plague Doctor is locked, her cards show “Unlock required” and cannot be picked; unlock her in the Lobby Shop to pick them freely. At 10 cards, a confirmation window lists the whole deck — confirm to start, or cancel to keep editing.",
+"獎勵、商店與事件給牌照常全職業混搭；一般模式、數值與舊存檔完全不變，進行中的無盡模式存檔照常接著玩":"Rewards, shops, and event card grants still mix all classes. Normal mode, numbers, and old saves are unchanged; an Endless run in progress keeps playing as before.",
+
 };
 /* 帶數字／名稱的句型：[正則, (match, tr)=>英文]，tr 可遞迴翻譯擷取到的名稱 */
 const EN_PATTERNS=[
@@ -2379,6 +2503,18 @@ const EN_PATTERNS=[
 [/^選擇要(升級|移除|複製)的牌(?:（(\d+) 金幣）)?$/,(m)=>"Choose a card to "+({升級:"Upgrade",移除:"Remove",複製:"Duplicate"})[m[1]]+(m[2]?" ("+m[2]+" Gold)":"")],
 [/^選擇(.+)$/,(m,tr)=>"Choose "+tr(m[1])],
 [/^(.+)立繪$/,(m,tr)=>tr(m[1])+" portrait"],
+[/^以(.+)選 10 張起始卡$/,(m,tr)=>"Pick 10 starting cards as "+tr(m[1])],
+[/^以(.+)選起始卡$/,(m,tr)=>"Pick starting cards as "+tr(m[1])],
+[/^以(.+)出發：生命 (\d+)、金幣 (\d+)、起始遺物「(.+)」沿用(.+)，起始牌組由你自己組。全部職業與無色卡都能選，普通、罕見、稀有、初始全開放，同一張最多 2 張；狀態與詛咒卡不能選。$/,(m,tr)=>"Set out as "+tr(m[1])+": HP "+m[2]+", Gold "+m[3]+", and the starting relic “"+tr(m[4])+"” come from "+tr(m[5])+" — but you build the starting deck yourself. Every class and Colorless card is available: Common, Uncommon, Rare, and Starter are all open, up to 2 copies of the same card. Status and Curse cards cannot be picked."],
+[/^顯示 (\d+) 張，共 (\d+) 張$/,(m)=>"Showing "+m[1]+" of "+m[2]+" cards"],
+[/^已選 ×(\d+)$/,(m)=>"Picked ×"+m[1]],
+[/^已選 (\d+) \/ 10 張$/,(m)=>"Picked "+m[1]+" / 10 cards"],
+[/^還差 (\d+) 張$/,(m)=>m[1]+" more to pick"],
+[/^移除一張「(.+)」$/,(m,tr)=>"Remove one copy of “"+tr(m[1])+"”"],
+[/^(.+) ×(\d+)$/,(m,tr)=>{ const t=tr(m[1]); return CJK_RE.test(t)?null:t+" ×"+m[2]; }],
+[/^同一張卡最多選 2 張，「(.+)」已經選滿了$/,(m,tr)=>"At most 2 copies of the same card — “"+tr(m[1])+"” is already at the limit"],
+[/^已選的 (\d+) 張會全部移除，要重新選。按取消保留目前已選。$/,(m)=>"All "+m[1]+" picked cards will be removed and you will pick again. Cancel to keep your current picks."],
+[/^以(.+)出發，生命 (\d+)，起始遺物「(.+)」。確認後就用上面這 10 張當起始牌組，進入無盡模式第 1 輪；之後獎勵、商店與事件給牌照常全職業混搭。按取消回去改牌組，不會開始，也不會覆蓋存檔。$/,(m,tr)=>"Set out as "+tr(m[1])+" with "+m[2]+" HP and the starting relic “"+tr(m[3])+"”. Confirming starts Endless Mode Loop 1 with the 10 cards above as your starting deck; rewards, shops, and event card grants still mix all classes. Cancel to go back and edit your deck — nothing starts and your save is not overwritten."],
 [/^以(.+)開始無盡模式$/,(m,tr)=>"Start Endless mode as "+tr(m[1])],
 [/^以(.+)開始爬塔$/,(m,tr)=>"Start the climb as "+tr(m[1])],
 [/^以(.+)再戰無盡模式$/,(m,tr)=>"Play Endless mode again as "+tr(m[1])],
@@ -2678,7 +2814,7 @@ function trEnText(s){
   return out;
 }
 /* ---- 简体中文：字元對照（繁簡成對連寫）＋大陸用語片語 ---- */
-const ZH_CN_PAIRS="丟丢並并亂乱佇伫佈布佔占併并來来個个們们備备傳传傷伤傾倾僕仆價价儀仪儲储內内兩两別别刪删則则剛刚創创劃划劍剑劑剂動动務务勝胜勢势勵励匯汇區区卻却員员問问啟启喚唤喪丧單单嗎吗嘆叹嘯啸噴喷嚇吓圍围圓圆圖图團团執执堅坚場场塗涂塵尘墜坠墮堕墳坟壇坛壓压壘垒壞坏壯壮夠够夢梦夾夹奧奥學学實实審审寫写寬宽寶宝將将專专尋寻對对導导屍尸層层屬属崗岗師师帳帐帶带幣币幾几廳厅張张強强彈弹後后徑径從从復复恆恒恥耻惡恶態态慣惯慮虑憤愤憶忆應应懸悬懼惧戰战戲戏拋抛捨舍捲卷掃扫掛挂換换揮挥損损搶抢撐撑撥拨撲扑擇择擊击擋挡據据擠挤擬拟擴扩擺摆攔拦敗败敵敌數数斬斩斷断於于時时暈晕暫暂書书會会東东桿杆條条棄弃業业極极樂乐樓楼標标樣样樹树機机橫横檔档檢检檻槛欄栏權权歡欢歸归殘残殺杀殼壳氣气決决沒没淨净淵渊減减渦涡測测湊凑湧涌準准溝沟溫温滅灭滿满漸渐漿浆潰溃澤泽濾滤瀆渎瀏浏為为無无煉炼煙烟熱热熾炽燈灯燒烧營营燼烬爍烁爐炉爛烂爭争爾尔牆墙狀状獄狱獎奖獨独獲获獵猎獸兽獻献現现環环甕瓮產产畫画異异當当疊叠瘋疯療疗癒愈發发盡尽盤盘確确碼码礎础禦御禱祷種种稱称穫获竄窜竊窃筆笔節节範范簡简籠笼籤签紀纪約约紅红紋纹純纯級级細细紹绍終终組组絆绊結结絕绝給给絨绒統统絲丝經经綠绿維维網网綴缀緊紧線线編编緩缓練练縮缩總总績绩繃绷繞绕繪绘繳缴繼继續续纏缠罰罚義义習习聖圣聲声聳耸職职聽听脈脉脫脱腦脑腳脚膚肤膽胆臉脸臟脏臨临與与舉举舊旧荊荆莊庄萊莱萬万蓋盖蕩荡藍蓝藥药處处虛虚號号蝕蚀螢萤蟲虫蠱蛊蠻蛮術术衛卫衝冲裏里補补裝装裡里製制複复褻亵見见規规視视親亲覺觉覽览觀观觸触訂订計计訓训記记設设訴诉詛诅詞词詢询試试話话該该詳详認认語语誠诚誤误說说調调請请諧谐講讲證证識识譯译護护讀读變变讓让豐丰貝贝負负責责買买費费貼贴資资質质賭赌賴赖購购贅赘贏赢蹟迹蹤踪躍跃車车軍军較较載载輕轻輪轮輯辑輸输轉转迴回這这連连進进遊游運运過过達达遞递遠远適适遲迟選选遺遗還还邊边邏逻醫医釋释針针鈕钮銀银銅铜鋒锋鋪铺鋸锯鋼钢錄录錘锤錢钱錨锚錯错鍊炼鍛锻鍵键鎖锁鎢钨鎧铠鏈链鏡镜鏢镖鏽锈鐘钟鐵铁鑰钥長长門门閃闪閉闭開开閒闲間间閱阅關关陰阴陸陆陽阳階阶隕陨際际隨随險险隻只雙双雜杂離离難难雲云電电霧雾靈灵靜静響响頁页頂顶項项順顺須须預预頓顿領领頭头頻频顆颗題题額额願愿類类顯显風风飛飞飲饮飾饰養养餘余館馆餵喂饌馔騎骑騰腾驅驱驗验驚惊髏髅體体鬥斗魘魇鮮鲜鱗鳞鳥鸟鳴鸣鵝鹅鹽盐麼么黃黄點点齊齐齒齿龍龙龕龛";
+const ZH_CN_PAIRS="丟丢並并亂乱佇伫佈布佔占併并來来個个們们備备傳传傷伤傾倾僕仆價价儀仪儲储內内兩两別别刪删則则剛刚創创劃划劍剑劑剂動动務务勝胜勢势勵励匯汇區区卻却員员問问啟启喚唤喪丧單单嗎吗嘆叹嘯啸噴喷嚇吓圍围圓圆圖图團团執执堅坚場场塗涂塵尘墜坠墮堕墳坟壇坛壓压壘垒壞坏壯壮夠够夢梦夾夹奧奥學学實实審审寫写寬宽寶宝將将專专尋寻對对導导屍尸層层屬属崗岗師师帳帐帶带幣币幾几廳厅張张強强彈弹後后徑径從从復复恆恒恥耻惡恶態态慣惯慮虑憤愤憶忆應应懸悬懼惧戰战戲戏拋抛捨舍捲卷掃扫掛挂換换揮挥損损搶抢撐撑撥拨撲扑擇择擊击擋挡據据擠挤擬拟擴扩擺摆攔拦敗败敵敌數数斬斩斷断於于時时暈晕暫暂書书會会東东桿杆條条棄弃業业極极樂乐樓楼標标樣样樹树機机橫横檔档檢检檻槛欄栏權权歡欢歸归殘残殺杀殼壳氣气決决沒没淨净淵渊減减渦涡測测湊凑湧涌準准溝沟溫温滅灭滿满漸渐漿浆潰溃澤泽濾滤瀆渎瀏浏為为無无煉炼煙烟熱热熾炽燈灯燒烧營营燼烬爍烁爐炉爛烂爭争爾尔牆墙狀状獄狱獎奖獨独獲获獵猎獸兽獻献現现環环甕瓮產产畫画異异當当疊叠瘋疯療疗癒愈發发盡尽盤盘確确碼码礎础禦御禱祷種种稱称穫获竄窜竊窃筆笔節节範范簡简籠笼籤签紀纪約约紅红紋纹純纯級级細细紹绍終终組组絆绊結结絕绝給给絨绒統统絲丝經经綠绿維维網网綴缀緊紧線线編编緩缓練练縮缩總总績绩繃绷繞绕繪绘繳缴繼继續续纏缠罰罚義义習习聖圣聲声聳耸職职聽听脈脉脫脱腦脑腳脚膚肤膽胆臉脸臟脏臨临與与舉举舊旧荊荆莊庄萊莱萬万蓋盖蕩荡藍蓝藥药處处虛虚號号蝕蚀螢萤蟲虫蠱蛊蠻蛮術术衛卫衝冲裏里補补裝装裡里製制複复褻亵見见規规視视親亲覺觉覽览觀观觸触訂订計计訓训記记設设訴诉詛诅詞词詢询試试話话該该詳详認认語语誠诚誤误說说調调請请諧谐講讲證证識识譯译護护讀读變变讓让豐丰貝贝負负責责買买費费貼贴資资質质賭赌賴赖購购贅赘贏赢蹟迹蹤踪躍跃車车軍军較较載载輕轻輪轮輯辑輸输轉转迴回這这連连進进遊游運运過过達达遞递遠远適适遲迟選选遺遗還还邊边邏逻醫医釋释針针鈕钮銀银銅铜鋒锋鋪铺鋸锯鋼钢錄录錘锤錢钱錨锚錯错鍊炼鍛锻鍵键鎖锁鎢钨鎧铠鏈链鏡镜鏢镖鏽锈鐘钟鐵铁鑰钥長长門门閃闪閉闭開开閒闲間间閱阅關关陰阴陸陆陽阳階阶隕陨際际隨随險险隻只雙双雜杂離离難难雲云電电霧雾靈灵靜静響响頁页頂顶項项順顺須须預预頓顿領领頭头頻频顆颗題题額额願愿類类顯显風风飛飞飲饮飾饰養养餘余館馆餵喂饌馔騎骑騰腾驅驱驗验驚惊髏髅體体鬥斗魘魇鮮鲜鱗鳞鳥鸟鳴鸣鵝鹅鹽盐麼么黃黄點点齊齐齒齿龍龙龕龛篩筛";
 const ZH_CN_MAP={};
 for(let i=0;i<ZH_CN_PAIRS.length;i+=2) ZH_CN_MAP[ZH_CN_PAIRS[i]]=ZH_CN_PAIRS[i+1];
 const ZH_CN_PHRASES=[
@@ -3312,6 +3448,8 @@ const ICON_PATHS={
   question:'<path d="M9.5 9.5A2.8 2.8 0 1 1 12 12.5V15"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/>',
   map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
   cards:'<rect x="7" y="4" width="12" height="17" rx="2"/><path d="M5 7v13a2 2 0 0 0 2 2h9"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
   potion:'<path d="M10 2.5h4M11 2.5v4L7 12a5.5 5.5 0 1 0 10 0l-4-5.5v-4"/>',
   gem:'<path d="M7 3h10l4 6-9 12L3 9zM3 9h18M12 21L8.5 9 12 3l3.5 6z"/>',
   feather:'<path d="M20 4c-6 0-13 5-14 14l-2 2M20 4c1 7-4 13-12 13M6 18c2-6 6-10 11-12"/>',
@@ -3674,7 +3812,7 @@ const CARD={}; CARD_LIST.forEach(c=>CARD[c.id]=c);
 function cardPool(cls,rarity){
   return CARD_LIST.filter(c=>c.cls===cls && (!rarity || c.rarity===rarity) && c.rarity!=="starter" && !c.retired);
 }
-/* 無盡模式：給牌時四職業卡池全部開放混搭（起始牌組與遺物仍是主職業） */
+/* 無盡模式：給牌時全職業卡池全部開放混搭（起始牌組開局自己選 10 張，遺物仍是主職業） */
 function mixedPool(rarity){
   if(typeof G!=="undefined"&&G&&G.mode==="endless"){
     /* 女瘟疫醫生卡池：解鎖後（或正用她爬無盡時）才混入，未解鎖不出現 */
@@ -4126,8 +4264,9 @@ let G=null;
 let selectedClass="warrior";
 /* ===== 無盡模式 =====
    一般模式打贏第五章無光魔王巴爾（破關）後解鎖，解鎖狀態存 localStorage。
-   無盡模式：五章一輪無限循環，起始牌組與遺物選一個主職業，
-   但獎勵／商店／事件給牌時四職業卡池全部開放混搭（mixedPool）；
+   無盡模式：五章一輪無限循環。先選職業（外觀／生命／起始遺物沿用該職業），
+   再自己從全部職業卡池＋無色卡任選 10 張起始卡（同張最多 2 張，選滿跳確認）；
+   獎勵／商店／事件給牌時全職業卡池全部開放混搭（mixedPool）；
    每進入新的一輪怪物生命 +35%、傷害 +18%（endlessScale）。 */
 const ENDLESS_KEY="spire-endless-unlocked";
 let selectedMode="normal";
@@ -4138,6 +4277,211 @@ function selectMode(m){
   if(m==="endless"&&!endlessUnlocked()){ toast("先在一般模式破關（打贏第五章無光魔王巴爾），即可解鎖無盡模式"); return; }
   selectedMode=m; SFX.card(); render();
 }
+
+/* ===== 無盡模式選卡：開局自己選 10 張起始卡 =====
+   選好職業（外觀／生命／金幣／起始遺物沿用該職業）後進選卡畫面，
+   從全部職業卡池＋無色卡任選 10 張：普通／罕見／稀有／初始全開放，
+   同一張最多 2 張；狀態與詛咒卡不在池裡。女瘟疫醫生未解鎖時她的卡
+   顯示「需解鎖」不可選（跟 mixedPool 同規則：正用她出發時可選）。
+   已選清單固定在畫面下方可移除重選；選滿 10 張自動跳確認，
+   按確認才真正開局（覆蓋存檔警告寫在確認視窗裡），取消回去改牌組。
+   返回選角不會清掉已選（保留進度），換職業出發也保留同一份已選。 */
+let endlessDraft=null;   /* {clsId,picked:[cardId],clsFilter,rarityFilter,query} */
+let draftActive=false;
+const ED_CLASS_ORDER=["warrior","mage","necro","plague","plagueF","colorless"];
+const ED_RARITY_ORDER={starter:0,common:1,uncommon:2,rare:3,colorless:4};
+function endlessCardLocked(c){
+  return c.cls==="plagueF"&&!skinUnlocked("plagueF")&&(!endlessDraft||endlessDraft.clsId!=="plagueF");
+}
+function endlessDraftPool(){
+  return CARD_LIST.filter(c=>!c.retired&&c.cls!=="status"&&c.cls!=="curse")
+    .sort((a,b)=>ED_CLASS_ORDER.indexOf(a.cls)-ED_CLASS_ORDER.indexOf(b.cls)
+      ||ED_RARITY_ORDER[a.rarity]-ED_RARITY_ORDER[b.rarity]
+      ||(a.cost==="X"?99:a.cost)-(b.cost==="X"?99:b.cost)
+      ||a.name.localeCompare(b.name,"zh-Hant"));
+}
+/* 已選清單自我修復：舊進度／存檔匯入後解鎖狀態改變時，
+   把不存在、退場、狀態／詛咒、未解鎖、超過 2 張或超過 10 張的挑掉 */
+function endlessDraftPrune(){
+  if(!endlessDraft) return;
+  const seen={};
+  endlessDraft.picked=endlessDraft.picked.filter(id=>{
+    const c=CARD[id];
+    if(!c||c.retired||c.cls==="status"||c.cls==="curse"||endlessCardLocked(c)) return false;
+    seen[id]=(seen[id]||0)+1;
+    return seen[id]<=2;
+  }).slice(0,10);
+}
+function endlessDraftFiltered(pool){
+  const D=endlessDraft, q=D.query.trim().toLowerCase();
+  return pool.filter(c=>{
+    if(D.clsFilter!=="all"&&c.cls!==D.clsFilter) return false;
+    if(D.rarityFilter!=="all"&&c.rarity!==D.rarityFilter) return false;
+    if(!q) return true;
+    const clsName=(CLASSES[c.cls]||{}).name||"無色卡";
+    let hay=[c.name,EN[c.name]||"",clsName,EN[clsName]||"",RARITY_NAME[c.rarity],
+      TYPE_NAME[c.type]||"",c.desc||"",EN[c.desc]||""].join(" ").toLowerCase();
+    if(LANG==="zh-CN") hay=zhCN(hay);
+    return hay.includes(q);
+  });
+}
+function openEndlessDraft(clsId){
+  if(!endlessDraft) endlessDraft={clsId:clsId,picked:[],clsFilter:"all",rarityFilter:"all",query:""};
+  endlessDraft.clsId=clsId;
+  endlessDraftPrune();
+  draftActive=true; selectedClass=clsId; selectedMode="endless";
+  audio(); SFX.card(); render();
+}
+function exitEndlessDraft(){ draftActive=false; SFX.card(); render(); }
+document.addEventListener("keydown",ev=>{
+  if(ev.key==="Escape"&&draftActive&&!document.querySelector(".modal-back")
+    &&!statusInfoOpen()&&zoomMode!=="overlay") exitEndlessDraft();
+});
+/* 選卡畫面重繪時保留捲動位置與搜尋框焦點／游標，選到一半不會跳回頂部 */
+function renderDraft(){
+  const y=window.scrollY, ae=document.activeElement;
+  const searchFocus=!!(ae&&ae.id==="ed-search");
+  const sel=searchFocus?[ae.selectionStart,ae.selectionEnd]:null;
+  render();
+  window.scrollTo(0,y);
+  if(searchFocus){
+    const inp=document.getElementById("ed-search");
+    if(inp){ inp.focus({preventScroll:true});
+      try{ inp.setSelectionRange(sel[0],sel[1]); }catch(e){} }
+  }
+}
+function edScrollToControls(){
+  const el=document.querySelector(".ed-controls");
+  if(el) window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-8);
+}
+function edSetClsFilter(f){ endlessDraft.clsFilter=f; SFX.card(); renderDraft(); edScrollToControls(); }
+function edSetRarityFilter(f){ endlessDraft.rarityFilter=f; SFX.card(); renderDraft(); edScrollToControls(); }
+function edSearch(v){ endlessDraft.query=v; renderDraft(); }
+function edPick(id){
+  const D=endlessDraft, c=CARD[id];
+  if(!D||!c) return;
+  if(endlessCardLocked(c)){ toast("女瘟疫醫生的卡需先在大廳商店解鎖（500 大廳金幣）才能選"); return; }
+  if(D.picked.filter(x=>x===id).length>=2){ toast("同一張卡最多選 2 張，「"+c.name+"」已經選滿了"); return; }
+  if(D.picked.length>=10){ toast("已選滿 10 張，先在下方已選清單移除一張再換"); return; }
+  D.picked.push(id); SFX.card(); renderDraft();
+  if(D.picked.length>=10) openEndlessConfirm();
+}
+function edRemove(id){
+  const D=endlessDraft, i=D.picked.lastIndexOf(id);
+  if(i<0) return;
+  D.picked.splice(i,1); SFX.card(); renderDraft();
+}
+function edClear(){
+  const D=endlessDraft;
+  if(!D||!D.picked.length) return;
+  openConfirm({
+    title:"清空已選的卡？",
+    bodyHTML:`<p class="confirm-desc">已選的 ${D.picked.length} 張會全部移除，要重新選。按取消保留目前已選。</p>`,
+    confirmLabel:"清空重選",
+    onConfirm:()=>{ endlessDraft.picked=[]; SFX.card(); renderDraft(); }
+  });
+}
+function openEndlessConfirm(){
+  const D=endlessDraft;
+  if(!D) return;
+  endlessDraftPrune();
+  if(D.picked.length!==10){ renderDraft(); return; }
+  const cls=CLASSES[D.clsId], relic=RELIC[cls.relic];
+  const order=endlessDraftPool().map(c=>c.id);
+  const sorted=D.picked.slice().sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  const grid=sorted.map(id=>cardHTML(makeCard(id)).replace('loading="eager"','loading="lazy"')).join("");
+  openConfirm({
+    title:"用這 10 張開始無盡模式？",
+    cls:"ed-confirm",
+    bodyHTML:`<div class="ed-confirm-grid">${grid}</div>
+      <p class="confirm-desc" style="max-width:640px">以${cls.name}出發，生命 ${cls.hp}，起始遺物「${esc(relic.name)}」。確認後就用上面這 10 張當起始牌組，進入無盡模式第 1 輪；之後獎勵、商店與事件給牌照常全職業混搭。按取消回去改牌組，不會開始，也不會覆蓋存檔。</p>
+      ${readSave()?`<p class="confirm-desc" style="max-width:640px;color:#ff9d8a"><b>注意：開始後會覆蓋目前儲存的爬塔進度。</b></p>`:""}`,
+    confirmLabel:"確認開始無盡模式",
+    cancelLabel:"回去改牌組",
+    onConfirm:()=>{
+      const deck=D.picked.slice(), clsId=D.clsId;
+      draftActive=false;
+      startRun(clsId,true,"endless",deck);
+    }
+  });
+}
+function endlessDraftHTML(){
+  const D=endlessDraft, cls=CLASSES[D.clsId], relic=RELIC[cls.relic];
+  const pool=endlessDraftPool(), shown=endlessDraftFiltered(pool);
+  const counts={}; D.picked.forEach(id=>counts[id]=(counts[id]||0)+1);
+  const clsChips=[["all","全部職業",null]]
+    .concat(ED_CLASS_ORDER.map(id=>[id,id==="colorless"?"無色":CLASSES[id].name,
+      id==="colorless"?"#9a8fc7":CLASSES[id].color]))
+    .map(([f,label,color])=>`<button type="button" class="ed-chip ${D.clsFilter===f?"sel":""}"
+      aria-pressed="${D.clsFilter===f}" onclick="edSetClsFilter('${f}')">${color?`<span class="dot" style="background:${color}"></span>`:""}${label}</button>`).join("");
+  const rarityChips=[["all","全部稀有度"],["starter","初始"],["common","普通"],
+      ["uncommon","罕見"],["rare","稀有"],["colorless","無色"]]
+    .map(([f,label])=>`<button type="button" class="ed-chip ${D.rarityFilter===f?"sel":""}"
+      aria-pressed="${D.rarityFilter===f}" onclick="edSetRarityFilter('${f}')">${label}</button>`).join("");
+  let lastCls=null;
+  const grid=shown.map(c=>{
+    const n=counts[c.id]||0, locked=endlessCardLocked(c);
+    let head="";
+    if(D.clsFilter==="all"&&c.cls!==lastCls){
+      lastCls=c.cls;
+      const name=c.cls==="colorless"?"無色":CLASSES[c.cls].name;
+      const color=c.cls==="colorless"?"#9a8fc7":CLASSES[c.cls].color;
+      head=`<div class="ed-section" style="color:${color}">${name}卡牌池（${shown.filter(x=>x.cls===c.cls).length} 張）</div>`;
+    }
+    const meta=c.cls==="colorless"?"無色卡":CLASSES[c.cls].name+" · "+RARITY_NAME[c.rarity];
+    const badge=locked?`<span class="ed-badge locked">${icon("key")} 需解鎖</span>`
+      :n?`<span class="ed-badge">已選 ×${n}</span>`:"";
+    return head+`<div class="ed-card-wrap ${locked?"is-locked":""} ${n?"is-picked":""} ${n>=2?"is-maxed":""}">
+      ${badge}
+      ${cardHTML(makeCard(c.id),{attrs:`onclick="edPick('${c.id}')" aria-pressed="${n>0}"`}).replace('loading="eager"','loading="lazy"')}
+      <span class="ed-card-meta">${meta}</span>
+    </div>`;
+  }).join("");
+  const pickedOrder=[];
+  D.picked.forEach(id=>{ if(!pickedOrder.includes(id)) pickedOrder.push(id); });
+  const trayChips=pickedOrder.map(id=>{
+    const c=CARD[id], color=c.cls==="colorless"?"#9a8fc7":CLASSES[c.cls].color;
+    return `<button type="button" class="ed-picked-chip" style="border-color:${color}"
+      aria-label="移除一張「${esc(c.name)}」" onclick="edRemove('${id}')">
+      <span class="dot" style="background:${color}"></span>${esc(c.name)} ×${counts[id]}<span class="x">✕</span></button>`;
+  }).join("");
+  const left=10-D.picked.length;
+  return `<div class="fade-in endless-draft">
+    <div class="ed-head">
+      <button type="button" class="btn btn-sm btn-ghost" onclick="exitEndlessDraft()">${icon("back")} 返回（保留已選）</button>
+      <h2>無盡模式：自己選 10 張起始卡</h2>
+      <p class="ed-sub">以${cls.name}出發：生命 ${cls.hp}、金幣 ${cls.gold}、起始遺物「${esc(relic.name)}」沿用${cls.name}，起始牌組由你自己組。全部職業與無色卡都能選，普通、罕見、稀有、初始全開放，同一張最多 2 張；狀態與詛咒卡不能選。</p>
+      <p class="ed-hint">點卡片加入已選清單；長按卡片（電腦滑鼠停留）放大檢視，黃色關鍵字可點按看效果。選滿 10 張會跳出確認，確認後才開始。</p>
+    </div>
+    <div class="ed-controls">
+      <div class="ed-search-row">
+        <span class="ed-search-ic">${icon("search")}</span>
+        <input id="ed-search" type="search" value="${esc(D.query)}" placeholder="搜尋卡名或效果（例如：中毒、抽牌）"
+          aria-label="搜尋卡牌" oninput="edSearch(this.value)">
+        ${D.query?`<button type="button" class="btn btn-sm btn-ghost" onclick="edSearch('')">清除搜尋</button>`:""}
+      </div>
+      <div class="ed-filter-row" role="group" aria-label="依職業篩選"><span class="ed-filter-label">職業</span>${clsChips}</div>
+      <div class="ed-filter-row" role="group" aria-label="依稀有度篩選"><span class="ed-filter-label">稀有度</span>${rarityChips}</div>
+    </div>
+    <p class="ed-result">顯示 ${shown.length} 張，共 ${pool.length} 張</p>
+    ${shown.length?`<div class="ed-grid">${grid}</div>`:`<div class="ed-empty">沒有符合的卡，換個關鍵字或篩選試試。</div>`}
+    <div class="ed-tray">
+      <div class="ed-tray-head">
+        <span class="ed-count">已選 ${D.picked.length} / 10 張</span>
+        <span class="ed-tray-hint">${D.picked.length?"點已選卡片移除一張":""}</span>
+        <button type="button" class="btn btn-sm btn-ghost" onclick="edScrollToControls()">${icon("search")} 回到搜尋／篩選</button>
+      </div>
+      ${D.picked.length?`<div class="ed-picked">${trayChips}</div>`
+        :`<div class="ed-picked"><span class="ed-picked-empty">還沒選卡，點上方卡片加入。</span></div>`}
+      <div class="ed-tray-actions">
+        <button type="button" class="btn" onclick="edClear()" ${D.picked.length?"":"disabled"}>清空重選</button>
+        <button type="button" class="btn" onclick="exitEndlessDraft()">返回（保留已選）</button>
+        <button type="button" class="btn btn-gold" onclick="openEndlessConfirm()" ${left?"disabled":""}>${left?"還差 "+left+" 張":"確認這 10 張，開始無盡模式"}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
 /* ===== 大廳金幣 / 性轉外觀商店 =====
    大廳金幣與局內金幣分開：失敗或通關結算時依表現發放（lobbyRewardFor），
    跨局存在 localStorage，也包進存檔碼。性轉外觀買了永久解鎖，
@@ -4208,11 +4552,23 @@ function hasPower(id){ return !!(G&&G.combat&&G.combat.powers.some(p=>p.id===id)
 function powerStacks(id){ if(!G||!G.combat) return 0; const p=G.combat.powers.find(p=>p.id===id); return p?p.stacks:0; }
 function maxEnergy(){ return 3+(G?G.relics.filter(id=>RELIC[id].energy).length:0); }
 
-function startRun(clsId,force,mode){
+function startRun(clsId,force,mode,customDeck){
   mode=mode||selectedMode;
   if(mode==="endless"&&!endlessUnlocked()){ toast("無盡模式尚未解鎖：先在一般模式破關一次"); return; }
   if(CLASSES[clsId]&&CLASSES[clsId].skinOf&&!skinUnlocked(clsId)&&!adminUnlocked){
     toast("這個外觀還沒解鎖，先到大廳商店購買"); showLobbyShop(); return;
+  }
+  /* 無盡模式：先選職業，再自己選 10 張起始卡，選滿跳確認才真正開始；
+     customDeck 是確認視窗傳回的 10 張（覆蓋存檔警告已寫在確認視窗裡），直接開局。
+     一般模式與舊存檔不受影響。 */
+  if(mode==="endless"&&!customDeck){ openEndlessDraft(clsId); return; }
+  if(mode==="endless"&&customDeck){
+    const deckOk=Array.isArray(customDeck)&&customDeck.length===10
+      &&customDeck.every(id=>{ const c=CARD[id];
+        return c&&!c.retired&&c.cls!=="status"&&c.cls!=="curse"
+          &&!(c.cls==="plagueF"&&!skinUnlocked("plagueF")&&clsId!=="plagueF"); })
+      &&customDeck.every(id=>customDeck.filter(x=>x===id).length<=2);
+    if(!deckOk){ openEndlessDraft(clsId); return; }
   }
   if(!force&&readSave()){
     openModal(`<h2>開始新的一局？</h2><p class="modal-sub">你有儲存的爬塔進度，開始新局會覆蓋它。想接著玩的話，點「繼續遊戲」。</p>
@@ -4231,10 +4587,12 @@ function startRun(clsId,force,mode){
     stats:{kills:0,elites:0,bosses:0,cardsPlayed:0,damageDealt:0,damageTaken:0,goldEarned:0,start:Date.now()},
     pickerAfter:null, victory:false,
   };
-  cls.deck.forEach(([id,n])=>{ for(let i=0;i<n;i++) G.deck.push(makeCard(id)); });
+  if(customDeck) customDeck.forEach(id=>G.deck.push(makeCard(id)));
+  else cls.deck.forEach(([id,n])=>{ for(let i=0;i<n;i++) G.deck.push(makeCard(id)); });
   G.relics.push(cls.relic);
   G.potions[0]=pick(["fire","blockPot","energyPot","swiftPot","strengthPot"]);
   G.map=genMap(1);
+  draftActive=false; endlessDraft=null; selectedClass=clsId; selectedMode=mode;
   audio();
   render();
   toast((mode==="endless"?"無盡模式第 1 輪 · ":"")+ACTS[0].name+" — 選擇你的路線");
@@ -4708,7 +5066,7 @@ document.addEventListener("pointerup",ev=>{
   if(b) b.blur();
 });
 function render(){
-  const screenKey=!G?"class":G.screen;
+  const screenKey=draftActive?"draft":!G?"class":G.screen;
   /* 音樂強度跟著畫面走：精英／Boss 戰熱血化，一般戰鬥維持懸疑戰鬥曲，
      戰鬥結束回到獎勵／地圖等畫面就自動切回探索曲 */
   setMusicMode(screenKey==="combat"&&G.combat
@@ -4716,6 +5074,12 @@ function render(){
     :"explore");
   const screenChanged=screenKey!==lastScreenKey;
   lastScreenKey=screenKey;
+  if(draftActive){
+    patchApp(endlessDraftHTML());
+    if(screenChanged) window.scrollTo(0,0);
+    refreshCardZoomAfterRender();
+    return;
+  }
   if(!G){
     patchApp(classSelectHTML());
     if(screenChanged) window.scrollTo(0,0);
@@ -4855,7 +5219,7 @@ function classSelectHTML(){
         ${variantHTML}
         <div class="class-actions">
           <button type="button" class="btn btn-sm btn-ghost" onclick="event.stopPropagation();showCardPool('${cls.id}')">卡牌池</button>
-          <button type="button" class="btn btn-sm ${isSel?"btn-gold":""}" onclick="event.stopPropagation();startRun('${cls.id}')">以${cls.name}出發</button>
+          <button type="button" class="btn btn-sm ${isSel?"btn-gold":""}" onclick="event.stopPropagation();startRun('${cls.id}')">${selectedMode==="endless"&&endlessUnlocked()?"以"+cls.name+"選起始卡":"以"+cls.name+"出發"}</button>
         </div>
       </div>
     </div>`;
@@ -4873,7 +5237,7 @@ function classSelectHTML(){
     ${modeBarHTML()}
     <div class="class-grid">${cards}</div>
     <div class="start-bar">
-      <button type="button" class="btn btn-gold" onclick="startRun('${selectedClass}')">${selectedMode==="endless"&&endlessUnlocked()?"以"+CLASSES[selectedClass].name+"開始無盡模式":"以"+CLASSES[selectedClass].name+"開始爬塔"}</button>
+      <button type="button" class="btn btn-gold" onclick="startRun('${selectedClass}')">${selectedMode==="endless"&&endlessUnlocked()?"以"+CLASSES[selectedClass].name+"選 10 張起始卡":"以"+CLASSES[selectedClass].name+"開始爬塔"}</button>
       <button type="button" class="btn" onclick="showHelp()">玩法說明</button>
       <button type="button" class="btn btn-ghost" data-music-btn="main" onclick="showMusicSettings()" aria-haspopup="dialog" title="背景音樂（${musicOn?musicVolume+"%":"關"}）">${icon(musicOn?"music":"musicOff")} 音樂${musicOn?musicVolume+"%":"關"}</button>
       <button type="button" class="btn btn-ghost" onclick="toggleSound()" aria-pressed="${soundOn}">${icon(soundOn?"sound":"mute")} 音效${soundOn?"開":"關"}</button>
@@ -4898,7 +5262,7 @@ function modeBarHTML(){
     </button>
     <button type="button" class="mode-btn ${selectedMode==="endless"?"sel":""} ${unlocked?"":"locked"}" onclick="selectMode('endless')" aria-pressed="${selectedMode==="endless"}">
       <span>${icon(unlocked?"refresh":"key")} 無盡模式${unlocked?"":"（未解鎖）"}</span>
-      <small>${unlocked?(skinUnlocked("plagueF")?"五職業卡池自由混搭（含女瘟疫醫生），五章一輪無限循環":"四職業卡池自由混搭，五章一輪無限循環，怪物隨輪次變強"):"在一般模式破關一次後解鎖"}</small>
+      <small>${unlocked?(skinUnlocked("plagueF")?"開局自己選 10 張起始卡，五職業＋無色自由混搭，五章一輪無限循環":"開局自己選 10 張起始卡，四職業＋無色自由混搭，五章一輪無限循環，怪物隨輪次變強"):"在一般模式破關一次後解鎖"}</small>
     </button>
     <button type="button" class="mode-btn" onclick="showLeaderboard()">
       <span>${icon("crown")} 本機排行榜</span>
@@ -5439,7 +5803,7 @@ function endHTML(){
   if(G.victory){
     title="無光王座征服！";
     desc=cls.name+"擊敗了無光魔王巴爾，五章全數通關。這座塔記住了你的名字。"+
-      (G.justUnlocked?"<br><b style=\"color:var(--gold2)\">無盡模式已解鎖！</b>回主畫面選擇無盡模式，四職業卡池混搭，五章一輪無限爬下去。":"");
+      (G.justUnlocked?"<br><b style=\"color:var(--gold2)\">無盡模式已解鎖！</b>回主畫面選擇無盡模式，開局自己從全部職業卡池選 10 張起始卡，五章一輪無限爬下去。":"");
   }else if(endless){
     title="無盡旅途結束";
     desc=cls.name+"在無盡模式第 "+G.loop+" 輪的"+ACTS[G.act-1].name+"倒下，到達第 "+G.floorCount+" 層。";
@@ -5853,7 +6217,7 @@ function modalBackdropClick(ev){
 function closeModal(){ hideCardZoom(true); modalBackdropHandler=null; $("#modal-root").innerHTML=""; }
 /* 防誤觸確認視窗：戰鬥獎勵選卡／跳過卡牌、商店買卡／遺物／藥水／刪牌、
    休息處鍛造選牌／直接出發、事件升級／移除／複製選牌、
-   戰鬥中使用藥水、地圖精英／Boss 節點共用。
+   戰鬥中使用藥水、地圖精英／Boss 節點、無盡模式選滿 10 張開始與清空已選共用。
    休息回復、一般事件選項、一般地圖節點與結束回合不走這裡，點了直接生效。
    按確認才執行 onConfirm；按取消、點視窗外或按 Esc 執行 onCancel（沒有就只是關閉），
    不加入牌組、不扣錢。視窗裡的黃色關鍵字照常可點按／懸停看效果（全域委派），
@@ -5867,7 +6231,7 @@ function openConfirm(opts){
     <div class="confirm-actions">
       <button type="button" class="btn btn-gold" id="confirm-yes" onclick="confirmPending()">${esc(opts.confirmLabel||"確認")}</button>
       <button type="button" class="btn" id="confirm-no" onclick="cancelConfirm()">${esc(opts.cancelLabel||"取消")}</button>
-    </div></div>`,"confirm-modal",cancelConfirm);
+    </div></div>`,"confirm-modal"+(opts.cls?" "+opts.cls:""),cancelConfirm);
   document.querySelectorAll(".confirm-modal .kw").forEach(kw=>kw.setAttribute("tabindex","0"));
   const no=$("#confirm-no"); if(no) no.focus({preventScroll:true});
 }
@@ -5992,7 +6356,7 @@ function showHelp(){
       <div><b>荊棘</b>：被攻擊時反彈等量傷害，本場戰鬥有效。 <b>再生</b>：回合開始回復等量生命並 -1 層。 <b>鎖定</b>：元素球對其傷害 +50%，每回合 -1 層。</div>
       <div><b>卡牌關鍵字</b>（顯示在卡面下方）：<b>消耗</b>=打出後本場戰鬥移除，不進棄牌堆；<b>虛無</b>=回合結束時若在手牌中自動消失；<b>固有</b>=戰鬥第一回合必定抽到；<b>保留</b>=回合結束時不棄掉；<b>無法打出</b>=只能佔位置或等它消失。</div>
       <div><b>招式預告</b>：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。</div>
-      <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。起始牌組與遺物選一個主職業，獎勵、商店與事件給牌時四職業卡池全部混搭；五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
+      <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；女瘟疫醫生未解鎖時她的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
       <div><b>存檔碼</b>：主畫面「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。</div>
       <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（第一批：女瘟疫醫生 500 金幣，蠱蟲寄生機制與專屬卡池）；買了永久解鎖，在選角畫面切換原版／女版，其他職業外觀陸續推出。</div>
       <div><b>狀態牌 / 詛咒牌</b>：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。</div>
@@ -7796,6 +8160,7 @@ function mouseInFloatingZoom(ev){
 }
 function showFloatingZoom(el){
   if(zoomMode==="overlay") return;
+  if(document.querySelector(".confirm-modal")) return; /* 確認視窗裡卡已放大，不再浮一張蓋住按鈕 */
   if(typeof dragState!=="undefined"&&dragState&&dragState.active) return;
   const box=$("#card-zoom"); if(!box||!el.isConnected) return;
   if(zoomMode==="floating"&&zoomSource===el&&zoomLabel===el.getAttribute("aria-label")){
