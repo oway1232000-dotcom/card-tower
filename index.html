@@ -194,6 +194,7 @@ svg.ic{width:18px;height:18px;flex:none}
 .gcard.rarity-uncommon{border-color:#5aa7e8}
 .gcard.rarity-rare{border-color:var(--gold); box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 12px rgba(227,179,65,.25)}
 .gcard.rarity-colorless{border-color:#9a8fc7}
+.gcard.rarity-token{border-color:#b8863b;box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 10px rgba(184,134,59,.3)}
 .gcard.rarity-curse,.gcard.rarity-status{border-color:#5c4a4a;background:linear-gradient(180deg,#33262a,#1d161c)}
 .gcard .cost-orb{
   position:absolute;top:5px;left:5px;z-index:3;width:29px;height:29px;border-radius:50%;
@@ -1214,10 +1215,16 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.36.2";
+const GAME_VERSION="1.37.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.37.0",date:"2026-12-15",title:"戰士新卡「翻屍體」登場，融合之錘退場",notes:[
+    "戰士新增罕見技能「翻屍體」（1 費）：隨機將一張「武器卡」「防具卡」或「生命藥水」加入手牌，翻到的卡都是 0 費、帶消耗——武器卡造成 10 點傷害，防具卡獲得 10 點格擋，生命藥水回復 6 點生命。升級「翻屍體」後翻到的會是升級版戰利品（13 點傷害／13 點格擋／回復 8 點生命）。四張卡都有專屬插圖；「翻屍體」會出現在戰士的戰鬥獎勵、商店與無盡模式選卡池，三張戰利品卡只會由「翻屍體」翻出來，不會直接出現在獎勵或商店",
+    "戰士起始牌組調整：移出 1 張「防禦」，換入 1 張「翻屍體」，維持 10 張（打擊 5、防禦 3、重擊 1、翻屍體 1）。開局就能翻屍體，翻到防具卡補防禦、武器卡補傷害、生命藥水補血，前期不再只有打擊和防禦來回。進行中的一局牌組不變，新開的戰士局才用新起始牌組",
+    "遺物「融合之錘」（每回合能量 +1，但不能在休息處升級卡牌）正式退場：之後不會再出現在 Boss 遺物、商店或事件，休息處鍛造不再被它擋下。已經持有融合之錘的舊存檔照常接著玩——這局保留每回合 +1 能量，但休息處可以正常升級卡牌了",
+    "其他職業、怪物與存檔不變，更新後接著玩就好",
+  ]},
   {version:"1.36.2",date:"2026-12-15",title:"選角畫面：性轉切換改成滑動開關",notes:[
     "瘟疫醫生卡片上原本兩格「原版／女版」按鈕，改成一個滑動切換開關：左邊原版、右邊性轉，手指滑動或點一下就能切換，滑鈕平滑滑過去，立繪、職業資訊與初始遺物跟著一起換",
     "女瘟疫醫生還沒解鎖時也能滑過去預覽她的立繪與蠱蟲寄生機制，卡片會標示「未解鎖 · 商店 500 金幣」，開始按鈕變成前往大廳商店解鎖，不會誤觸直接開始；滑回左邊就是原版瘟疫醫生",
@@ -1491,7 +1498,7 @@ const EN={
 "火焰屏障":"Flame Barrier","幽靈鎧甲":"Ghostly Armor","激怒":"Inflame","威嚇":"Intimidate",
 "金屬化":"Metallicize","突破":"Power Through","破裂":"Rupture","第二風":"Second Wind",
 "見紅":"Seeing Red","衝擊波":"Shockwave","尋找弱點":"Spot Weakness","上勾拳":"Uppercut",
-"旋風斬":"Whirlwind","狂怒":"Rage","壁壘":"Barricade","狂暴":"Berserk","重錘":"Bludgeon",
+"旋風斬":"Whirlwind","狂怒":"Rage","翻屍體":"Loot the Corpse","武器卡":"Weapon Card","防具卡":"Armor Card","生命藥水":"Life Potion","壁壘":"Barricade","狂暴":"Berserk","重錘":"Bludgeon",
 "殘暴":"Brutality","腐化":"Corruption","惡魔形態":"Demon Form","雙倍打擊":"Double Tap",
 "掘墓":"Exhume","餵食":"Feed","惡魔之火":"Fiend Fire","獻祭":"Immolate","無懈可擊":"Impervious",
 "重甲衝鋒":"Juggernaut","突破極限":"Limit Break","祭品":"Offering","死神":"Reaper",
@@ -1590,6 +1597,8 @@ const EN={
 "對所有敵人造成 {dmg} 點傷害。將一張「灼傷」加入棄牌堆。":"Deal {dmg} damage to ALL enemies. Add a Burn into your discard pile.",
 "每當你獲得格擋，對隨機敵人造成 {powN} 點傷害。":"Whenever you gain Block, deal {powN} damage to a random enemy.",
 "使你的力量翻倍。":"Double your Strength.",
+"隨機翻出一張 0 費、消耗的戰利品加入手牌：「武器卡」10 傷／「防具卡」10 格擋／「生命藥水」回復 6。":"Add a random 0-cost loot card with Exhaust into your hand: Weapon Card (10 damage) / Armor Card (10 Block) / Life Potion (heal 6 HP).",
+"隨機翻出一張 0 費、消耗的升級版戰利品加入手牌：「武器卡」13 傷／「防具卡」13 格擋／「生命藥水」回復 8。":"Add a random upgraded 0-cost loot card with Exhaust into your hand: Weapon Card (13 damage) / Armor Card (13 Block) / Life Potion (heal 8 HP).",
 "失去 {loseHp} 點生命。獲得 {energy} 點能量，抽 {draw} 張牌。":"Lose {loseHp} HP. Gain {energy} Energy and draw {draw} cards.",
 "對所有敵人造成 {dmg} 點傷害。每擊中一個敵人，回復等量生命。":"Deal {dmg} damage to ALL enemies. Heal HP equal to the damage dealt to each enemy.",
 "引導 1 個閃電球。":"Channel 1 Lightning Orb.",
@@ -1765,7 +1774,7 @@ const EN={
 "沉鐘地牢":"Sunken Bell Dungeon","腐心沼澤":"Rotheart Swamp","倒懸尖塔":"Inverted Spire",
 "熔心深淵":"Molten Abyss","無光王座":"Lightless Throne","無光魔王巴爾":"Baal, the Lightless Demon King",
 "攻擊":"Attack","技能":"Skill","能力":"Power","狀態":"Status",
-"初始":"Starter","普通":"Common","罕見":"Uncommon","稀有":"Rare","無色":"Colorless","詛咒":"Curse",
+"初始":"Starter","普通":"Common","罕見":"Uncommon","稀有":"Rare","無色":"Colorless","詛咒":"Curse","戰利品":"Loot",
 "戰鬥":"Battle","精英":"Elite","事件":"Event","休息":"Rest","商店":"Shop",
 "地圖":"Map","戰鬥中":"In Combat","戰鬥獎勵":"Combat Reward","休息處":"Rest Site",
 "力量":"Strength","敏捷":"Dexterity","專注":"Focus","虛弱":"Weak","易傷":"Vulnerable","脆弱":"Frail",
@@ -1839,7 +1848,7 @@ const EN={
 "星盤":"Astrolabe","獲得時：隨機將牌組中 3 張非詛咒牌變換為隨機職業牌，並升級它們。":"Upon pickup, transform 3 random non-Curse cards in your deck into random cards of your class and Upgrade them.",
 "潘朵拉魔盒":"Pandora's Box","獲得時：將牌組中所有初始牌變換為隨機職業牌。":"Upon pickup, transform all Starter cards in your deck into random cards of your class.",
 "咖啡滴漏":"Coffee Dripper","每回合能量 +1。不能在休息處回復生命。":"Gain 1 Energy each turn. You cannot heal at Rest Sites.",
-"融合之錘":"Fusion Hammer","每回合能量 +1。不能在休息處升級卡牌。":"Gain 1 Energy each turn. You cannot Upgrade cards at Rest Sites.",
+"融合之錘":"Fusion Hammer","每回合能量 +1。（已退場遺物：之後不會再出現；已持有的這局保留效果，休息處照常可以升級卡牌。）":"Gain 1 Energy each turn. (Retired relic: it will no longer appear; if you already have it, you keep the effect for this run and can Upgrade cards at Rest Sites as usual.)",
 "詛咒鑰匙":"Cursed Key","每回合能量 +1。開啟寶箱時，獲得一張詛咒「疑慮」。":"Gain 1 Energy each turn. When you open a Treasure chest, gain a Doubt Curse.",
 "靈質":"Ectoplasm","每回合能量 +1。不能再獲得金幣。":"Gain 1 Energy each turn. You can no longer gain Gold.",
 "靈酒":"Sozu","每回合能量 +1。不能再獲得藥水。":"Gain 1 Energy each turn. You can no longer obtain potions.",
@@ -2189,7 +2198,6 @@ const EN={
 "按確認才扣錢並加入牌組；按取消不扣錢。卡面上的黃色關鍵字可以點按看效果。":"Confirm to pay and add it to your deck; cancel to pay nothing. Yellow keywords on the card can be tapped to see their effects.",
 "點擊卡牌後會先跳出確認視窗，按「確認移除這張牌」才扣錢移除；按取消可以回來重選，不會扣錢。想先看清楚，滑鼠移到卡上、或長按卡牌可放大檢視。":"Tap a card to open a confirmation window; only “Confirm remove” charges you and removes it. Cancel to choose again for free. To look closely, hover with the mouse or long-press to enlarge.",
 "咖啡滴漏讓你無法休息回復":"Coffee Dripper prevents resting to heal",
-"融合之錘讓你無法升級卡牌":"Fusion Hammer prevents Upgrading cards",
 "升級牌組中的一張牌（選好後先確認）":"Upgrade a card in your deck (confirm after choosing)",
 "直接出發":"Head Out Now","不休息，繼續爬塔（會先確認）":"Don't rest; keep climbing (asks first)",
 "鍛造":"Smith","確認直接出發？":"Head out now?",
@@ -2554,6 +2562,13 @@ const EN={
 "女瘟疫醫生還沒解鎖時也能滑過去預覽她的立繪與蠱蟲寄生機制，卡片會標示「未解鎖 · 商店 500 金幣」，開始按鈕變成前往大廳商店解鎖，不會誤觸直接開始；滑回左邊就是原版瘟疫醫生":"Even before unlocking her, you can slide over to preview the Female Plague Doctor's portrait and Gu Parasite mechanic. The card shows “Locked · Shop 500 coins” and the start button becomes a trip to the Lobby Shop instead, so you cannot start by mistake. Slide back left for the original Plague Doctor.",
 "玩法、數值、卡池、解鎖狀態與存檔完全不變":"Gameplay, numbers, card pools, unlocks, and saves are completely unchanged",
 
+/* 翻屍體與融合之錘退場（v1.37.0） */
+"戰士新卡「翻屍體」登場，融合之錘退場":"New Warrior Card “Loot the Corpse”; Fusion Hammer Retires",
+"戰士新增罕見技能「翻屍體」（1 費）：隨機將一張「武器卡」「防具卡」或「生命藥水」加入手牌，翻到的卡都是 0 費、帶消耗——武器卡造成 10 點傷害，防具卡獲得 10 點格擋，生命藥水回復 6 點生命。升級「翻屍體」後翻到的會是升級版戰利品（13 點傷害／13 點格擋／回復 8 點生命）。四張卡都有專屬插圖；「翻屍體」會出現在戰士的戰鬥獎勵、商店與無盡模式選卡池，三張戰利品卡只會由「翻屍體」翻出來，不會直接出現在獎勵或商店":"The Warrior gains a new Uncommon Skill, Loot the Corpse (1 Energy): add a random Weapon Card, Armor Card, or Life Potion into your hand. The looted card costs 0 and has Exhaust — Weapon Card deals 10 damage, Armor Card gains 10 Block, Life Potion heals 6 HP. Upgrading Loot the Corpse loots upgraded versions instead (13 damage / 13 Block / heal 8 HP). All four cards have their own illustrations. Loot the Corpse appears in Warrior combat rewards, shops, and the Endless Mode draft pool; the three loot cards only come from Loot the Corpse and never appear directly in rewards or shops.",
+"戰士起始牌組調整：移出 1 張「防禦」，換入 1 張「翻屍體」，維持 10 張（打擊 5、防禦 3、重擊 1、翻屍體 1）。開局就能翻屍體，翻到防具卡補防禦、武器卡補傷害、生命藥水補血，前期不再只有打擊和防禦來回。進行中的一局牌組不變，新開的戰士局才用新起始牌組":"Warrior starting deck adjusted: one Defend is replaced by one Loot the Corpse, still 10 cards (5 Strike, 3 Defend, 1 Bash, 1 Loot the Corpse). You can loot from the very first fight — Armor Card for defense, Weapon Card for damage, Life Potion for healing — so the early game is no longer just Strike and Defend back and forth. Decks in runs already in progress are unchanged; only new Warrior runs use the new starting deck.",
+"遺物「融合之錘」（每回合能量 +1，但不能在休息處升級卡牌）正式退場：之後不會再出現在 Boss 遺物、商店或事件，休息處鍛造不再被它擋下。已經持有融合之錘的舊存檔照常接著玩——這局保留每回合 +1 能量，但休息處可以正常升級卡牌了":"The Fusion Hammer relic (Gain 1 Energy each turn, but you cannot Upgrade cards at Rest Sites) is officially retired: it will no longer appear as a Boss relic, in shops, or in events, and Rest Site smithing is no longer blocked by it. Old saves that already hold the Fusion Hammer keep playing as usual — you keep the +1 Energy for this run, and Rest Sites can Upgrade your cards again.",
+"其他職業、怪物與存檔不變，更新後接著玩就好":"Other classes, monsters, and saves are unchanged — just update and keep playing",
+
 };
 /* 帶數字／名稱的句型：[正則, (match, tr)=>英文]，tr 可遞迴翻譯擷取到的名稱 */
 const EN_PATTERNS=[
@@ -2820,6 +2835,7 @@ const EN_PATTERNS=[
 [/^第 (\d+) 回合。敵人的意圖已顯示，選擇要打出的牌。$/,(m)=>"Turn "+m[1]+". Enemy intents are shown; choose a card to play."],
 [/^能量不足（需要 (\d+)，目前 (\d+)）$/,(m)=>"Not enough Energy (needs "+m[1]+", have "+m[2]+")"],
 [/^打出「(.+)」$/,(m,tr)=>"Played “"+tr(m[1])+"”"],
+[/^「(.+)」！$/,(m,tr)=>"“"+tr(m[1])+"”!"],
 [/^將「(.+)」塞進你的棄牌堆！$/,(m,tr)=>"Stuffed “"+tr(m[1])+"” into your discard pile!"],
 [/^偷走了 (\d+) 金幣$/,(m)=>"Stole "+m[1]+" Gold"],
 [/^這是從前面數第 (\d+) 顆（共 (\d+) 顆）。$/,(m)=>"This is Orb #"+m[1]+" from the front (of "+m[2]+")."],
@@ -3576,7 +3592,7 @@ const CLASSES={
   warrior:{id:"warrior",name:"戰士",en:"WARRIOR",img:artSrc("hero-warrior"),color:"#d64541",hp:85,gold:80,
     mech:"<b>力量與格擋</b>的正面碾壓。越打越強，用重擊與全身撞擊把防禦變成傷害，靠燃燒之血續航。",
     relic:"burningBlood",stars:"★★☆",
-    deck:[["w_strike",5],["w_defend",4],["w_bash",1]]},
+    deck:[["w_strike",5],["w_defend",3],["w_bash",1],["w_lootcorpse",1]]},
   mage:{id:"mage",name:"法師",en:"MAGE",img:artSrc("hero-mage"),color:"#6f7df0",hp:72,gold:80,
     mech:"<b>元素球</b>自動攻擊與防禦：閃電球打隨機敵人、冰霜球給格擋、烈焰球燒全體、電漿球給能量。專注提升球的威力。",
     relic:"crackedCore",stars:"★★★",
@@ -3650,6 +3666,11 @@ const CARD_LIST=[
 {id:"w_spotweak",retired:1,cls:"warrior",name:"尋找弱點",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"eye",str:3,sp:"spotWeak",desc:"若目標打算攻擊，獲得 {str} 點力量。",up:{str:4}},
 {id:"w_uppercut",cls:"warrior",name:"上勾拳",cost:2,type:"attack",rarity:"uncommon",target:"enemy",icon:"hand",dmg:13,weak:1,vuln:1,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱與 {vuln} 層易傷。",up:{weak:2,vuln:2}},
 {id:"w_whirlwind",cls:"warrior",name:"旋風斬",cost:"X",type:"attack",rarity:"uncommon",target:"all",icon:"wind",dmg:5,sp:"whirlwind",desc:"對所有敵人造成 {dmg} 點傷害 X 次。",up:{dmg:8}},
+{id:"w_lootcorpse",cls:"warrior",name:"翻屍體",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"grave",sp:"lootCorpse",desc:"隨機翻出一張 0 費、消耗的戰利品加入手牌：「武器卡」10 傷／「防具卡」10 格擋／「生命藥水」回復 6。",descUp:"隨機翻出一張 0 費、消耗的升級版戰利品加入手牌：「武器卡」13 傷／「防具卡」13 格擋／「生命藥水」回復 8。",up:{}},
+/* 翻屍體的戰利品（token:1）：只由「翻屍體」產生，不進獎勵/商店/事件/無盡選卡/卡牌池預覽 */
+{id:"w_lootweapon",token:1,cls:"warrior",name:"武器卡",cost:0,type:"attack",rarity:"token",target:"enemy",icon:"sword",dmg:10,exh:1,desc:"造成 {dmg} 點傷害。",up:{dmg:13}},
+{id:"w_lootarmor",token:1,cls:"warrior",name:"防具卡",cost:0,type:"skill",rarity:"token",target:"none",icon:"shield",block:10,exh:1,desc:"獲得 {block} 點格擋。",up:{block:13}},
+{id:"w_lootpotion",token:1,cls:"warrior",name:"生命藥水",cost:0,type:"skill",rarity:"token",target:"none",icon:"potion",heal:6,exh:1,desc:"回復 {heal} 點生命。",up:{heal:8}},
 {id:"w_rage",retired:1,cls:"warrior",name:"狂怒",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"flame",sp:"rage",block:3,desc:"本回合每打出一張攻擊牌，獲得 {block} 點格擋。",up:{block:5}},
 /* ---- warrior rare ---- */
 {id:"w_barricade",cls:"warrior",name:"壁壘",cost:3,type:"power",rarity:"rare",target:"none",icon:"shield",pow:"barricade",powN:1,desc:"格擋在回合開始時不再消失。",up:{cost:2}},
@@ -3883,7 +3904,7 @@ const CARD_LIST=[
 ];
 const CARD={}; CARD_LIST.forEach(c=>CARD[c.id]=c);
 function cardPool(cls,rarity){
-  return CARD_LIST.filter(c=>c.cls===cls && (!rarity || c.rarity===rarity) && c.rarity!=="starter" && !c.retired);
+  return CARD_LIST.filter(c=>c.cls===cls && (!rarity || c.rarity===rarity) && c.rarity!=="starter" && !c.retired && !c.token);
 }
 /* 無盡模式：給牌時全職業卡池全部開放混搭（起始牌組開局自己選 10 張，遺物仍是主職業） */
 function mixedPool(rarity){
@@ -3891,7 +3912,7 @@ function mixedPool(rarity){
     /* 女瘟疫醫生卡池：解鎖後（或正用她爬無盡時）才混入，未解鎖不出現 */
     const classes=["warrior","mage","necro","plague"];
     if(skinUnlocked("plagueF")||G.cls==="plagueF") classes.push("plagueF");
-    return CARD_LIST.filter(c=>classes.includes(c.cls)&&(!rarity||c.rarity===rarity)&&c.rarity!=="starter"&&!c.retired);
+    return CARD_LIST.filter(c=>classes.includes(c.cls)&&(!rarity||c.rarity===rarity)&&c.rarity!=="starter"&&!c.retired&&!c.token);
   }
   return cardPool(G.cls,rarity);
 }
@@ -3947,10 +3968,10 @@ function cardDesc(inst){
     tagsText:LANG==="en"?shownTags.map(t=>KW_EN[KEYWORD_KEYS[t]]).join(" · "):shownTags.join(" · ")};
 }
 const TYPE_NAME={attack:"攻擊",skill:"技能",power:"能力",status:"狀態"};
-const RARITY_NAME={starter:"初始",common:"普通",uncommon:"罕見",rare:"稀有",colorless:"無色",status:"狀態",curse:"詛咒"};
-/* 卡牌插圖：209 張卡各一張專屬圖，獨立檔案 assets/cards/<卡片id>.webp（540x280，
+const RARITY_NAME={starter:"初始",common:"普通",uncommon:"罕見",rare:"稀有",colorless:"無色",status:"狀態",curse:"詛咒",token:"戰利品"};
+/* 卡牌插圖：247 張卡各一張專屬圖，獨立檔案 assets/cards/<卡片id>.webp（540x280，
    預裁 27:14 與卡圖框同比例，fill 不拉伸、iPhone 不黑圖），只載入畫面上用到的圖，
-   主檔不內嵌 209 張、手機開啟不用先抓完全部。升級版沿用同圖，靠 CSS 增亮＋金框區分。
+   主檔不內嵌 247 張、手機開啟不用先抓完全部。升級版沿用同圖，靠 CSS 增亮＋金框區分。
    若專屬圖載入失敗（例如只匯出單一 HTML 檔），退回舊的職業×類型共用圖（assets/card-*.webp）。 */
 function cardArt(d){ return "assets/cards/"+d.id+".webp"; }
 function cardArtFallback(d){
@@ -4046,7 +4067,7 @@ const RELIC_LIST=[
 {id:"astrolabe",name:"星盤",icon:"star",tier:"rare",desc:"獲得時：隨機將牌組中 3 張非詛咒牌變換為隨機職業牌，並升級它們。"},
 {id:"pandora",name:"潘朵拉魔盒",icon:"chest",tier:"rare",desc:"獲得時：將牌組中所有初始牌變換為隨機職業牌。"},
 {id:"coffee",name:"咖啡滴漏",icon:"flask",tier:"boss",desc:"每回合能量 +1。不能在休息處回復生命。",energy:1},
-{id:"fusionHammer",name:"融合之錘",icon:"hammer",tier:"boss",desc:"每回合能量 +1。不能在休息處升級卡牌。",energy:1},
+{id:"fusionHammer",retired:1,name:"融合之錘",icon:"hammer",tier:"boss",desc:"每回合能量 +1。（已退場遺物：之後不會再出現；已持有的這局保留效果，休息處照常可以升級卡牌。）",energy:1},
 {id:"cursedKey",name:"詛咒鑰匙",icon:"key",tier:"boss",desc:"每回合能量 +1。開啟寶箱時，獲得一張詛咒「疑慮」。",energy:1},
 {id:"ectoplasm",name:"靈質",icon:"ghost",tier:"boss",desc:"每回合能量 +1。不能再獲得金幣。",energy:1},
 {id:"sozu",name:"靈酒",icon:"potion",tier:"boss",desc:"每回合能量 +1。不能再獲得藥水。",energy:1},
@@ -4062,7 +4083,7 @@ ICON_PATHS.puzzle='<path d="M10 4a2 2 0 1 1 4 0h6v6a2 2 0 1 0 0 4v6h-6a2 2 0 1 1
 const RELIC={}; RELIC_LIST.forEach(r=>RELIC[r.id]=r);
 function hasRelic(id){ return !!(typeof G!=="undefined"&&G&&G.relics.includes(id)); }
 function randomRelic(tiers){
-  const pool=RELIC_LIST.filter(r=>tiers.includes(r.tier)&&!G.relics.includes(r.id));
+  const pool=RELIC_LIST.filter(r=>tiers.includes(r.tier)&&!r.retired&&!G.relics.includes(r.id));
   return pool.length?pick(pool):null;
 }
 
@@ -4367,7 +4388,7 @@ function endlessCardLocked(c){
   return c.cls==="plagueF"&&!skinUnlocked("plagueF")&&(!endlessDraft||endlessDraft.clsId!=="plagueF");
 }
 function endlessDraftPool(){
-  return CARD_LIST.filter(c=>!c.retired&&c.cls!=="status"&&c.cls!=="curse")
+  return CARD_LIST.filter(c=>!c.retired&&!c.token&&c.cls!=="status"&&c.cls!=="curse")
     .sort((a,b)=>ED_CLASS_ORDER.indexOf(a.cls)-ED_CLASS_ORDER.indexOf(b.cls)
       ||ED_RARITY_ORDER[a.rarity]-ED_RARITY_ORDER[b.rarity]
       ||(a.cost==="X"?99:a.cost)-(b.cost==="X"?99:b.cost)
@@ -4380,7 +4401,7 @@ function endlessDraftPrune(){
   const seen={};
   endlessDraft.picked=endlessDraft.picked.filter(id=>{
     const c=CARD[id];
-    if(!c||c.retired||c.cls==="status"||c.cls==="curse"||endlessCardLocked(c)) return false;
+    if(!c||c.retired||c.token||c.cls==="status"||c.cls==="curse"||endlessCardLocked(c)) return false;
     seen[id]=(seen[id]||0)+1;
     return seen[id]<=2;
   }).slice(0,10);
@@ -4697,7 +4718,7 @@ function startRun(clsId,force,mode,customDeck){
   if(mode==="endless"&&customDeck){
     const deckOk=Array.isArray(customDeck)&&customDeck.length===10
       &&customDeck.every(id=>{ const c=CARD[id];
-        return c&&!c.retired&&c.cls!=="status"&&c.cls!=="curse"
+        return c&&!c.retired&&!c.token&&c.cls!=="status"&&c.cls!=="curse"
           &&!(c.cls==="plagueF"&&!skinUnlocked("plagueF")&&clsId!=="plagueF"); })
       &&customDeck.every(id=>customDeck.filter(x=>x===id).length<=2);
     if(!deckOk){ openEndlessDraft(clsId); return; }
@@ -4908,6 +4929,9 @@ function continueGame(){
       else { g.event=null; if(g.screen==="event") g.screen="map"; }
     }else if(g.event.result===null){ g.event=null; if(g.screen==="event") g.screen="map"; }
   }
+  /* v1.37.0 融合之錘退場：舊存檔待領獎勵/寶箱裡的遺物說明同步成新版，
+     已持有的融合之錘保留 +1 能量、休息處不再擋鍛造（定義保留、只是不再掉落） */
+  [g.reward,g.treasure].forEach(x=>{ if(x&&x.relic&&RELIC[x.relic.id]) x.relic=RELIC[x.relic.id]; });
   if(g.screen==="combat"&&!g.combat) g.screen="map";
   if(g.screen==="reward"&&!g.reward) g.screen="map";
   if(g.screen==="shop"&&!g.shop) g.screen="map";
@@ -5465,7 +5489,7 @@ function modeBarHTML(){
 }
 function showCardPool(clsId){
   const cls=CLASSES[clsId];
-  const pool=CARD_LIST.filter(c=>c.cls===clsId&&!c.retired);
+  const pool=CARD_LIST.filter(c=>c.cls===clsId&&!c.retired&&!c.token);
   const order={starter:0,common:1,uncommon:2,rare:3};
   pool.sort((a,b)=>order[a.rarity]-order[b.rarity]);
   openModal(`<h2 style="color:${cls.color}">${cls.name}卡牌池（${pool.length} 張）</h2>
@@ -5685,7 +5709,7 @@ function genShop(){
   }
   const relics=[];
   for(let i=0;i<3;i++){
-    const pool=RELIC_LIST.filter(r=>["common","uncommon","rare"].includes(r.tier)&&!G.relics.includes(r.id)&&!relics.some(x=>x.id===r.id));
+    const pool=RELIC_LIST.filter(r=>["common","uncommon","rare"].includes(r.tier)&&!r.retired&&!G.relics.includes(r.id)&&!relics.some(x=>x.id===r.id));
     if(!pool.length) break;
     const r=pick(pool);
     relics.push({id:r.id,price:price(r.tier==="rare"?260:r.tier==="uncommon"?200:150),sold:false});
@@ -5796,8 +5820,8 @@ function restHTML(){
     <div class="choice-list">
       <button class="choice-btn" ${hasRelic("coffee")?"disabled":""} onclick="restHeal()">
         ${icon("camp")} 休息<small>${hasRelic("coffee")?"咖啡滴漏讓你無法休息回復":"回復 "+healAmt+" 點生命（30% 最大生命）"}</small></button>
-      <button class="choice-btn" ${hasRelic("fusionHammer")?"disabled":""} onclick="restUpgrade()">
-        ${icon("hammer")} 鍛造<small>${hasRelic("fusionHammer")?"融合之錘讓你無法升級卡牌":"升級牌組中的一張牌（選好後先確認）"}</small></button>
+      <button class="choice-btn" onclick="restUpgrade()">
+        ${icon("hammer")} 鍛造<small>升級牌組中的一張牌（選好後先確認）</small></button>
       <button class="choice-btn" onclick="confirmRestLeave()">${icon("tower")} 直接出發<small>不休息，繼續爬塔（會先確認）</small></button>
     </div>
   </div>`;
@@ -7320,6 +7344,9 @@ const SPECIALS={
     if(target&&target.st.vuln>0){ C.energy+=1; drawCards(1); } },
   entrench(){ const C=G.combat; gainBlock(C.block); },
   addWounds(){ addToHand(makeCard("s_wound")); addToHand(makeCard("s_wound")); },
+  lootCorpse(inst){ const id=pick(["w_lootweapon","w_lootarmor","w_lootpotion"]);
+    addToHand(makeCard(id,inst.up));
+    queueFloat("player","「"+CARD[id].name+"」！","info"); SFX.coin(); },
   secondWind(inst,d){ const C=G.combat;
     const nonAtk=C.hand.filter(c=>cDef(c).type!=="attack");
     C.hand=C.hand.filter(c=>cDef(c).type==="attack");
