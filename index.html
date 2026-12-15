@@ -119,6 +119,20 @@ svg.ic{width:18px;height:18px;flex:none}
 .class-actions .btn{flex:1}
 .start-bar{display:flex;justify-content:center;gap:12px;margin:26px 0 6px;flex-wrap:wrap}
 .start-bar .btn{font-size:18px;padding:14px 42px;border-radius:14px}
+/* 開始按鈕不跳：會隨職業／原版・性轉／未解鎖預覽／模式改變的文字，
+   全部版本疊在同一格（grid-area:1/1），只顯示目前那版，其餘
+   visibility:hidden 預留高度——格子永遠是最高那版的高度，切換時
+   職業卡與開始列的高度都不變，下面的開始按鈕就不會被推來推去。
+   隱藏版不吃點擊、不能聚焦、螢幕閱讀器也讀不到（aria-hidden）。 */
+.variant-info{display:grid}
+.vi-pane{grid-area:1/1;display:flex;flex-direction:column;gap:9px;visibility:hidden}
+.vi-pane.on{visibility:visible}
+.va-stack{flex:1;min-width:0;display:grid}
+.va-stack .btn{grid-area:1/1;visibility:hidden}
+.va-stack .btn.on{visibility:visible}
+.start-stack{display:grid}
+.start-stack>span{grid-area:1/1;visibility:hidden}
+.start-stack>span.on{visibility:visible}
 .continue-panel{max-width:760px;margin:22px auto 0;padding:16px 18px;border-radius:16px;
   border:1.5px solid #8a7434;background:linear-gradient(180deg,rgba(227,179,65,.14),rgba(227,179,65,.05));
   display:flex;align-items:center;gap:14px;flex-wrap:wrap;text-align:left}
@@ -555,9 +569,52 @@ body.dragging-card{cursor:grabbing}
 
 
 /* ---------- 大廳商店 / 性轉外觀 / Admin ---------- */
-.variant-toggle{display:flex;gap:6px}
-.variant-toggle .btn{flex:1;padding:7px 6px;font-size:12.5px;min-height:38px}
-.variant-toggle .btn.sel{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 0 2px rgba(227,179,65,.25)}
+/* 選角畫面性轉滑動開關：左原版、右性轉，滑動或點按切換。
+   滑鈕位置由 --vs-p（0 原版／1 性轉）決定，拖曳時 JS 直接寫入中間值，
+   放開後靠 transition 平滑滑到定位；touch-action:pan-y 讓水平拖曳不被
+   頁面捲動搶走，垂直捲動照常。 */
+.variant-switch{--vs-p:0;position:relative;display:flex;height:52px;border-radius:999px;cursor:pointer;
+  background:linear-gradient(180deg,#10121d,#171b2b);border:1px solid #3d4568;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.55);touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;outline:none}
+.variant-switch.on-f{--vs-p:1}
+.variant-switch:focus-visible{border-color:var(--gold);box-shadow:inset 0 2px 8px rgba(0,0,0,.55),0 0 0 3px rgba(227,179,65,.35)}
+.vs-thumb{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:calc(100% - 8px);border-radius:999px;
+  transform:translateX(calc(var(--vs-p)*100%));
+  background:linear-gradient(180deg,rgba(168,184,58,.32),rgba(168,184,58,.14));
+  border:1.5px solid #a8b83a;box-shadow:0 2px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .32s cubic-bezier(.22,1,.36,1),background .3s,border-color .3s}
+.variant-switch.on-f:not(.dragging) .vs-thumb,.variant-switch.dragging.drag-f .vs-thumb{
+  background:linear-gradient(180deg,rgba(224,106,160,.34),rgba(224,106,160,.15));border-color:#e06aa0}
+.variant-switch.dragging .vs-thumb{transition:background .3s,border-color .3s}
+.vs-label{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0;padding:2px 6px;text-align:center;color:#8b91a8;pointer-events:none;transition:color .25s}
+.vs-label b{font-size:14.5px;font-weight:900;letter-spacing:.14em;line-height:1.25;display:inline-flex;align-items:center;gap:4px}
+.vs-label b svg{width:13px;height:13px}
+.vs-label small{font-size:10.5px;font-weight:700;letter-spacing:.06em;line-height:1.3;opacity:.85}
+.variant-switch:not(.on-f):not(.dragging) .vs-left,
+.variant-switch.dragging:not(.drag-f) .vs-left,
+.variant-switch.on-f:not(.dragging) .vs-right,
+.variant-switch.dragging.drag-f .vs-right{color:#fff6dd}
+body.lang-en .vs-label b{font-size:13px;letter-spacing:.02em}
+body.lang-en .vs-label small{font-size:9.5px;letter-spacing:0}
+/* 瘟疫醫生立繪雙圖淡入淡出（原版／性轉），未解鎖預覽時性轉圖略暗＋鎖定徽章 */
+.variant-portrait img{transition:opacity .38s ease,transform .38s ease,filter .38s ease}
+.variant-portrait .vp-b{opacity:0;transform:scale(1.045)}
+.variant-portrait.show-f .vp-b{opacity:1;transform:none}
+.variant-portrait.show-f .vp-a{opacity:0}
+.variant-portrait.locked-preview .vp-b{filter:saturate(.72) brightness(.8)}
+.lock-badge{position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;max-width:calc(100% - 20px);
+  padding:4px 11px;border-radius:999px;background:rgba(10,11,18,.86);border:1px solid var(--gold);
+  color:var(--gold2);font-size:11.5px;font-weight:900;letter-spacing:.05em}
+.lock-badge svg{width:13px;height:13px}
+/* 切換時職業資訊（數值／機制／遺物）輕輕淡入；兩種狀態用不同 animation 名稱才會重播 */
+.class-card[data-variant="plague"] .class-meta,.class-card[data-variant="plague"] .mech,
+.class-card[data-variant="plague"] .starter-relic{animation:vsInfoA .32s ease}
+.class-card[data-variant="plagueF"] .class-meta,.class-card[data-variant="plagueF"] .mech,
+.class-card[data-variant="plagueF"] .starter-relic{animation:vsInfoB .32s ease}
+@keyframes vsInfoA{from{opacity:.25;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes vsInfoB{from{opacity:.25;transform:translateY(3px)}to{opacity:1;transform:none}}
 .lobby-balance{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;padding:12px 16px;
   border:1px solid #8a7434;border-radius:13px;background:linear-gradient(180deg,rgba(227,179,65,.14),rgba(227,179,65,.04));
   font-weight:900;color:var(--gold2)}
@@ -924,6 +981,11 @@ body.lang-zh-cn .ed-count,body.lang-zh-cn .ed-section{font-family:"Noto Serif SC
   .class-card .cls-title h2{font-size:21px}
   .class-body{padding:10px 11px 12px}
   .class-body .mech{font-size:12.5px}
+  /* 手機卡片窄：出發按鈕分寬一點、字小一點，最長標籤（以女瘟疫醫生選起始卡）
+     兩行排得完，預留高度才不會把按鈕拉成一大條 */
+  .class-actions>.btn-ghost{flex:.72}
+  .class-actions .va-stack{flex:1.28}
+  .class-actions .btn{padding:7px 6px;font-size:12.5px}
   .starter-relic{display:none}
   .battlefield{padding:12px 8px 10px;min-height:0}
   .battle-row{gap:6px}
@@ -1152,10 +1214,15 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.36.1";
+const GAME_VERSION="1.36.2";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.36.2",date:"2026-12-15",title:"選角畫面：性轉切換改成滑動開關",notes:[
+    "瘟疫醫生卡片上原本兩格「原版／女版」按鈕，改成一個滑動切換開關：左邊原版、右邊性轉，手指滑動或點一下就能切換，滑鈕平滑滑過去，立繪、職業資訊與初始遺物跟著一起換",
+    "女瘟疫醫生還沒解鎖時也能滑過去預覽她的立繪與蠱蟲寄生機制，卡片會標示「未解鎖 · 商店 500 金幣」，開始按鈕變成前往大廳商店解鎖，不會誤觸直接開始；滑回左邊就是原版瘟疫醫生",
+    "玩法、數值、卡池、解鎖狀態與存檔完全不變",
+  ]},
   {version:"1.36.1",date:"2026-12-15",title:"效能整理：開啟更快，玩法完全不變",notes:[
     "把原本包在主程序裡的職業立繪、怪物立繪與卡牌備用圖改成獨立圖片，用到才載入：主程序從約 5.9MB 瘦身到約 0.7MB，手機第一次開啟不用先下載全部圖片，進入遊戲更快，畫面與圖片品質完全一樣",
     "清掉重複的翻譯條目、沒用到的圖示與樣式，代碼整理清爽，之後更新更不容易出錯",
@@ -2271,7 +2338,7 @@ const EN={
 "無盡模式 / 本機排行榜":"Endless Mode / Local Leaderboard",
 "：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；女瘟疫醫生未解鎖時她的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。":": Unlocked on the main screen after clearing the game. Pick a class first (look, HP, and starting relic come from that class), then choose any 10 cards from all class pools plus Colorless as your starting deck — every rarity is available, up to 2 copies of the same card, and Female Plague Doctor cards cannot be picked until she is unlocked. A confirmation pops up at 10 cards before the run starts. Rewards, shops, and event card grants mix all class pools. Five acts loop endlessly; each loop enemies gain +35% HP and +18% damage, and you heal 30% after each act Boss. Death settlement scores by formula (floors×100 + kills×10 + Elites×150 + Bosses×500 + loops completed×1000); enter your name to record it in the local leaderboard top 50.",
 "：主畫面「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。":": “Save Code” on the main screen exports your current progress, Endless unlock, local leaderboard, and Lobby Coins / unlocked looks as a text code to keep; switch phones or browsers, paste to import (with a confirmation warning about overwriting), and keep playing. A malformed code never touches your current save.",
-"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（第一批：女瘟疫醫生 500 金幣，蠱蟲寄生機制與專屬卡池）；買了永久解鎖，在選角畫面切換原版／女版，其他職業外觀陸續推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (first batch: Female Plague Doctor for 500 coins, with Gu Parasite mechanics and her own card pool). Purchases are permanently unlocked; switch between original/female on the class select screen. Other class looks are coming in batches.",
+"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（第一批：女瘟疫醫生 500 金幣，蠱蟲寄生機制與專屬卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽），其他職業外觀陸續推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (first batch: Female Plague Doctor for 500 coins, with Gu Parasite mechanics and her own card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). Other class looks are coming in batches.",
 "狀態牌 / 詛咒牌":"Status Cards / Curse Cards",
 "：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。":": Negative cards enemies stuff into your deck (Status cards only exist for that combat) or Curses gained from events (they stay in your deck). Each card face states its effect and timing; long-press or hover to enlarge and read it clearly.",
 "爬塔進度":"Climbing progress",
@@ -2474,6 +2541,18 @@ const EN={
 "效能整理：開啟更快，玩法完全不變":"Performance Cleanup: Faster Loading, Gameplay Unchanged",
 "把原本包在主程序裡的職業立繪、怪物立繪與卡牌備用圖改成獨立圖片，用到才載入：主程序從約 5.9MB 瘦身到約 0.7MB，手機第一次開啟不用先下載全部圖片，進入遊戲更快，畫面與圖片品質完全一樣":"Class portraits, monster art, and fallback card art that used to be packed into the main file are now separate image files loaded only when needed: the main file shrank from about 5.9 MB to about 0.7 MB, so phones no longer download every image up front and the game starts faster, with identical visuals and image quality",
 "清掉重複的翻譯條目、沒用到的圖示與樣式，代碼整理清爽，之後更新更不容易出錯":"Removed duplicate translation entries and unused icons and styles, tidying up the code so future updates are less error-prone",
+
+/* 性轉滑動開關（v1.36.2） */
+"原版":"Original","性轉":"Swapped","中毒屍爆":"Poison & Corpse","蠱蟲寄生":"Gu Parasite",
+"瘟疫醫生外觀切換：原版／性轉":"Plague Doctor look switch: Original / Swapped",
+"未解鎖 · 商店 500 金幣":"Locked · Shop 500 coins",
+"大廳商店解鎖":"Unlock in Lobby Shop",
+"女瘟疫醫生需大廳商店解鎖":"Female Plague Doctor — unlock in Lobby Shop",
+"瘟疫醫生立繪":"Plague Doctor portrait","女瘟疫醫生立繪":"Female Plague Doctor portrait",
+"選角畫面：性轉切換改成滑動開關":"Class Select: Gender-Swap Toggle Becomes a Sliding Switch",
+"瘟疫醫生卡片上原本兩格「原版／女版」按鈕，改成一個滑動切換開關：左邊原版、右邊性轉，手指滑動或點一下就能切換，滑鈕平滑滑過去，立繪、職業資訊與初始遺物跟著一起換":"The two “Original / Female” buttons on the Plague Doctor card are now a single sliding switch: Original on the left, Swapped on the right. Slide it with your finger or tap to switch — the knob glides across and the portrait, class info, and starting relic change with it.",
+"女瘟疫醫生還沒解鎖時也能滑過去預覽她的立繪與蠱蟲寄生機制，卡片會標示「未解鎖 · 商店 500 金幣」，開始按鈕變成前往大廳商店解鎖，不會誤觸直接開始；滑回左邊就是原版瘟疫醫生":"Even before unlocking her, you can slide over to preview the Female Plague Doctor's portrait and Gu Parasite mechanic. The card shows “Locked · Shop 500 coins” and the start button becomes a trip to the Lobby Shop instead, so you cannot start by mistake. Slide back left for the original Plague Doctor.",
+"玩法、數值、卡池、解鎖狀態與存檔完全不變":"Gameplay, numbers, card pools, unlocks, and saves are completely unchanged",
 
 };
 /* 帶數字／名稱的句型：[正則, (match, tr)=>英文]，tr 可遞迴翻譯擷取到的名稱 */
@@ -4521,13 +4600,72 @@ function plagueVariant(){
   const v=readLobby().variant.plague;
   return (v==="plagueF"&&skinUnlocked("plagueF"))?"plagueF":"plague";
 }
+/* 未解鎖時滑到性轉＝預覽狀態：卡片顯示女版立繪與資訊，但不能開始
+   （開始按鈕變成前往大廳商店解鎖，startRun 也擋著）。滑回原版或解鎖後清除。 */
+let plaguePreviewLocked=false;
+function plagueShownId(){
+  return skinUnlocked("plagueF")?plagueVariant():(plaguePreviewLocked?"plagueF":"plague");
+}
 function setPlagueVariant(v){
-  if(v==="plagueF"&&!skinUnlocked("plagueF")){ showLobbyShop(); return; }
+  if(v==="plagueF"&&!skinUnlocked("plagueF")){
+    plaguePreviewLocked=true; selectedClass="plagueF"; SFX.card(); render(); return;
+  }
+  plaguePreviewLocked=false;
   const data=readLobby();
   data.variant.plague=v;
   writeLobby(data);
   selectedClass=v;
   SFX.card(); render();
+}
+/* 滑動開關操作：拖曳跟著手指走，放開過半就切換、沒過半滑回去；
+   點按（幾乎沒移動）直接切換。所有事件都 stopPropagation，
+   不會誤觸卡片選擇，更不會碰到開始按鈕。 */
+let variantDrag=null;
+function variantSwitchDown(ev){
+  ev.stopPropagation();
+  const el=ev.currentTarget;
+  variantDrag={el:el,id:ev.pointerId,x0:ev.clientX,moved:false};
+  try{ el.setPointerCapture(ev.pointerId); }catch(e){}
+}
+function variantSwitchMove(ev){
+  const d=variantDrag;
+  if(!d||ev.pointerId!==d.id) return;
+  ev.stopPropagation();
+  if(Math.abs(ev.clientX-d.x0)>7) d.moved=true;
+  if(!d.moved) return;
+  const r=d.el.getBoundingClientRect();
+  d.p=Math.min(1,Math.max(0,((ev.clientX-r.left)-r.width*0.25)/(r.width*0.5)));
+  d.el.classList.add("dragging");
+  d.el.classList.toggle("drag-f",d.p>0.5);
+  d.el.style.setProperty("--vs-p",d.p);
+}
+function variantSwitchUp(ev){
+  const d=variantDrag;
+  if(!d||ev.pointerId!==d.id) return;
+  variantDrag=null;
+  ev.stopPropagation();
+  const cur=d.el.classList.contains("on-f")?"plagueF":"plague";
+  d.el.classList.remove("dragging","drag-f");
+  if(!d.moved){ setPlagueVariant(cur==="plagueF"?"plague":"plagueF"); return; }
+  const target=d.p>0.5?"plagueF":"plague";
+  if(target===cur){ d.el.style.removeProperty("--vs-p"); return; }
+  setPlagueVariant(target);
+}
+function variantSwitchCancel(ev){
+  const d=variantDrag;
+  if(!d||ev.pointerId!==d.id) return;
+  variantDrag=null;
+  d.el.classList.remove("dragging","drag-f");
+  d.el.style.removeProperty("--vs-p");
+}
+function variantSwitchKey(ev){
+  const cur=ev.currentTarget.classList.contains("on-f")?"plagueF":"plague";
+  if(ev.key==="ArrowLeft"){ ev.preventDefault(); ev.stopPropagation(); setPlagueVariant("plague"); }
+  else if(ev.key==="ArrowRight"){ ev.preventDefault(); ev.stopPropagation(); setPlagueVariant("plagueF"); }
+  else if(ev.key==="Enter"||ev.key===" "){
+    ev.preventDefault(); ev.stopPropagation();
+    setPlagueVariant(cur==="plagueF"?"plague":"plagueF");
+  }
 }
 /* 結算大廳金幣：層數×3＋擊殺×2＋精英×15＋Boss×40，通關再 +100。
    通關一局約 500 上下，剛好買得起第一個外觀；打幾局失敗也存得到。 */
@@ -5184,40 +5322,93 @@ function potionClick(i){
 /* ================= class select ================= */
 function classSelectHTML(){
   const cards=Object.values(CLASSES).filter(c=>!c.skinOf).map(base=>{
-    /* 瘟疫醫生卡片依大廳商店解鎖狀態切換原版／女版（獨立職業） */
-    const cls=base.id==="plague"?CLASSES[plagueVariant()]:base;
+    /* 瘟疫醫生卡片用滑動開關切換原版／性轉（獨立職業）；
+       未解鎖滑到性轉是預覽：看得到立繪與資訊，但開始按鈕變成去商店解鎖 */
+    const cls=base.id==="plague"?CLASSES[plagueShownId()]:base;
     const relic=RELIC[cls.relic];
     const isSel=selectedClass===cls.id||(base.id==="plague"&&["plague","plagueF"].includes(selectedClass));
-    const variantHTML=base.id!=="plague"?"":skinUnlocked("plagueF")
-      ?`<div class="variant-toggle" role="group" aria-label="瘟疫醫生外觀切換">
-          <button type="button" class="btn btn-sm ${cls.id==="plague"?"sel":""}" aria-pressed="${cls.id==="plague"}" onclick="event.stopPropagation();setPlagueVariant('plague')">原版・中毒屍爆</button>
-          <button type="button" class="btn btn-sm ${cls.id==="plagueF"?"sel":""}" aria-pressed="${cls.id==="plagueF"}" onclick="event.stopPropagation();setPlagueVariant('plagueF')">女版・蠱蟲寄生</button>
-        </div>`
-      :`<div class="variant-toggle" role="group" aria-label="瘟疫醫生外觀切換">
-          <button type="button" class="btn btn-sm sel" aria-pressed="true" onclick="event.stopPropagation();selectClass('plague')">原版・中毒屍爆</button>
-          <button type="button" class="btn btn-sm" onclick="event.stopPropagation();showLobbyShop()">${icon("key")} 女版（商店解鎖）</button>
+    const plagueLocked=base.id==="plague"&&!skinUnlocked("plagueF");
+    const lockedPreview=plagueLocked&&cls.id==="plagueF";
+    const variantHTML=base.id!=="plague"?""
+      :`<div class="variant-switch ${cls.id==="plagueF"?"on-f":""}" role="switch" aria-checked="${cls.id==="plagueF"}"
+          aria-label="瘟疫醫生外觀切換：原版／性轉" tabindex="0"
+          onpointerdown="variantSwitchDown(event)" onpointermove="variantSwitchMove(event)"
+          onpointerup="variantSwitchUp(event)" onpointercancel="variantSwitchCancel(event)"
+          onclick="event.stopPropagation()" onkeydown="variantSwitchKey(event)">
+          <span class="vs-thumb" aria-hidden="true"></span>
+          <span class="vs-label vs-left"><b>原版</b><small>中毒屍爆</small></span>
+          <span class="vs-label vs-right"><b>${plagueLocked?icon("key"):""}性轉</b><small>蠱蟲寄生</small></span>
         </div>`;
-    return `<div class="class-card ${isSel?"sel":""}" onclick="selectClass('${cls.id}')" role="button" tabindex="0"
-      onkeydown="if(event.key==='Enter')selectClass('${cls.id}')" aria-label="選擇${cls.name}">
-      <div class="portrait"><img src="${cls.img}" alt="${cls.name}立繪">
+    const portraitHTML=base.id!=="plague"
+      ?`<div class="portrait"><img src="${cls.img}" alt="${cls.name}立繪">
         <div class="cls-title"><div class="en">${cls.en}</div><h2 style="color:${cls.color}">${cls.name}</h2></div>
-      </div>
+      </div>`
+      :`<div class="portrait variant-portrait ${cls.id==="plagueF"?"show-f":""} ${lockedPreview?"locked-preview":""}">
+        <img class="vp-a" src="${CLASSES.plague.img}" alt="瘟疫醫生立繪" aria-hidden="${cls.id==="plagueF"}">
+        <img class="vp-b" src="${CLASSES.plagueF.img}" alt="女瘟疫醫生立繪" aria-hidden="${cls.id!=="plagueF"}">
+        <div class="cls-title"><div class="en">${cls.en}</div><h2 style="color:${cls.color}">${cls.name}</h2></div>
+        ${lockedPreview?`<div class="lock-badge">${icon("key")} 未解鎖 · 商店 500 金幣</div>`:""}
+      </div>`;
+    const endlessActive=selectedMode==="endless"&&endlessUnlocked();
+    /* 資訊區預留最高版高度（見 .variant-info）：瘟疫醫生原版／性轉的
+       機制與初始遺物文字長度不同，兩版疊同一格只顯示目前那版，
+       滑動切換時卡片高度不變，下面的開始按鈕就不會跳 */
+    const infoPane=(c,on)=>`<div class="vi-pane ${on?"on":""}"${on?"":' aria-hidden="true"'}>
+        <div class="mech">${kwHTML(c.mech)}</div>
+        <div class="starter-relic">初始遺物 <b>${esc(RELIC[c.relic].name)}</b>：${kwText(RELIC[c.relic].desc)}</div>
+      </div>`;
+    const infoHTML=base.id==="plague"
+      ?`<div class="variant-info">${infoPane(CLASSES.plague,cls.id==="plague")}${infoPane(CLASSES.plagueF,cls.id==="plagueF")}</div>`
+      :`<div class="mech">${kwHTML(cls.mech)}</div>
+        <div class="starter-relic">初始遺物 <b>${esc(relic.name)}</b>：${kwText(relic.desc)}</div>`;
+    /* 出發按鈕同理疊所有可能標籤（一般／無盡／未解鎖去商店），
+       標籤換行行數不同也不撐高卡片 */
+    const actVariants=base.id==="plague"
+      ?[
+        {label:"以瘟疫醫生出發",on:cls.id==="plague"&&!endlessActive,gold:isSel,act:"startRun('plague')"},
+        {label:"以女瘟疫醫生出發",on:cls.id==="plagueF"&&!lockedPreview&&!endlessActive,gold:isSel,act:"startRun('plagueF')"},
+        {label:icon("key")+" 大廳商店解鎖",on:lockedPreview,gold:true,act:"showLobbyShop()"},
+        {label:"以瘟疫醫生選起始卡",on:cls.id==="plague"&&endlessActive,gold:isSel,act:"startRun('plague')"},
+        {label:"以女瘟疫醫生選起始卡",on:cls.id==="plagueF"&&!lockedPreview&&endlessActive,gold:isSel,act:"startRun('plagueF')"},
+      ]
+      :[
+        {label:"以"+cls.name+"出發",on:!endlessActive,gold:isSel,act:"startRun('"+cls.id+"')"},
+        {label:"以"+cls.name+"選起始卡",on:endlessActive,gold:isSel,act:"startRun('"+cls.id+"')"},
+      ];
+    const actionsHTML=`<div class="va-stack">${actVariants.map(v=>
+      `<button type="button" class="btn btn-sm ${v.gold?"btn-gold":""} ${v.on?"on":""}"${v.on?` onclick="event.stopPropagation();${v.act}"`:' tabindex="-1" aria-hidden="true"'}>${v.label}</button>`).join("")}</div>`;
+    return `<div class="class-card ${isSel?"sel":""}" ${base.id==="plague"?`data-variant="${cls.id}"`:""} onclick="selectClass('${cls.id}')" role="button" tabindex="0"
+      onkeydown="if(event.key==='Enter')selectClass('${cls.id}')" aria-label="選擇${cls.name}">
+      ${portraitHTML}
       <div class="class-body">
         <div class="class-meta">
           <span class="chip hp">${icon("heart")} ${cls.hp}</span>
           <span class="chip gold">${icon("coin")} ${cls.gold}</span>
           <span class="chip">難度 ${cls.stars}</span>
         </div>
-        <div class="mech">${kwHTML(cls.mech)}</div>
-        <div class="starter-relic">初始遺物 <b>${esc(relic.name)}</b>：${kwText(relic.desc)}</div>
+        ${infoHTML}
         ${variantHTML}
         <div class="class-actions">
           <button type="button" class="btn btn-sm btn-ghost" onclick="event.stopPropagation();showCardPool('${cls.id}')">卡牌池</button>
-          <button type="button" class="btn btn-sm ${isSel?"btn-gold":""}" onclick="event.stopPropagation();startRun('${cls.id}')">${selectedMode==="endless"&&endlessUnlocked()?"以"+cls.name+"選起始卡":"以"+cls.name+"出發"}</button>
+          ${actionsHTML}
         </div>
       </div>
     </div>`;
   }).join("");
+  const endlessActive=selectedMode==="endless"&&endlessUnlocked();
+  const startLocked=selectedClass==="plagueF"&&!skinUnlocked("plagueF");
+  /* 開始按鈕標籤疊所有職業／模式／未解鎖版本預留寬高（見 .start-stack），
+     滑動切換性轉或換職業時按鈕大小與位置都不變 */
+  const startLabels=[
+    ...Object.values(CLASSES).map(c=>({label:"以"+c.name+"開始爬塔",on:!startLocked&&!endlessActive&&selectedClass===c.id})),
+    ...Object.values(CLASSES).map(c=>({label:"以"+c.name+"選 10 張起始卡",on:!startLocked&&endlessActive&&selectedClass===c.id})),
+    {label:icon("key")+" 女瘟疫醫生需大廳商店解鎖",on:startLocked},
+  ];
+  /* aria-label 只給目前標籤：疊著的隱藏標籤不能被螢幕閱讀器整串唸出來 */
+  const startAria=startLocked?"女瘟疫醫生需大廳商店解鎖"
+    :endlessActive?"以"+CLASSES[selectedClass].name+"選 10 張起始卡"
+    :"以"+CLASSES[selectedClass].name+"開始爬塔";
+  const startBtnHTML=`<button type="button" class="btn btn-gold" aria-label="${startAria}" onclick="${startLocked?"showLobbyShop()":"startRun('"+selectedClass+"')"}"><span class="start-stack" aria-hidden="true">${startLabels.map(v=>`<span class="${v.on?"on":""}">${v.label}</span>`).join("")}</span></button>`;
   return `<div class="fade-in">
     <div class="hero">
       <div class="kicker">ROGUELIKE 卡牌冒險</div>
@@ -5231,7 +5422,7 @@ function classSelectHTML(){
     ${modeBarHTML()}
     <div class="class-grid">${cards}</div>
     <div class="start-bar">
-      <button type="button" class="btn btn-gold" onclick="startRun('${selectedClass}')">${selectedMode==="endless"&&endlessUnlocked()?"以"+CLASSES[selectedClass].name+"選 10 張起始卡":"以"+CLASSES[selectedClass].name+"開始爬塔"}</button>
+      ${startBtnHTML}
       <button type="button" class="btn" onclick="showHelp()">玩法說明</button>
       <button type="button" class="btn btn-ghost" data-music-btn="main" onclick="showMusicSettings()" aria-haspopup="dialog" title="背景音樂（${musicOn?musicVolume+"%":"關"}）">${icon(musicOn?"music":"musicOff")} 音樂${musicOn?musicVolume+"%":"關"}</button>
       <button type="button" class="btn btn-ghost" onclick="toggleSound()" aria-pressed="${soundOn}">${icon(soundOn?"sound":"mute")} 音效${soundOn?"開":"關"}</button>
@@ -5885,6 +6076,7 @@ function buySkin(id){
       if(lobbyCoins()<item.price){ toast("大廳金幣不足"); showLobbyShop(); return; }
       addLobbyCoins(-item.price);
       setSkinUnlocked(id,true);
+      plaguePreviewLocked=false;
       const data=readLobby(); data.variant.plague=id; writeLobby(data);
       selectedClass=id;
       SFX.victory();
@@ -6069,6 +6261,7 @@ function adminAddLobby(n){
   toast("大廳金幣 "+(n>=0?"+":"")+n+"，目前 "+lobbyCoins());
 }
 function adminToggleSkin(){
+  plaguePreviewLocked=false;
   setSkinUnlocked("plagueF",!skinUnlocked("plagueF"));
   if(selectedClass==="plagueF"&&!skinUnlocked("plagueF")) selectedClass="plague";
   showAdminPanel(); if(!G) render();
@@ -6352,7 +6545,7 @@ function showHelp(){
       <div><b>招式預告</b>：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。</div>
       <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；女瘟疫醫生未解鎖時她的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
       <div><b>存檔碼</b>：主畫面「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。</div>
-      <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（第一批：女瘟疫醫生 500 金幣，蠱蟲寄生機制與專屬卡池）；買了永久解鎖，在選角畫面切換原版／女版，其他職業外觀陸續推出。</div>
+      <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（第一批：女瘟疫醫生 500 金幣，蠱蟲寄生機制與專屬卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽），其他職業外觀陸續推出。</div>
       <div><b>狀態牌 / 詛咒牌</b>：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。</div>
     </div>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
