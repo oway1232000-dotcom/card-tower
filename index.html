@@ -215,6 +215,12 @@ svg.ic{width:18px;height:18px;flex:none}
   text-shadow:0 1px 3px rgba(0,0,0,.6);
 }
 .gcard .cost-orb.free{background:radial-gradient(circle at 35% 30%,#b8f0a0,#4a8a2a 70%);border-color:#dcffc4}
+.gcard .cost-orb.reduced{background:radial-gradient(circle at 35% 30%,#e3c8ff,#7a3fd1 70%);border-color:#f0ddff;box-shadow:0 0 9px rgba(176,127,232,.95)}
+.gcard.cost-flash{animation:costFlash 1.05s ease-out}
+.gcard.cost-flash .cost-orb{animation:costOrbFlash 1.05s ease-out}
+@keyframes costFlash{0%{box-shadow:0 0 0 3px rgba(227,200,255,.95),0 0 26px rgba(176,127,232,.95)}100%{box-shadow:0 6px 16px rgba(0,0,0,.45)}}
+@keyframes costOrbFlash{0%{transform:scale(1.55)}45%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.gcard.cost-flash,.gcard.cost-flash .cost-orb{animation:none}}
 .gcard .card-name{
   padding:8px 7px 5px 38px;font-family:"Noto Serif TC",serif;font-weight:900;font-size:14px;letter-spacing:.03em;
   min-height:34px;display:flex;align-items:center;line-height:1.2;
@@ -512,6 +518,8 @@ body.dragging-card{cursor:grabbing}
 }
 .float-num.dmg{color:#ff8a84}.float-num.block{color:#8fd0ff}.float-num.heal{color:#9fe870}
 .float-num.poison{color:#c4f08a}.float-num.gold{color:var(--gold2)}.float-num.info{color:#e8e3d3;font-size:19px}
+.float-num.echo{color:#e3c8ff;font-size:23px;text-shadow:0 0 14px rgba(150,80,240,.95),0 2px 0 #3d1470,0 4px 10px rgba(0,0,0,.8)}
+.float-num.undead{color:#8ff5d2;font-size:23px;text-shadow:0 0 14px rgba(40,200,160,.95),0 2px 0 #063d2c,0 4px 10px rgba(0,0,0,.8)}
 .float-num.dodge{color:#ffe9b0;font-size:30px;text-shadow:0 0 14px rgba(240,78,110,.95),0 2px 0 #7c1d2e,0 4px 10px rgba(0,0,0,.8)}
 @keyframes floatUp{
   0%{opacity:0;margin-top:10px;transform:translate(-50%,-50%) scale(.7)}
@@ -1307,10 +1315,20 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.38.0";
+const GAME_VERSION="1.39.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.39.0",date:"2026-12-16",title:"女法師與女死靈法師登場：四位性轉職業到齊",notes:[
+    "大廳商店上架最後兩位性轉職業「女法師」與「女死靈法師」，各 500 大廳金幣，買了永久解鎖。選角畫面的法師、死靈法師卡片新增滑動切換（左原版、右性轉），未解鎖也能滑過去預覽她們的立繪與機制，開始按鈕會變成前往大廳商店解鎖，不會誤觸直接開始。四位性轉職業（女戰士、女法師、女死靈法師、女瘟疫醫生）全部到齊",
+    "女法師不是換皮：銀紫長髮、星屑髮夾與星空法袍的專屬立繪，起始牌組（星屑箭 4、星紗護盾 4、迴響火花 1、星詠調律 1）、起始遺物「星屑髮夾」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。起始生命 70",
+    "女法師特性「奧術迴響」：每打出一張牌（任何牌都算，0 費牌也算），有 15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1（最低 0，可疊加；X 費與無法打出的牌不會被選中，手中沒有可降費的卡時不觸發）。成功時跳出「奧術迴響！費用 -1」飄字，被降費的卡會閃爍、費用球變色，戰鬥紀錄也會寫明是哪張卡。起始遺物「星屑髮夾」讓機率 +5%（合計 20%），成功降費時獲得 2 點格擋；能力牌「迴響增幅」「星詠形態」可再提高機率",
+    "女死靈法師也不是換皮：蒼白肌膚、黑綠長髮、冥蝶髮簪與骷髏骨杖的專屬立繪，起始牌組（冥蝶骨矛 4、幽冥骨盾 4、喚醒冥蝶 1、冥蝶低語 1）、起始遺物「冥蝶髮簪」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。起始生命 70，骷髏召喚系統照常並存",
+    "女死靈法師特性「亡靈」：她的大多數卡帶有「亡靈」詞綴（卡面下方黃色標籤，點一下看說明）。打出帶亡靈詞綴的卡時，額外造成 1 點傷害——指定目標的卡打該目標（目標已死亡或非指定目標的卡改打隨機一名存活敵人；全體攻擊也只額外打隨機一名）。這 1 點是固定傷害，會被格擋抵擋，不受力量、虛弱與易傷影響；同時有 10% 機率回復 1 點能量，成功時跳出「亡靈！能量 +1」飄字。起始遺物「冥蝶髮簪」每場戰鬥開始召喚 1 隻骷髏，並讓回復能量機率 +5%（合計 15%）；能力牌「亡靈共鳴」提高亡靈傷害、「冥蝶女王」每回合召喚骷髏並提高回復機率",
+    "兩人的卡池圍繞各自特性：女法師有 0 費連鎖、降費、複製手牌與費用歸零；女死靈法師幾乎全池帶亡靈詞綴，混搭骷髏召喚、獻祭與厄運。戰鬥中兩人身上都有特性標籤（奧術迴響機率／亡靈傷害與回復機率），點一下看完整算法，黃色關鍵字在卡面、放大檢視、選角與商店都可點按說明",
+    "無盡模式選卡池加入兩人的卡（未解鎖時顯示「需解鎖」不能選，解鎖後自由選；獎勵、商店與事件給牌也一樣，未解鎖不出現）；存檔碼一併包含兩人的解鎖與法師／死靈法師原版／性轉選擇，舊存檔與舊存檔碼照常可用",
+    "其他職業、怪物與既有存檔不變，更新後接著玩就好",
+  ]},
   {version:"1.38.0",date:"2026-12-16",title:"女戰士登場：殘血狂怒，越殘血越強",notes:[
     "大廳商店上架第二位性轉職業「女戰士」，價格 500 大廳金幣，買了永久解鎖。選角畫面的戰士卡片新增滑動切換（左原版、右性轉），未解鎖也能滑過去預覽她的立繪與機制，開始按鈕會變成前往大廳商店解鎖，不會誤觸直接開始",
     "女戰士不是換皮：她有自己的立繪（緋紅長髮、緋紅髮帶、臉上傷痕、牛角盔與大劍）、起始牌組（緋刃斬 4、緋甲守勢 4、傷痕重斬 1、緋紅血誓 1）、起始遺物「緋紅髮帶」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。起始生命 80",
@@ -2452,7 +2470,7 @@ const EN={
 "無盡模式 / 本機排行榜":"Endless Mode / Local Leaderboard",
 "：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時她們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。":": Unlocked on the main screen after clearing the game. Pick a class first (look, HP, and starting relic come from that class), then choose any 10 cards from all class pools plus Colorless as your starting deck — every rarity is available, up to 2 copies of the same card, and gender-swapped class cards cannot be picked until that class is unlocked. A confirmation pops up at 10 cards before the run starts. Rewards, shops, and event card grants mix all class pools. Five acts loop endlessly; each loop enemies gain +35% HP and +18% damage, and you heal 30% after each act Boss. Death settlement scores by formula (floors×100 + kills×10 + Elites×150 + Bosses×500 + loops completed×1000); enter your name to record it in the local leaderboard top 50.",
 "：主畫面「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。":": “Save Code” on the main screen exports your current progress, Endless unlock, local leaderboard, and Lobby Coins / unlocked looks as a text code to keep; switch phones or browsers, paste to import (with a confirmation warning about overwriting), and keep playing. A malformed code never touches your current save.",
-"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女瘟疫醫生、女戰士各 500 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽），其他職業外觀陸續推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (Female Plague Doctor and Female Warrior, 500 coins each, each with her own mechanic and card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). Other class looks are coming in batches.",
+"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女戰士、女法師、女死靈法師、女瘟疫醫生各 500 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽）。四位性轉職業已全部推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (Female Warrior, Female Mage, Female Necromancer, and Female Plague Doctor, 500 coins each, each with her own mechanic and card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). All four gender-swapped classes are now available.",
 "狀態牌 / 詛咒牌":"Status Cards / Curse Cards",
 "：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。":": Negative cards enemies stuff into your deck (Status cards only exist for that combat) or Curses gained from events (they stay in your deck). Each card face states its effect and timing; long-press or hover to enlarge and read it clearly.",
 "爬塔進度":"Climbing progress",
@@ -2789,6 +2807,135 @@ const EN={
 "：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時她們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。":": Unlocked on the main screen after clearing the game. Pick a class first (look, HP, and starting relic come from that class), then choose any 10 cards from all class pools plus Colorless as your starting deck — every rarity is available, up to 2 copies of the same card, and gender-swapped class cards cannot be picked until that class is unlocked. A confirmation pops up at 10 cards before the run starts. Rewards, shops, and event card grants mix all class pools. Five acts loop endlessly; each loop enemies gain +35% HP and +18% damage, and you heal 30% after each act Boss. Death settlement scores by formula (floors×100 + kills×10 + Elites×150 + Bosses×500 + loops completed×1000); enter your name to record it in the local leaderboard top 50.",
 "：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女瘟疫醫生、女戰士各 500 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽），其他職業外觀陸續推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (Female Plague Doctor and Female Warrior, 500 coins each, each with her own mechanic and card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). Other class looks are coming in batches.",
 "開局自己選 10 張起始卡，四職業＋無色自由混搭，五章一輪無限循環，怪物隨輪次變強":"Pick your own 10 starting cards; all four class pools plus Colorless freely mixed; five acts loop endlessly, enemies grow stronger each loop",
+/* 女法師與女死靈法師（v1.39.0） */
+"星屑箭":"Stardust Bolt",
+"星紗護盾":"Starveil Shield",
+"迴響火花":"Echo Spark",
+"星詠調律":"Star Attunement",
+"雙星連射":"Twin Star Shot",
+"星塵掃蕩":"Stardust Sweep",
+"破魔星刺":"Spellpierce Star",
+"星環結界":"Star Ring Ward",
+"閃爍步":"Flicker Step",
+"奧能湧動":"Arcane Surge",
+"獲得 {energy} 點能量。抽 1 張牌。":"Gain {energy} Energy. Draw 1 card.",
+"小隕星":"Lesser Meteor",
+"星霜":"Starfrost",
+"洞察星圖":"Star Chart Insight",
+"星火球":"Starfire Orb",
+"減費咒文":"Cost-Cutting Spell",
+"手牌中所有費用大於 0 的卡，在本場戰鬥中費用 -1（最低 0）。":"All cards in your hand that cost more than 0 cost 1 less this combat (minimum 0).",
+"連鎖詠唱":"Chain Chant",
+"奧術迴響成功降費時，對隨機一名敵人造成 {powN} 點傷害。":"Whenever Arcane Echo reduces a cost, deal {powN} damage to a random enemy.",
+"迴響增幅":"Echo Amplification",
+"奧術迴響機率 +{powN}%。":"Arcane Echo chance +{powN}%.",
+"星雨":"Star Rain",
+"對所有敵人造成 {dmg} 點傷害 {hits} 次。":"Deal {dmg} damage to ALL enemies {hits} times.",
+"星穹長槍":"Celestial Lance",
+"星幕":"Star Curtain",
+"倒轉星軌":"Rewind Orbit",
+"將棄牌堆中隨機一張牌放回手牌，它在本場戰鬥中費用 -1（最低 0）。":"Put a random card from your discard pile into your hand. It costs 1 less this combat (minimum 0).",
+"鏡像咒":"Mirror Spell",
+"複製手牌中隨機一張其他牌，加入手牌。":"Add a copy of a random other card in your hand into your hand.",
+"奧能超載":"Arcane Overload",
+"造成 {dmg} 點傷害。若這是你本回合打出的第 3 張或更多牌，獲得 1 點能量並抽 1 張牌。":"Deal {dmg} damage. If this is the 3rd or later card you played this turn, gain 1 Energy and draw 1 card.",
+"星漿球":"Star Plasma Orb",
+"星痕":"Star Mark",
+"星下冥想":"Meditation Under Stars",
+"星霜結界":"Starfrost Ward",
+"超新星":"Supernova",
+"星詠形態":"Star Chant Form",
+"每回合開始時，抽 {powN} 張牌。奧術迴響機率 +15%。":"At the start of your turn, draw {powN} card. Arcane Echo chance +15%.",
+"時間星軌":"Orbit of Time",
+"手牌中所有牌在本場戰鬥中費用變為 0（無法打出的牌除外）。":"All cards in your hand cost 0 this combat (except Unplayable cards).",
+"星判":"Star Judgment",
+"造成 {dmg} 點傷害。手牌中每有一張 0 費牌，額外造成 {bonus} 點傷害。":"Deal {dmg} damage. Deal {bonus} additional damage for each 0-cost card in your hand.",
+"星穹庇護":"Celestial Aegis",
+"獲得 {block} 點格擋與 {artifact} 層神器。":"Gain {block} Block and {artifact} Artifact.",
+"隕星墜落":"Falling Star",
+"無限迴響":"Infinite Echo",
+"奧術迴響成功降費時，獲得 {powN} 點能量。":"Whenever Arcane Echo reduces a cost, gain {powN} Energy.",
+"冥蝶骨矛":"Ghost Butterfly Bone Spear",
+"幽冥骨盾":"Nether Bone Shield",
+"喚醒冥蝶":"Awaken Ghost Butterflies",
+"冥蝶低語":"Ghost Butterfly Whisper",
+"冥刺":"Nether Sting",
+"亡者之爪":"Claw of the Dead",
+"骨蝶之牆":"Bone Butterfly Wall",
+"召喚冥骷":"Summon Nether Skeleton",
+"冥運烙印":"Nether Doom Brand",
+"汲魂":"Soul Drain",
+"蝶群噬咬":"Butterfly Swarm Bite",
+"冥骨甲":"Nether Bone Armor",
+"衰亡之觸":"Withering Touch",
+"冥想儀式":"Nether Rite",
+"獻祭冥蝶":"Sacrifice Ghost Butterflies",
+"冥蝶軍團":"Ghost Butterfly Legion",
+"冥蝶君王":"Ghost Butterfly Bone Lord",
+"痛苦冥咒":"Painful Nether Curse",
+"骨蝶爆裂":"Bone Butterfly Burst",
+"收割冥魂":"Harvest Nether Soul",
+"冥墓呼喚":"Nether Grave Call",
+"不滅冥心":"Undying Nether Heart",
+"冥魂護盾":"Nether Soul Shield",
+"幽冥儀式":"Nether Ritual",
+"巫妖冥觸":"Lich Nether Touch",
+"冥蝶亂葬":"Ghost Butterfly Mass Grave",
+"亡靈共鳴":"Undead Resonance",
+"亡靈造成的傷害 +{powN}。":"Undead deals +{powN} damage.",
+"冥蝶大軍":"Ghost Butterfly Grand Army",
+"冥蝶巫妖形態":"Ghost Butterfly Lich Form",
+"冥魂風暴":"Nether Soul Storm",
+"冥蝶收割":"Ghost Butterfly Reaping",
+"冥骨龍召喚":"Summon Nether Bone Dragon",
+"死亡冥判":"Nether Death Sentence",
+"冥蝶女王":"Ghost Butterfly Queen",
+"每回合開始時，召喚 {powN} 隻骷髏。亡靈回復能量的機率 +10%。":"At the start of your turn, Summon {powN} Skeleton. Undead Energy recovery chance +10%.",
+"女法師":"Female Mage",
+"女死靈法師":"Female Necromancer",
+"奧術迴響":"Arcane Echo",
+"亡靈":"Undead",
+"亡靈詞綴":"Undead Tag",
+"骷髏厄運":"Skeletons & Doom",
+"法師外觀切換：原版／性轉":"Mage look switch: Original / Swapped",
+"死靈法師外觀切換：原版／性轉":"Necromancer look switch: Original / Swapped",
+"女法師立繪":"Female Mage portrait",
+"女死靈法師立繪":"Female Necromancer portrait",
+"女法師需大廳商店解鎖":"Female Mage — unlock in Lobby Shop",
+"女死靈法師需大廳商店解鎖":"Female Necromancer — unlock in Lobby Shop",
+"以女法師出發":"Start as Female Mage",
+"以女死靈法師出發":"Start as Female Necromancer",
+"以女法師選起始卡":"Pick starting cards as Female Mage",
+"以女死靈法師選起始卡":"Pick starting cards as Female Necromancer",
+"星屑髮夾":"Stardust Hairpin",
+"冥蝶髮簪":"Ghost Butterfly Hairpin",
+"奧術迴響機率 +5%（女法師合計 20%，能力牌可再提高）。奧術迴響成功降費時，獲得 2 點格擋。":"Arcane Echo chance +5% (20% total for the Female Mage; Power cards can raise it further). When Arcane Echo reduces a cost, gain 2 Block.",
+"每場戰鬥開始時召喚 1 隻骷髏。亡靈回復能量的機率 +5%（女死靈法師合計 15%，能力牌可再提高）。":"At the start of each combat, Summon 1 Skeleton. Undead Energy recovery chance +5% (15% total for the Female Necromancer; Power cards can raise it further).",
+"<b>奧術迴響</b>：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。出牌越多，法術越便宜，連鎖起來停不下來。":"<b>Arcane Echo</b>: whenever you play a card, 15% chance a random card in your hand costs 1 less this combat (minimum 0). The more you play, the cheaper your spells get — chain them without stopping.",
+"<b>亡靈</b>：打出帶亡靈詞綴的卡時，額外造成 1 點傷害，同時 10% 機率回復 1 點能量。冥蝶與骷髏軍團並肩作戰，亡者永遠站在她這邊。":"<b>Undead</b>: when you play a card with the Undead tag, deal 1 additional damage and gain 1 Energy with 10% chance. Ghost butterflies fight beside her Skeleton army — the dead always stand with her.",
+"奧術迴響：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。自己的起始牌組、起始遺物「星屑髮夾」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版元素球完全不同。":"Arcane Echo: whenever you play a card, 15% chance a random card in your hand costs 1 less this combat (minimum 0). Her own starting deck, starting relic “Stardust Hairpin”, and 30-card pool (10 Common / 13 Uncommon / 7 Rare) — completely different from the original Orb Mage.",
+"亡靈：打出帶亡靈詞綴的卡時，額外造成 1 點傷害，同時 10% 機率回復 1 點能量，與骷髏召喚系統並存。自己的起始牌組、起始遺物「冥蝶髮簪」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版骷髏厄運完全不同。":"Undead: when you play a card with the Undead tag, deal 1 additional damage and gain 1 Energy with 10% chance, alongside the Skeleton summoning system. Her own starting deck, starting relic “Ghost Butterfly Hairpin”, and 30-card pool (10 Common / 13 Uncommon / 7 Rare) — completely different from the original Skeleton-and-Doom Necromancer.",
+"奧術迴響！費用 -1":"Arcane Echo! Cost -1",
+"亡靈！能量 +1":"Undead! Energy +1",
+"冥蝶迴響":"Ghost Butterfly Echo",
+"每打出一張牌，15% 機率使手中隨機一張卡費用 -1。":"Whenever you play a card, 15% chance a random card in your hand costs 1 less.",
+"女死靈法師打出帶此詞綴的卡時，額外造成 1 點傷害，10% 機率回復 1 點能量。":"When the Female Necromancer plays a card with this tag, deal 1 additional damage and gain 1 Energy with 10% chance.",
+"女法師的特性。每打出一張牌（任何牌都算，0 費牌也算；重打效果不重複判定），結算後有 15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1，最低 0，可以疊加降到 0。X 費與無法打出的牌不會被選中；手中沒有可降費的卡時不判定。成功時跳出「奧術迴響！費用 -1」飄字，被降費的卡閃爍、費用球變成紫色，戰鬥紀錄寫明是哪張卡。起始遺物「星屑髮夾」機率 +5%（合計 20%）並在成功時給 2 點格擋，能力牌「迴響增幅」「星詠形態」可再提高。":"The Female Mage's trait. Whenever you play a card (any card counts, including 0-cost cards; replay effects do not roll again), after it resolves there is a 15% chance a random card in your hand that costs more than 0 costs 1 less this combat, minimum 0, and reductions can stack down to 0. X-cost and Unplayable cards are never chosen, and no roll happens if no card in hand can be reduced. On success, “Arcane Echo! Cost -1” floats up, the reduced card flashes with a violet cost orb, and the combat log names the card. Her starting relic, Stardust Hairpin, adds +5% (20% total) and grants 2 Block on success; Echo Amplification and Star Chant Form raise it further.",
+"女死靈法師的特性，也是她大多數卡帶有的詞綴（卡面下方黃色標籤）。打出帶亡靈詞綴的卡、結算後額外造成 1 點固定傷害：指定目標的卡打該目標，目標已死亡或非指定目標的卡（含全體攻擊）改打隨機一名存活敵人，全體攻擊也只額外打一名。這點傷害會被格擋抵擋，不受力量、虛弱與易傷影響。同時有 10% 機率回復 1 點能量，成功時跳出「亡靈！能量 +1」飄字。起始遺物「冥蝶髮簪」回復機率 +5%（合計 15%），能力牌「亡靈共鳴」提高亡靈傷害、「冥蝶女王」再提高回復機率。其他職業在無盡模式打出亡靈詞綴的卡不會觸發，只有女死靈法師本人會。":"The Female Necromancer's trait, and the tag on most of her cards (the yellow tag at the bottom of the card). After you play a card with the Undead tag, deal 1 additional fixed damage: a targeted card hits its target; if the target is already dead, or the card has no single target (including ALL-enemy attacks), it hits a random living enemy instead — even ALL-enemy attacks only deal this extra damage to one enemy. Block absorbs this damage, and Strength, Weak, and Vulnerable do not affect it. At the same time, gain 1 Energy with 10% chance; on success, “Undead! Energy +1” floats up. Her starting relic, Ghost Butterfly Hairpin, adds +5% to the recovery chance (15% total); Undead Resonance raises the Undead damage and Ghost Butterfly Queen raises the recovery chance further. Other classes playing Undead-tagged cards in Endless Mode do not trigger this — only the Female Necromancer herself does.",
+"：女法師專屬。每打出一張牌（0 費也算），15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1（最低 0、可疊加；X 費與無法打出的牌不選，沒有可降費的卡時不觸發）。成功時有飄字，被降費的卡會閃爍、費用球變紫色；起始遺物「星屑髮夾」機率 +5%（合計 20%）並在成功時給 2 點格擋。":": Female Mage only. Whenever you play a card (0-cost counts), 15% chance a random card in your hand that costs more than 0 costs 1 less this combat (minimum 0, stacks; X-cost and Unplayable cards are never chosen, and it does not trigger if no card can be reduced). On success a float appears, the reduced card flashes, and its cost orb turns violet. Her starting relic, Stardust Hairpin, adds +5% (20% total) and grants 2 Block on success.",
+"：女死靈法師專屬詞綴，顯示在卡面下方。打出帶亡靈詞綴的卡時額外造成 1 點固定傷害（指定目標打該目標，目標已死亡或非指定目標改打隨機一名存活敵人，全體攻擊也只額外打一名；會被格擋抵擋，不受力量、虛弱、易傷影響），同時 10% 機率回復 1 點能量。起始遺物「冥蝶髮簪」回復機率 +5%（合計 15%）。":": Female Necromancer only, shown at the bottom of the card. Playing a card with the Undead tag deals 1 additional fixed damage (a targeted card hits its target; if the target is dead or the card has no single target, it hits a random living enemy — even ALL-enemy attacks only hit one extra enemy; Block absorbs it, and Strength, Weak, and Vulnerable do not affect it), and gains 1 Energy with 10% chance. Her starting relic, Ghost Butterfly Hairpin, adds +5% to the recovery chance (15% total).",
+"=女死靈法師打出時額外造成 1 點傷害、10% 機率回復 1 點能量；":" = when the Female Necromancer plays it, deal 1 additional damage and gain 1 Energy with 10% chance; ",
+"四位性轉職業已全部解鎖":"All four gender-swapped classes unlocked",
+"開局自己選 10 張起始卡，七職業＋無色自由混搭，五章一輪無限循環":"Pick your own 10 starting cards; all seven class pools plus Colorless freely mixed; five acts loop endlessly",
+"開局自己選 10 張起始卡，八職業＋無色自由混搭，五章一輪無限循環":"Pick your own 10 starting cards; all eight class pools plus Colorless freely mixed; five acts loop endlessly",
+"女法師與女死靈法師登場：四位性轉職業到齊":"Female Mage and Female Necromancer Arrive: All Four Gender-Swapped Classes Complete",
+"大廳商店上架最後兩位性轉職業「女法師」與「女死靈法師」，各 500 大廳金幣，買了永久解鎖。選角畫面的法師、死靈法師卡片新增滑動切換（左原版、右性轉），未解鎖也能滑過去預覽她們的立繪與機制，開始按鈕會變成前往大廳商店解鎖，不會誤觸直接開始。四位性轉職業（女戰士、女法師、女死靈法師、女瘟疫醫生）全部到齊":"The Lobby Shop now stocks the final two gender-swapped classes, the Female Mage and the Female Necromancer, for 500 Lobby Coins each, permanently unlocked once bought. The Mage and Necromancer cards on the class select screen gain a sliding switch (Original left, Swapped right); you can slide over to preview their portraits and mechanics before unlocking, and the start button becomes a trip to the Lobby Shop instead, so you cannot start by mistake. All four gender-swapped classes (Female Warrior, Female Mage, Female Necromancer, Female Plague Doctor) are now complete.",
+"女法師不是換皮：銀紫長髮、星屑髮夾與星空法袍的專屬立繪，起始牌組（星屑箭 4、星紗護盾 4、迴響火花 1、星詠調律 1）、起始遺物「星屑髮夾」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。起始生命 70":"The Female Mage is not a reskin: she has her own portrait (long silver-lavender hair, stardust hairpin, starry robe), starting deck (4 Stardust Bolt, 4 Starveil Shield, 1 Echo Spark, 1 Star Attunement), starting relic “Stardust Hairpin”, and a 30-card pool of her own (10 Common / 13 Uncommon / 7 Rare), each with dedicated art. She starts with 70 HP.",
+"女法師特性「奧術迴響」：每打出一張牌（任何牌都算，0 費牌也算），有 15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1（最低 0，可疊加；X 費與無法打出的牌不會被選中，手中沒有可降費的卡時不觸發）。成功時跳出「奧術迴響！費用 -1」飄字，被降費的卡會閃爍、費用球變色，戰鬥紀錄也會寫明是哪張卡。起始遺物「星屑髮夾」讓機率 +5%（合計 20%），成功降費時獲得 2 點格擋；能力牌「迴響增幅」「星詠形態」可再提高機率":"Trait “Arcane Echo”: whenever she plays a card (any card counts, including 0-cost cards), there is a 15% chance a random card in her hand that costs more than 0 costs 1 less this combat (minimum 0, reductions stack; X-cost and Unplayable cards are never chosen, and it does not trigger if no card in hand can be reduced). On success, “Arcane Echo! Cost -1” floats up, the reduced card flashes with a changed cost orb, and the combat log names the card. Her starting relic, Stardust Hairpin, adds +5% (20% total) and grants 2 Block on a successful reduction; Echo Amplification and Star Chant Form raise the chance further.",
+"女死靈法師也不是換皮：蒼白肌膚、黑綠長髮、冥蝶髮簪與骷髏骨杖的專屬立繪，起始牌組（冥蝶骨矛 4、幽冥骨盾 4、喚醒冥蝶 1、冥蝶低語 1）、起始遺物「冥蝶髮簪」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。起始生命 70，骷髏召喚系統照常並存":"The Female Necromancer is not a reskin either: she has her own portrait (pale skin, long black-green hair, ghost butterfly hairpin, skull bone staff), starting deck (4 Ghost Butterfly Bone Spear, 4 Nether Bone Shield, 1 Awaken Ghost Butterflies, 1 Ghost Butterfly Whisper), starting relic “Ghost Butterfly Hairpin”, and a 30-card pool of her own (10 Common / 13 Uncommon / 7 Rare), each with dedicated art. She starts with 70 HP, and the Skeleton summoning system works alongside her trait as usual.",
+"女死靈法師特性「亡靈」：她的大多數卡帶有「亡靈」詞綴（卡面下方黃色標籤，點一下看說明）。打出帶亡靈詞綴的卡時，額外造成 1 點傷害——指定目標的卡打該目標（目標已死亡或非指定目標的卡改打隨機一名存活敵人；全體攻擊也只額外打隨機一名）。這 1 點是固定傷害，會被格擋抵擋，不受力量、虛弱與易傷影響；同時有 10% 機率回復 1 點能量，成功時跳出「亡靈！能量 +1」飄字。起始遺物「冥蝶髮簪」每場戰鬥開始召喚 1 隻骷髏，並讓回復能量機率 +5%（合計 15%）；能力牌「亡靈共鳴」提高亡靈傷害、「冥蝶女王」每回合召喚骷髏並提高回復機率":"Trait “Undead”: most of her cards carry the Undead tag (the yellow tag at the bottom of the card; tap it for details). When she plays a card with the Undead tag, she deals 1 additional damage — a targeted card hits its target (if the target is already dead, or the card has no single target, it hits a random living enemy; even ALL-enemy attacks only deal this extra damage to one random enemy). This 1 damage is fixed: Block absorbs it, and Strength, Weak, and Vulnerable do not affect it. At the same time, she gains 1 Energy with 10% chance, with an “Undead! Energy +1” float on success. Her starting relic, Ghost Butterfly Hairpin, Summons 1 Skeleton at the start of each combat and adds +5% to the recovery chance (15% total); Undead Resonance raises the Undead damage, and Ghost Butterfly Queen Summons Skeletons each turn and raises the recovery chance.",
+"兩人的卡池圍繞各自特性：女法師有 0 費連鎖、降費、複製手牌與費用歸零；女死靈法師幾乎全池帶亡靈詞綴，混搭骷髏召喚、獻祭與厄運。戰鬥中兩人身上都有特性標籤（奧術迴響機率／亡靈傷害與回復機率），點一下看完整算法，黃色關鍵字在卡面、放大檢視、選角與商店都可點按說明":"Both pools are built around their traits: the Female Mage has 0-cost chains, cost reduction, hand copying, and costs-to-zero; nearly the Female Necromancer's whole pool carries the Undead tag, mixed with Skeleton summoning, sacrifice, and Doom. In combat both wear trait chips (Arcane Echo chance / Undead damage and recovery chance) that can be tapped for the full math, and the yellow keywords can be tapped on cards, in the enlarged view, on class select, and in the shop.",
+"無盡模式選卡池加入兩人的卡（未解鎖時顯示「需解鎖」不能選，解鎖後自由選；獎勵、商店與事件給牌也一樣，未解鎖不出現）；存檔碼一併包含兩人的解鎖與法師／死靈法師原版／性轉選擇，舊存檔與舊存檔碼照常可用":"Their cards join the Endless Mode draft pool (shown as “Unlock required” and unpickable until unlocked, then freely pickable; rewards, shops, and event card grants likewise never show them before unlocking). Save codes now also carry their unlocks and your Mage/Necromancer Original/Swapped choices; old saves and old save codes keep working.",
 };
 /* 帶數字／名稱的句型：[正則, (match, tr)=>英文]，tr 可遞迴翻譯擷取到的名稱 */
 const EN_PATTERNS=[
@@ -2950,6 +3097,8 @@ const EN_PATTERNS=[
 [/^能力「(.+)」，點一下查看說明$/,(m,tr)=>"Power “"+tr(m[1])+"”. Tap to view details"],
 [/^(.+)，查看效果說明$/,(m,tr)=>tr(m[1])+", view effect details"],
 [/^(.+)，點一下查看被動與激發效果$/,(m,tr)=>tr(m[1])+". Tap to view passive and Evoke effects"],
+[/^亡靈 (\d+) 點傷害，(\d+)% 機率回復 1 點能量，點一下查看說明$/,(m)=>"Undead "+m[1]+" damage, "+m[2]+"% chance to gain 1 Energy, tap to view details"],
+[/^奧術迴響 (\d+)%，點一下查看說明$/,(m)=>"Arcane Echo "+m[1]+"%, tap to view details"],
 [/^(.+)說明$/,(m,tr)=>tr(m[1])+" details"],
 /* 狀態目前層數說明 */
 [/^目前 (-?\d+) 點力量：每一下攻擊傷害 \+(-?\d+)。$/,(m)=>"Currently "+m[1]+" Strength: every attack hit deals +"+m[2]+" damage."],
@@ -3080,6 +3229,18 @@ const EN_PATTERNS=[
 [/^(\d+) 大廳金幣 · (.+)$/,(m,tr)=>m[1]+" Lobby Coins · "+tr(m[2])],
 [/^目前 (\d+) \/ (\d+) 生命，缺少 (\d+)%：殘血狂怒 (\d+) 階，攻擊傷害 \+(\d+)%（每階 \+(\d+)%）。$/,(m)=>"Currently "+m[1]+" / "+m[2]+" HP, missing "+m[3]+"%: Blood Rage "+m[4]+" tiers, attack damage +"+m[5]+"% (+"+m[6]+"% per tier)."],
 [/^目前迴避死亡機率 (\d+)%（基礎 15%.*）。$/,(m)=>"Current Death Dodge chance: "+m[1]+"% (15% base, plus relic/Power bonuses)."],
+[/^目前奧術迴響機率 (\d+)%（基礎 15%.*）。$/,(m)=>"Current Arcane Echo chance: "+m[1]+"% (15% base, plus relic/Power bonuses)."],
+[/^目前亡靈傷害 (\d+) 點，回復能量機率 (\d+)%（基礎 10%.*）。$/,(m)=>"Current Undead damage: "+m[1]+". Energy recovery chance: "+m[2]+"% (10% base, plus relic/Power bonuses)."],
+[/^奧術迴響 (\d+)%$/,(m)=>"Arcane Echo "+m[1]+"%"],
+[/^奧術迴響 (\d+)%，點一下查看說明$/,(m)=>"Arcane Echo "+m[1]+"%, tap to view details"],
+[/^亡靈 (\d+)傷 · (\d+)%能量$/,(m)=>"Undead "+m[1]+" dmg · "+m[2]+"% Energy"],
+[/^亡靈 (\d+) 點傷害，(\d+)% 機率回復 1 點能量，點一下查看說明$/,(m)=>"Undead "+m[1]+" damage, "+m[2]+"% chance to gain 1 Energy, tap to view details"],
+[/^奧術迴響！「(.+)」費用 -1（現在 (\d+) 費）。$/,(m,tr)=>"Arcane Echo! “"+tr(m[1])+"” costs 1 less (now "+m[2]+")."],
+[/^亡靈觸發！對「(.+)」造成 (\d+) 點傷害。$/,(m,tr)=>"Undead triggered! Dealt "+m[2]+" damage to “"+tr(m[1])+"”."],
+[/^購買性轉外觀，(.+)各 500 金幣$/,(m,tr)=>"Buy gender-swapped looks — "+m[1].split("、").map(x=>tr(x)).join(", ")+", 500 coins each"],
+[/^(.+)已解鎖 · (.+)各 500 金幣$/,(m,tr)=>m[1].split("、").map(x=>tr(x)).join(", ")+" unlocked · "+m[2].split("、").map(x=>tr(x)).join(", ")+" 500 coins each"],
+[/^(\d+) 大廳金幣 · (.+)$/,(m,tr)=>m[1]+" Lobby Coins · "+tr(m[2])],
+[/^· (.+)已解鎖$/,(m,tr)=>"· "+m[1].split("、").map(x=>tr(x)).join(", ")+" unlocked"],
 [/^(.+)的卡需先在大廳商店解鎖（500 大廳金幣）才能選$/,(m,tr)=>tr(m[1])+" cards must be unlocked in the Lobby Shop first (500 Lobby Coins)"],
 [/^殘血狂怒 \+(\d+)%$/,(m)=>"Blood Rage +"+m[1]+"%"],
 [/^迴避死亡 (\d+)%$/,(m)=>"Death Dodge "+m[1]+"%"],
@@ -3139,7 +3300,7 @@ function trEnText(s){
   return out;
 }
 /* ---- 简体中文：字元對照（繁簡成對連寫）＋大陸用語片語 ---- */
-const ZH_CN_PAIRS="緋绯髮发瀕濒甦苏凜凛櫻樱嵐岚颯飒丟丢並并亂乱佇伫佈布佔占併并來来個个們们備备傳传傷伤傾倾僕仆價价儀仪儲储內内兩两別别刪删則则剛刚創创劃划劍剑劑剂動动務务勝胜勢势勵励匯汇區区卻却員员問问啟启喚唤喪丧單单嗎吗嘆叹嘯啸噴喷嚇吓圍围圓圆圖图團团執执堅坚場场塗涂塵尘墜坠墮堕墳坟壇坛壓压壘垒壞坏壯壮夠够夢梦夾夹奧奥學学實实審审寫写寬宽寶宝將将專专尋寻對对導导屍尸層层屬属崗岗師师帳帐帶带幣币幾几廳厅張张強强彈弹後后徑径從从復复恆恒恥耻惡恶態态慣惯慮虑憤愤憶忆應应懸悬懼惧戰战戲戏拋抛捨舍捲卷掃扫掛挂換换揮挥損损搶抢撐撑撥拨撲扑擇择擊击擋挡據据擠挤擬拟擴扩擺摆攔拦敗败敵敌數数斬斩斷断於于時时暈晕暫暂書书會会東东桿杆條条棄弃業业極极樂乐樓楼標标樣样樹树機机橫横檔档檢检檻槛欄栏權权歡欢歸归殘残殺杀殼壳氣气決决沒没淨净淵渊減减渦涡測测湊凑湧涌準准溝沟溫温滅灭滿满漸渐漿浆潰溃澤泽濾滤瀆渎瀏浏為为無无煉炼煙烟熱热熾炽燈灯燒烧營营燼烬爍烁爐炉爛烂爭争爾尔牆墙狀状獄狱獎奖獨独獲获獵猎獸兽獻献現现環环甕瓮產产畫画異异當当疊叠瘋疯療疗癒愈發发盡尽盤盘確确碼码礎础禦御禱祷種种稱称穫获竄窜竊窃筆笔節节範范簡简籠笼籤签紀纪約约紅红紋纹純纯級级細细紹绍終终組组絆绊結结絕绝給给絨绒統统絲丝經经綠绿維维網网綴缀緊紧線线編编緩缓練练縮缩總总績绩繃绷繞绕繪绘繳缴繼继續续纏缠罰罚義义習习聖圣聲声聳耸職职聽听脈脉脫脱腦脑腳脚膚肤膽胆臉脸臟脏臨临與与舉举舊旧荊荆莊庄萊莱萬万蓋盖蕩荡藍蓝藥药處处虛虚號号蝕蚀螢萤蟲虫蠱蛊蠻蛮術术衛卫衝冲裏里補补裝装裡里製制複复褻亵見见規规視视親亲覺觉覽览觀观觸触訂订計计訓训記记設设訴诉詛诅詞词詢询試试話话該该詳详認认語语誠诚誤误說说調调請请諧谐講讲證证識识譯译護护讀读變变讓让豐丰貝贝負负責责買买費费貼贴資资質质賭赌賴赖購购贅赘贏赢蹟迹蹤踪躍跃車车軍军較较載载輕轻輪轮輯辑輸输轉转迴回這这連连進进遊游運运過过達达遞递遠远適适遲迟選选遺遗還还邊边邏逻醫医釋释針针鈕钮銀银銅铜鋒锋鋪铺鋸锯鋼钢錄录錘锤錢钱錨锚錯错鍊炼鍛锻鍵键鎖锁鎢钨鎧铠鏈链鏡镜鏢镖鏽锈鐘钟鐵铁鑰钥長长門门閃闪閉闭開开閒闲間间閱阅關关陰阴陸陆陽阳階阶隕陨際际隨随險险隻只雙双雜杂離离難难雲云電电霧雾靈灵靜静響响頁页頂顶項项順顺須须預预頓顿領领頭头頻频顆颗題题額额願愿類类顯显風风飛飞飲饮飾饰養养餘余館馆餵喂饌馔騎骑騰腾驅驱驗验驚惊髏髅體体鬥斗魘魇鮮鲜鱗鳞鳥鸟鳴鸣鵝鹅鹽盐麼么黃黄點点齊齐齒齿龍龙龕龛篩筛";
+const ZH_CN_PAIRS="緋绯髮发瀕濒甦苏凜凛櫻樱嵐岚颯飒丟丢並并亂乱佇伫佈布佔占併并來来個个們们備备傳传傷伤傾倾僕仆價价儀仪儲储內内兩两別别刪删則则剛刚創创劃划劍剑劑剂動动務务勝胜勢势勵励匯汇區区卻却員员問问啟启喚唤喪丧單单嗎吗嘆叹嘯啸噴喷嚇吓圍围圓圆圖图團团執执堅坚場场塗涂塵尘墜坠墮堕墳坟壇坛壓压壘垒壞坏壯壮夠够夢梦夾夹奧奥學学實实審审寫写寬宽寶宝將将專专尋寻對对導导屍尸層层屬属崗岗師师帳帐帶带幣币幾几廳厅張张強强彈弹後后徑径從从復复恆恒恥耻惡恶態态慣惯慮虑憤愤憶忆應应懸悬懼惧戰战戲戏拋抛捨舍捲卷掃扫掛挂換换揮挥損损搶抢撐撑撥拨撲扑擇择擊击擋挡據据擠挤擬拟擴扩擺摆攔拦敗败敵敌數数斬斩斷断於于時时暈晕暫暂書书會会東东桿杆條条棄弃業业極极樂乐樓楼標标樣样樹树機机橫横檔档檢检檻槛欄栏權权歡欢歸归殘残殺杀殼壳氣气決决沒没淨净淵渊減减渦涡測测湊凑湧涌準准溝沟溫温滅灭滿满漸渐漿浆潰溃澤泽濾滤瀆渎瀏浏為为無无煉炼煙烟熱热熾炽燈灯燒烧營营燼烬爍烁爐炉爛烂爭争爾尔牆墙狀状獄狱獎奖獨独獲获獵猎獸兽獻献現现環环甕瓮產产畫画異异當当疊叠瘋疯療疗癒愈發发盡尽盤盘確确碼码礎础禦御禱祷種种稱称穫获竄窜竊窃筆笔節节範范簡简籠笼籤签紀纪約约紅红紋纹純纯級级細细紹绍終终組组絆绊結结絕绝給给絨绒統统絲丝經经綠绿維维網网綴缀緊紧線线編编緩缓練练縮缩總总績绩繃绷繞绕繪绘繳缴繼继續续纏缠罰罚義义習习聖圣聲声聳耸職职聽听脈脉脫脱腦脑腳脚膚肤膽胆臉脸臟脏臨临與与舉举舊旧荊荆莊庄萊莱萬万蓋盖蕩荡藍蓝藥药處处虛虚號号蝕蚀螢萤蟲虫蠱蛊蠻蛮術术衛卫衝冲裏里補补裝装裡里製制複复褻亵見见規规視视親亲覺觉覽览觀观觸触訂订計计訓训記记設设訴诉詛诅詞词詢询試试話话該该詳详認认語语誠诚誤误說说調调請请諧谐講讲證证識识譯译護护讀读變变讓让豐丰貝贝負负責责買买費费貼贴資资質质賭赌賴赖購购贅赘贏赢蹟迹蹤踪躍跃車车軍军較较載载輕轻輪轮輯辑輸输轉转迴回這这連连進进遊游運运過过達达遞递遠远適适遲迟選选遺遗還还邊边邏逻醫医釋释針针鈕钮銀银銅铜鋒锋鋪铺鋸锯鋼钢錄录錘锤錢钱錨锚錯错鍊炼鍛锻鍵键鎖锁鎢钨鎧铠鏈链鏡镜鏢镖鏽锈鐘钟鐵铁鑰钥長长門门閃闪閉闭開开閒闲間间閱阅關关陰阴陸陆陽阳階阶隕陨際际隨随險险隻只雙双雜杂離离難难雲云電电霧雾靈灵靜静響响頁页頂顶項项順顺須须預预頓顿領领頭头頻频顆颗題题額额願愿類类顯显風风飛飞飲饮飾饰養养餘余館馆餵喂饌馔騎骑騰腾驅驱驗验驚惊髏髅體体鬥斗魘魇鮮鲜鱗鳞鳥鸟鳴鸣鵝鹅鹽盐麼么黃黄點点齊齐齒齿龍龙龕龛篩筛響响詠咏鳴鸣夾夹";
 const ZH_CN_MAP={};
 for(let i=0;i<ZH_CN_PAIRS.length;i+=2) ZH_CN_MAP[ZH_CN_PAIRS[i]]=ZH_CN_PAIRS[i+1];
 const ZH_CN_PHRASES=[
@@ -3201,7 +3362,7 @@ const KW_EN={
   exhaust:"Exhaust",ethereal:"Ethereal",innate:"Innate",retain:"Retain",unplayable:"Unplayable",
   channel:"Channel",evoke:"Evoke",orbs:"Orb",
   orbLightning:"Lightning Orb",orbFrost:"Frost Orb",orbFlame:"Flame Orb",orbPlasma:"Plasma Orb",
-  bloodRage:"Blood Rage",deathDodge:"Death Dodge",
+  bloodRage:"Blood Rage",deathDodge:"Death Dodge",arcaneEcho:"Arcane Echo",undead:"Undead",
 };
 const KW_EN_FORMS=[
   ["Lightning Orb","orbLightning"],["Frost Orb","orbFrost"],["Flame Orb","orbFlame"],["Plasma Orb","orbPlasma"],
@@ -3212,7 +3373,7 @@ const KW_EN_FORMS=[
   ["Ritual","ritual"],["Exhaust","exhaust"],["Ethereal","ethereal"],["Innate","innate"],
   ["Retain","retain"],["Unplayable","unplayable"],["Channel","channel"],["Evoke","evoke"],
   ["Exhausted","exhaust"],["Channeled","channel"],["Evoked","evoke"],["Retained","retain"],
-  ["Blood Rage","bloodRage"],["Death Dodge","deathDodge"],
+  ["Blood Rage","bloodRage"],["Death Dodge","deathDodge"],["Arcane Echo","arcaneEcho"],["Undead","undead"],
 ];
 const KW_EN_MAP={};
 KW_EN_FORMS.forEach(f=>KW_EN_MAP[f[0]]=f[1]);
@@ -3222,9 +3383,10 @@ function kwSpanEn(key,label,tab){
 }
 function kwWrapEn(text,tab){
   /* 「儀式匕首」是物品名不是儀式狀態，跟繁中版一樣不標關鍵字 */
-  const parts=String(text).split("Ritual Dagger");
-  return parts.map(p=>p.replace(KW_EN_RE,(m,pre,label)=>pre+kwSpanEn(KW_EN_MAP[label],label,tab)))
-    .join("Ritual Dagger");
+  const parts=String(text).split(/(Ritual Dagger|Undead Resonance)/);
+  return parts.map(p=>(p==="Ritual Dagger"||p==="Undead Resonance")?p
+      :p.replace(KW_EN_RE,(m,pre,label)=>pre+kwSpanEn(KW_EN_MAP[label],label,tab)))
+    .join("");
 }
 /* 英文單複數修正：模板代入 1 時把 cards/skeletons 等改回單數 */
 function enPluralFix(s){
@@ -3251,6 +3413,8 @@ const ART_FILES={
 "hero-warrior":"assets/hero-warrior.webp",
 "hero-warrior-f":"assets/hero-warrior-f.webp",
 "hero-mage":"assets/hero-mage.webp",
+"hero-mage-f":"assets/hero-mage-f.webp",
+"hero-necro-f":"assets/hero-necro-f.webp",
 "hero-necro":"assets/hero-necro.webp",
 "hero-plague-f":"assets/hero-plague-f.webp",
 "hero-plague":"assets/hero-plague.webp",
@@ -3260,6 +3424,12 @@ const ART_FILES={
 "card-mage-attack":"assets/card-mage-attack.webp",
 "card-mage-power":"assets/card-mage-power.webp",
 "card-mage-skill":"assets/card-mage-skill.webp",
+"card-mage-f-attack":"assets/card-mage-f-attack.webp",
+"card-mage-f-power":"assets/card-mage-f-power.webp",
+"card-mage-f-skill":"assets/card-mage-f-skill.webp",
+"card-necro-f-attack":"assets/card-necro-f-attack.webp",
+"card-necro-f-power":"assets/card-necro-f-power.webp",
+"card-necro-f-skill":"assets/card-necro-f-skill.webp",
 "card-necro-attack":"assets/card-necro-attack.webp",
 "card-necro-power":"assets/card-necro-power.webp",
 "card-necro-skill":"assets/card-necro-skill.webp",
@@ -3351,14 +3521,14 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
    同字不同義的片語不標：能量「保留」、精靈瓶「自動消耗」、事件的「儀式匕首」。 */
 const KEYWORD_KEYS={
   "力量":"str","敏捷":"dex","專注":"focus","虛弱":"weak","易傷":"vuln","脆弱":"frail",
-  "中毒":"poison","寄生":"parasite","殘血狂怒":"bloodRage","迴避死亡":"deathDodge","厄運":"doom","鎖定":"lockOn","再生":"regen","荊棘":"thorns",
+  "中毒":"poison","寄生":"parasite","殘血狂怒":"bloodRage","迴避死亡":"deathDodge","奧術迴響":"arcaneEcho","亡靈":"undead","厄運":"doom","鎖定":"lockOn","再生":"regen","荊棘":"thorns",
   "神器":"artifact","無形":"intangible","儀式":"ritual",
   "消耗":"exhaust","虛無":"ethereal","固有":"innate","保留":"retain","無法打出":"unplayable",
   /* 法師元素球：說明見下方 orbInfoData／orbKeywordData（依目前專注算實際數值） */
   "引導":"channel","激發":"evoke","元素球":"orbs",
   "閃電球":"orbLightning","冰霜球":"orbFrost","烈焰球":"orbFlame","電漿球":"orbPlasma",
 };
-const KEYWORD_SKIP=new Set(["能量保留","自動消耗","儀式匕首","寄生蟲"]);
+const KEYWORD_SKIP=new Set(["能量保留","自動消耗","儀式匕首","寄生蟲","獻祭亡靈","亡靈大軍","亡靈共鳴"]);
 const KEYWORD_SUMMARY={
   str:"每 1 點力量，每一下攻擊傷害 +1。",
   dex:"每 1 點敏捷，每張給格擋的牌多給 1 點格擋。",
@@ -3370,6 +3540,8 @@ const KEYWORD_SUMMARY={
   parasite:"不消退。每回合開始受到層數一半（向上取整）傷害，你回復其一半。",
   bloodRage:"每缺少 10% 生命，攻擊傷害 +6%（最高 +54%）。",
   deathDodge:"受到致命傷害時，機率以 1 點生命活下來。",
+  arcaneEcho:"每打出一張牌，15% 機率使手中隨機一張卡費用 -1。",
+  undead:"女死靈法師打出帶此詞綴的卡時，額外造成 1 點傷害，10% 機率回復 1 點能量。",
   doom:"每回合開始受到等同層數的傷害，層數不消退。",
   lockOn:"元素球對其傷害 +50%，層數是剩餘回合數。",
   regen:"回合開始回復等同層數的生命，然後 -1 層。",
@@ -3402,7 +3574,7 @@ function kwSpan(label,tab){
 }
 function kwWrap(text,tab){
   if(LANG==="en") return kwWrapEn(text,tab); /* 英文已翻譯好，只標英文關鍵字 */
-  return String(text).replace(/(能量保留|自動消耗|儀式匕首|寄生蟲|無法打出|閃電球|冰霜球|烈焰球|電漿球|元素球|殘血狂怒|迴避死亡|力量|敏捷|專注|虛弱|易傷|脆弱|中毒|寄生|厄運|鎖定|再生|荊棘|神器|無形|儀式|消耗|虛無|固有|保留|引導|激發)/g,
+  return String(text).replace(/(能量保留|自動消耗|儀式匕首|寄生蟲|獻祭亡靈|亡靈大軍|亡靈共鳴|無法打出|閃電球|冰霜球|烈焰球|電漿球|元素球|殘血狂怒|迴避死亡|奧術迴響|亡靈|力量|敏捷|專注|虛弱|易傷|脆弱|中毒|寄生|厄運|鎖定|再生|荊棘|神器|無形|儀式|消耗|虛無|固有|保留|引導|激發)/g,
     m=>KEYWORD_SKIP.has(m)?m:kwSpan(m,tab));
 }
 /* 純文字：先跳脫再標關鍵字（英文先翻譯整句再標英文關鍵字） */
@@ -3845,10 +4017,22 @@ const CLASSES={
     mech:"<b>元素球</b>自動攻擊與防禦：閃電球打隨機敵人、冰霜球給格擋、烈焰球燒全體、電漿球給能量。專注提升球的威力。",
     relic:"crackedCore",stars:"★★★",
     deck:[["m_bolt",4],["m_shield",4],["m_zap",1],["m_dualcast",1]]},
+  /* 性轉外觀（大廳商店解鎖）：獨立職業，選角畫面在法師卡片上切換原版／女版 */
+  mageF:{id:"mageF",name:"女法師",en:"MAGE · ARCANE ECHO",img:artSrc("hero-mage-f"),color:"#b07fe8",hp:70,gold:80,
+    skinOf:"mage",
+    mech:"<b>奧術迴響</b>：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。出牌越多，法術越便宜，連鎖起來停不下來。",
+    relic:"starClip",stars:"★★★",
+    deck:[["mf_bolt",4],["mf_shield",4],["mf_spark",1],["mf_attune",1]]},
   necro:{id:"necro",name:"死靈法師",en:"NECROMANCER",img:artSrc("hero-necro"),color:"#3fae6a",hp:72,gold:80,
     mech:"<b>召喚骷髏軍團</b>每回合自動攻擊，也能獻祭換取爆發；<b>厄運</b>讓敵人每回合持續掉血，死亡只會讓你的軍團更壯大。",
     relic:"boneWhisper",stars:"★★☆",
     deck:[["n_spear",4],["n_shield",4],["n_raise",1],["n_curse",1]]},
+  /* 性轉外觀（大廳商店解鎖）：獨立職業，選角畫面在死靈法師卡片上切換原版／女版 */
+  necroF:{id:"necroF",name:"女死靈法師",en:"NECROMANCER · UNDEAD",img:artSrc("hero-necro-f"),color:"#45c9a8",hp:70,gold:80,
+    skinOf:"necro",
+    mech:"<b>亡靈</b>：打出帶亡靈詞綴的卡時，額外造成 1 點傷害，同時 10% 機率回復 1 點能量。冥蝶與骷髏軍團並肩作戰，亡者永遠站在她這邊。",
+    relic:"butterflyPin",stars:"★★★",
+    deck:[["nf_spear",4],["nf_shield",4],["nf_raise",1],["nf_whisper",1]]},
   plague:{id:"plague",name:"瘟疫醫生",en:"PLAGUE DOCTOR",img:artSrc("hero-plague"),color:"#a8b83a",hp:70,gold:80,
     mech:"<b>中毒</b>層層疊加、催化翻倍、屍爆清場；同時用解毒與輸血把敵人的毒轉化成自己的生命。",
     relic:"plagueMask",stars:"★★★",
@@ -4163,6 +4347,85 @@ const CARD_LIST=[
 {id:"pf_oath",cls:"plagueF",name:"共生誓約",cost:1,type:"power",rarity:"rare",target:"none",icon:"heart",regen:3,pow:"guOath",powN:1,desc:"獲得 {regen} 層再生。你打出的牌回復生命時，額外回復 {powN} 點。",up:{regen:4,powN:2}},
 {id:"pf_final",cls:"plagueF",name:"萬蠱噬心",cost:2,type:"skill",rarity:"rare",target:"enemy",icon:"bug",parasite:15,exh:1,desc:"給予 {parasite} 層寄生。",up:{parasite:22}},
 
+/* ---- 女法師（性轉獨立職業，奧術迴響降費） ---- */
+/* ---- mageF starter ---- */
+{id:"mf_bolt",cls:"mageF",name:"星屑箭",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"star",dmg:6,desc:"造成 {dmg} 點傷害。",up:{dmg:9}},
+{id:"mf_shield",cls:"mageF",name:"星紗護盾",cost:1,type:"skill",rarity:"starter",target:"none",icon:"shield",block:5,desc:"獲得 {block} 點格擋。",up:{block:8}},
+{id:"mf_spark",cls:"mageF",name:"迴響火花",cost:0,type:"attack",rarity:"starter",target:"enemy",icon:"zap",dmg:4,desc:"造成 {dmg} 點傷害。",up:{dmg:6}},
+{id:"mf_attune",cls:"mageF",name:"星詠調律",cost:1,type:"skill",rarity:"starter",target:"none",icon:"gem",block:3,draw:1,desc:"獲得 {block} 點格擋。抽 {draw} 張牌。",up:{block:5}},
+/* ---- mageF common ---- */
+{id:"mf_twin",cls:"mageF",name:"雙星連射",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"star",dmg:4,hits:2,desc:"造成 {dmg} 點傷害 {hits} 次。",up:{dmg:5}},
+{id:"mf_sweep",cls:"mageF",name:"星塵掃蕩",cost:1,type:"attack",rarity:"common",target:"all",icon:"wind",dmg:7,desc:"對所有敵人造成 {dmg} 點傷害。",up:{dmg:10}},
+{id:"mf_pierce",cls:"mageF",name:"破魔星刺",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"target",dmg:8,vuln:1,desc:"造成 {dmg} 點傷害。給予 {vuln} 層易傷。",up:{dmg:11}},
+{id:"mf_ward",cls:"mageF",name:"星環結界",cost:1,type:"skill",rarity:"common",target:"none",icon:"shield",block:9,desc:"獲得 {block} 點格擋。",up:{block:12}},
+{id:"mf_flicker",cls:"mageF",name:"閃爍步",cost:0,type:"skill",rarity:"common",target:"none",icon:"wind",block:4,desc:"獲得 {block} 點格擋。",up:{block:6}},
+{id:"mf_surge",cls:"mageF",name:"奧能湧動",cost:0,type:"skill",rarity:"common",target:"none",icon:"zap",energy:1,exh:1,desc:"獲得 {energy} 點能量。",descUp:"獲得 {energy} 點能量。抽 1 張牌。",up:{draw:1}},
+{id:"mf_meteorlet",cls:"mageF",name:"小隕星",cost:2,type:"attack",rarity:"common",target:"enemy",icon:"flame",dmg:14,desc:"造成 {dmg} 點傷害。",up:{dmg:18}},
+{id:"mf_chill",cls:"mageF",name:"星霜",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"snow",dmg:6,weak:1,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱。",up:{dmg:9}},
+{id:"mf_insight",cls:"mageF",name:"洞察星圖",cost:1,type:"skill",rarity:"common",target:"none",icon:"book",draw:2,exh:1,desc:"抽 {draw} 張牌。",up:{draw:3}},
+{id:"mf_flameorb",cls:"mageF",name:"星火球",cost:1,type:"skill",rarity:"common",target:"none",icon:"flame",channel:"flame",desc:"引導 1 個烈焰球。",up:{cost:0}},
+/* ---- mageF uncommon ---- */
+{id:"mf_reduce",cls:"mageF",name:"減費咒文",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"book",exh:1,sp:"mfReduce",desc:"手牌中所有費用大於 0 的卡，在本場戰鬥中費用 -1（最低 0）。",up:{cost:0}},
+{id:"mf_chain",cls:"mageF",name:"連鎖詠唱",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"zap",pow:"mfChain",powN:3,desc:"奧術迴響成功降費時，對隨機一名敵人造成 {powN} 點傷害。",up:{powN:5}},
+{id:"mf_echoup",cls:"mageF",name:"迴響增幅",cost:2,type:"power",rarity:"uncommon",target:"none",icon:"star",pow:"mfEchoUp",powN:10,desc:"奧術迴響機率 +{powN}%。",up:{powN:15}},
+{id:"mf_barrage",cls:"mageF",name:"星雨",cost:2,type:"attack",rarity:"uncommon",target:"all",icon:"star",dmg:5,hits:2,desc:"對所有敵人造成 {dmg} 點傷害 {hits} 次。",up:{dmg:7}},
+{id:"mf_lance",cls:"mageF",name:"星穹長槍",cost:2,type:"attack",rarity:"uncommon",target:"enemy",icon:"target",dmg:16,vuln:2,desc:"造成 {dmg} 點傷害。給予 {vuln} 層易傷。",up:{dmg:20}},
+{id:"mf_starcurtain",cls:"mageF",name:"星幕",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"shield",block:14,desc:"獲得 {block} 點格擋。",up:{block:18}},
+{id:"mf_rewind",cls:"mageF",name:"倒轉星軌",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"refresh",sp:"mfRewind",desc:"將棄牌堆中隨機一張牌放回手牌，它在本場戰鬥中費用 -1（最低 0）。",up:{cost:0}},
+{id:"mf_mirror",cls:"mageF",name:"鏡像咒",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"mirror",exh:1,sp:"mfCopy",desc:"複製手牌中隨機一張其他牌，加入手牌。",up:{cost:0}},
+{id:"mf_overload",cls:"mageF",name:"奧能超載",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"zap",dmg:10,sp:"mfOverload",desc:"造成 {dmg} 點傷害。若這是你本回合打出的第 3 張或更多牌，獲得 1 點能量並抽 1 張牌。",up:{dmg:13}},
+{id:"mf_plasma",cls:"mageF",name:"星漿球",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"sun",channel:"plasma",desc:"引導 1 個電漿球。",up:{cost:1}},
+{id:"mf_starmark",cls:"mageF",name:"星痕",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"target",dmg:7,lockOn:2,desc:"造成 {dmg} 點傷害。給予 {lockOn} 層鎖定（元素球傷害 +50%）。",up:{dmg:10,lockOn:3}},
+{id:"mf_meditate",cls:"mageF",name:"星下冥想",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"moon",draw:1,exh:1,desc:"抽 {draw} 張牌。",descUp:"抽 {draw} 張牌。",up:{draw:2}},
+{id:"mf_frostward",cls:"mageF",name:"星霜結界",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"snow",block:4,channel:"frost",desc:"獲得 {block} 點格擋。引導 1 個冰霜球。",up:{block:7}},
+/* ---- mageF rare ---- */
+{id:"mf_nova",cls:"mageF",name:"超新星",cost:3,type:"attack",rarity:"rare",target:"all",icon:"sun",dmg:20,desc:"對所有敵人造成 {dmg} 點傷害。",up:{dmg:26}},
+{id:"mf_form",cls:"mageF",name:"星詠形態",cost:3,type:"power",rarity:"rare",target:"none",icon:"star",pow:"mfForm",powN:1,sp:"mfForm",desc:"每回合開始時，抽 {powN} 張牌。奧術迴響機率 +15%。",up:{cost:2}},
+{id:"mf_time",cls:"mageF",name:"時間星軌",cost:2,type:"skill",rarity:"rare",target:"none",icon:"hourglass",exh:1,sp:"mfTime",desc:"手牌中所有牌在本場戰鬥中費用變為 0（無法打出的牌除外）。",up:{cost:1}},
+{id:"mf_judgment",cls:"mageF",name:"星判",cost:2,type:"attack",rarity:"rare",target:"enemy",icon:"star",dmg:12,bonus:4,sp:"mfJudge",desc:"造成 {dmg} 點傷害。手牌中每有一張 0 費牌，額外造成 {bonus} 點傷害。",up:{dmg:16,bonus:5}},
+{id:"mf_aegis",cls:"mageF",name:"星穹庇護",cost:2,type:"skill",rarity:"rare",target:"none",icon:"shield",block:24,artifact:1,exh:1,desc:"獲得 {block} 點格擋與 {artifact} 層神器。",up:{block:32}},
+{id:"mf_meteor",cls:"mageF",name:"隕星墜落",cost:3,type:"attack",rarity:"rare",target:"all",icon:"flame",dmg:16,channel:"flame",channelN:2,desc:"對所有敵人造成 {dmg} 點傷害。引導 {channelN} 個烈焰球。",up:{dmg:22}},
+{id:"mf_infinity",cls:"mageF",name:"無限迴響",cost:1,type:"power",rarity:"rare",target:"none",icon:"refresh",pow:"mfEchoEnergy",powN:1,desc:"奧術迴響成功降費時，獲得 {powN} 點能量。",up:{cost:0}},
+/* ---- 女死靈法師（性轉獨立職業，多數卡帶亡靈詞綴） ---- */
+/* ---- necroF starter ---- */
+{id:"nf_spear",cls:"necroF",name:"冥蝶骨矛",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"bone",dmg:6,undead:1,desc:"造成 {dmg} 點傷害。",up:{dmg:9}},
+{id:"nf_shield",cls:"necroF",name:"幽冥骨盾",cost:1,type:"skill",rarity:"starter",target:"none",icon:"shield",block:5,undead:1,desc:"獲得 {block} 點格擋。",up:{block:8}},
+{id:"nf_raise",cls:"necroF",name:"喚醒冥蝶",cost:1,type:"skill",rarity:"starter",target:"none",icon:"skull",summon:1,undead:1,desc:"召喚 {summon} 隻骷髏（每回合結束時攻擊隨機敵人）。",up:{summon:2}},
+{id:"nf_whisper",cls:"necroF",name:"冥蝶低語",cost:1,type:"skill",rarity:"starter",target:"enemy",icon:"ghost",weak:2,vuln:1,undead:1,desc:"給予 {weak} 層虛弱與 {vuln} 層易傷。",up:{weak:3,vuln:2}},
+/* ---- necroF common ---- */
+{id:"nf_sting",cls:"necroF",name:"冥刺",cost:0,type:"attack",rarity:"common",target:"enemy",icon:"sword",dmg:4,undead:1,desc:"造成 {dmg} 點傷害。",up:{dmg:6}},
+{id:"nf_claw",cls:"necroF",name:"亡者之爪",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"hand",dmg:8,undead:1,desc:"造成 {dmg} 點傷害。",up:{dmg:11}},
+{id:"nf_wall",cls:"necroF",name:"骨蝶之牆",cost:1,type:"skill",rarity:"common",target:"none",icon:"bone",block:8,undead:1,desc:"獲得 {block} 點格擋。",up:{block:11}},
+{id:"nf_summon",cls:"necroF",name:"召喚冥骷",cost:1,type:"skill",rarity:"common",target:"none",icon:"skull",summon:1,draw:1,undead:1,desc:"召喚 {summon} 隻骷髏。抽 {draw} 張牌。",up:{summon:2}},
+{id:"nf_doom",cls:"necroF",name:"冥運烙印",cost:1,type:"skill",rarity:"common",target:"enemy",icon:"moon",doom:6,undead:1,desc:"給予 {doom} 層厄運（敵人回合開始時受到等量傷害，層數不消退）。",up:{doom:9}},
+{id:"nf_drain",cls:"necroF",name:"汲魂",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"drop",dmg:6,heal:3,undead:1,desc:"造成 {dmg} 點傷害。回復 {heal} 點生命。",up:{dmg:8,heal:4}},
+{id:"nf_swarm",cls:"necroF",name:"蝶群噬咬",cost:1,type:"attack",rarity:"common",target:"all",icon:"ghost",dmg:5,undead:1,desc:"對所有敵人造成 {dmg} 點傷害。",up:{dmg:8}},
+{id:"nf_bonearmor",cls:"necroF",name:"冥骨甲",cost:1,type:"skill",rarity:"common",target:"none",icon:"bone",block:4,sp:"boneArmor",undead:1,desc:"獲得 {block} 點格擋。每有一隻骷髏，額外 +2 格擋。",up:{block:6}},
+{id:"nf_wither",cls:"necroF",name:"衰亡之觸",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"leaf",dmg:7,weak:1,undead:1,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱。",up:{dmg:9}},
+{id:"nf_rite",cls:"necroF",name:"冥想儀式",cost:0,type:"skill",rarity:"common",target:"none",icon:"candle",energy:1,exh:1,desc:"獲得 {energy} 點能量。",descUp:"獲得 {energy} 點能量。抽 1 張牌。",up:{draw:1}},
+/* ---- necroF uncommon ---- */
+{id:"nf_sacrifice",cls:"necroF",name:"獻祭冥蝶",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"flame",dmg:8,sp:"sacrifice",undead:1,desc:"獻祭所有骷髏。每獻祭一隻，對目標造成 {dmg} 點傷害。",up:{dmg:11}},
+{id:"nf_army",cls:"necroF",name:"冥蝶軍團",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"skull",summon:3,undead:1,desc:"召喚 {summon} 隻骷髏。",up:{summon:4}},
+{id:"nf_bonelord",cls:"necroF",name:"冥蝶君王",cost:2,type:"power",rarity:"uncommon",target:"none",icon:"crown",pow:"boneLord",powN:2,undead:1,desc:"本場戰鬥你的骷髏傷害 +{powN}。",up:{powN:3}},
+{id:"nf_pain",cls:"necroF",name:"痛苦冥咒",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"moon",weak:2,vuln:2,doom:4,undead:1,desc:"給予 {weak} 層虛弱、{vuln} 層易傷與 {doom} 層厄運。",up:{weak:3,vuln:3,doom:6}},
+{id:"nf_explosion",cls:"necroF",name:"骨蝶爆裂",cost:1,type:"attack",rarity:"uncommon",target:"all",icon:"bone",dmg:14,sp:"boneExplosion",undead:1,desc:"獻祭 1 隻骷髏，對所有敵人造成 {dmg} 點傷害。",up:{dmg:20}},
+{id:"nf_harvest",cls:"necroF",name:"收割冥魂",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"skull",dmg:8,sp:"harvest",undead:1,desc:"造成 {dmg} 點傷害。若擊殺敵人，召喚 2 隻骷髏。",up:{dmg:11}},
+{id:"nf_gravecall",cls:"necroF",name:"冥墓呼喚",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"grave",sp:"graveCall",undead:1,desc:"每有一隻骷髏，抽 1 張牌（最多 4 張）。",up:{cost:0}},
+{id:"nf_undying",cls:"necroF",name:"不滅冥心",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"heart",pow:"undying",powN:1,undead:1,desc:"每回合結束時，每有一隻骷髏回復 {powN} 點生命（最多 5）。",up:{powN:2}},
+{id:"nf_soulshield",cls:"necroF",name:"冥魂護盾",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"ghost",block:6,sp:"soulShield",undead:1,desc:"獲得 {block} 點格擋。若你有 3 隻以上骷髏，額外獲得 8 點格擋與 1 點能量。",up:{block:9}},
+{id:"nf_darkritual",cls:"necroF",name:"幽冥儀式",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"candle",loseHp:4,energy:2,draw:2,exh:1,undead:1,desc:"失去 {loseHp} 點生命。獲得 {energy} 點能量，抽 {draw} 張牌。",up:{draw:3}},
+{id:"nf_lichtouch",cls:"necroF",name:"巫妖冥觸",cost:2,type:"attack",rarity:"uncommon",target:"enemy",icon:"hand",dmg:14,weak:2,doom:5,undead:1,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱與 {doom} 層厄運。",up:{dmg:18,doom:8}},
+{id:"nf_massgrave",cls:"necroF",name:"冥蝶亂葬",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"grave",block:10,summon:2,undead:1,desc:"獲得 {block} 點格擋。召喚 {summon} 隻骷髏。",up:{block:14,summon:3}},
+{id:"nf_resonance",cls:"necroF",name:"亡靈共鳴",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"ghost",pow:"nfResonance",powN:1,undead:1,desc:"亡靈造成的傷害 +{powN}。",up:{powN:2}},
+/* ---- necroF rare ---- */
+{id:"nf_deadarmy",cls:"necroF",name:"冥蝶大軍",cost:3,type:"skill",rarity:"rare",target:"none",icon:"skull",summon:5,exh:1,undead:1,desc:"召喚 {summon} 隻骷髏。",up:{cost:2}},
+{id:"nf_lichform",cls:"necroF",name:"冥蝶巫妖形態",cost:3,type:"power",rarity:"rare",target:"none",icon:"crown",intangible:2,str:3,undead:1,desc:"獲得 {intangible} 層無形（受到的傷害變為 1，每層撐一個敵人回合）與 {str} 點力量。",up:{intangible:3}},
+{id:"nf_soulstorm",cls:"necroF",name:"冥魂風暴",cost:"X",type:"attack",rarity:"rare",target:"none",icon:"ghost",dmg:6,sp:"soulStorm",undead:1,desc:"對隨機敵人造成 {dmg} 點傷害 X 次。每擊殺一個敵人，召喚 1 隻骷髏。",up:{dmg:8}},
+{id:"nf_reap",cls:"necroF",name:"冥蝶收割",cost:2,type:"attack",rarity:"rare",target:"all",icon:"skull",dmg:10,sp:"reapSouls",undead:1,desc:"對所有敵人造成 {dmg} 點傷害。每擊中一個敵人，回復 2 點生命。",up:{dmg:14}},
+{id:"nf_bonedragon",cls:"necroF",name:"冥骨龍召喚",cost:3,type:"skill",rarity:"rare",target:"none",icon:"dragon",summon:3,pow:"boneLord",powN:3,undead:1,desc:"召喚 {summon} 隻骷髏。本場戰鬥骷髏傷害 +{powN}。",up:{summon:4}},
+{id:"nf_sentence",cls:"necroF",name:"死亡冥判",cost:2,type:"skill",rarity:"rare",target:"enemy",icon:"moon",doom:16,vuln:2,exh:1,undead:1,desc:"給予 {doom} 層厄運與 {vuln} 層易傷。",up:{doom:24}},
+{id:"nf_queen",cls:"necroF",name:"冥蝶女王",cost:2,type:"power",rarity:"rare",target:"none",icon:"crown",pow:"nfQueen",powN:1,sp:"nfQueen",undead:1,desc:"每回合開始時，召喚 {powN} 隻骷髏。亡靈回復能量的機率 +10%。",up:{cost:1}},
+
 /* ---- colorless ---- */
 {id:"c_bandage",cls:"colorless",name:"繃帶",cost:0,type:"skill",rarity:"colorless",target:"none",icon:"heart",heal:4,exh:1,desc:"回復 {heal} 點生命。",up:{heal:6}},
 {id:"c_flex",cls:"colorless",name:"屈伸",cost:0,type:"skill",rarity:"colorless",target:"none",icon:"up",str:2,sp:"flex",desc:"本回合獲得 {str} 點力量。",up:{str:4}},
@@ -4199,6 +4462,8 @@ function mixedPool(rarity){
     /* 性轉職業卡池：解鎖後（或正用她爬無盡時）才混入，未解鎖不出現 */
     const classes=["warrior","mage","necro","plague"];
     if(skinUnlocked("warriorF")||G.cls==="warriorF") classes.push("warriorF");
+    if(skinUnlocked("mageF")||G.cls==="mageF") classes.push("mageF");
+    if(skinUnlocked("necroF")||G.cls==="necroF") classes.push("necroF");
     if(skinUnlocked("plagueF")||G.cls==="plagueF") classes.push("plagueF");
     return CARD_LIST.filter(c=>classes.includes(c.cls)&&(!rarity||c.rarity===rarity)&&c.rarity!=="starter"&&!c.retired&&!c.token);
   }
@@ -4250,6 +4515,7 @@ function cardDesc(inst){
   if(LANG==="en") s=enPluralFix(s);
   /* 關鍵字只在下方標籤顯示一次（依升級後實際狀態），說明文不再重複寫 */
   const tags=[];
+  if(d.undead)tags.push("亡靈");
   if(d.inn)tags.push("固有"); if(d.ret)tags.push("保留"); if(d.eth)tags.push("虛無");
   if(d.exh)tags.push("消耗"); if(d.unp)tags.push("無法打出");
   const shownTags=tags.filter(t=>LANG==="en"
@@ -4260,18 +4526,18 @@ function cardDesc(inst){
 }
 const TYPE_NAME={attack:"攻擊",skill:"技能",power:"能力",status:"狀態"};
 const RARITY_NAME={starter:"初始",common:"普通",uncommon:"罕見",rare:"稀有",colorless:"無色",status:"狀態",curse:"詛咒",token:"戰利品"};
-/* 卡牌插圖：281 張卡各一張專屬圖，獨立檔案 assets/cards/<卡片id>.webp（540x280，
+/* 卡牌插圖：349 張卡各一張專屬圖，獨立檔案 assets/cards/<卡片id>.webp（540x280，
    預裁 27:14 與卡圖框同比例，fill 不拉伸、iPhone 不黑圖），只載入畫面上用到的圖，
-   主檔不內嵌 281 張、手機開啟不用先抓完全部。升級版沿用同圖，靠 CSS 增亮＋金框區分。
+   主檔不內嵌 349 張、手機開啟不用先抓完全部。升級版沿用同圖，靠 CSS 增亮＋金框區分。
    若專屬圖載入失敗（例如只匯出單一 HTML 檔），退回舊的職業×類型共用圖（assets/card-*.webp）。 */
 function cardArt(d){ return "assets/cards/"+d.id+".webp"; }
 function cardArtFallback(d){
   if(d.cls==="status") return artSrc("card-status");
   if(d.cls==="curse") return artSrc("card-curse");
   if(d.cls==="colorless") return artSrc(d.type==="attack"?"card-colorless-attack":"card-colorless-skill");
-  return artSrc("card-"+(d.cls==="plagueF"?"plague":d.cls==="warriorF"?"warrior-f":d.cls)+"-"+d.type);
+  return artSrc("card-"+(d.cls==="plagueF"?"plague":d.cls==="warriorF"?"warrior-f":d.cls==="mageF"?"mage-f":d.cls==="necroF"?"necro-f":d.cls)+"-"+d.type);
 }
-/* 閒置時只預載四職業起始牌的圖（開局手牌立刻用到）；其餘卡圖用到才載入，省手機流量 */
+/* 閒置時只預載各職業起始牌的圖（開局手牌立刻用到）；其餘卡圖用到才載入，省手機流量 */
 function preloadCardArt(){
   CARD_LIST.filter(c=>c.rarity==="starter").forEach(c=>{ const i=new Image(); i.src=cardArt(c); });
 }
@@ -4281,12 +4547,15 @@ function cardHTML(inst,opts){
   const cost=cardCost(inst);
   const clsColor=(CLASSES[d.cls]||{}).color||(d.cls==="colorless"?"#9a8fc7":"#8a5a5a");
   const name=d.name+(inst.up?"+":"");
+  const baseCost=typeof d.cost==="number"?d.cost:null;
+  const costReduced=baseCost!==null&&typeof cost==="number"&&cost<baseCost;
+  const costFlash=typeof G!=="undefined"&&G&&G.combat&&G.combat.costFlashUid===inst.uid;
   const meta=[(CLASSES[d.cls]||{}).name||RARITY_NAME[d.rarity],RARITY_NAME[d.rarity],TYPE_NAME[d.type]||d.type]
     .filter((v,i,a)=>v&&a.indexOf(v)===i).join(" · ")+(inst.up?" · 已升級":"");
-  return `<button type="button" class="gcard type-${d.type} rarity-${d.rarity} ${inst.up?"upgraded":""} ${opts.cls||""}"
+  return `<button type="button" class="gcard type-${d.type} rarity-${d.rarity} ${inst.up?"upgraded":""} ${costFlash?"cost-flash":""} ${opts.cls||""}"
     data-card-name="${esc(name)}" data-card-meta="${esc(meta)}"
     ${opts.attrs||""} aria-label="${esc(name)}，費用 ${cost}，${esc(desc.html.replace(/<[^>]+>/g,""))}${desc.tagsText?"（"+desc.tagsText+"）":""}">
-    <span class="cost-orb ${cost===0?"free":""}">${cost}</span>
+    <span class="cost-orb ${cost===0?"free":""} ${costReduced?"reduced":""}">${cost}</span>
     <span class="card-name">${esc(name)}</span>
     <span class="card-art"><img src="${cardArt(d)}" alt="" loading="eager" decoding="async" draggable="false" onerror="this.onerror=null;this.src='${cardArtFallback(d)}'"><span class="art-icon" style="color:${clsColor}">${icon(d.icon||"star")}</span></span>
     <span class="card-type">${TYPE_NAME[d.type]||""}</span>
@@ -4301,6 +4570,8 @@ const RELIC_LIST=[
 {id:"boneWhisper",name:"亡者低語",icon:"skull",tier:"starter",desc:"每場戰鬥開始時召喚 1 隻骷髏。"},
 {id:"plagueMask",name:"鳥嘴面具",icon:"mask",tier:"starter",desc:"每場戰鬥開始時獲得 1 層神器，所有敵人獲得 2 層中毒。"},
 {id:"crimsonRibbon",name:"緋紅髮帶",icon:"feather",tier:"starter",desc:"迴避死亡的基礎機率 +10%（女戰士合計 25%，能力牌可再提高）。成功迴避死亡後，獲得 12 點格擋。"},
+{id:"starClip",name:"星屑髮夾",icon:"star",tier:"starter",desc:"奧術迴響機率 +5%（女法師合計 20%，能力牌可再提高）。奧術迴響成功降費時，獲得 2 點格擋。"},
+{id:"butterflyPin",name:"冥蝶髮簪",icon:"ghost",tier:"starter",desc:"每場戰鬥開始時召喚 1 隻骷髏。亡靈回復能量的機率 +5%（女死靈法師合計 15%，能力牌可再提高）。"},
 {id:"guJar",name:"母蠱甕",icon:"flask",tier:"starter",desc:"每場戰鬥開始時所有敵人獲得 3 層寄生。每當敵人因寄生受到傷害，你額外回復 1 點生命。"},
 {id:"vajra",name:"金剛杵",icon:"zap",tier:"common",desc:"每場戰鬥開始時獲得 1 點力量。"},
 {id:"oddlySmooth",name:"光滑石",icon:"gem",tier:"common",desc:"每場戰鬥開始時獲得 1 點敏捷。"},
@@ -4674,7 +4945,7 @@ function selectMode(m){
    返回選角不會清掉已選（保留進度），換職業出發也保留同一份已選。 */
 let endlessDraft=null;   /* {clsId,picked:[cardId],clsFilter,rarityFilter,query} */
 let draftActive=false;
-const ED_CLASS_ORDER=["warrior","warriorF","mage","necro","plague","plagueF","colorless"];
+const ED_CLASS_ORDER=["warrior","warriorF","mage","mageF","necro","necroF","plague","plagueF","colorless"];
 const ED_RARITY_ORDER={starter:0,common:1,uncommon:2,rare:3,colorless:4};
 function endlessCardLocked(c){
   const cls=CLASSES[c.cls];
@@ -4879,18 +5150,20 @@ const SKIN_CATALOG=[
    desc:"蠱蟲寄生：疊寄生層數，每回合啃食宿主並吸血回復，疊高後引爆打爆發。自己的起始牌組、起始遺物「母蠱甕」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版中毒屍爆完全不同。"},
   {id:"warriorF",base:"warrior",price:500,
    desc:"殘血狂怒：生命越低傷害越高，每缺少 10% 生命攻擊傷害 +6%（最高 +54%）；受到致命傷害時 15% 機率迴避死亡、以 1 點生命活下來。自己的起始牌組、起始遺物「緋紅髮帶」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版力量格擋完全不同。"},
-  {id:"mageSkin",base:"mage",price:null,desc:"法師的性轉外觀與專屬卡池製作中，敬請期待。"},
-  {id:"necroSkin",base:"necro",price:null,desc:"死靈法師的性轉外觀與專屬卡池製作中，敬請期待。"},
+  {id:"mageF",base:"mage",price:500,
+   desc:"奧術迴響：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。自己的起始牌組、起始遺物「星屑髮夾」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版元素球完全不同。"},
+  {id:"necroF",base:"necro",price:500,
+   desc:"亡靈：打出帶亡靈詞綴的卡時，額外造成 1 點傷害，同時 10% 機率回復 1 點能量，與骷髏召喚系統並存。自己的起始牌組、起始遺物「冥蝶髮簪」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版骷髏厄運完全不同。"},
 ];
 function readLobby(){
-  const dflt={coins:0,skins:{},variant:{warrior:"warrior",plague:"plague"}};
+  const dflt={coins:0,skins:{},variant:{warrior:"warrior",mage:"mage",necro:"necro",plague:"plague"}};
   try{
     const raw=JSON.parse(localStorage.getItem(LOBBY_KEY));
     if(!raw||typeof raw!=="object") return dflt;
     return {
       coins:Math.max(0,Math.floor(Number(raw.coins)||0)),
       skins:(raw.skins&&typeof raw.skins==="object")?raw.skins:{},
-      variant:(raw.variant&&typeof raw.variant==="object")?raw.variant:{warrior:"warrior",plague:"plague"},
+      variant:(raw.variant&&typeof raw.variant==="object")?raw.variant:{warrior:"warrior",mage:"mage",necro:"necro",plague:"plague"},
     };
   }catch(e){ return dflt; }
 }
@@ -4912,11 +5185,11 @@ function setSkinUnlocked(id,on){
   if(base&&!on&&data.variant[base]===id) data.variant[base]=base;
   writeLobby(data);
 }
-/* 性轉滑動切換（戰士／瘟疫醫生共用）：VARIANT_OF[原版]=性轉職業 id。
+/* 性轉滑動切換（四職業共用）：VARIANT_OF[原版]=性轉職業 id。
    未解鎖時滑到性轉＝預覽狀態：卡片顯示女版立繪與資訊，但不能開始
    （開始按鈕變成前往大廳商店解鎖，startRun 也擋著）。滑回原版或解鎖後清除。 */
-const VARIANT_OF={warrior:"warriorF",plague:"plagueF"};
-const VARIANT_LABEL={warrior:["力量格擋","殘血狂怒"],plague:["中毒屍爆","蠱蟲寄生"]};
+const VARIANT_OF={warrior:"warriorF",mage:"mageF",necro:"necroF",plague:"plagueF"};
+const VARIANT_LABEL={warrior:["力量格擋","殘血狂怒"],mage:["元素球","奧術迴響"],necro:["骷髏厄運","亡靈詞綴"],plague:["中毒屍爆","蠱蟲寄生"]};
 const previewLocked={};
 function variantId(base){
   const skinId=VARIANT_OF[base], v=readLobby().variant[base];
@@ -4942,11 +5215,11 @@ function unlockedSkinNames(){
   return SKIN_CATALOG.filter(x=>x.price!==null&&skinUnlocked(x.id)).map(x=>CLASSES[x.id].name);
 }
 function lobbyStatusText(){
-  const wf=skinUnlocked("warriorF"), pf=skinUnlocked("plagueF");
-  if(wf&&pf) return "女戰士、女瘟疫醫生已解鎖";
-  if(wf) return "女戰士已解鎖 · 女瘟疫醫生 500 金幣";
-  if(pf) return "女瘟疫醫生已解鎖 · 女戰士 500 金幣";
-  return "購買性轉外觀，女戰士、女瘟疫醫生各 500 金幣";
+  const unlocked=SKIN_CATALOG.filter(x=>skinUnlocked(x.id)).map(x=>CLASSES[x.id].name);
+  const locked=SKIN_CATALOG.filter(x=>!skinUnlocked(x.id)).map(x=>CLASSES[x.id].name);
+  if(!locked.length) return "四位性轉職業已全部解鎖";
+  if(!unlocked.length) return "購買性轉外觀，"+locked.join("、")+"各 500 金幣";
+  return unlocked.join("、")+"已解鎖 · "+locked.join("、")+"各 500 金幣";
 }
 /* 滑動開關操作：拖曳跟著手指走，放開過半就切換、沒過半滑回去；
    點按（幾乎沒移動）直接切換。所有事件都 stopPropagation，
@@ -5367,6 +5640,8 @@ function parseSaveCode(text){
       skins:skins,
       variant:{
         warrior:(L.variant&&L.variant.warrior==="warriorF"&&skins.warriorF)?"warriorF":"warrior",
+        mage:(L.variant&&L.variant.mage==="mageF"&&skins.mageF)?"mageF":"mage",
+        necro:(L.variant&&L.variant.necro==="necroF"&&skins.necroF)?"necroF":"necro",
         plague:(L.variant&&L.variant.plague==="plagueF"&&skins.plagueF)?"plagueF":"plague",
       },
     };
@@ -5793,7 +6068,7 @@ function modeBarHTML(){
     </button>
     <button type="button" class="mode-btn ${selectedMode==="endless"?"sel":""} ${unlocked?"":"locked"}" onclick="selectMode('endless')" aria-pressed="${selectedMode==="endless"}">
       <span>${icon(unlocked?"refresh":"key")} 無盡模式${unlocked?"":"（未解鎖）"}</span>
-      <small>${unlocked?("開局自己選 10 張起始卡，"+["四","五","六"][unlockedSkinNames().length]+"職業＋無色自由混搭，五章一輪無限循環"+(unlockedSkinNames().length?"":"，怪物隨輪次變強")):"在一般模式破關一次後解鎖"}</small>
+      <small>${unlocked?("開局自己選 10 張起始卡，"+["四","五","六","七","八"][unlockedSkinNames().length]+"職業＋無色自由混搭，五章一輪無限循環"+(unlockedSkinNames().length?"":"，怪物隨輪次變強")):"在一般模式破關一次後解鎖"}</small>
     </button>
     <button type="button" class="mode-btn" onclick="showLeaderboard()">
       <span>${icon("crown")} 本機排行榜</span>
@@ -6554,6 +6829,8 @@ function showAdminPanel(){
       <button type="button" class="btn btn-gold" onclick="adminAddLobby()">加入自訂數量</button>
       <button type="button" class="btn btn-ghost" onclick="adminToggleSkin('warriorF')">${skinUnlocked("warriorF")?"鎖定女戰士":"解鎖女戰士"}</button>
       <button type="button" class="btn btn-ghost" onclick="adminToggleSkin('plagueF')">${skinUnlocked("plagueF")?"鎖定女瘟疫醫生":"解鎖女瘟疫醫生"}</button>
+      <button type="button" class="btn btn-ghost" onclick="adminToggleSkin('mageF')">${skinUnlocked("mageF")?"鎖定女法師":"解鎖女法師"}</button>
+      <button type="button" class="btn btn-ghost" onclick="adminToggleSkin('necroF')">${skinUnlocked("necroF")?"鎖定女死靈法師":"解鎖女死靈法師"}</button>
     </div>
     <h3>局內資源${G?"":"（需先開始一局或開人偶戰）"}</h3>
     <div class="admin-row">
@@ -6885,17 +7162,19 @@ function showHelp(){
       <div><b>寄生</b>：女瘟疫醫生專屬，層數不消退。敵人回合開始時受到等同層數一半（向上取整）的傷害（無視格擋），你回復等同該傷害一半（向下取整）的生命。疊高後用「引爆蠱蟲」等牌移除寄生，打出等同層數倍數的爆發傷害並大量回血。神器可以擋下寄生。</div>
       <div><b>殘血狂怒</b>：女戰士專屬，生命越低傷害越高。每缺少完整的 10% 最大生命算 1 階（10% 以下最高 9 階），每階攻擊傷害 +6%，最高 +54%；卡面傷害即時跟著生命變化，戰鬥中點她身上的「殘血狂怒 +X%」標籤看目前階數。能力牌「緋紅怒意」「緋紅形態」可提高每階加成。</div>
       <div><b>迴避死亡</b>：女戰士專屬。戰鬥中受到致命傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打牌失去生命都算），15% 機率以 1 點生命活下來並跳出飄字；格擋先抵擋，每次致命傷害各自判定，多段攻擊每一下都可能觸發。起始遺物「緋紅髮帶」+10%（合計 25%）並在成功後給 12 點格擋；迴避失敗才消耗精靈瓶／蜥蜴尾巴，戰鬥外事件扣血不觸發。</div>
+      <div><b>奧術迴響</b>：女法師專屬。每打出一張牌（0 費也算），15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1（最低 0、可疊加；X 費與無法打出的牌不選，沒有可降費的卡時不觸發）。成功時有飄字，被降費的卡會閃爍、費用球變紫色；起始遺物「星屑髮夾」機率 +5%（合計 20%）並在成功時給 2 點格擋。</div>
+      <div><b>亡靈</b>：女死靈法師專屬詞綴，顯示在卡面下方。打出帶亡靈詞綴的卡時額外造成 1 點固定傷害（指定目標打該目標，目標已死亡或非指定目標改打隨機一名存活敵人，全體攻擊也只額外打一名；會被格擋抵擋，不受力量、虛弱、易傷影響），同時 10% 機率回復 1 點能量。起始遺物「冥蝶髮簪」回復機率 +5%（合計 15%）。</div>
       <div><b>力量 / 敏捷</b>：攻擊傷害 / 格擋 +層數，本場戰鬥有效。</div>
       <div><b>專注</b>：法師元素球效果 +層數，本場戰鬥有效。</div>
       <div><b>元素球</b>：回合結束時觸發被動，引導超過欄位或用卡牌激發時觸發激發效果。閃電：隨機敵人 4+專注傷害，激發 8+專注；冰霜：格擋 2+專注，激發 5+專注；烈焰：所有敵人 3+專注傷害，激發 6+專注；電漿：下回合 +1 能量，激發立刻 +2 能量。</div>
       <div><b>骷髏</b>：死靈法師召喚物，最多 8 隻。每回合結束時每隻攻擊隨機敵人（基礎 4 點傷害，骸骨君王等可加成）。</div>
       <div><b>神器</b>：抵擋一次負面狀態。 <b>無形</b>：受到的傷害變為 1，層數撐到對方打完、自己下一回合開始才 -1（1 層擋一整回合）。血條下方的狀態標籤（自己和怪物的都可以）點一下就能看完整說明與目前層數的意思，電腦滑鼠停留也會顯示。卡牌、遺物、藥水、怪物招式預告與事件文字裡的黃色關鍵字（例如<span class="kw" data-kw="artifact" role="button" tabindex="0" aria-label="神器，查看效果說明">神器</span>）也一樣：電腦滑鼠停留、手機點一下就能看效果，點關鍵字不會誤觸出牌、購買或選擇事件。長按放大卡牌後，放大卡面裡的黃色字也一樣能點，關閉說明會回到放大畫面，點其他地方才關閉放大檢視。</div>
       <div><b>荊棘</b>：被攻擊時反彈等量傷害，本場戰鬥有效。 <b>再生</b>：回合開始回復等量生命並 -1 層。 <b>鎖定</b>：元素球對其傷害 +50%，每回合 -1 層。</div>
-      <div><b>卡牌關鍵字</b>（顯示在卡面下方）：<b>消耗</b>=打出後本場戰鬥移除，不進棄牌堆；<b>虛無</b>=回合結束時若在手牌中自動消失；<b>固有</b>=戰鬥第一回合必定抽到；<b>保留</b>=回合結束時不棄掉；<b>無法打出</b>=只能佔位置或等它消失。</div>
+      <div><b>卡牌關鍵字</b>（顯示在卡面下方）：<b>亡靈</b>=女死靈法師打出時額外造成 1 點傷害、10% 機率回復 1 點能量；<b>消耗</b>=打出後本場戰鬥移除，不進棄牌堆；<b>虛無</b>=回合結束時若在手牌中自動消失；<b>固有</b>=戰鬥第一回合必定抽到；<b>保留</b>=回合結束時不棄掉；<b>無法打出</b>=只能佔位置或等它消失。</div>
       <div><b>招式預告</b>：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。</div>
       <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時她們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
       <div><b>存檔碼</b>：主畫面「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。</div>
-      <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女瘟疫醫生、女戰士各 500 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽），其他職業外觀陸續推出。</div>
+      <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女戰士、女法師、女死靈法師、女瘟疫醫生各 500 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽）。四位性轉職業已全部推出。</div>
       <div><b>狀態牌 / 詛咒牌</b>：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。</div>
     </div>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
@@ -6991,6 +7270,7 @@ function startCombat(kind,enemyIds,opts){
   if(hasRelic("guJar")) C.enemies.forEach(e=>e.st.parasite=(e.st.parasite||0)+3);
   if(hasRelic("crackedCore")){ channelOrb("lightning"); channelOrb("frost"); }
   if(hasRelic("boneWhisper")) C.skeletons=Math.min(8,C.skeletons+1);
+  if(hasRelic("butterflyPin")) C.skeletons=Math.min(8,C.skeletons+1);
   C.log=kind==="boss"?"Boss 戰！看清意圖，活下去。":kind==="elite"?"精英敵人出現！擊敗它可獲得遺物。":"敵人出現了！";
   startPlayerTurn();
   renderCombat();
@@ -7043,6 +7323,63 @@ function deathDodgePct(){
   if(typeof G==="undefined"||!G) return 0;
   const pct=(G.cls==="warriorF"?15:0)+(hasRelic("crimsonRibbon")?10:0)+powerStacks("wfUndying");
   return Math.min(90,pct);
+}
+/* ===== 女法師奧術迴響／女死靈法師亡靈 =====
+   奧術迴響：女法師每打出一張牌結算後判定一次（重打效果不重複判定），
+   15% 機率使手中隨機一張費用大於 0 的卡本場戰鬥費用 -1（最低 0、可疊加；
+   X 費與無法打出的牌不選，手中沒有可降費的卡時不判定）。
+   星屑髮夾 +5% 並在成功時給 2 格擋；能力牌再往上加，上限 90%。
+   亡靈：女死靈法師打出帶亡靈詞綴的卡結算後觸發，額外造成固定傷害
+   （基礎 1，亡靈共鳴再加；會被格擋抵擋，不受力量／虛弱／易傷影響）——
+   指定目標的卡打該目標，目標已死亡或非指定目標（含全體）改打隨機存活敵人；
+   同時 10% 機率回復 1 點能量，冥蝶髮簪 +5%、冥蝶女王再 +10%，上限 90%。 */
+function arcaneEchoPct(){
+  if(typeof G==="undefined"||!G) return 0;
+  const pct=(G.cls==="mageF"?15:0)+(hasRelic("starClip")?5:0)+powerStacks("mfEchoUp");
+  return Math.min(90,pct);
+}
+function undeadEnergyPct(){
+  if(typeof G==="undefined"||!G) return 0;
+  const pct=(G.cls==="necroF"?10:0)+(hasRelic("butterflyPin")?5:0)+powerStacks("nfQueenEnergy");
+  return Math.min(90,pct);
+}
+function undeadDamage(){ return 1+powerStacks("nfResonance"); }
+function reduceCardCost(inst){
+  if(inst.tempCost!==null&&inst.tempCost!==undefined) inst.tempCost=Math.max(0,inst.tempCost-1);
+  else inst.costMod=(inst.costMod||0)-1;
+}
+function onCardPlayedTraits(inst,d,target){
+  const C=G.combat;
+  if(!C||C.over||G.hp<=0) return;
+  if(G.cls==="mageF"){
+    const pool=C.hand.filter(c=>typeof cardCost(c)==="number"&&cardCost(c)>0&&!cDef(c).unp);
+    if(pool.length&&Math.random()*100<arcaneEchoPct()){
+      const c=pick(pool);
+      reduceCardCost(c);
+      C.costFlashUid=c.uid;
+      queueFloat("player","奧術迴響！費用 -1","echo");
+      C.log="奧術迴響！「"+cDef(c).name+"」費用 -1（現在 "+cardCost(c)+" 費）。";
+      SFX.power();
+      if(hasRelic("starClip")) gainBlock(2);
+      const chain=powerStacks("mfChain");
+      if(chain>0){ const t=pick(aliveEnemies()); if(t) damageEnemy(t,chain,{}); }
+      const eg=powerStacks("mfEchoEnergy");
+      if(eg>0){ C.energy+=eg; queueFloat("player","能量 +"+eg,"gold"); }
+    }
+  }
+  if(G.cls==="necroF"&&d.undead){
+    const alive=aliveEnemies();
+    const t=(target&&!target.dead&&target.hp>0)?target:pick(alive);
+    if(t){
+      damageEnemy(t,undeadDamage(),{cls:"undead"});
+      C.log="亡靈觸發！對「"+t.name+"」造成 "+undeadDamage()+" 點傷害。";
+    }
+    if(Math.random()*100<undeadEnergyPct()){
+      C.energy+=1;
+      queueFloat("player","亡靈！能量 +1","undead");
+      SFX.power();
+    }
+  }
 }
 function calcAttack(base,atkSt,defSt){
   let dmg=base+(atkSt.str||0);
@@ -7208,18 +7545,24 @@ function addPower(id,stacks,def,up){
     storm:"風暴",biased:"偏見認知",creative:"創意 AI",echo:"回聲形態",electro:"電動力學",machine:"機器學習",
     boneLord:"骸骨君王",soulHarvest:"靈魂收穫",undying:"不死意志",noxious:"毒氣",miasma:"培養皿",
     plagueHeart:"瘟疫之心",oath:"醫者誓言",magnetism:"磁力",guNest:"蠱巢",guMother:"溫蠱爐",guHeart:"母蠱之心",guOath:"共生誓約",
-    wfFury:"緋紅怒意",wfBloodArmor:"血鎧",wfUndying:"瀕死本能",wfForm:"緋紅形態"};
+    wfFury:"緋紅怒意",wfBloodArmor:"血鎧",wfUndying:"瀕死本能",wfForm:"緋紅形態",
+    mfChain:"連鎖詠唱",mfEchoUp:"迴響增幅",mfForm:"星詠形態",mfEchoEnergy:"無限迴響",
+    nfResonance:"亡靈共鳴",nfQueen:"冥蝶女王",nfQueenEnergy:"冥蝶迴響"};
   const icons={demon:"demon",metal:"shield",rupture:"drop",barricade:"shield",berserk:"flame",brutality:"drop",
     corruption:"skull",juggernaut:"shield",heatsinks:"flame",helloWorld:"book",loop:"refresh",static:"zap",
     storm:"wind",biased:"eye",creative:"book",echo:"refresh",electro:"zap",machine:"book",
     boneLord:"crown",soulHarvest:"ghost",undying:"heart",noxious:"wind",miasma:"flask",
     plagueHeart:"heart",oath:"heart",magnetism:"magnet",guNest:"bug",guMother:"flask",guHeart:"heart",guOath:"heart",
-    wfFury:"flame",wfBloodArmor:"shield",wfUndying:"eye",wfForm:"flame"};
+    wfFury:"flame",wfBloodArmor:"shield",wfUndying:"eye",wfForm:"flame",
+    mfChain:"zap",mfEchoUp:"star",mfForm:"star",mfEchoEnergy:"refresh",
+    nfResonance:"ghost",nfQueen:"crown",nfQueenEnergy:"ghost"};
   /* 說明文在獲得能力時就把 {powN} 等佔位符換成實際數值，
      之後點狀態標籤看說明時顯示的才是真的效果（升級版用 descUp） */
   const fallbackDesc={boneLord:"本場戰鬥你的骷髏傷害 +"+stacks+"。",
     miasma:"敵人中毒結算時，額外受到 "+stacks+" 點傷害。",
-    guMother:"敵人寄生結算時，額外受到 "+stacks+" 點傷害，你額外回復 "+stacks+" 點生命。"};
+    guMother:"敵人寄生結算時，額外受到 "+stacks+" 點傷害，你額外回復 "+stacks+" 點生命。",
+    mfEchoUp:"奧術迴響機率 +"+stacks+"%。",
+    nfQueenEnergy:"亡靈回復能量的機率 +"+stacks+"%。"};
   let desc=fallbackDesc[id]||"";
   if(def){
     desc=((up&&def.descUp)?def.descUp:(def.desc||""))
@@ -7279,7 +7622,7 @@ function startPlayerTurn(){
   C.turn++;
   if(C.adminDummy&&C.adminStats){ C.adminStats.turnDamage=0; C.adminStats.turns=C.turn; }
   C.cardsPlayedTurn=0; C.echoUsed=false; C.necroUsed=false; C.noDraw=false; C.retainHand=false;
-  C.rageBlock=0; C.selectedUid=null; C.selectedPotion=null;
+  C.rageBlock=0; C.selectedUid=null; C.selectedPotion=null; C.costFlashUid=null;
   // 無形：撐過敵人整回合，到自己下一回合開始才 -1 層。必須在下方香爐
   // 給無形之前扣，否則回合開始剛拿到的 1 層會被立刻扣掉；第 1 回合
   // 無形必為 0，不受影響。1 層 = 完整擋下接下來一個敵人回合。
@@ -7305,6 +7648,7 @@ function startPlayerTurn(){
   // powers at turn start
   if(powerStacks("demon")) C.st.str+=powerStacks("demon");
   if(powerStacks("wfForm")) C.st.str+=powerStacks("wfForm");
+  if(powerStacks("nfQueen")) C.skeletons=Math.min(8,C.skeletons+powerStacks("nfQueen"));
   if(powerStacks("noxious")) aliveEnemies().forEach(e=>applyStatus(e.st,"poison",powerStacks("noxious")));
   if(powerStacks("guNest")) aliveEnemies().forEach(e=>applyStatus(e.st,"parasite",powerStacks("guNest")));
   if(hasRelic("mercury")) aliveEnemies().forEach(e=>damageEnemy(e,3,{}));
@@ -7316,7 +7660,7 @@ function startPlayerTurn(){
   if(hasPower("loop")&&C.orbs.length) for(let i=0;i<powerStacks("loop");i++) orbPassive(C.orbs[0]);
   checkRedSkull();
   // draw
-  let drawN=5+powerStacks("machine");
+  let drawN=5+powerStacks("machine")+powerStacks("mfForm");
   if(C.turn===1&&hasRelic("bagPrep")) drawN+=2;
   if(hasRelic("snecko")) drawN+=2;
   if(C.turn===1){
@@ -7626,6 +7970,7 @@ function playCard(inst,target){
     SFX.power();
   }
   if(hasRelic("unceasing")&&C.hand.length===0) drawCards(1);
+  onCardPlayedTraits(inst,d,target); /* 女法師奧術迴響／女死靈法師亡靈：每打出一張牌判定一次 */
   C.busy=false;
   if(!checkCombatEnd()) renderCombat();
   else renderCombat();
@@ -7907,6 +8252,23 @@ const SPECIALS={
   wfRage(){ G.combat.st.str+=bloodRageTiers(); },
   wfComeback(inst,d){ const healed=healPlayer(Math.floor(G.maxHp*(d.pct||25)/100));
     if(healed>0){ queueFloat("player","+"+healed,"heal"); SFX.heal(); } },
+  /* 女法師：奧術迴響流派 */
+  mfReduce(){ const C=G.combat;
+    C.hand.forEach(c=>{ if(typeof cardCost(c)==="number"&&cardCost(c)>0&&!cDef(c).unp) reduceCardCost(c); }); },
+  mfRewind(){ const C=G.combat; if(C.discard.length){ const c=pick(C.discard);
+    C.discard=C.discard.filter(x=>x.uid!==c.uid); reduceCardCost(c); addToHand(c); } },
+  mfCopy(inst){ const C=G.combat; const pool=C.hand.filter(c=>c.uid!==inst.uid);
+    if(pool.length){ const src=pick(pool); const c=makeCard(src.id,src.up);
+      c.costMod=src.costMod||0; c.tempCost=src.tempCost; addToHand(c); } },
+  mfOverload(){ if(G.combat.cardsPlayedTurn>=3){ G.combat.energy+=1; drawCards(1); } },
+  mfJudge(inst,d,target){ const C=G.combat;
+    const n=C.hand.filter(c=>cardCost(c)===0&&!cDef(c).unp).length;
+    if(target&&!target.dead&&n>0)
+      damageEnemy(target,calcAttack(d.bonus*n-(C.st.str||0),C.st,target.st),{isAttack:true}); },
+  mfTime(){ G.combat.hand.forEach(c=>{ if(typeof cardCost(c)==="number"&&!cDef(c).unp) c.tempCost=0; }); },
+  mfForm(){ addPower("mfEchoUp",15,null); },
+  /* 女死靈法師 */
+  nfQueen(){ addPower("nfQueenEnergy",10,null); },
   pfKing(){ let total=0;
     aliveEnemies().slice().forEach(e=>{ const amt=e.st.parasite||0;
       if(amt>0) total+=damageEnemy(e,amt*2,{ignoreBlock:true,cls:"poison"}); });
@@ -8199,6 +8561,7 @@ const STATUS_DEFS=[
   ["regen","heart","再生","good"],["thorns","leaf","荊棘","good"],
   ["artifact","gem","神器","good"],["intangible","ghost","無形","good"],["ritual","candle","儀式","bad"],
   ["bloodRage","flame","殘血狂怒","good"],["deathDodge","eye","迴避死亡","good"],
+  ["arcaneEcho","star","奧術迴響","good"],["undead","ghost","亡靈","good"],
 ];
 function statusChips(st,isPlayer){
   /* 標籤可點按／懸停看說明（見下方 STATUS_INFO 與事件委派）。
@@ -8211,6 +8574,10 @@ function statusChips(st,isPlayer){
       html+=`<span class="status-chip good" data-status="bloodRage" data-stacks="${bloodRagePct()}" role="button" tabindex="0" aria-label="殘血狂怒 +${bloodRagePct()}%，點一下查看說明">${icon("flame")}殘血狂怒 +${bloodRagePct()}%</span>`;
     if(G.cls==="warriorF"||deathDodgePct()>0)
       html+=`<span class="status-chip good" data-status="deathDodge" data-stacks="${deathDodgePct()}" role="button" tabindex="0" aria-label="迴避死亡 ${deathDodgePct()}%，點一下查看說明">${icon("eye")}迴避死亡 ${deathDodgePct()}%</span>`;
+    if(G.cls==="mageF"||arcaneEchoPct()>0)
+      html+=`<span class="status-chip good" data-status="arcaneEcho" data-stacks="${arcaneEchoPct()}" role="button" tabindex="0" aria-label="奧術迴響 ${arcaneEchoPct()}%，點一下查看說明">${icon("star")}奧術迴響 ${arcaneEchoPct()}%</span>`;
+    if(G.cls==="necroF")
+      html+=`<span class="status-chip good" data-status="undead" data-stacks="${undeadEnergyPct()}" role="button" tabindex="0" aria-label="亡靈 ${undeadDamage()} 點傷害，${undeadEnergyPct()}% 機率回復 1 點能量，點一下查看說明">${icon("ghost")}亡靈 ${undeadDamage()}傷 · ${undeadEnergyPct()}%能量</span>`;
     html+=G.combat.powers.map((p,i)=>
       `<span class="status-chip good" data-power="${i}" role="button" tabindex="0" aria-label="能力「${esc(p.name)}」，點一下查看說明">${icon(p.icon)}${esc(p.name)}${p.stacks>1?" "+p.stacks:""}</span>`).join("");
   }
@@ -8256,6 +8623,10 @@ const STATUS_INFO={
       return `目前 ${G?G.hp:0} / ${G?G.maxHp:0} 生命，缺少 ${pct}%：殘血狂怒 ${bloodRageTiers()} 階，攻擊傷害 +${bloodRagePct()}%（每階 +${bloodRagePerTier()}%）。`; }},
   deathDodge:{desc:"女戰士的特性。戰鬥中受到會讓生命歸零的傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打出卡牌失去生命都算），有 15% 機率迴避死亡：該次傷害只扣到剩 1 點生命，你不會死亡，並跳出「迴避死亡！」飄字。格擋先抵擋，扣完格擋仍致命才判定；每次致命傷害各自判定，多段攻擊每一下都可能觸發。起始遺物「緋紅髮帶」讓機率 +10%（合計 25%）並在成功後給 12 點格擋，能力牌「瀕死本能」「緋紅形態」可以再提高。迴避失敗才會消耗精靈瓶／蜥蜴尾巴復活；戰鬥外事件失去生命不觸發。",
     now:n=>`目前迴避死亡機率 ${deathDodgePct()}%（基礎 15%${hasRelic("crimsonRibbon")?"＋緋紅髮帶 10%":""}${powerStacks("wfUndying")?"＋能力 "+powerStacks("wfUndying")+"%":""}）。`},
+  arcaneEcho:{desc:"女法師的特性。每打出一張牌（任何牌都算，0 費牌也算；重打效果不重複判定），結算後有 15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1，最低 0，可以疊加降到 0。X 費與無法打出的牌不會被選中；手中沒有可降費的卡時不判定。成功時跳出「奧術迴響！費用 -1」飄字，被降費的卡閃爍、費用球變成紫色，戰鬥紀錄寫明是哪張卡。起始遺物「星屑髮夾」機率 +5%（合計 20%）並在成功時給 2 點格擋，能力牌「迴響增幅」「星詠形態」可再提高。",
+    now:n=>`目前奧術迴響機率 ${arcaneEchoPct()}%（基礎 15%${hasRelic("starClip")?"＋星屑髮夾 5%":""}${powerStacks("mfEchoUp")?"＋能力 "+powerStacks("mfEchoUp")+"%":""}）。`},
+  undead:{desc:"女死靈法師的特性，也是她大多數卡帶有的詞綴（卡面下方黃色標籤）。打出帶亡靈詞綴的卡、結算後額外造成 1 點固定傷害：指定目標的卡打該目標，目標已死亡或非指定目標的卡（含全體攻擊）改打隨機一名存活敵人，全體攻擊也只額外打一名。這點傷害會被格擋抵擋，不受力量、虛弱與易傷影響。同時有 10% 機率回復 1 點能量，成功時跳出「亡靈！能量 +1」飄字。起始遺物「冥蝶髮簪」回復機率 +5%（合計 15%），能力牌「亡靈共鳴」提高亡靈傷害、「冥蝶女王」再提高回復機率。其他職業在無盡模式打出亡靈詞綴的卡不會觸發，只有女死靈法師本人會。",
+    now:n=>`目前亡靈傷害 ${undeadDamage()} 點，回復能量機率 ${undeadEnergyPct()}%（基礎 10%${hasRelic("butterflyPin")?"＋冥蝶髮簪 5%":""}${powerStacks("nfQueenEnergy")?"＋冥蝶女王 "+powerStacks("nfQueenEnergy")+"%":""}）。`},
   ritual:{desc:"每回合結束時獲得等同層數的力量，越拖攻擊越痛。層數不會減少，必須盡快擊殺或用降低力量的牌壓制。",
     now:n=>`目前 ${n} 層：每回合結束力量 +${n}。`},
 };
@@ -8600,7 +8971,7 @@ function combatHTML(){
   /* 球槽／骷髏列永遠留一列空位（沒球沒骷髏時不顯示任何東西）：
      無盡模式非本職引導出球、召喚出骷髏時，畫面不會被往下推 */
   let orbsHTML='<div class="orbs-row" aria-hidden="true"></div>';
-  if(G.cls==="mage"||C.orbs.length){
+  if(G.cls==="mage"||G.cls==="mageF"||C.orbs.length){
     /* 球圖示可點按／懸停看說明（被動／激發／專注數值，見 orbInfoData），
        捕捉階段攔截，不會誤觸出牌；不用 title，避免和自製浮窗重疊 */
     let slots="";
@@ -8612,7 +8983,7 @@ function combatHTML(){
     orbsHTML=`<div class="orbs-row">${slots}</div>`;
   }
   let skelHTML='<div class="skeletons-row" aria-hidden="true"></div>';
-  if(G.cls==="necro"||C.skeletons>0){
+  if(G.cls==="necro"||G.cls==="necroF"||C.skeletons>0){
     let icons="";
     for(let i=0;i<Math.min(C.skeletons,3);i++) icons+=`<span class="skel-ic">${icon("skull")}</span>`; /* 圖示最多 3 個，總數看文字：骷髏再多也不溢出畫面 */
     skelHTML=`<div class="skeletons-row">${icons}<span>骷髏 × ${C.skeletons}（傷害 ${4+powerStacks("boneLord")}）</span></div>`;
