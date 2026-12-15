@@ -840,6 +840,13 @@ body:has(.combat-screen) .update-banner{position:fixed;left:50%;transform:transl
 .changelog-date{color:var(--muted);font-size:12.5px;font-weight:700}
 .changelog .update-notes{margin-top:6px;font-size:14px;line-height:1.8}
 @media (max-width:680px){.changelog-entry{padding-left:22px}.changelog-head h3{font-size:16px}}
+/* 更新紀錄視窗縮小 10%（寬 90%、上限 860→774px、內距 22→20px）：
+   內容改在視窗內捲動，四周固定留空白遮罩（上下至少 32px、手機左右約 32px），
+   點視窗外空白處（modalBackdropClick）就能關閉，不用捲到最下面。 */
+.modal-back:has(>.update-log-modal){display:grid;place-items:center;overflow:hidden;
+  padding:32px 14px;padding-bottom:max(32px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.modal.update-log-modal{width:90%;max-width:774px;max-height:100%;overflow-y:auto;
+  overscroll-behavior:contain;padding:20px}
 .glossary{display:grid;grid-template-columns:1fr 1fr;gap:9px 22px;margin-top:14px;font-size:13.5px;line-height:1.65;color:#d8d3c4}
 .glossary b{color:var(--gold2)}
 #toast{
@@ -1315,17 +1322,24 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.39.0";
+const GAME_VERSION="1.39.2";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
-  {version:"1.39.0",date:"2026-12-16",title:"女法師與女死靈法師登場：四位性轉職業到齊",notes:[
-    "大廳商店上架最後兩位性轉職業「女法師」與「女死靈法師」，各 500 大廳金幣，買了永久解鎖。選角畫面的法師、死靈法師卡片新增滑動切換（左原版、右性轉），未解鎖也能滑過去預覽她們的立繪與機制，開始按鈕會變成前往大廳商店解鎖，不會誤觸直接開始。四位性轉職業（女戰士、女法師、女死靈法師、女瘟疫醫生）全部到齊",
-    "女法師不是換皮：銀紫長髮、星屑髮夾與星空法袍的專屬立繪，起始牌組（星屑箭 4、星紗護盾 4、迴響火花 1、星詠調律 1）、起始遺物「星屑髮夾」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。起始生命 70",
-    "女法師特性「奧術迴響」：每打出一張牌（任何牌都算，0 費牌也算），有 15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1（最低 0，可疊加；X 費與無法打出的牌不會被選中，手中沒有可降費的卡時不觸發）。成功時跳出「奧術迴響！費用 -1」飄字，被降費的卡會閃爍、費用球變色，戰鬥紀錄也會寫明是哪張卡。起始遺物「星屑髮夾」讓機率 +5%（合計 20%），成功降費時獲得 2 點格擋；能力牌「迴響增幅」「星詠形態」可再提高機率",
+  {version:"1.39.2",date:"2026-12-16",title:"男法師更名登場：性轉職業各 2000 大廳金幣",notes:[
+    "更名說明：原版法師本來就是女性，性轉版理應是男性——「女法師」正式更名為「男法師」，換上全新男法師立繪（銀紫短髮、星屑耳環、星紋戒指與星空法袍），起始遺物「星屑髮夾」同步更名為「星紋戒指」（效果不變）。選角畫面滑動切換、大廳商店、遊戲說明與三語文案全部同步更新",
+    "機制完全不變：奧術迴響、起始牌組、30 張專屬卡池與所有數值照舊；已經解鎖的玩家解鎖狀態與存檔完全保留，不用再買一次，進行中的一局也照常接著玩",
+    "價格調整：大廳商店四位性轉職業（女瘟疫醫生、女戰士、男法師、女死靈法師）的解鎖價由 500 大廳金幣調整為 2000 大廳金幣，買了永久解鎖",
+    "更新紀錄視窗縮小 10%：四周留出空白遮罩，手機上點視窗外的空白處就能關閉，不用捲到最下面按按鈕",
+    "其他玩法、數值、卡池與存檔完全不變，更新後接著玩就好",
+  ]},
+  {version:"1.39.0",date:"2026-12-16",title:"男法師與女死靈法師登場：四位性轉職業到齊",notes:[
+    "大廳商店上架最後兩位性轉職業「男法師」與「女死靈法師」，各 500 大廳金幣，買了永久解鎖。選角畫面的法師、死靈法師卡片新增滑動切換（左原版、右性轉），未解鎖也能滑過去預覽他們的立繪與機制，開始按鈕會變成前往大廳商店解鎖，不會誤觸直接開始。四位性轉職業（女戰士、男法師、女死靈法師、女瘟疫醫生）全部到齊",
+    "男法師不是換皮：銀紫短髮、星紋戒指、星屑耳環與星空法袍的專屬立繪，起始牌組（星屑箭 4、星紗護盾 4、迴響火花 1、星詠調律 1）、起始遺物「星紋戒指」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。起始生命 70",
+    "男法師特性「奧術迴響」：每打出一張牌（任何牌都算，0 費牌也算），有 15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1（最低 0，可疊加；X 費與無法打出的牌不會被選中，手中沒有可降費的卡時不觸發）。成功時跳出「奧術迴響！費用 -1」飄字，被降費的卡會閃爍、費用球變色，戰鬥紀錄也會寫明是哪張卡。起始遺物「星紋戒指」讓機率 +5%（合計 20%），成功降費時獲得 2 點格擋；能力牌「迴響增幅」「星詠形態」可再提高機率",
     "女死靈法師也不是換皮：蒼白肌膚、黑綠長髮、冥蝶髮簪與骷髏骨杖的專屬立繪，起始牌組（冥蝶骨矛 4、幽冥骨盾 4、喚醒冥蝶 1、冥蝶低語 1）、起始遺物「冥蝶髮簪」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。起始生命 70，骷髏召喚系統照常並存",
     "女死靈法師特性「亡靈」：她的大多數卡帶有「亡靈」詞綴（卡面下方黃色標籤，點一下看說明）。打出帶亡靈詞綴的卡時，額外造成 1 點傷害——指定目標的卡打該目標（目標已死亡或非指定目標的卡改打隨機一名存活敵人；全體攻擊也只額外打隨機一名）。這 1 點是固定傷害，會被格擋抵擋，不受力量、虛弱與易傷影響；同時有 10% 機率回復 1 點能量，成功時跳出「亡靈！能量 +1」飄字。起始遺物「冥蝶髮簪」每場戰鬥開始召喚 1 隻骷髏，並讓回復能量機率 +5%（合計 15%）；能力牌「亡靈共鳴」提高亡靈傷害、「冥蝶女王」每回合召喚骷髏並提高回復機率",
-    "兩人的卡池圍繞各自特性：女法師有 0 費連鎖、降費、複製手牌與費用歸零；女死靈法師幾乎全池帶亡靈詞綴，混搭骷髏召喚、獻祭與厄運。戰鬥中兩人身上都有特性標籤（奧術迴響機率／亡靈傷害與回復機率），點一下看完整算法，黃色關鍵字在卡面、放大檢視、選角與商店都可點按說明",
+    "兩人的卡池圍繞各自特性：男法師有 0 費連鎖、降費、複製手牌與費用歸零；女死靈法師幾乎全池帶亡靈詞綴，混搭骷髏召喚、獻祭與厄運。戰鬥中兩人身上都有特性標籤（奧術迴響機率／亡靈傷害與回復機率），點一下看完整算法，黃色關鍵字在卡面、放大檢視、選角與商店都可點按說明",
     "無盡模式選卡池加入兩人的卡（未解鎖時顯示「需解鎖」不能選，解鎖後自由選；獎勵、商店與事件給牌也一樣，未解鎖不出現）；存檔碼一併包含兩人的解鎖與法師／死靈法師原版／性轉選擇，舊存檔與舊存檔碼照常可用",
     "其他職業、怪物與既有存檔不變，更新後接著玩就好",
   ]},
@@ -2421,7 +2435,7 @@ const EN={
 "（神聖樹皮：效果翻倍）":"(Sacred Bark: effect doubled)",
 "在戰鬥中點擊藥水會先顯示說明，按「使用」才生效。":"In combat, tapping a potion shows its description first; it only takes effect when you press “Use”.",
 "（未解鎖）":"(Locked)","女瘟疫醫生已解鎖":"Female Plague Doctor unlocked",
-"購買性轉外觀，女瘟疫醫生 500 金幣":"Buy gender-swapped look: Female Plague Doctor, 500 Gold",
+"購買性轉外觀，女瘟疫醫生 2000 金幣":"Buy gender-swapped look: Female Plague Doctor, 2000 Gold",
 "（回復 2 生命）":"(heal 2 HP)","歌唱碗會在確認後回復 2 點生命。":"Singing Bowl will heal 2 HP after you confirm.",
 "按確認才會放棄；按取消回到選卡畫面，可以重新選一張。":"Confirm to give them up; cancel to return to the card pick and choose again.",
 "按確認才扣錢；按取消不扣錢。說明裡的黃色關鍵字可以點按看效果。":"Confirm to pay; cancel pays nothing. Yellow keywords in the description can be tapped to see their effects.",
@@ -2468,9 +2482,9 @@ const EN={
 "=只能佔位置或等它消失。":" = only takes up space, or waits to disappear.",
 "：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。":": In combat, tap a monster (or the intent above it) to view all its moves, targets, conditions, and chances, with a preview of this turn and the next 3 turns. The preview is a pre-queued sequence that will definitely happen in order; the same move never appears 3 times in a row. If you have selected a card to play, tapping a monster plays it directly instead of opening the panel.",
 "無盡模式 / 本機排行榜":"Endless Mode / Local Leaderboard",
-"：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時她們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。":": Unlocked on the main screen after clearing the game. Pick a class first (look, HP, and starting relic come from that class), then choose any 10 cards from all class pools plus Colorless as your starting deck — every rarity is available, up to 2 copies of the same card, and gender-swapped class cards cannot be picked until that class is unlocked. A confirmation pops up at 10 cards before the run starts. Rewards, shops, and event card grants mix all class pools. Five acts loop endlessly; each loop enemies gain +35% HP and +18% damage, and you heal 30% after each act Boss. Death settlement scores by formula (floors×100 + kills×10 + Elites×150 + Bosses×500 + loops completed×1000); enter your name to record it in the local leaderboard top 50.",
+"：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時他們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。":": Unlocked on the main screen after clearing the game. Pick a class first (look, HP, and starting relic come from that class), then choose any 10 cards from all class pools plus Colorless as your starting deck — every rarity is available, up to 2 copies of the same card, and gender-swapped class cards cannot be picked until that class is unlocked. A confirmation pops up at 10 cards before the run starts. Rewards, shops, and event card grants mix all class pools. Five acts loop endlessly; each loop enemies gain +35% HP and +18% damage, and you heal 30% after each act Boss. Death settlement scores by formula (floors×100 + kills×10 + Elites×150 + Bosses×500 + loops completed×1000); enter your name to record it in the local leaderboard top 50.",
 "：主畫面「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。":": “Save Code” on the main screen exports your current progress, Endless unlock, local leaderboard, and Lobby Coins / unlocked looks as a text code to keep; switch phones or browsers, paste to import (with a confirmation warning about overwriting), and keep playing. A malformed code never touches your current save.",
-"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女戰士、女法師、女死靈法師、女瘟疫醫生各 500 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽）。四位性轉職業已全部推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (Female Warrior, Female Mage, Female Necromancer, and Female Plague Doctor, 500 coins each, each with her own mechanic and card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). All four gender-swapped classes are now available.",
+"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女戰士、男法師、女死靈法師、女瘟疫醫生各 2000 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽）。四位性轉職業已全部推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (Female Warrior, Male Mage, Female Necromancer, and Female Plague Doctor, 2000 coins each, each with their own mechanic and card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). All four gender-swapped classes are now available.",
 "狀態牌 / 詛咒牌":"Status Cards / Curse Cards",
 "：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。":": Negative cards enemies stuff into your deck (Status cards only exist for that combat) or Curses gained from events (they stay in your deck). Each card face states its effect and timing; long-press or hover to enlarge and read it clearly.",
 "爬塔進度":"Climbing progress",
@@ -2653,7 +2667,7 @@ const EN={
 "清空重選":"Clear All","回到搜尋／篩選":"Back to Search / Filters",
 "確認這 10 張，開始無盡模式":"Confirm These 10 and Start Endless",
 "清空已選的卡？":"Clear your picked cards?",
-"女瘟疫醫生的卡需先在大廳商店解鎖（500 大廳金幣）才能選":"Female Plague Doctor cards must be unlocked in the Lobby Shop first (500 Lobby Coins)",
+"女瘟疫醫生的卡需先在大廳商店解鎖（2000 大廳金幣）才能選":"Female Plague Doctor cards must be unlocked in the Lobby Shop first (2000 Lobby Coins)",
 "已選滿 10 張，先在下方已選清單移除一張再換":"You already have 10 cards. Remove one from your picks below first, then swap.",
 "用這 10 張開始無盡模式？":"Start Endless Mode with these 10 cards?",
 "注意：開始後會覆蓋目前儲存的爬塔進度。":"Note: starting will overwrite your currently saved climbing progress.",
@@ -2677,7 +2691,7 @@ const EN={
 /* 性轉滑動開關（v1.36.2） */
 "原版":"Original","性轉":"Swapped","中毒屍爆":"Poison & Corpse","蠱蟲寄生":"Gu Parasite",
 "瘟疫醫生外觀切換：原版／性轉":"Plague Doctor look switch: Original / Swapped",
-"未解鎖 · 商店 500 金幣":"Locked · Shop 500 coins",
+"未解鎖 · 商店 2000 金幣":"Locked · Shop 2000 coins",
 "大廳商店解鎖":"Unlock in Lobby Shop",
 "女瘟疫醫生需大廳商店解鎖":"Female Plague Doctor — unlock in Lobby Shop",
 "瘟疫醫生立繪":"Plague Doctor portrait","女瘟疫醫生立繪":"Female Plague Doctor portrait",
@@ -2782,12 +2796,12 @@ const EN={
 "迴避死亡！以 1 點生命活了下來。":"Death Dodged! Survived at 1 HP.",
 "已解鎖，下一局在選角畫面切換使用":"Unlocked — switch to her on the class select screen next run",
 "女戰士、女瘟疫醫生已解鎖":"Female Warrior and Female Plague Doctor unlocked",
-"女戰士已解鎖 · 女瘟疫醫生 500 金幣":"Female Warrior unlocked · Female Plague Doctor 500 coins",
-"女瘟疫醫生已解鎖 · 女戰士 500 金幣":"Female Plague Doctor unlocked · Female Warrior 500 coins",
-"購買性轉外觀，女戰士、女瘟疫醫生各 500 金幣":"Buy gender-swapped looks — Female Warrior and Female Plague Doctor, 500 coins each",
+"女戰士已解鎖 · 女瘟疫醫生 2000 金幣":"Female Warrior unlocked · Female Plague Doctor 2000 coins",
+"女瘟疫醫生已解鎖 · 女戰士 2000 金幣":"Female Plague Doctor unlocked · Female Warrior 2000 coins",
+"購買性轉外觀，女戰士、女瘟疫醫生各 2000 金幣":"Buy gender-swapped looks — Female Warrior and Female Plague Doctor, 2000 coins each",
 "· 女戰士、女瘟疫醫生已解鎖":"· Female Warrior and Female Plague Doctor unlocked",
 "· 女戰士已解鎖":"· Female Warrior unlocked",
-"· 女戰士外觀 500 金幣":"· Female Warrior look: 500 coins",
+"· 女戰士外觀 2000 金幣":"· Female Warrior look: 2000 coins",
 "開局自己選 10 張起始卡，六職業＋無色自由混搭，五章一輪無限循環":"Pick your own 10 starting cards; all six class pools plus Colorless freely mixed; five acts loop endlessly",
 "每缺少 10% 生命，攻擊傷害 +6%（最高 +54%）。":"Attack damage +6% for every 10% HP missing (up to +54%).",
 "受到致命傷害時，機率以 1 點生命活下來。":"When you would take lethal damage, chance to survive at 1 HP.",
@@ -2804,10 +2818,10 @@ const EN={
 "無盡模式選卡池加入女戰士的卡（未解鎖時顯示「需解鎖」不能選，解鎖後自由選；獎勵、商店與事件給牌也一樣，未解鎖不出現）；存檔碼一併包含女戰士解鎖與戰士原版／性轉選擇，舊存檔與舊存檔碼照常可用":"Her cards join the Endless Mode draft pool (shown as “Unlock required” and unpickable until unlocked, then freely pickable; rewards, shops, and event card grants likewise never show them before unlocking). Save codes now also carry her unlock and your Warrior Original/Swapped choice; old saves and old save codes keep working.",
 "其他職業、怪物與既有存檔不變，更新後接著玩就好":"Other classes, monsters, and existing saves are unchanged — just update and keep playing",
 /* 女戰士說明更新（v1.38.0） */
-"：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時她們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。":": Unlocked on the main screen after clearing the game. Pick a class first (look, HP, and starting relic come from that class), then choose any 10 cards from all class pools plus Colorless as your starting deck — every rarity is available, up to 2 copies of the same card, and gender-swapped class cards cannot be picked until that class is unlocked. A confirmation pops up at 10 cards before the run starts. Rewards, shops, and event card grants mix all class pools. Five acts loop endlessly; each loop enemies gain +35% HP and +18% damage, and you heal 30% after each act Boss. Death settlement scores by formula (floors×100 + kills×10 + Elites×150 + Bosses×500 + loops completed×1000); enter your name to record it in the local leaderboard top 50.",
-"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女瘟疫醫生、女戰士各 500 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽），其他職業外觀陸續推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (Female Plague Doctor and Female Warrior, 500 coins each, each with her own mechanic and card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). Other class looks are coming in batches.",
+"：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時他們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。":": Unlocked on the main screen after clearing the game. Pick a class first (look, HP, and starting relic come from that class), then choose any 10 cards from all class pools plus Colorless as your starting deck — every rarity is available, up to 2 copies of the same card, and gender-swapped class cards cannot be picked until that class is unlocked. A confirmation pops up at 10 cards before the run starts. Rewards, shops, and event card grants mix all class pools. Five acts loop endlessly; each loop enemies gain +35% HP and +18% damage, and you heal 30% after each act Boss. Death settlement scores by formula (floors×100 + kills×10 + Elites×150 + Bosses×500 + loops completed×1000); enter your name to record it in the local leaderboard top 50.",
+"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女瘟疫醫生、女戰士各 2000 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽），其他職業外觀陸續推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (Female Plague Doctor and Female Warrior, 2000 coins each, each with their own mechanic and card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). Other class looks are coming in batches.",
 "開局自己選 10 張起始卡，四職業＋無色自由混搭，五章一輪無限循環，怪物隨輪次變強":"Pick your own 10 starting cards; all four class pools plus Colorless freely mixed; five acts loop endlessly, enemies grow stronger each loop",
-/* 女法師與女死靈法師（v1.39.0） */
+/* 男法師與女死靈法師（v1.39.0） */
 "星屑箭":"Stardust Bolt",
 "星紗護盾":"Starveil Shield",
 "迴響火花":"Echo Spark",
@@ -2891,7 +2905,7 @@ const EN={
 "死亡冥判":"Nether Death Sentence",
 "冥蝶女王":"Ghost Butterfly Queen",
 "每回合開始時，召喚 {powN} 隻骷髏。亡靈回復能量的機率 +10%。":"At the start of your turn, Summon {powN} Skeleton. Undead Energy recovery chance +10%.",
-"女法師":"Female Mage",
+"男法師":"Male Mage",
 "女死靈法師":"Female Necromancer",
 "奧術迴響":"Arcane Echo",
 "亡靈":"Undead",
@@ -2899,43 +2913,49 @@ const EN={
 "骷髏厄運":"Skeletons & Doom",
 "法師外觀切換：原版／性轉":"Mage look switch: Original / Swapped",
 "死靈法師外觀切換：原版／性轉":"Necromancer look switch: Original / Swapped",
-"女法師立繪":"Female Mage portrait",
+"男法師立繪":"Male Mage portrait",
 "女死靈法師立繪":"Female Necromancer portrait",
-"女法師需大廳商店解鎖":"Female Mage — unlock in Lobby Shop",
+"男法師需大廳商店解鎖":"Male Mage — unlock in Lobby Shop",
 "女死靈法師需大廳商店解鎖":"Female Necromancer — unlock in Lobby Shop",
-"以女法師出發":"Start as Female Mage",
+"以男法師出發":"Start as Male Mage",
 "以女死靈法師出發":"Start as Female Necromancer",
-"以女法師選起始卡":"Pick starting cards as Female Mage",
+"以男法師選起始卡":"Pick starting cards as Male Mage",
 "以女死靈法師選起始卡":"Pick starting cards as Female Necromancer",
-"星屑髮夾":"Stardust Hairpin",
+"星紋戒指":"Star-Rune Ring",
 "冥蝶髮簪":"Ghost Butterfly Hairpin",
-"奧術迴響機率 +5%（女法師合計 20%，能力牌可再提高）。奧術迴響成功降費時，獲得 2 點格擋。":"Arcane Echo chance +5% (20% total for the Female Mage; Power cards can raise it further). When Arcane Echo reduces a cost, gain 2 Block.",
+"奧術迴響機率 +5%（男法師合計 20%，能力牌可再提高）。奧術迴響成功降費時，獲得 2 點格擋。":"Arcane Echo chance +5% (20% total for the Male Mage; Power cards can raise it further). When Arcane Echo reduces a cost, gain 2 Block.",
 "每場戰鬥開始時召喚 1 隻骷髏。亡靈回復能量的機率 +5%（女死靈法師合計 15%，能力牌可再提高）。":"At the start of each combat, Summon 1 Skeleton. Undead Energy recovery chance +5% (15% total for the Female Necromancer; Power cards can raise it further).",
 "<b>奧術迴響</b>：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。出牌越多，法術越便宜，連鎖起來停不下來。":"<b>Arcane Echo</b>: whenever you play a card, 15% chance a random card in your hand costs 1 less this combat (minimum 0). The more you play, the cheaper your spells get — chain them without stopping.",
 "<b>亡靈</b>：打出帶亡靈詞綴的卡時，額外造成 1 點傷害，同時 10% 機率回復 1 點能量。冥蝶與骷髏軍團並肩作戰，亡者永遠站在她這邊。":"<b>Undead</b>: when you play a card with the Undead tag, deal 1 additional damage and gain 1 Energy with 10% chance. Ghost butterflies fight beside her Skeleton army — the dead always stand with her.",
-"奧術迴響：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。自己的起始牌組、起始遺物「星屑髮夾」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版元素球完全不同。":"Arcane Echo: whenever you play a card, 15% chance a random card in your hand costs 1 less this combat (minimum 0). Her own starting deck, starting relic “Stardust Hairpin”, and 30-card pool (10 Common / 13 Uncommon / 7 Rare) — completely different from the original Orb Mage.",
+"奧術迴響：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。自己的起始牌組、起始遺物「星紋戒指」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版元素球完全不同。":"Arcane Echo: whenever you play a card, 15% chance a random card in your hand costs 1 less this combat (minimum 0). His own starting deck, starting relic “Star-Rune Ring”, and 30-card pool (10 Common / 13 Uncommon / 7 Rare) — completely different from the original Orb Mage.",
 "亡靈：打出帶亡靈詞綴的卡時，額外造成 1 點傷害，同時 10% 機率回復 1 點能量，與骷髏召喚系統並存。自己的起始牌組、起始遺物「冥蝶髮簪」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版骷髏厄運完全不同。":"Undead: when you play a card with the Undead tag, deal 1 additional damage and gain 1 Energy with 10% chance, alongside the Skeleton summoning system. Her own starting deck, starting relic “Ghost Butterfly Hairpin”, and 30-card pool (10 Common / 13 Uncommon / 7 Rare) — completely different from the original Skeleton-and-Doom Necromancer.",
 "奧術迴響！費用 -1":"Arcane Echo! Cost -1",
 "亡靈！能量 +1":"Undead! Energy +1",
 "冥蝶迴響":"Ghost Butterfly Echo",
 "每打出一張牌，15% 機率使手中隨機一張卡費用 -1。":"Whenever you play a card, 15% chance a random card in your hand costs 1 less.",
 "女死靈法師打出帶此詞綴的卡時，額外造成 1 點傷害，10% 機率回復 1 點能量。":"When the Female Necromancer plays a card with this tag, deal 1 additional damage and gain 1 Energy with 10% chance.",
-"女法師的特性。每打出一張牌（任何牌都算，0 費牌也算；重打效果不重複判定），結算後有 15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1，最低 0，可以疊加降到 0。X 費與無法打出的牌不會被選中；手中沒有可降費的卡時不判定。成功時跳出「奧術迴響！費用 -1」飄字，被降費的卡閃爍、費用球變成紫色，戰鬥紀錄寫明是哪張卡。起始遺物「星屑髮夾」機率 +5%（合計 20%）並在成功時給 2 點格擋，能力牌「迴響增幅」「星詠形態」可再提高。":"The Female Mage's trait. Whenever you play a card (any card counts, including 0-cost cards; replay effects do not roll again), after it resolves there is a 15% chance a random card in your hand that costs more than 0 costs 1 less this combat, minimum 0, and reductions can stack down to 0. X-cost and Unplayable cards are never chosen, and no roll happens if no card in hand can be reduced. On success, “Arcane Echo! Cost -1” floats up, the reduced card flashes with a violet cost orb, and the combat log names the card. Her starting relic, Stardust Hairpin, adds +5% (20% total) and grants 2 Block on success; Echo Amplification and Star Chant Form raise it further.",
+"男法師的特性。每打出一張牌（任何牌都算，0 費牌也算；重打效果不重複判定），結算後有 15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1，最低 0，可以疊加降到 0。X 費與無法打出的牌不會被選中；手中沒有可降費的卡時不判定。成功時跳出「奧術迴響！費用 -1」飄字，被降費的卡閃爍、費用球變成紫色，戰鬥紀錄寫明是哪張卡。起始遺物「星紋戒指」機率 +5%（合計 20%）並在成功時給 2 點格擋，能力牌「迴響增幅」「星詠形態」可再提高。":"The Male Mage's trait. Whenever you play a card (any card counts, including 0-cost cards; replay effects do not roll again), after it resolves there is a 15% chance a random card in your hand that costs more than 0 costs 1 less this combat, minimum 0, and reductions can stack down to 0. X-cost and Unplayable cards are never chosen, and no roll happens if no card in hand can be reduced. On success, “Arcane Echo! Cost -1” floats up, the reduced card flashes with a violet cost orb, and the combat log names the card. His starting relic, Star-Rune Ring, adds +5% (20% total) and grants 2 Block on success; Echo Amplification and Star Chant Form raise it further.",
 "女死靈法師的特性，也是她大多數卡帶有的詞綴（卡面下方黃色標籤）。打出帶亡靈詞綴的卡、結算後額外造成 1 點固定傷害：指定目標的卡打該目標，目標已死亡或非指定目標的卡（含全體攻擊）改打隨機一名存活敵人，全體攻擊也只額外打一名。這點傷害會被格擋抵擋，不受力量、虛弱與易傷影響。同時有 10% 機率回復 1 點能量，成功時跳出「亡靈！能量 +1」飄字。起始遺物「冥蝶髮簪」回復機率 +5%（合計 15%），能力牌「亡靈共鳴」提高亡靈傷害、「冥蝶女王」再提高回復機率。其他職業在無盡模式打出亡靈詞綴的卡不會觸發，只有女死靈法師本人會。":"The Female Necromancer's trait, and the tag on most of her cards (the yellow tag at the bottom of the card). After you play a card with the Undead tag, deal 1 additional fixed damage: a targeted card hits its target; if the target is already dead, or the card has no single target (including ALL-enemy attacks), it hits a random living enemy instead — even ALL-enemy attacks only deal this extra damage to one enemy. Block absorbs this damage, and Strength, Weak, and Vulnerable do not affect it. At the same time, gain 1 Energy with 10% chance; on success, “Undead! Energy +1” floats up. Her starting relic, Ghost Butterfly Hairpin, adds +5% to the recovery chance (15% total); Undead Resonance raises the Undead damage and Ghost Butterfly Queen raises the recovery chance further. Other classes playing Undead-tagged cards in Endless Mode do not trigger this — only the Female Necromancer herself does.",
-"：女法師專屬。每打出一張牌（0 費也算），15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1（最低 0、可疊加；X 費與無法打出的牌不選，沒有可降費的卡時不觸發）。成功時有飄字，被降費的卡會閃爍、費用球變紫色；起始遺物「星屑髮夾」機率 +5%（合計 20%）並在成功時給 2 點格擋。":": Female Mage only. Whenever you play a card (0-cost counts), 15% chance a random card in your hand that costs more than 0 costs 1 less this combat (minimum 0, stacks; X-cost and Unplayable cards are never chosen, and it does not trigger if no card can be reduced). On success a float appears, the reduced card flashes, and its cost orb turns violet. Her starting relic, Stardust Hairpin, adds +5% (20% total) and grants 2 Block on success.",
+"：男法師專屬。每打出一張牌（0 費也算），15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1（最低 0、可疊加；X 費與無法打出的牌不選，沒有可降費的卡時不觸發）。成功時有飄字，被降費的卡會閃爍、費用球變紫色；起始遺物「星紋戒指」機率 +5%（合計 20%）並在成功時給 2 點格擋。":": Male Mage only. Whenever you play a card (0-cost counts), 15% chance a random card in your hand that costs more than 0 costs 1 less this combat (minimum 0, stacks; X-cost and Unplayable cards are never chosen, and it does not trigger if no card can be reduced). On success a float appears, the reduced card flashes, and its cost orb turns violet. His starting relic, Star-Rune Ring, adds +5% (20% total) and grants 2 Block on success.",
 "：女死靈法師專屬詞綴，顯示在卡面下方。打出帶亡靈詞綴的卡時額外造成 1 點固定傷害（指定目標打該目標，目標已死亡或非指定目標改打隨機一名存活敵人，全體攻擊也只額外打一名；會被格擋抵擋，不受力量、虛弱、易傷影響），同時 10% 機率回復 1 點能量。起始遺物「冥蝶髮簪」回復機率 +5%（合計 15%）。":": Female Necromancer only, shown at the bottom of the card. Playing a card with the Undead tag deals 1 additional fixed damage (a targeted card hits its target; if the target is dead or the card has no single target, it hits a random living enemy — even ALL-enemy attacks only hit one extra enemy; Block absorbs it, and Strength, Weak, and Vulnerable do not affect it), and gains 1 Energy with 10% chance. Her starting relic, Ghost Butterfly Hairpin, adds +5% to the recovery chance (15% total).",
 "=女死靈法師打出時額外造成 1 點傷害、10% 機率回復 1 點能量；":" = when the Female Necromancer plays it, deal 1 additional damage and gain 1 Energy with 10% chance; ",
 "四位性轉職業已全部解鎖":"All four gender-swapped classes unlocked",
 "開局自己選 10 張起始卡，七職業＋無色自由混搭，五章一輪無限循環":"Pick your own 10 starting cards; all seven class pools plus Colorless freely mixed; five acts loop endlessly",
 "開局自己選 10 張起始卡，八職業＋無色自由混搭，五章一輪無限循環":"Pick your own 10 starting cards; all eight class pools plus Colorless freely mixed; five acts loop endlessly",
-"女法師與女死靈法師登場：四位性轉職業到齊":"Female Mage and Female Necromancer Arrive: All Four Gender-Swapped Classes Complete",
-"大廳商店上架最後兩位性轉職業「女法師」與「女死靈法師」，各 500 大廳金幣，買了永久解鎖。選角畫面的法師、死靈法師卡片新增滑動切換（左原版、右性轉），未解鎖也能滑過去預覽她們的立繪與機制，開始按鈕會變成前往大廳商店解鎖，不會誤觸直接開始。四位性轉職業（女戰士、女法師、女死靈法師、女瘟疫醫生）全部到齊":"The Lobby Shop now stocks the final two gender-swapped classes, the Female Mage and the Female Necromancer, for 500 Lobby Coins each, permanently unlocked once bought. The Mage and Necromancer cards on the class select screen gain a sliding switch (Original left, Swapped right); you can slide over to preview their portraits and mechanics before unlocking, and the start button becomes a trip to the Lobby Shop instead, so you cannot start by mistake. All four gender-swapped classes (Female Warrior, Female Mage, Female Necromancer, Female Plague Doctor) are now complete.",
-"女法師不是換皮：銀紫長髮、星屑髮夾與星空法袍的專屬立繪，起始牌組（星屑箭 4、星紗護盾 4、迴響火花 1、星詠調律 1）、起始遺物「星屑髮夾」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。起始生命 70":"The Female Mage is not a reskin: she has her own portrait (long silver-lavender hair, stardust hairpin, starry robe), starting deck (4 Stardust Bolt, 4 Starveil Shield, 1 Echo Spark, 1 Star Attunement), starting relic “Stardust Hairpin”, and a 30-card pool of her own (10 Common / 13 Uncommon / 7 Rare), each with dedicated art. She starts with 70 HP.",
-"女法師特性「奧術迴響」：每打出一張牌（任何牌都算，0 費牌也算），有 15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1（最低 0，可疊加；X 費與無法打出的牌不會被選中，手中沒有可降費的卡時不觸發）。成功時跳出「奧術迴響！費用 -1」飄字，被降費的卡會閃爍、費用球變色，戰鬥紀錄也會寫明是哪張卡。起始遺物「星屑髮夾」讓機率 +5%（合計 20%），成功降費時獲得 2 點格擋；能力牌「迴響增幅」「星詠形態」可再提高機率":"Trait “Arcane Echo”: whenever she plays a card (any card counts, including 0-cost cards), there is a 15% chance a random card in her hand that costs more than 0 costs 1 less this combat (minimum 0, reductions stack; X-cost and Unplayable cards are never chosen, and it does not trigger if no card in hand can be reduced). On success, “Arcane Echo! Cost -1” floats up, the reduced card flashes with a changed cost orb, and the combat log names the card. Her starting relic, Stardust Hairpin, adds +5% (20% total) and grants 2 Block on a successful reduction; Echo Amplification and Star Chant Form raise the chance further.",
+"男法師與女死靈法師登場：四位性轉職業到齊":"Male Mage and Female Necromancer Arrive: All Four Gender-Swapped Classes Complete",
+"大廳商店上架最後兩位性轉職業「男法師」與「女死靈法師」，各 500 大廳金幣，買了永久解鎖。選角畫面的法師、死靈法師卡片新增滑動切換（左原版、右性轉），未解鎖也能滑過去預覽他們的立繪與機制，開始按鈕會變成前往大廳商店解鎖，不會誤觸直接開始。四位性轉職業（女戰士、男法師、女死靈法師、女瘟疫醫生）全部到齊":"The Lobby Shop now stocks the final two gender-swapped classes, the Male Mage and the Female Necromancer, for 500 Lobby Coins each, permanently unlocked once bought. The Mage and Necromancer cards on the class select screen gain a sliding switch (Original left, Swapped right); you can slide over to preview their portraits and mechanics before unlocking, and the start button becomes a trip to the Lobby Shop instead, so you cannot start by mistake. All four gender-swapped classes (Female Warrior, Male Mage, Female Necromancer, Female Plague Doctor) are now complete.",
+"男法師不是換皮：銀紫短髮、星紋戒指、星屑耳環與星空法袍的專屬立繪，起始牌組（星屑箭 4、星紗護盾 4、迴響火花 1、星詠調律 1）、起始遺物「星紋戒指」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。起始生命 70":"The Male Mage is not a reskin: he has his own portrait (silver-lavender hair, star-rune ring, star earring, and starry robe), starting deck (4 Stardust Bolt, 4 Starveil Shield, 1 Echo Spark, 1 Star Attunement), starting relic “Star-Rune Ring”, and a 30-card pool of his own (10 Common / 13 Uncommon / 7 Rare), each with dedicated art. He starts with 70 HP.",
+"男法師特性「奧術迴響」：每打出一張牌（任何牌都算，0 費牌也算），有 15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1（最低 0，可疊加；X 費與無法打出的牌不會被選中，手中沒有可降費的卡時不觸發）。成功時跳出「奧術迴響！費用 -1」飄字，被降費的卡會閃爍、費用球變色，戰鬥紀錄也會寫明是哪張卡。起始遺物「星紋戒指」讓機率 +5%（合計 20%），成功降費時獲得 2 點格擋；能力牌「迴響增幅」「星詠形態」可再提高機率":"Trait “Arcane Echo”: whenever he plays a card (any card counts, including 0-cost cards), there is a 15% chance a random card in his hand that costs more than 0 costs 1 less this combat (minimum 0, reductions stack; X-cost and Unplayable cards are never chosen, and it does not trigger if no card in hand can be reduced). On success, “Arcane Echo! Cost -1” floats up, the reduced card flashes with a changed cost orb, and the combat log names the card. His starting relic, Star-Rune Ring, adds +5% (20% total) and grants 2 Block on a successful reduction; Echo Amplification and Star Chant Form raise the chance further.",
 "女死靈法師也不是換皮：蒼白肌膚、黑綠長髮、冥蝶髮簪與骷髏骨杖的專屬立繪，起始牌組（冥蝶骨矛 4、幽冥骨盾 4、喚醒冥蝶 1、冥蝶低語 1）、起始遺物「冥蝶髮簪」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。起始生命 70，骷髏召喚系統照常並存":"The Female Necromancer is not a reskin either: she has her own portrait (pale skin, long black-green hair, ghost butterfly hairpin, skull bone staff), starting deck (4 Ghost Butterfly Bone Spear, 4 Nether Bone Shield, 1 Awaken Ghost Butterflies, 1 Ghost Butterfly Whisper), starting relic “Ghost Butterfly Hairpin”, and a 30-card pool of her own (10 Common / 13 Uncommon / 7 Rare), each with dedicated art. She starts with 70 HP, and the Skeleton summoning system works alongside her trait as usual.",
 "女死靈法師特性「亡靈」：她的大多數卡帶有「亡靈」詞綴（卡面下方黃色標籤，點一下看說明）。打出帶亡靈詞綴的卡時，額外造成 1 點傷害——指定目標的卡打該目標（目標已死亡或非指定目標的卡改打隨機一名存活敵人；全體攻擊也只額外打隨機一名）。這 1 點是固定傷害，會被格擋抵擋，不受力量、虛弱與易傷影響；同時有 10% 機率回復 1 點能量，成功時跳出「亡靈！能量 +1」飄字。起始遺物「冥蝶髮簪」每場戰鬥開始召喚 1 隻骷髏，並讓回復能量機率 +5%（合計 15%）；能力牌「亡靈共鳴」提高亡靈傷害、「冥蝶女王」每回合召喚骷髏並提高回復機率":"Trait “Undead”: most of her cards carry the Undead tag (the yellow tag at the bottom of the card; tap it for details). When she plays a card with the Undead tag, she deals 1 additional damage — a targeted card hits its target (if the target is already dead, or the card has no single target, it hits a random living enemy; even ALL-enemy attacks only deal this extra damage to one random enemy). This 1 damage is fixed: Block absorbs it, and Strength, Weak, and Vulnerable do not affect it. At the same time, she gains 1 Energy with 10% chance, with an “Undead! Energy +1” float on success. Her starting relic, Ghost Butterfly Hairpin, Summons 1 Skeleton at the start of each combat and adds +5% to the recovery chance (15% total); Undead Resonance raises the Undead damage, and Ghost Butterfly Queen Summons Skeletons each turn and raises the recovery chance.",
-"兩人的卡池圍繞各自特性：女法師有 0 費連鎖、降費、複製手牌與費用歸零；女死靈法師幾乎全池帶亡靈詞綴，混搭骷髏召喚、獻祭與厄運。戰鬥中兩人身上都有特性標籤（奧術迴響機率／亡靈傷害與回復機率），點一下看完整算法，黃色關鍵字在卡面、放大檢視、選角與商店都可點按說明":"Both pools are built around their traits: the Female Mage has 0-cost chains, cost reduction, hand copying, and costs-to-zero; nearly the Female Necromancer's whole pool carries the Undead tag, mixed with Skeleton summoning, sacrifice, and Doom. In combat both wear trait chips (Arcane Echo chance / Undead damage and recovery chance) that can be tapped for the full math, and the yellow keywords can be tapped on cards, in the enlarged view, on class select, and in the shop.",
-"無盡模式選卡池加入兩人的卡（未解鎖時顯示「需解鎖」不能選，解鎖後自由選；獎勵、商店與事件給牌也一樣，未解鎖不出現）；存檔碼一併包含兩人的解鎖與法師／死靈法師原版／性轉選擇，舊存檔與舊存檔碼照常可用":"Their cards join the Endless Mode draft pool (shown as “Unlock required” and unpickable until unlocked, then freely pickable; rewards, shops, and event card grants likewise never show them before unlocking). Save codes now also carry their unlocks and your Mage/Necromancer Original/Swapped choices; old saves and old save codes keep working.",
+"兩人的卡池圍繞各自特性：男法師有 0 費連鎖、降費、複製手牌與費用歸零；女死靈法師幾乎全池帶亡靈詞綴，混搭骷髏召喚、獻祭與厄運。戰鬥中兩人身上都有特性標籤（奧術迴響機率／亡靈傷害與回復機率），點一下看完整算法，黃色關鍵字在卡面、放大檢視、選角與商店都可點按說明":"Both pools are built around their traits: the Male Mage has 0-cost chains, cost reduction, hand copying, and costs-to-zero; nearly the Female Necromancer's whole pool carries the Undead tag, mixed with Skeleton summoning, sacrifice, and Doom. In combat both wear trait chips (Arcane Echo chance / Undead damage and recovery chance) that can be tapped for the full math, and the yellow keywords can be tapped on cards, in the enlarged view, on class select, and in the shop.",
+"無盡模式選卡池加入兩人的卡（未解鎖時顯示「需解鎖」不能選，解鎖後自由選；獎勵、商店與事件給牌也一樣，未解鎖不出現）；存檔碼一併包含兩人的解鎖與法師／死靈法師原版／性轉選擇，舊存檔與舊存檔碼照常可用":"Their cards join the Endless Mode draft pool (shown as “Unlock required” and unpickable until unlocked, then freely pickable; rewards, shops, and event card grants likewise never show them before unlocking). Save codes now also carry their unlocks and your Mage/Necromancer Original/Swapped choices; old saves and old save codes keep working.",/* 男法師更名＋大廳商店價格調整（v1.39.2） */
+"男法師更名登場：性轉職業各 2000 大廳金幣":"Male Mage Renamed: Gender-Swapped Classes Now 2000 Lobby Coins Each",
+"更名說明：原版法師本來就是女性，性轉版理應是男性——「女法師」正式更名為「男法師」，換上全新男法師立繪（銀紫短髮、星屑耳環、星紋戒指與星空法袍），起始遺物「星屑髮夾」同步更名為「星紋戒指」（效果不變）。選角畫面滑動切換、大廳商店、遊戲說明與三語文案全部同步更新":"Rename note: the original Mage was always female, so her gender-swapped version should be male — the “Female Mage” is officially renamed the “Male Mage”, with a brand-new portrait (silver-lavender hair, star earring, star-rune ring, and starry robe), and her starting relic “Stardust Hairpin” is renamed “Star-Rune Ring” (same effect). The class-select sliding switch, Lobby Shop, help text, and all three languages are updated to match.",
+"機制完全不變：奧術迴響、起始牌組、30 張專屬卡池與所有數值照舊；已經解鎖的玩家解鎖狀態與存檔完全保留，不用再買一次，進行中的一局也照常接著玩":"Mechanics are completely unchanged: Arcane Echo, the starting deck, the 30-card pool, and every number stay the same. Players who already unlocked him keep their unlock and saves — no need to buy again — and runs in progress continue as usual.",
+"價格調整：大廳商店四位性轉職業（女瘟疫醫生、女戰士、男法師、女死靈法師）的解鎖價由 500 大廳金幣調整為 2000 大廳金幣，買了永久解鎖":"Price adjustment: the unlock price for all four gender-swapped classes in the Lobby Shop (Female Plague Doctor, Female Warrior, Male Mage, and Female Necromancer) has been adjusted from 500 Lobby Coins to 2000 Lobby Coins, permanently unlocked once bought.",
+"更新紀錄視窗縮小 10%：四周留出空白遮罩，手機上點視窗外的空白處就能關閉，不用捲到最下面按按鈕":"The update notes window is 10% smaller, with tappable backdrop space left all around it — on phones, tap the blank area outside the window to close it instead of scrolling all the way down to the button.",
+"其他玩法、數值、卡池與存檔完全不變，更新後接著玩就好":"Gameplay, numbers, card pools, and saves are otherwise completely unchanged — just update and keep playing.",
 };
 /* 帶數字／名稱的句型：[正則, (match, tr)=>英文]，tr 可遞迴翻譯擷取到的名稱 */
 const EN_PATTERNS=[
@@ -2996,7 +3016,7 @@ const EN_PATTERNS=[
 [/^・([\s\S]+)$/,(m,tr)=>"• "+tr(m[1])],
 [/^無盡模式前 50 名 · 最高 (\d+) 分（(.+)）$/,(m)=>"Endless mode top 50 · Best "+m[1]+" pts ("+m[2]+")"],
 [/^(\d+) 大廳金幣 · 女瘟疫醫生已解鎖$/,(m)=>m[1]+" Lobby Coins · Female Plague Doctor unlocked"],
-[/^(\d+) 大廳金幣 · 購買性轉外觀，女瘟疫醫生 500 金幣$/,(m)=>m[1]+" Lobby Coins · Buy gender-swapped looks — Female Plague Doctor for 500 coins"],
+[/^(\d+) 大廳金幣 · 購買性轉外觀，女瘟疫醫生 2000 金幣$/,(m)=>m[1]+" Lobby Coins · Buy gender-swapped looks — Female Plague Doctor for 2000 coins"],
 [/^無盡模式第 (\d+) 輪（怪物生命 ×([\d.]+)、傷害 ×([\d.]+)）$/,(m)=>"Endless mode Loop "+m[1]+" (enemy HP ×"+m[2]+", damage ×"+m[3]+")"],
 [/^無盡模式第 (\d+) 輪$/,(m)=>"Endless mode Loop "+m[1]],
 /* 繼續面板／存檔碼摘要 */
@@ -3175,7 +3195,7 @@ const EN_PATTERNS=[
 [/^(.+)在(.+)倒下，爬升了 (\d+) 層。尖塔不會消失，下一位挑戰者已經在路上了。$/,(m,tr)=>tr(m[1])+" fell in "+tr(m[2])+" after climbing "+m[3]+" floors. The spire will not disappear, and the next challenger is already on the way."],
 [/^牌組 (\d+) 張 · 金幣 (\d+) · 用時 (\d+) 分 (\d+) 秒$/,(m)=>"Deck "+m[1]+" cards · Gold "+m[2]+" · Time "+m[3]+"m "+m[4]+"s"],
 [/^(\d+) 大廳金幣 · 女瘟疫醫生已解鎖$/,(m)=>m[1]+" Lobby Coins · Female Plague Doctor unlocked"],
-[/^(\d+) 大廳金幣 · 女瘟疫醫生外觀 500 金幣$/,(m)=>m[1]+" Lobby Coins · Female Plague Doctor look: 500 coins"],
+[/^(\d+) 大廳金幣 · 女瘟疫醫生外觀 2000 金幣$/,(m)=>m[1]+" Lobby Coins · Female Plague Doctor look: 2000 coins"],
 [/^已記錄到本機排行榜，目前第 (\d+) 名。$/,(m)=>"Recorded on the local leaderboard, currently ranked #"+m[1]+"."],
 [/^(.+?)：([\s\S]+)$/,(m,tr)=>{ const a=tr(m[1]),b=tr(m[2]); return CJK_RE.test(a)?null:a+": "+b; }],
 [/^你撬開神龕底座，拿走藏在裡面的「(.+)」。$/,(m,tr)=>"You pry open the shrine base and take the “"+tr(m[1])+"” hidden inside."],
@@ -3237,11 +3257,11 @@ const EN_PATTERNS=[
 [/^亡靈 (\d+) 點傷害，(\d+)% 機率回復 1 點能量，點一下查看說明$/,(m)=>"Undead "+m[1]+" damage, "+m[2]+"% chance to gain 1 Energy, tap to view details"],
 [/^奧術迴響！「(.+)」費用 -1（現在 (\d+) 費）。$/,(m,tr)=>"Arcane Echo! “"+tr(m[1])+"” costs 1 less (now "+m[2]+")."],
 [/^亡靈觸發！對「(.+)」造成 (\d+) 點傷害。$/,(m,tr)=>"Undead triggered! Dealt "+m[2]+" damage to “"+tr(m[1])+"”."],
-[/^購買性轉外觀，(.+)各 500 金幣$/,(m,tr)=>"Buy gender-swapped looks — "+m[1].split("、").map(x=>tr(x)).join(", ")+", 500 coins each"],
-[/^(.+)已解鎖 · (.+)各 500 金幣$/,(m,tr)=>m[1].split("、").map(x=>tr(x)).join(", ")+" unlocked · "+m[2].split("、").map(x=>tr(x)).join(", ")+" 500 coins each"],
+[/^購買性轉外觀，(.+)各 2000 金幣$/,(m,tr)=>"Buy gender-swapped looks — "+m[1].split("、").map(x=>tr(x)).join(", ")+", 2000 coins each"],
+[/^(.+)已解鎖 · (.+)各 2000 金幣$/,(m,tr)=>m[1].split("、").map(x=>tr(x)).join(", ")+" unlocked · "+m[2].split("、").map(x=>tr(x)).join(", ")+" 2000 coins each"],
 [/^(\d+) 大廳金幣 · (.+)$/,(m,tr)=>m[1]+" Lobby Coins · "+tr(m[2])],
 [/^· (.+)已解鎖$/,(m,tr)=>"· "+m[1].split("、").map(x=>tr(x)).join(", ")+" unlocked"],
-[/^(.+)的卡需先在大廳商店解鎖（500 大廳金幣）才能選$/,(m,tr)=>tr(m[1])+" cards must be unlocked in the Lobby Shop first (500 Lobby Coins)"],
+[/^(.+)的卡需先在大廳商店解鎖（2000 大廳金幣）才能選$/,(m,tr)=>tr(m[1])+" cards must be unlocked in the Lobby Shop first (2000 Lobby Coins)"],
 [/^殘血狂怒 \+(\d+)%$/,(m)=>"Blood Rage +"+m[1]+"%"],
 [/^迴避死亡 (\d+)%$/,(m)=>"Death Dodge "+m[1]+"%"],
 [/^殘血狂怒 \+(\d+)%，點一下查看說明$/,(m)=>"Blood Rage +"+m[1]+"%, tap for details"],
@@ -3410,97 +3430,97 @@ const PLAYER_NAME_KEY="spire-player-name";
    value 寫完整路徑字串是故意的：匯出單檔時工具會把 value 換成 data URI 內嵌回去。
    之後若要換圖：把新圖放進 assets/（檔名＝key.webp）即可，玩法程式不用改。 */
 const ART_FILES={
-"hero-warrior":"assets/hero-warrior.webp",
-"hero-warrior-f":"assets/hero-warrior-f.webp",
-"hero-mage":"assets/hero-mage.webp",
-"hero-mage-f":"assets/hero-mage-f.webp",
-"hero-necro-f":"assets/hero-necro-f.webp",
-"hero-necro":"assets/hero-necro.webp",
-"hero-plague-f":"assets/hero-plague-f.webp",
-"hero-plague":"assets/hero-plague.webp",
-"card-colorless-attack":"assets/card-colorless-attack.webp",
-"card-colorless-skill":"assets/card-colorless-skill.webp",
-"card-curse":"assets/card-curse.webp",
-"card-mage-attack":"assets/card-mage-attack.webp",
-"card-mage-power":"assets/card-mage-power.webp",
-"card-mage-skill":"assets/card-mage-skill.webp",
-"card-mage-f-attack":"assets/card-mage-f-attack.webp",
-"card-mage-f-power":"assets/card-mage-f-power.webp",
-"card-mage-f-skill":"assets/card-mage-f-skill.webp",
-"card-necro-f-attack":"assets/card-necro-f-attack.webp",
-"card-necro-f-power":"assets/card-necro-f-power.webp",
-"card-necro-f-skill":"assets/card-necro-f-skill.webp",
-"card-necro-attack":"assets/card-necro-attack.webp",
-"card-necro-power":"assets/card-necro-power.webp",
-"card-necro-skill":"assets/card-necro-skill.webp",
-"card-plague-attack":"assets/card-plague-attack.webp",
-"card-plague-power":"assets/card-plague-power.webp",
-"card-plague-skill":"assets/card-plague-skill.webp",
-"card-status":"assets/card-status.webp",
-"card-warrior-attack":"assets/card-warrior-attack.webp",
-"card-warrior-power":"assets/card-warrior-power.webp",
-"card-warrior-skill":"assets/card-warrior-skill.webp",
-"card-warrior-f-attack":"assets/card-warrior-f-attack.webp",
-"card-warrior-f-power":"assets/card-warrior-f-power.webp",
-"card-warrior-f-skill":"assets/card-warrior-f-skill.webp",
-"mon-boneDragon":"assets/mon-boneDragon.webp",
-"mon-chaosMage":"assets/mon-chaosMage.webp",
-"mon-corpseGiant":"assets/mon-corpseGiant.webp",
-"mon-cultist":"assets/mon-cultist.webp",
-"mon-cursedKnight":"assets/mon-cursedKnight.webp",
-"mon-darkKnight":"assets/mon-darkKnight.webp",
-"mon-deathKnight":"assets/mon-deathKnight.webp",
-"mon-demonLord":"assets/mon-demonLord.webp",
-"mon-fallenAngel":"assets/mon-fallenAngel.webp",
-"mon-gargoyle":"assets/mon-gargoyle.webp",
-"mon-goblin":"assets/mon-goblin.webp",
-"mon-lavaGolem":"assets/mon-lavaGolem.webp",
-"mon-libGuard":"assets/mon-libGuard.webp",
-"mon-minotaur":"assets/mon-minotaur.webp",
-"mon-ogre":"assets/mon-ogre.webp",
-"mon-plagueBeast":"assets/mon-plagueBeast.webp",
-"mon-plagueMother":"assets/mon-plagueMother.webp",
-"mon-ratMinion":"assets/mon-ratMinion.webp",
-"mon-ratSwarm":"assets/mon-ratSwarm.webp",
-"mon-shadowAssassin":"assets/mon-shadowAssassin.webp",
-"mon-shadowFiend":"assets/mon-shadowFiend.webp",
-"mon-skel":"assets/mon-skel.webp",
-"mon-skelArcher":"assets/mon-skelArcher.webp",
-"mon-skelMinion":"assets/mon-skelMinion.webp",
-"mon-slime":"assets/mon-slime.webp",
-"mon-spider":"assets/mon-spider.webp",
-"mon-spireGuard":"assets/mon-spireGuard.webp",
-"mon-spireKing":"assets/mon-spireKing.webp",
-"mon-spireMinion":"assets/mon-spireMinion.webp",
-"mon-swampWitch":"assets/mon-swampWitch.webp",
-"mon-twoHead":"assets/mon-twoHead.webp",
-"mon-vampBat":"assets/mon-vampBat.webp",
-"mon-voidBeast":"assets/mon-voidBeast.webp",
-"mon-voidCultist":"assets/mon-voidCultist.webp",
-"mon-warden":"assets/mon-warden.webp",
-"mon-wolf":"assets/mon-wolf.webp",
-"mon-emberImp":"assets/mon-emberImp.webp",
-"mon-magmaHound":"assets/mon-magmaHound.webp",
-"mon-ashWraith":"assets/mon-ashWraith.webp",
-"mon-obsidianGolem":"assets/mon-obsidianGolem.webp",
-"mon-fireSalamander":"assets/mon-fireSalamander.webp",
-"mon-cinderCultist":"assets/mon-cinderCultist.webp",
-"mon-pyroHydra":"assets/mon-pyroHydra.webp",
-"mon-infernoKnight":"assets/mon-infernoKnight.webp",
-"mon-magmaTitan":"assets/mon-magmaTitan.webp",
-"mon-abyssDragon":"assets/mon-abyssDragon.webp",
-"mon-emberMinion":"assets/mon-emberMinion.webp",
-"mon-dreadGuard":"assets/mon-dreadGuard.webp",
-"mon-soulEater":"assets/mon-soulEater.webp",
-"mon-bloodMage":"assets/mon-bloodMage.webp",
-"mon-hellHound":"assets/mon-hellHound.webp",
-"mon-cursedArmor":"assets/mon-cursedArmor.webp",
-"mon-voidPriest":"assets/mon-voidPriest.webp",
-"mon-abyssGeneral":"assets/mon-abyssGeneral.webp",
-"mon-nightmareBeast":"assets/mon-nightmareBeast.webp",
-"mon-fallenSeraph":"assets/mon-fallenSeraph.webp",
-"mon-demonKing":"assets/mon-demonKing.webp",
-"mon-demonMinion":"assets/mon-demonMinion.webp",
+"hero-warrior": "assets/hero-warrior.webp",
+"hero-warrior-f": "assets/hero-warrior-f.webp",
+"hero-mage": "assets/hero-mage.webp",
+"hero-mage-m": "assets/hero-mage-m.webp",
+"hero-necro-f": "assets/hero-necro-f.webp",
+"hero-necro": "assets/hero-necro.webp",
+"hero-plague-f": "assets/hero-plague-f.webp",
+"hero-plague": "assets/hero-plague.webp",
+"card-colorless-attack": "assets/card-colorless-attack.webp",
+"card-colorless-skill": "assets/card-colorless-skill.webp",
+"card-curse": "assets/card-curse.webp",
+"card-mage-attack": "assets/card-mage-attack.webp",
+"card-mage-power": "assets/card-mage-power.webp",
+"card-mage-skill": "assets/card-mage-skill.webp",
+"card-mage-f-attack": "assets/card-mage-f-attack.webp",
+"card-mage-f-power": "assets/card-mage-f-power.webp",
+"card-mage-f-skill": "assets/card-mage-f-skill.webp",
+"card-necro-f-attack": "assets/card-necro-f-attack.webp",
+"card-necro-f-power": "assets/card-necro-f-power.webp",
+"card-necro-f-skill": "assets/card-necro-f-skill.webp",
+"card-necro-attack": "assets/card-necro-attack.webp",
+"card-necro-power": "assets/card-necro-power.webp",
+"card-necro-skill": "assets/card-necro-skill.webp",
+"card-plague-attack": "assets/card-plague-attack.webp",
+"card-plague-power": "assets/card-plague-power.webp",
+"card-plague-skill": "assets/card-plague-skill.webp",
+"card-status": "assets/card-status.webp",
+"card-warrior-attack": "assets/card-warrior-attack.webp",
+"card-warrior-power": "assets/card-warrior-power.webp",
+"card-warrior-skill": "assets/card-warrior-skill.webp",
+"card-warrior-f-attack": "assets/card-warrior-f-attack.webp",
+"card-warrior-f-power": "assets/card-warrior-f-power.webp",
+"card-warrior-f-skill": "assets/card-warrior-f-skill.webp",
+"mon-boneDragon": "assets/mon-boneDragon.webp",
+"mon-chaosMage": "assets/mon-chaosMage.webp",
+"mon-corpseGiant": "assets/mon-corpseGiant.webp",
+"mon-cultist": "assets/mon-cultist.webp",
+"mon-cursedKnight": "assets/mon-cursedKnight.webp",
+"mon-darkKnight": "assets/mon-darkKnight.webp",
+"mon-deathKnight": "assets/mon-deathKnight.webp",
+"mon-demonLord": "assets/mon-demonLord.webp",
+"mon-fallenAngel": "assets/mon-fallenAngel.webp",
+"mon-gargoyle": "assets/mon-gargoyle.webp",
+"mon-goblin": "assets/mon-goblin.webp",
+"mon-lavaGolem": "assets/mon-lavaGolem.webp",
+"mon-libGuard": "assets/mon-libGuard.webp",
+"mon-minotaur": "assets/mon-minotaur.webp",
+"mon-ogre": "assets/mon-ogre.webp",
+"mon-plagueBeast": "assets/mon-plagueBeast.webp",
+"mon-plagueMother": "assets/mon-plagueMother.webp",
+"mon-ratMinion": "assets/mon-ratMinion.webp",
+"mon-ratSwarm": "assets/mon-ratSwarm.webp",
+"mon-shadowAssassin": "assets/mon-shadowAssassin.webp",
+"mon-shadowFiend": "assets/mon-shadowFiend.webp",
+"mon-skel": "assets/mon-skel.webp",
+"mon-skelArcher": "assets/mon-skelArcher.webp",
+"mon-skelMinion": "assets/mon-skelMinion.webp",
+"mon-slime": "assets/mon-slime.webp",
+"mon-spider": "assets/mon-spider.webp",
+"mon-spireGuard": "assets/mon-spireGuard.webp",
+"mon-spireKing": "assets/mon-spireKing.webp",
+"mon-spireMinion": "assets/mon-spireMinion.webp",
+"mon-swampWitch": "assets/mon-swampWitch.webp",
+"mon-twoHead": "assets/mon-twoHead.webp",
+"mon-vampBat": "assets/mon-vampBat.webp",
+"mon-voidBeast": "assets/mon-voidBeast.webp",
+"mon-voidCultist": "assets/mon-voidCultist.webp",
+"mon-warden": "assets/mon-warden.webp",
+"mon-wolf": "assets/mon-wolf.webp",
+"mon-emberImp": "assets/mon-emberImp.webp",
+"mon-magmaHound": "assets/mon-magmaHound.webp",
+"mon-ashWraith": "assets/mon-ashWraith.webp",
+"mon-obsidianGolem": "assets/mon-obsidianGolem.webp",
+"mon-fireSalamander": "assets/mon-fireSalamander.webp",
+"mon-cinderCultist": "assets/mon-cinderCultist.webp",
+"mon-pyroHydra": "assets/mon-pyroHydra.webp",
+"mon-infernoKnight": "assets/mon-infernoKnight.webp",
+"mon-magmaTitan": "assets/mon-magmaTitan.webp",
+"mon-abyssDragon": "assets/mon-abyssDragon.webp",
+"mon-emberMinion": "assets/mon-emberMinion.webp",
+"mon-dreadGuard": "assets/mon-dreadGuard.webp",
+"mon-soulEater": "assets/mon-soulEater.webp",
+"mon-bloodMage": "assets/mon-bloodMage.webp",
+"mon-hellHound": "assets/mon-hellHound.webp",
+"mon-cursedArmor": "assets/mon-cursedArmor.webp",
+"mon-voidPriest": "assets/mon-voidPriest.webp",
+"mon-abyssGeneral": "assets/mon-abyssGeneral.webp",
+"mon-nightmareBeast": "assets/mon-nightmareBeast.webp",
+"mon-fallenSeraph": "assets/mon-fallenSeraph.webp",
+"mon-demonKing": "assets/mon-demonKing.webp",
+"mon-demonMinion": "assets/mon-demonMinion.webp",
 };
 function artSrc(key){ return ART_FILES[key]||key; }
 /* 分頁小圖示也用職業立繪 */
@@ -4017,8 +4037,8 @@ const CLASSES={
     mech:"<b>元素球</b>自動攻擊與防禦：閃電球打隨機敵人、冰霜球給格擋、烈焰球燒全體、電漿球給能量。專注提升球的威力。",
     relic:"crackedCore",stars:"★★★",
     deck:[["m_bolt",4],["m_shield",4],["m_zap",1],["m_dualcast",1]]},
-  /* 性轉外觀（大廳商店解鎖）：獨立職業，選角畫面在法師卡片上切換原版／女版 */
-  mageF:{id:"mageF",name:"女法師",en:"MAGE · ARCANE ECHO",img:artSrc("hero-mage-f"),color:"#b07fe8",hp:70,gold:80,
+  /* 性轉外觀（大廳商店解鎖）：獨立職業，選角畫面在法師卡片上切換原版／男版 */
+  mageF:{id:"mageF",name:"男法師",en:"MAGE · ARCANE ECHO",img:artSrc("hero-mage-m"),color:"#b07fe8",hp:70,gold:80,
     skinOf:"mage",
     mech:"<b>奧術迴響</b>：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。出牌越多，法術越便宜，連鎖起來停不下來。",
     relic:"starClip",stars:"★★★",
@@ -4347,7 +4367,7 @@ const CARD_LIST=[
 {id:"pf_oath",cls:"plagueF",name:"共生誓約",cost:1,type:"power",rarity:"rare",target:"none",icon:"heart",regen:3,pow:"guOath",powN:1,desc:"獲得 {regen} 層再生。你打出的牌回復生命時，額外回復 {powN} 點。",up:{regen:4,powN:2}},
 {id:"pf_final",cls:"plagueF",name:"萬蠱噬心",cost:2,type:"skill",rarity:"rare",target:"enemy",icon:"bug",parasite:15,exh:1,desc:"給予 {parasite} 層寄生。",up:{parasite:22}},
 
-/* ---- 女法師（性轉獨立職業，奧術迴響降費） ---- */
+/* ---- 男法師（性轉獨立職業，奧術迴響降費） ---- */
 /* ---- mageF starter ---- */
 {id:"mf_bolt",cls:"mageF",name:"星屑箭",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"star",dmg:6,desc:"造成 {dmg} 點傷害。",up:{dmg:9}},
 {id:"mf_shield",cls:"mageF",name:"星紗護盾",cost:1,type:"skill",rarity:"starter",target:"none",icon:"shield",block:5,desc:"獲得 {block} 點格擋。",up:{block:8}},
@@ -4570,7 +4590,7 @@ const RELIC_LIST=[
 {id:"boneWhisper",name:"亡者低語",icon:"skull",tier:"starter",desc:"每場戰鬥開始時召喚 1 隻骷髏。"},
 {id:"plagueMask",name:"鳥嘴面具",icon:"mask",tier:"starter",desc:"每場戰鬥開始時獲得 1 層神器，所有敵人獲得 2 層中毒。"},
 {id:"crimsonRibbon",name:"緋紅髮帶",icon:"feather",tier:"starter",desc:"迴避死亡的基礎機率 +10%（女戰士合計 25%，能力牌可再提高）。成功迴避死亡後，獲得 12 點格擋。"},
-{id:"starClip",name:"星屑髮夾",icon:"star",tier:"starter",desc:"奧術迴響機率 +5%（女法師合計 20%，能力牌可再提高）。奧術迴響成功降費時，獲得 2 點格擋。"},
+{id:"starClip",name:"星紋戒指",icon:"star",tier:"starter",desc:"奧術迴響機率 +5%（男法師合計 20%，能力牌可再提高）。奧術迴響成功降費時，獲得 2 點格擋。"},
 {id:"butterflyPin",name:"冥蝶髮簪",icon:"ghost",tier:"starter",desc:"每場戰鬥開始時召喚 1 隻骷髏。亡靈回復能量的機率 +5%（女死靈法師合計 15%，能力牌可再提高）。"},
 {id:"guJar",name:"母蠱甕",icon:"flask",tier:"starter",desc:"每場戰鬥開始時所有敵人獲得 3 層寄生。每當敵人因寄生受到傷害，你額外回復 1 點生命。"},
 {id:"vajra",name:"金剛杵",icon:"zap",tier:"common",desc:"每場戰鬥開始時獲得 1 點力量。"},
@@ -5018,7 +5038,7 @@ function edSearch(v){ endlessDraft.query=v; renderDraft(); }
 function edPick(id){
   const D=endlessDraft, c=CARD[id];
   if(!D||!c) return;
-  if(endlessCardLocked(c)){ toast(CLASSES[c.cls].name+"的卡需先在大廳商店解鎖（500 大廳金幣）才能選"); return; }
+  if(endlessCardLocked(c)){ toast(CLASSES[c.cls].name+"的卡需先在大廳商店解鎖（2000 大廳金幣）才能選"); return; }
   if(D.picked.filter(x=>x===id).length>=2){ toast("同一張卡最多選 2 張，「"+c.name+"」已經選滿了"); return; }
   if(D.picked.length>=10){ toast("已選滿 10 張，先在下方已選清單移除一張再換"); return; }
   D.picked.push(id); SFX.card(); renderDraft();
@@ -5146,13 +5166,13 @@ function endlessDraftHTML(){
    每個外觀是獨立職業（自己的牌組／遺物／卡池），選角畫面切換。 */
 const LOBBY_KEY="spire-lobby-v1";
 const SKIN_CATALOG=[
-  {id:"plagueF",base:"plague",price:500,
+  {id:"plagueF",base:"plague",price:2000,
    desc:"蠱蟲寄生：疊寄生層數，每回合啃食宿主並吸血回復，疊高後引爆打爆發。自己的起始牌組、起始遺物「母蠱甕」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版中毒屍爆完全不同。"},
-  {id:"warriorF",base:"warrior",price:500,
+  {id:"warriorF",base:"warrior",price:2000,
    desc:"殘血狂怒：生命越低傷害越高，每缺少 10% 生命攻擊傷害 +6%（最高 +54%）；受到致命傷害時 15% 機率迴避死亡、以 1 點生命活下來。自己的起始牌組、起始遺物「緋紅髮帶」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版力量格擋完全不同。"},
-  {id:"mageF",base:"mage",price:500,
-   desc:"奧術迴響：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。自己的起始牌組、起始遺物「星屑髮夾」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版元素球完全不同。"},
-  {id:"necroF",base:"necro",price:500,
+  {id:"mageF",base:"mage",price:2000,
+   desc:"奧術迴響：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。自己的起始牌組、起始遺物「星紋戒指」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版元素球完全不同。"},
+  {id:"necroF",base:"necro",price:2000,
    desc:"亡靈：打出帶亡靈詞綴的卡時，額外造成 1 點傷害，同時 10% 機率回復 1 點能量，與骷髏召喚系統並存。自己的起始牌組、起始遺物「冥蝶髮簪」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版骷髏厄運完全不同。"},
 ];
 function readLobby(){
@@ -5186,7 +5206,7 @@ function setSkinUnlocked(id,on){
   writeLobby(data);
 }
 /* 性轉滑動切換（四職業共用）：VARIANT_OF[原版]=性轉職業 id。
-   未解鎖時滑到性轉＝預覽狀態：卡片顯示女版立繪與資訊，但不能開始
+   未解鎖時滑到性轉＝預覽狀態：卡片顯示性轉版立繪與資訊，但不能開始
    （開始按鈕變成前往大廳商店解鎖，startRun 也擋著）。滑回原版或解鎖後清除。 */
 const VARIANT_OF={warrior:"warriorF",mage:"mageF",necro:"necroF",plague:"plagueF"};
 const VARIANT_LABEL={warrior:["力量格擋","殘血狂怒"],mage:["元素球","奧術迴響"],necro:["骷髏厄運","亡靈詞綴"],plague:["中毒屍爆","蠱蟲寄生"]};
@@ -5218,8 +5238,8 @@ function lobbyStatusText(){
   const unlocked=SKIN_CATALOG.filter(x=>skinUnlocked(x.id)).map(x=>CLASSES[x.id].name);
   const locked=SKIN_CATALOG.filter(x=>!skinUnlocked(x.id)).map(x=>CLASSES[x.id].name);
   if(!locked.length) return "四位性轉職業已全部解鎖";
-  if(!unlocked.length) return "購買性轉外觀，"+locked.join("、")+"各 500 金幣";
-  return unlocked.join("、")+"已解鎖 · "+locked.join("、")+"各 500 金幣";
+  if(!unlocked.length) return "購買性轉外觀，"+locked.join("、")+"各 2000 金幣";
+  return unlocked.join("、")+"已解鎖 · "+locked.join("、")+"各 2000 金幣";
 }
 /* 滑動開關操作：拖曳跟著手指走，放開過半就切換、沒過半滑回去；
    點按（幾乎沒移動）直接切換。所有事件都 stopPropagation，
@@ -5274,7 +5294,7 @@ function variantSwitchKey(ev){
   }
 }
 /* 結算大廳金幣：層數×3＋擊殺×2＋精英×15＋Boss×40，通關再 +100。
-   通關一局約 500 上下，剛好買得起第一個外觀；打幾局失敗也存得到。 */
+   通關一局約 500 上下；性轉外觀 2000 大廳金幣，打幾局存得到。 */
 function lobbyRewardFor(victory){
   const S=G.stats;
   const parts=[
@@ -5968,7 +5988,7 @@ function classSelectHTML(){
         <img class="vp-a" src="${base.img}" alt="${base.name}立繪" aria-hidden="${cls.id===skinId}">
         <img class="vp-b" src="${skinCls.img}" alt="${skinCls.name}立繪" aria-hidden="${cls.id!==skinId}">
         <div class="cls-title"><div class="en">${cls.en}</div><h2 style="color:${cls.color}">${cls.name}</h2></div>
-        ${lockedPreview?`<div class="lock-badge">${icon("key")} 未解鎖 · 商店 500 金幣</div>`:""}
+        ${lockedPreview?`<div class="lock-badge">${icon("key")} 未解鎖 · 商店 2000 金幣</div>`:""}
       </div>`;
     const endlessActive=selectedMode==="endless"&&endlessUnlocked();
     /* 資訊區預留最高版高度（見 .variant-info）：原版／性轉的
@@ -6829,7 +6849,7 @@ function showAdminPanel(){
       <button type="button" class="btn btn-gold" onclick="adminAddLobby()">加入自訂數量</button>
       <button type="button" class="btn btn-ghost" onclick="adminToggleSkin('warriorF')">${skinUnlocked("warriorF")?"鎖定女戰士":"解鎖女戰士"}</button>
       <button type="button" class="btn btn-ghost" onclick="adminToggleSkin('plagueF')">${skinUnlocked("plagueF")?"鎖定女瘟疫醫生":"解鎖女瘟疫醫生"}</button>
-      <button type="button" class="btn btn-ghost" onclick="adminToggleSkin('mageF')">${skinUnlocked("mageF")?"鎖定女法師":"解鎖女法師"}</button>
+      <button type="button" class="btn btn-ghost" onclick="adminToggleSkin('mageF')">${skinUnlocked("mageF")?"鎖定男法師":"解鎖男法師"}</button>
       <button type="button" class="btn btn-ghost" onclick="adminToggleSkin('necroF')">${skinUnlocked("necroF")?"鎖定女死靈法師":"解鎖女死靈法師"}</button>
     </div>
     <h3>局內資源${G?"":"（需先開始一局或開人偶戰）"}</h3>
@@ -7162,7 +7182,7 @@ function showHelp(){
       <div><b>寄生</b>：女瘟疫醫生專屬，層數不消退。敵人回合開始時受到等同層數一半（向上取整）的傷害（無視格擋），你回復等同該傷害一半（向下取整）的生命。疊高後用「引爆蠱蟲」等牌移除寄生，打出等同層數倍數的爆發傷害並大量回血。神器可以擋下寄生。</div>
       <div><b>殘血狂怒</b>：女戰士專屬，生命越低傷害越高。每缺少完整的 10% 最大生命算 1 階（10% 以下最高 9 階），每階攻擊傷害 +6%，最高 +54%；卡面傷害即時跟著生命變化，戰鬥中點她身上的「殘血狂怒 +X%」標籤看目前階數。能力牌「緋紅怒意」「緋紅形態」可提高每階加成。</div>
       <div><b>迴避死亡</b>：女戰士專屬。戰鬥中受到致命傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打牌失去生命都算），15% 機率以 1 點生命活下來並跳出飄字；格擋先抵擋，每次致命傷害各自判定，多段攻擊每一下都可能觸發。起始遺物「緋紅髮帶」+10%（合計 25%）並在成功後給 12 點格擋；迴避失敗才消耗精靈瓶／蜥蜴尾巴，戰鬥外事件扣血不觸發。</div>
-      <div><b>奧術迴響</b>：女法師專屬。每打出一張牌（0 費也算），15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1（最低 0、可疊加；X 費與無法打出的牌不選，沒有可降費的卡時不觸發）。成功時有飄字，被降費的卡會閃爍、費用球變紫色；起始遺物「星屑髮夾」機率 +5%（合計 20%）並在成功時給 2 點格擋。</div>
+      <div><b>奧術迴響</b>：男法師專屬。每打出一張牌（0 費也算），15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1（最低 0、可疊加；X 費與無法打出的牌不選，沒有可降費的卡時不觸發）。成功時有飄字，被降費的卡會閃爍、費用球變紫色；起始遺物「星紋戒指」機率 +5%（合計 20%）並在成功時給 2 點格擋。</div>
       <div><b>亡靈</b>：女死靈法師專屬詞綴，顯示在卡面下方。打出帶亡靈詞綴的卡時額外造成 1 點固定傷害（指定目標打該目標，目標已死亡或非指定目標改打隨機一名存活敵人，全體攻擊也只額外打一名；會被格擋抵擋，不受力量、虛弱、易傷影響），同時 10% 機率回復 1 點能量。起始遺物「冥蝶髮簪」回復機率 +5%（合計 15%）。</div>
       <div><b>力量 / 敏捷</b>：攻擊傷害 / 格擋 +層數，本場戰鬥有效。</div>
       <div><b>專注</b>：法師元素球效果 +層數，本場戰鬥有效。</div>
@@ -7172,9 +7192,9 @@ function showHelp(){
       <div><b>荊棘</b>：被攻擊時反彈等量傷害，本場戰鬥有效。 <b>再生</b>：回合開始回復等量生命並 -1 層。 <b>鎖定</b>：元素球對其傷害 +50%，每回合 -1 層。</div>
       <div><b>卡牌關鍵字</b>（顯示在卡面下方）：<b>亡靈</b>=女死靈法師打出時額外造成 1 點傷害、10% 機率回復 1 點能量；<b>消耗</b>=打出後本場戰鬥移除，不進棄牌堆；<b>虛無</b>=回合結束時若在手牌中自動消失；<b>固有</b>=戰鬥第一回合必定抽到；<b>保留</b>=回合結束時不棄掉；<b>無法打出</b>=只能佔位置或等它消失。</div>
       <div><b>招式預告</b>：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。</div>
-      <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時她們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
+      <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時他們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
       <div><b>存檔碼</b>：主畫面「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。</div>
-      <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女戰士、女法師、女死靈法師、女瘟疫醫生各 500 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽）。四位性轉職業已全部推出。</div>
+      <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女戰士、男法師、女死靈法師、女瘟疫醫生各 2000 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽）。四位性轉職業已全部推出。</div>
       <div><b>狀態牌 / 詛咒牌</b>：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。</div>
     </div>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
@@ -7324,11 +7344,11 @@ function deathDodgePct(){
   const pct=(G.cls==="warriorF"?15:0)+(hasRelic("crimsonRibbon")?10:0)+powerStacks("wfUndying");
   return Math.min(90,pct);
 }
-/* ===== 女法師奧術迴響／女死靈法師亡靈 =====
-   奧術迴響：女法師每打出一張牌結算後判定一次（重打效果不重複判定），
+/* ===== 男法師奧術迴響／女死靈法師亡靈 =====
+   奧術迴響：男法師每打出一張牌結算後判定一次（重打效果不重複判定），
    15% 機率使手中隨機一張費用大於 0 的卡本場戰鬥費用 -1（最低 0、可疊加；
    X 費與無法打出的牌不選，手中沒有可降費的卡時不判定）。
-   星屑髮夾 +5% 並在成功時給 2 格擋；能力牌再往上加，上限 90%。
+   星紋戒指 +5% 並在成功時給 2 格擋；能力牌再往上加，上限 90%。
    亡靈：女死靈法師打出帶亡靈詞綴的卡結算後觸發，額外造成固定傷害
    （基礎 1，亡靈共鳴再加；會被格擋抵擋，不受力量／虛弱／易傷影響）——
    指定目標的卡打該目標，目標已死亡或非指定目標（含全體）改打隨機存活敵人；
@@ -7970,7 +7990,7 @@ function playCard(inst,target){
     SFX.power();
   }
   if(hasRelic("unceasing")&&C.hand.length===0) drawCards(1);
-  onCardPlayedTraits(inst,d,target); /* 女法師奧術迴響／女死靈法師亡靈：每打出一張牌判定一次 */
+  onCardPlayedTraits(inst,d,target); /* 男法師奧術迴響／女死靈法師亡靈：每打出一張牌判定一次 */
   C.busy=false;
   if(!checkCombatEnd()) renderCombat();
   else renderCombat();
@@ -8252,7 +8272,7 @@ const SPECIALS={
   wfRage(){ G.combat.st.str+=bloodRageTiers(); },
   wfComeback(inst,d){ const healed=healPlayer(Math.floor(G.maxHp*(d.pct||25)/100));
     if(healed>0){ queueFloat("player","+"+healed,"heal"); SFX.heal(); } },
-  /* 女法師：奧術迴響流派 */
+  /* 男法師：奧術迴響流派 */
   mfReduce(){ const C=G.combat;
     C.hand.forEach(c=>{ if(typeof cardCost(c)==="number"&&cardCost(c)>0&&!cDef(c).unp) reduceCardCost(c); }); },
   mfRewind(){ const C=G.combat; if(C.discard.length){ const c=pick(C.discard);
@@ -8623,8 +8643,8 @@ const STATUS_INFO={
       return `目前 ${G?G.hp:0} / ${G?G.maxHp:0} 生命，缺少 ${pct}%：殘血狂怒 ${bloodRageTiers()} 階，攻擊傷害 +${bloodRagePct()}%（每階 +${bloodRagePerTier()}%）。`; }},
   deathDodge:{desc:"女戰士的特性。戰鬥中受到會讓生命歸零的傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打出卡牌失去生命都算），有 15% 機率迴避死亡：該次傷害只扣到剩 1 點生命，你不會死亡，並跳出「迴避死亡！」飄字。格擋先抵擋，扣完格擋仍致命才判定；每次致命傷害各自判定，多段攻擊每一下都可能觸發。起始遺物「緋紅髮帶」讓機率 +10%（合計 25%）並在成功後給 12 點格擋，能力牌「瀕死本能」「緋紅形態」可以再提高。迴避失敗才會消耗精靈瓶／蜥蜴尾巴復活；戰鬥外事件失去生命不觸發。",
     now:n=>`目前迴避死亡機率 ${deathDodgePct()}%（基礎 15%${hasRelic("crimsonRibbon")?"＋緋紅髮帶 10%":""}${powerStacks("wfUndying")?"＋能力 "+powerStacks("wfUndying")+"%":""}）。`},
-  arcaneEcho:{desc:"女法師的特性。每打出一張牌（任何牌都算，0 費牌也算；重打效果不重複判定），結算後有 15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1，最低 0，可以疊加降到 0。X 費與無法打出的牌不會被選中；手中沒有可降費的卡時不判定。成功時跳出「奧術迴響！費用 -1」飄字，被降費的卡閃爍、費用球變成紫色，戰鬥紀錄寫明是哪張卡。起始遺物「星屑髮夾」機率 +5%（合計 20%）並在成功時給 2 點格擋，能力牌「迴響增幅」「星詠形態」可再提高。",
-    now:n=>`目前奧術迴響機率 ${arcaneEchoPct()}%（基礎 15%${hasRelic("starClip")?"＋星屑髮夾 5%":""}${powerStacks("mfEchoUp")?"＋能力 "+powerStacks("mfEchoUp")+"%":""}）。`},
+  arcaneEcho:{desc:"男法師的特性。每打出一張牌（任何牌都算，0 費牌也算；重打效果不重複判定），結算後有 15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1，最低 0，可以疊加降到 0。X 費與無法打出的牌不會被選中；手中沒有可降費的卡時不判定。成功時跳出「奧術迴響！費用 -1」飄字，被降費的卡閃爍、費用球變成紫色，戰鬥紀錄寫明是哪張卡。起始遺物「星紋戒指」機率 +5%（合計 20%）並在成功時給 2 點格擋，能力牌「迴響增幅」「星詠形態」可再提高。",
+    now:n=>`目前奧術迴響機率 ${arcaneEchoPct()}%（基礎 15%${hasRelic("starClip")?"＋星紋戒指 5%":""}${powerStacks("mfEchoUp")?"＋能力 "+powerStacks("mfEchoUp")+"%":""}）。`},
   undead:{desc:"女死靈法師的特性，也是她大多數卡帶有的詞綴（卡面下方黃色標籤）。打出帶亡靈詞綴的卡、結算後額外造成 1 點固定傷害：指定目標的卡打該目標，目標已死亡或非指定目標的卡（含全體攻擊）改打隨機一名存活敵人，全體攻擊也只額外打一名。這點傷害會被格擋抵擋，不受力量、虛弱與易傷影響。同時有 10% 機率回復 1 點能量，成功時跳出「亡靈！能量 +1」飄字。起始遺物「冥蝶髮簪」回復機率 +5%（合計 15%），能力牌「亡靈共鳴」提高亡靈傷害、「冥蝶女王」再提高回復機率。其他職業在無盡模式打出亡靈詞綴的卡不會觸發，只有女死靈法師本人會。",
     now:n=>`目前亡靈傷害 ${undeadDamage()} 點，回復能量機率 ${undeadEnergyPct()}%（基礎 10%${hasRelic("butterflyPin")?"＋冥蝶髮簪 5%":""}${powerStacks("nfQueenEnergy")?"＋冥蝶女王 "+powerStacks("nfQueenEnergy")+"%":""}）。`},
   ritual:{desc:"每回合結束時獲得等同層數的力量，越拖攻擊越痛。層數不會減少，必須盡快擊殺或用降低力量的牌壓制。",
@@ -9423,7 +9443,7 @@ function showUpdateNotes(){
   openModal(`<h2>${icon("bell")} 更新紀錄</h2>
     <p class="modal-sub">目前版本 v${GAME_VERSION}（${UPDATE_DATE} 更新）。過去每個版本改了什麼都記在這裡，由新到舊排列；之後有新版本，開啟遊戲時也會提示你。</p>
     <div class="changelog">${entries}</div>
-    <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
+    <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`,"update-log-modal");
 }
 let lastVersionCheck=0;
 function checkForNewerVersion(){
