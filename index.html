@@ -512,6 +512,7 @@ body.dragging-card{cursor:grabbing}
 }
 .float-num.dmg{color:#ff8a84}.float-num.block{color:#8fd0ff}.float-num.heal{color:#9fe870}
 .float-num.poison{color:#c4f08a}.float-num.gold{color:var(--gold2)}.float-num.info{color:#e8e3d3;font-size:19px}
+.float-num.dodge{color:#ffe9b0;font-size:30px;text-shadow:0 0 14px rgba(240,78,110,.95),0 2px 0 #7c1d2e,0 4px 10px rgba(0,0,0,.8)}
 @keyframes floatUp{
   0%{opacity:0;margin-top:10px;transform:translate(-50%,-50%) scale(.7)}
   16%{opacity:1;transform:translate(-50%,-50%) scale(1.28)}
@@ -640,10 +641,16 @@ body.lang-en .vs-label small{font-size:9.5px;letter-spacing:0}
   color:var(--gold2);font-size:11.5px;font-weight:900;letter-spacing:.05em}
 .lock-badge svg{width:13px;height:13px}
 /* 切換時職業資訊（數值／機制／遺物）輕輕淡入；兩種狀態用不同 animation 名稱才會重播 */
-.class-card[data-variant="plague"] .class-meta,.class-card[data-variant="plague"] .mech,
-.class-card[data-variant="plague"] .starter-relic{animation:vsInfoA .32s ease}
-.class-card[data-variant="plagueF"] .class-meta,.class-card[data-variant="plagueF"] .mech,
-.class-card[data-variant="plagueF"] .starter-relic{animation:vsInfoB .32s ease}
+.class-card[data-variant]:not([data-variant$="F"]) .class-meta,.class-card[data-variant]:not([data-variant$="F"]) .mech,
+.class-card[data-variant]:not([data-variant$="F"]) .starter-relic{animation:vsInfoA .32s ease}
+.class-card[data-variant$="F"] .class-meta,.class-card[data-variant$="F"] .mech,
+.class-card[data-variant$="F"] .starter-relic{animation:vsInfoB .32s ease}
+/* 戰士滑動開關配色：原版紅／女戰士緋紅 */
+.variant-switch[data-base="warrior"] .vs-thumb{
+  background:linear-gradient(180deg,rgba(214,69,65,.34),rgba(214,69,65,.15));border-color:#d64541}
+.variant-switch[data-base="warrior"].on-f:not(.dragging) .vs-thumb,
+.variant-switch[data-base="warrior"].dragging.drag-f .vs-thumb{
+  background:linear-gradient(180deg,rgba(240,78,110,.38),rgba(240,78,110,.16));border-color:#f04e6e}
 @keyframes vsInfoA{from{opacity:.25;transform:translateY(3px)}to{opacity:1;transform:none}}
 @keyframes vsInfoB{from{opacity:.25;transform:translateY(3px)}to{opacity:1;transform:none}}
 .lobby-balance{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;padding:12px 16px;
@@ -1300,10 +1307,19 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.37.1";
+const GAME_VERSION="1.38.0";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.38.0",date:"2026-12-16",title:"女戰士登場：殘血狂怒，越殘血越強",notes:[
+    "大廳商店上架第二位性轉職業「女戰士」，價格 500 大廳金幣，買了永久解鎖。選角畫面的戰士卡片新增滑動切換（左原版、右性轉），未解鎖也能滑過去預覽她的立繪與機制，開始按鈕會變成前往大廳商店解鎖，不會誤觸直接開始",
+    "女戰士不是換皮：她有自己的立繪（緋紅長髮、緋紅髮帶、臉上傷痕、牛角盔與大劍）、起始牌組（緋刃斬 4、緋甲守勢 4、傷痕重斬 1、緋紅血誓 1）、起始遺物「緋紅髮帶」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。起始生命 80",
+    "特性「殘血狂怒」：生命越低傷害越高——每缺少完整的 10% 生命算 1 階，每階攻擊傷害 +6%，最高 9 階 +54%（生命 50% 時 +30%、10% 以下 +54%）。卡面傷害數字會即時跟著目前生命變化；戰鬥中她身上有「殘血狂怒 +X%」標籤，點一下看目前階數與算法",
+    "特性「迴避死亡」：戰鬥中受到會讓生命歸零的傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打出卡牌失去生命都算），有 15% 機率以 1 點生命活下來，並跳出「迴避死亡！」飄字。每次致命傷害各自判定，多段攻擊每一下都可能觸發；起始遺物「緋紅髮帶」讓機率 +10%（合計 25%），成功迴避後獲得 12 點格擋。迴避失敗才會消耗精靈瓶／蜥蜴尾巴復活，戰鬥外事件失去生命不觸發",
+    "卡池圍繞殘血流派：自傷換力量與能量、生命不高於一半時觸發額外效果、處決低血敵人、依已損失生命增傷，還有提高殘血增傷與迴避死亡機率的能力牌「緋紅怒意」「瀕死本能」「緋紅形態」",
+    "無盡模式選卡池加入女戰士的卡（未解鎖時顯示「需解鎖」不能選，解鎖後自由選；獎勵、商店與事件給牌也一樣，未解鎖不出現）；存檔碼一併包含女戰士解鎖與戰士原版／性轉選擇，舊存檔與舊存檔碼照常可用",
+    "其他職業、怪物與既有存檔不變，更新後接著玩就好",
+  ]},
   {version:"1.37.1",date:"2026-12-15",title:"戰鬥畫面固定不跳了",notes:[
     "戰鬥中出牌、抽牌、選牌、獲得格擋、狀態增減、意圖改變、怪物死亡或召喚援軍、元素球與骷髏出現時，怪物、玩家、手牌、能量與「結束回合」按鈕的位置都不再上上下下跳動，每一區都預留了固定空間",
     "修好怪物死亡後把戰場撐高的問題：死掉的怪物只收起寬度，高度維持原樣，其他怪物與手牌不會被推走",
@@ -2434,9 +2450,9 @@ const EN={
 "=只能佔位置或等它消失。":" = only takes up space, or waits to disappear.",
 "：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。":": In combat, tap a monster (or the intent above it) to view all its moves, targets, conditions, and chances, with a preview of this turn and the next 3 turns. The preview is a pre-queued sequence that will definitely happen in order; the same move never appears 3 times in a row. If you have selected a card to play, tapping a monster plays it directly instead of opening the panel.",
 "無盡模式 / 本機排行榜":"Endless Mode / Local Leaderboard",
-"：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；女瘟疫醫生未解鎖時她的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。":": Unlocked on the main screen after clearing the game. Pick a class first (look, HP, and starting relic come from that class), then choose any 10 cards from all class pools plus Colorless as your starting deck — every rarity is available, up to 2 copies of the same card, and Female Plague Doctor cards cannot be picked until she is unlocked. A confirmation pops up at 10 cards before the run starts. Rewards, shops, and event card grants mix all class pools. Five acts loop endlessly; each loop enemies gain +35% HP and +18% damage, and you heal 30% after each act Boss. Death settlement scores by formula (floors×100 + kills×10 + Elites×150 + Bosses×500 + loops completed×1000); enter your name to record it in the local leaderboard top 50.",
+"：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時她們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。":": Unlocked on the main screen after clearing the game. Pick a class first (look, HP, and starting relic come from that class), then choose any 10 cards from all class pools plus Colorless as your starting deck — every rarity is available, up to 2 copies of the same card, and gender-swapped class cards cannot be picked until that class is unlocked. A confirmation pops up at 10 cards before the run starts. Rewards, shops, and event card grants mix all class pools. Five acts loop endlessly; each loop enemies gain +35% HP and +18% damage, and you heal 30% after each act Boss. Death settlement scores by formula (floors×100 + kills×10 + Elites×150 + Bosses×500 + loops completed×1000); enter your name to record it in the local leaderboard top 50.",
 "：主畫面「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。":": “Save Code” on the main screen exports your current progress, Endless unlock, local leaderboard, and Lobby Coins / unlocked looks as a text code to keep; switch phones or browsers, paste to import (with a confirmation warning about overwriting), and keep playing. A malformed code never touches your current save.",
-"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（第一批：女瘟疫醫生 500 金幣，蠱蟲寄生機制與專屬卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽），其他職業外觀陸續推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (first batch: Female Plague Doctor for 500 coins, with Gu Parasite mechanics and her own card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). Other class looks are coming in batches.",
+"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女瘟疫醫生、女戰士各 500 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽），其他職業外觀陸續推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (Female Plague Doctor and Female Warrior, 500 coins each, each with her own mechanic and card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). Other class looks are coming in batches.",
 "狀態牌 / 詛咒牌":"Status Cards / Curse Cards",
 "：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。":": Negative cards enemies stuff into your deck (Status cards only exist for that combat) or Curses gained from events (they stay in your deck). Each card face states its effect and timing; long-press or hover to enlarge and read it clearly.",
 "爬塔進度":"Climbing progress",
@@ -2665,6 +2681,114 @@ const EN={
 "修好怪物死亡後把戰場撐高的問題：死掉的怪物只收起寬度，高度維持原樣，其他怪物與手牌不會被推走":"Fixed dead monsters stretching the battlefield taller: a dead monster now only collapses its width and keeps its height, so the other monsters and your hand are never pushed away.",
 "手機維持一屏戰鬥，桌面版同樣固定；玩法、數值、卡池與存檔完全不變，更新後接著玩就好":"Mobile combat still fits one screen, and desktop is just as steady. Gameplay, numbers, card pools, and saves are completely unchanged — just update and keep playing",
 
+/* 女戰士（v1.38.0） */
+"緋刃斬":"Crimson Slash",
+"造成 {dmg} 點傷害。":"Deal {dmg} damage.",
+"緋甲守勢":"Crimson Guard",
+"獲得 {block} 點格擋。":"Gain {block} Block.",
+"傷痕重斬":"Scarred Heavy Slash",
+"造成 {dmg} 點傷害。若生命不高於一半，抽 1 張牌。":"Deal {dmg} damage. If your HP is at or below half, draw 1 card.",
+"緋紅血誓":"Crimson Blood Oath",
+"失去 {loseHp} 點生命。獲得 {str} 點力量。":"Lose {loseHp} HP. Gain {str} Strength.",
+"旋身斬":"Spinning Slash",
+"對所有敵人造成 {dmg} 點傷害。":"Deal {dmg} damage to ALL enemies.",
+"緋影連斬":"Crimson Twin Slash",
+"造成 {dmg} 點傷害 {hits} 次。":"Deal {dmg} damage {hits} times.",
+"破甲刺":"Armor-Piercing Thrust",
+"造成 {dmg} 點傷害。給予 {vuln} 層易傷。":"Deal {dmg} damage. Apply {vuln} Vulnerable.",
+"咬牙格擋":"Grit Block",
+"獲得 {block} 點格擋。抽 {draw} 張牌。":"Gain {block} Block. Draw {draw} card.",
+"血甲反擊":"Blood Armor Counter",
+"獲得 {block} 點格擋。造成 {dmg} 點傷害。":"Gain {block} Block. Deal {dmg} damage.",
+"不屈怒斬":"Undying Rage Slash",
+"造成 {dmg} 點傷害。若生命不高於一半，額外造成 {bonus} 點傷害。":"Deal {dmg} damage. If your HP is at or below half, deal {bonus} additional damage.",
+"血之代價":"Price of Blood",
+"失去 {loseHp} 點生命。獲得 {energy} 點能量，抽 {draw} 張牌。":"Lose {loseHp} HP. Gain {energy} Energy and draw {draw} card.",
+"斷筋斬":"Hamstring Slash",
+"造成 {dmg} 點傷害。給予 {weak} 層虛弱。":"Deal {dmg} damage. Apply {weak} Weak.",
+"殘心守勢":"Steadfast Guard",
+"獲得 {block} 點格擋。若生命不高於一半，額外獲得 {bonus} 點格擋。":"Gain {block} Block. If your HP is at or below half, gain {bonus} additional Block.",
+"蓄勢重斬":"Charged Heavy Slash",
+"血氣奔湧":"Blood Surge",
+"失去 {loseHp} 點生命。抽 {draw} 張牌。":"Lose {loseHp} HP. Draw {draw} cards.",
+"處決":"Execute",
+"造成 {dmg} 點傷害。若目標生命不高於 30%，額外造成 {bonus} 點傷害。":"Deal {dmg} damage. If the target's HP is at or below 30%, deal {bonus} additional damage.",
+"傷痕累累":"Covered in Scars",
+"造成 {dmg} 點傷害，再造成等同你已損失生命四分之一（向上取整）的傷害。":"Deal {dmg} damage, plus additional damage equal to one quarter of your missing HP (rounded up).",
+"絕境呼吸":"Desperate Breath",
+"獲得 {block} 點格擋。抽 {draw} 張牌。若生命不高於一半，獲得 1 點能量並再抽 1 張牌。":"Gain {block} Block. Draw {draw} card. If your HP is at or below half, gain 1 Energy and draw 1 more card.",
+"緋紅怒意":"Crimson Fury",
+"殘血狂怒每階增傷額外 +{powN}%。":"Blood Rage grants an additional +{powN}% damage per tier.",
+"血鎧":"Blood Armor",
+"每回合結束時，若生命不高於一半，獲得 {powN} 點格擋。":"At the end of your turn, if your HP is at or below half, gain {powN} Block.",
+"荊棘緋甲":"Thorned Crimson Armor",
+"獲得 {block} 點格擋與 {thorns} 層荊棘。":"Gain {block} Block and {thorns} Thorns.",
+"震懾咆哮":"Intimidating Roar",
+"所有敵人獲得 {weak} 層虛弱與 {vuln} 層易傷。":"Apply {weak} Weak and {vuln} Vulnerable to ALL enemies.",
+"崩山拳":"Mountain-Breaking Fist",
+"造成 {dmg} 點傷害。給予 {weak} 層虛弱與 {vuln} 層易傷。":"Deal {dmg} damage. Apply {weak} Weak and {vuln} Vulnerable.",
+"緋紅旋風":"Crimson Whirlwind",
+"對所有敵人造成 {dmg} 點傷害 X 次。":"Deal {dmg} damage to ALL enemies X times.",
+"飲血斬":"Blood-Drinking Slash",
+"造成 {dmg} 點傷害。回復 {heal} 點生命；若生命不高於一半，額外回復 3 點。":"Deal {dmg} damage. Heal {heal} HP; if your HP is at or below half, heal 3 more.",
+"背水一戰":"Last Stand",
+"使你目前的格擋翻倍。獲得 {str} 點力量。":"Double your current Block. Gain {str} Strength.",
+"瀕死本能":"Death's-Door Instinct",
+"迴避死亡機率 +{powN}%。":"Death Dodge chance +{powN}%.",
+"緋紅終幕":"Crimson Finale",
+"對所有敵人造成 {dmg} 點傷害。若生命不高於一半，對所有敵人額外造成 {bonus} 點傷害。":"Deal {dmg} damage to ALL enemies. If your HP is at or below half, deal {bonus} additional damage to ALL enemies.",
+"緋紅形態":"Crimson Form",
+"每回合開始時，獲得 {powN} 點力量。殘血狂怒每階增傷額外 +4%，迴避死亡機率 +10%。":"At the start of your turn, gain {powN} Strength. Blood Rage grants an additional +4% damage per tier, and Death Dodge chance +10%.",
+"血色收割":"Crimson Reaping",
+"對所有敵人造成 {dmg} 點傷害。每擊中一名敵人，回復 3 點生命。":"Deal {dmg} damage to ALL enemies. Heal 3 HP for each enemy hit.",
+"不滅緋甲":"Undying Crimson Aegis",
+"緋怒爆發":"Crimson Rage Burst",
+"抽 {draw} 張牌。獲得等同殘血狂怒階數的力量。":"Draw {draw} cards. Gain Strength equal to your Blood Rage tiers.",
+"絕境逆轉":"Desperate Comeback",
+"回復最大生命的 {pct}%。獲得 {str} 點力量。":"Heal {pct}% of your Max HP. Gain {str} Strength.",
+"斷罪大劍":"Judgment Greatsword",
+"女戰士":"Female Warrior",
+"力量格擋":"Strength & Block",
+"殘血狂怒":"Blood Rage",
+"迴避死亡":"Death Dodge",
+"戰士外觀切換：原版／性轉":"Warrior look switch: Original / Swapped",
+"女戰士立繪":"Female Warrior portrait",
+"女戰士需大廳商店解鎖":"Female Warrior — unlock in Lobby Shop",
+"以女戰士出發":"Start as Female Warrior",
+"以女戰士選起始卡":"Pick starting cards as Female Warrior",
+"緋紅髮帶":"Crimson Ribbon",
+"迴避死亡的基礎機率 +10%（女戰士合計 25%，能力牌可再提高）。成功迴避死亡後，獲得 12 點格擋。":"Death Dodge base chance +10% (25% total for the Female Warrior; Power cards can raise it further). After a successful Death Dodge, gain 12 Block.",
+"<b>殘血狂怒</b>：生命越低傷害越高——每缺少 10% 生命，攻擊傷害 +6%（最高 +54%）；<b>迴避死亡</b>：受到致命傷害時 15% 機率以 1 點生命活下來。越殘血，越危險，也越強。":"<b>Blood Rage</b>: the lower your HP, the higher your damage — for every 10% HP missing, attack damage +6% (up to +54%). <b>Death Dodge</b>: when you would take lethal damage, 15% chance to survive at 1 HP. The closer to death, the deadlier you are.",
+"殘血狂怒：生命越低傷害越高，每缺少 10% 生命攻擊傷害 +6%（最高 +54%）；受到致命傷害時 15% 機率迴避死亡、以 1 點生命活下來。自己的起始牌組、起始遺物「緋紅髮帶」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版力量格擋完全不同。":"Blood Rage: the lower your HP, the higher your damage — attack damage +6% for every 10% HP missing (up to +54%); when you would take lethal damage, 15% chance to dodge death and survive at 1 HP. Her own starting deck, starting relic “Crimson Ribbon”, and 30-card pool (10 Common / 13 Uncommon / 7 Rare) — completely different from the original Strength-and-Block Warrior.",
+"迴避死亡！":"Death Dodged!",
+"迴避死亡！以 1 點生命活了下來。":"Death Dodged! Survived at 1 HP.",
+"已解鎖，下一局在選角畫面切換使用":"Unlocked — switch to her on the class select screen next run",
+"女戰士、女瘟疫醫生已解鎖":"Female Warrior and Female Plague Doctor unlocked",
+"女戰士已解鎖 · 女瘟疫醫生 500 金幣":"Female Warrior unlocked · Female Plague Doctor 500 coins",
+"女瘟疫醫生已解鎖 · 女戰士 500 金幣":"Female Plague Doctor unlocked · Female Warrior 500 coins",
+"購買性轉外觀，女戰士、女瘟疫醫生各 500 金幣":"Buy gender-swapped looks — Female Warrior and Female Plague Doctor, 500 coins each",
+"· 女戰士、女瘟疫醫生已解鎖":"· Female Warrior and Female Plague Doctor unlocked",
+"· 女戰士已解鎖":"· Female Warrior unlocked",
+"· 女戰士外觀 500 金幣":"· Female Warrior look: 500 coins",
+"開局自己選 10 張起始卡，六職業＋無色自由混搭，五章一輪無限循環":"Pick your own 10 starting cards; all six class pools plus Colorless freely mixed; five acts loop endlessly",
+"每缺少 10% 生命，攻擊傷害 +6%（最高 +54%）。":"Attack damage +6% for every 10% HP missing (up to +54%).",
+"受到致命傷害時，機率以 1 點生命活下來。":"When you would take lethal damage, chance to survive at 1 HP.",
+"女戰士的特性。依目前生命計算階數：每缺少完整的 10% 最大生命算 1 階（生命 90% 以下 1 階、80% 以下 2 階，依此類推，10% 以下最高 9 階），每階攻擊傷害 +6%，最高 +54%。傷害在力量與虛弱計算後乘上此加成（小數捨去），再計算敵人的易傷；卡面傷害數字會即時跟著目前生命變化。能力牌「緋紅怒意」「緋紅形態」可以提高每階加成。":"The Female Warrior's trait. Tiers are based on current HP: every full 10% of Max HP missing is 1 tier (at or below 90% HP is 1 tier, 80% is 2 tiers, and so on, up to 9 tiers at or below 10% HP). Each tier grants +6% attack damage, up to +54%. The bonus multiplies damage after Strength and Weak (rounded down), before the enemy's Vulnerable; damage numbers on cards update live with your HP. The Power cards Crimson Fury and Crimson Form raise the per-tier bonus.",
+"女戰士的特性。戰鬥中受到會讓生命歸零的傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打出卡牌失去生命都算），有 15% 機率迴避死亡：該次傷害只扣到剩 1 點生命，你不會死亡，並跳出「迴避死亡！」飄字。格擋先抵擋，扣完格擋仍致命才判定；每次致命傷害各自判定，多段攻擊每一下都可能觸發。起始遺物「緋紅髮帶」讓機率 +10%（合計 25%）並在成功後給 12 點格擋，能力牌「瀕死本能」「緋紅形態」可以再提高。迴避失敗才會消耗精靈瓶／蜥蜴尾巴復活；戰鬥外事件失去生命不觸發。":"The Female Warrior's trait. In combat, when damage would reduce your HP to 0 (enemy attacks, Poison, Burns, Thorns reflection, and HP lost from playing cards all count), you have a 15% chance to dodge death: that damage only reduces you to 1 HP, you do not die, and “Death Dodged!” floats up. Block absorbs first — the roll only happens if the damage is still lethal after Block. Each lethal hit rolls separately, so every hit of a multi-hit attack can trigger it. Her starting relic, Crimson Ribbon, adds +10% (25% total) and grants 12 Block after a successful dodge; the Power cards Death's-Door Instinct and Crimson Form raise it further. Fairy in a Bottle / Lizard Tail are only consumed if the dodge fails. HP lost from events outside combat does not trigger it.",
+"：女戰士專屬，生命越低傷害越高。每缺少完整的 10% 最大生命算 1 階（10% 以下最高 9 階），每階攻擊傷害 +6%，最高 +54%；卡面傷害即時跟著生命變化，戰鬥中點她身上的「殘血狂怒 +X%」標籤看目前階數。能力牌「緋紅怒意」「緋紅形態」可提高每階加成。":": Female Warrior only — the lower her HP, the higher her damage. Every full 10% of Max HP missing is 1 tier (up to 9 tiers at or below 10% HP), each tier +6% attack damage, up to +54%. Card damage numbers update live with HP; tap her “Blood Rage +X%” chip in combat to see the current tiers. Crimson Fury and Crimson Form raise the per-tier bonus.",
+"：女戰士專屬。戰鬥中受到致命傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打牌失去生命都算），15% 機率以 1 點生命活下來並跳出飄字；格擋先抵擋，每次致命傷害各自判定，多段攻擊每一下都可能觸發。起始遺物「緋紅髮帶」+10%（合計 25%）並在成功後給 12 點格擋；迴避失敗才消耗精靈瓶／蜥蜴尾巴，戰鬥外事件扣血不觸發。":": Female Warrior only. In combat, when damage would kill her (enemy attacks, Poison, Burns, Thorns reflection, and HP lost from cards all count), 15% chance to survive at 1 HP with a floating “Death Dodged!”. Block absorbs first, each lethal hit rolls separately, and every hit of a multi-hit attack can trigger it. Her starting relic Crimson Ribbon adds +10% (25% total) and grants 12 Block on success; Fairy in a Bottle / Lizard Tail are only consumed if the dodge fails, and event HP loss outside combat does not trigger it.",
+"女戰士登場：殘血狂怒，越殘血越強":"Female Warrior Arrives: Blood Rage — Stronger the Closer to Death",
+"大廳商店上架第二位性轉職業「女戰士」，價格 500 大廳金幣，買了永久解鎖。選角畫面的戰士卡片新增滑動切換（左原版、右性轉），未解鎖也能滑過去預覽她的立繪與機制，開始按鈕會變成前往大廳商店解鎖，不會誤觸直接開始":"The Lobby Shop now stocks the second gender-swapped class, the Female Warrior, for 500 Lobby Coins, permanently unlocked once bought. The Warrior card on the class select screen gains a sliding switch (Original left, Swapped right); you can slide over to preview her portrait and mechanic before unlocking, and the start button becomes a trip to the Lobby Shop instead, so you cannot start by mistake.",
+"女戰士不是換皮：她有自己的立繪（緋紅長髮、緋紅髮帶、臉上傷痕、牛角盔與大劍）、起始牌組（緋刃斬 4、緋甲守勢 4、傷痕重斬 1、緋紅血誓 1）、起始遺物「緋紅髮帶」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。起始生命 80":"The Female Warrior is not a reskin: she has her own portrait (long crimson hair, crimson ribbon, scarred cheek, horned helm and greatsword), starting deck (4 Crimson Slash, 4 Crimson Guard, 1 Scarred Heavy Slash, 1 Crimson Blood Oath), starting relic “Crimson Ribbon”, and a 30-card pool of her own (10 Common / 13 Uncommon / 7 Rare), each with dedicated art. She starts with 80 HP.",
+"特性「殘血狂怒」：生命越低傷害越高——每缺少完整的 10% 生命算 1 階，每階攻擊傷害 +6%，最高 9 階 +54%（生命 50% 時 +30%、10% 以下 +54%）。卡面傷害數字會即時跟著目前生命變化；戰鬥中她身上有「殘血狂怒 +X%」標籤，點一下看目前階數與算法":"Trait “Blood Rage”: the lower her HP, the higher her damage — every full 10% HP missing is 1 tier, each tier +6% attack damage, up to 9 tiers for +54% (+30% at 50% HP, +54% at or below 10% HP). Damage numbers on cards update live with current HP, and in combat her “Blood Rage +X%” chip can be tapped to see the current tiers and math.",
+"特性「迴避死亡」：戰鬥中受到會讓生命歸零的傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打出卡牌失去生命都算），有 15% 機率以 1 點生命活下來，並跳出「迴避死亡！」飄字。每次致命傷害各自判定，多段攻擊每一下都可能觸發；起始遺物「緋紅髮帶」讓機率 +10%（合計 25%），成功迴避後獲得 12 點格擋。迴避失敗才會消耗精靈瓶／蜥蜴尾巴復活，戰鬥外事件失去生命不觸發":"Trait “Death Dodge”: in combat, when damage would reduce her HP to 0 (enemy attacks, Poison, Burns, Thorns reflection, and HP lost from playing cards all count), she has a 15% chance to survive at 1 HP, with a “Death Dodged!” float. Each lethal hit rolls separately, so every hit of a multi-hit attack can trigger it. Her starting relic, Crimson Ribbon, adds +10% (25% total) and grants 12 Block after a successful dodge. Fairy in a Bottle / Lizard Tail are only consumed if the dodge fails, and HP lost from events outside combat does not trigger it.",
+"卡池圍繞殘血流派：自傷換力量與能量、生命不高於一半時觸發額外效果、處決低血敵人、依已損失生命增傷，還有提高殘血增傷與迴避死亡機率的能力牌「緋紅怒意」「瀕死本能」「緋紅形態」":"Her pool is built around the low-HP playstyle: trade HP for Strength and Energy, bonus effects at or below half HP, executing low-HP enemies, damage that scales with missing HP, and Power cards that raise Blood Rage and Death Dodge — Crimson Fury, Death's-Door Instinct, and Crimson Form.",
+"無盡模式選卡池加入女戰士的卡（未解鎖時顯示「需解鎖」不能選，解鎖後自由選；獎勵、商店與事件給牌也一樣，未解鎖不出現）；存檔碼一併包含女戰士解鎖與戰士原版／性轉選擇，舊存檔與舊存檔碼照常可用":"Her cards join the Endless Mode draft pool (shown as “Unlock required” and unpickable until unlocked, then freely pickable; rewards, shops, and event card grants likewise never show them before unlocking). Save codes now also carry her unlock and your Warrior Original/Swapped choice; old saves and old save codes keep working.",
+"其他職業、怪物與既有存檔不變，更新後接著玩就好":"Other classes, monsters, and existing saves are unchanged — just update and keep playing",
+/* 女戰士說明更新（v1.38.0） */
+"：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時她們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。":": Unlocked on the main screen after clearing the game. Pick a class first (look, HP, and starting relic come from that class), then choose any 10 cards from all class pools plus Colorless as your starting deck — every rarity is available, up to 2 copies of the same card, and gender-swapped class cards cannot be picked until that class is unlocked. A confirmation pops up at 10 cards before the run starts. Rewards, shops, and event card grants mix all class pools. Five acts loop endlessly; each loop enemies gain +35% HP and +18% damage, and you heal 30% after each act Boss. Death settlement scores by formula (floors×100 + kills×10 + Elites×150 + Bosses×500 + loops completed×1000); enter your name to record it in the local leaderboard top 50.",
+"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女瘟疫醫生、女戰士各 500 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽），其他職業外觀陸續推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (Female Plague Doctor and Female Warrior, 500 coins each, each with her own mechanic and card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). Other class looks are coming in batches.",
+"開局自己選 10 張起始卡，四職業＋無色自由混搭，五章一輪無限循環，怪物隨輪次變強":"Pick your own 10 starting cards; all four class pools plus Colorless freely mixed; five acts loop endlessly, enemies grow stronger each loop",
 };
 /* 帶數字／名稱的句型：[正則, (match, tr)=>英文]，tr 可遞迴翻譯擷取到的名稱 */
 const EN_PATTERNS=[
@@ -2953,6 +3077,20 @@ const EN_PATTERNS=[
 [/^已預告：(.+)$/,(m,tr)=>"Previewed: "+tr(m[1])],
 [/^骷髏 × (\d+)（傷害 (\d+)）$/,(m)=>"Skeletons × "+m[1]+" (damage "+m[2]+")"],
 
+[/^(\d+) 大廳金幣 · (.+)$/,(m,tr)=>m[1]+" Lobby Coins · "+tr(m[2])],
+[/^目前 (\d+) \/ (\d+) 生命，缺少 (\d+)%：殘血狂怒 (\d+) 階，攻擊傷害 \+(\d+)%（每階 \+(\d+)%）。$/,(m)=>"Currently "+m[1]+" / "+m[2]+" HP, missing "+m[3]+"%: Blood Rage "+m[4]+" tiers, attack damage +"+m[5]+"% (+"+m[6]+"% per tier)."],
+[/^目前迴避死亡機率 (\d+)%（基礎 15%.*）。$/,(m)=>"Current Death Dodge chance: "+m[1]+"% (15% base, plus relic/Power bonuses)."],
+[/^(.+)的卡需先在大廳商店解鎖（500 大廳金幣）才能選$/,(m,tr)=>tr(m[1])+" cards must be unlocked in the Lobby Shop first (500 Lobby Coins)"],
+[/^殘血狂怒 \+(\d+)%$/,(m)=>"Blood Rage +"+m[1]+"%"],
+[/^迴避死亡 (\d+)%$/,(m)=>"Death Dodge "+m[1]+"%"],
+[/^殘血狂怒 \+(\d+)%，點一下查看說明$/,(m)=>"Blood Rage +"+m[1]+"%, tap for details"],
+[/^迴避死亡 (\d+)%，點一下查看說明$/,(m)=>"Death Dodge "+m[1]+"%, tap for details"],
+[/^以(.+)出發$/,(m,tr)=>"Start as "+tr(m[1])],
+[/^以(.+)選起始卡$/,(m,tr)=>"Pick starting cards as "+tr(m[1])],
+[/^(.+)需大廳商店解鎖$/,(m,tr)=>tr(m[1])+" — unlock in Lobby Shop"],
+[/^(.+)立繪$/,(m,tr)=>tr(m[1])+" portrait"],
+[/^(.+)外觀切換：原版／性轉$/,(m,tr)=>tr(m[1])+" look switch: Original / Swapped"],
+[/^已解鎖「(.+)」！選角畫面已切換為女版$/,(m,tr)=>"Unlocked “"+tr(m[1])+"”! The class select screen has switched to her."],
 ];
 /* 片語兜底（字典與句型都沒命中時逐片語替換，長片語優先） */
 const EN_PHRASES=[
@@ -3001,7 +3139,7 @@ function trEnText(s){
   return out;
 }
 /* ---- 简体中文：字元對照（繁簡成對連寫）＋大陸用語片語 ---- */
-const ZH_CN_PAIRS="丟丢並并亂乱佇伫佈布佔占併并來来個个們们備备傳传傷伤傾倾僕仆價价儀仪儲储內内兩两別别刪删則则剛刚創创劃划劍剑劑剂動动務务勝胜勢势勵励匯汇區区卻却員员問问啟启喚唤喪丧單单嗎吗嘆叹嘯啸噴喷嚇吓圍围圓圆圖图團团執执堅坚場场塗涂塵尘墜坠墮堕墳坟壇坛壓压壘垒壞坏壯壮夠够夢梦夾夹奧奥學学實实審审寫写寬宽寶宝將将專专尋寻對对導导屍尸層层屬属崗岗師师帳帐帶带幣币幾几廳厅張张強强彈弹後后徑径從从復复恆恒恥耻惡恶態态慣惯慮虑憤愤憶忆應应懸悬懼惧戰战戲戏拋抛捨舍捲卷掃扫掛挂換换揮挥損损搶抢撐撑撥拨撲扑擇择擊击擋挡據据擠挤擬拟擴扩擺摆攔拦敗败敵敌數数斬斩斷断於于時时暈晕暫暂書书會会東东桿杆條条棄弃業业極极樂乐樓楼標标樣样樹树機机橫横檔档檢检檻槛欄栏權权歡欢歸归殘残殺杀殼壳氣气決决沒没淨净淵渊減减渦涡測测湊凑湧涌準准溝沟溫温滅灭滿满漸渐漿浆潰溃澤泽濾滤瀆渎瀏浏為为無无煉炼煙烟熱热熾炽燈灯燒烧營营燼烬爍烁爐炉爛烂爭争爾尔牆墙狀状獄狱獎奖獨独獲获獵猎獸兽獻献現现環环甕瓮產产畫画異异當当疊叠瘋疯療疗癒愈發发盡尽盤盘確确碼码礎础禦御禱祷種种稱称穫获竄窜竊窃筆笔節节範范簡简籠笼籤签紀纪約约紅红紋纹純纯級级細细紹绍終终組组絆绊結结絕绝給给絨绒統统絲丝經经綠绿維维網网綴缀緊紧線线編编緩缓練练縮缩總总績绩繃绷繞绕繪绘繳缴繼继續续纏缠罰罚義义習习聖圣聲声聳耸職职聽听脈脉脫脱腦脑腳脚膚肤膽胆臉脸臟脏臨临與与舉举舊旧荊荆莊庄萊莱萬万蓋盖蕩荡藍蓝藥药處处虛虚號号蝕蚀螢萤蟲虫蠱蛊蠻蛮術术衛卫衝冲裏里補补裝装裡里製制複复褻亵見见規规視视親亲覺觉覽览觀观觸触訂订計计訓训記记設设訴诉詛诅詞词詢询試试話话該该詳详認认語语誠诚誤误說说調调請请諧谐講讲證证識识譯译護护讀读變变讓让豐丰貝贝負负責责買买費费貼贴資资質质賭赌賴赖購购贅赘贏赢蹟迹蹤踪躍跃車车軍军較较載载輕轻輪轮輯辑輸输轉转迴回這这連连進进遊游運运過过達达遞递遠远適适遲迟選选遺遗還还邊边邏逻醫医釋释針针鈕钮銀银銅铜鋒锋鋪铺鋸锯鋼钢錄录錘锤錢钱錨锚錯错鍊炼鍛锻鍵键鎖锁鎢钨鎧铠鏈链鏡镜鏢镖鏽锈鐘钟鐵铁鑰钥長长門门閃闪閉闭開开閒闲間间閱阅關关陰阴陸陆陽阳階阶隕陨際际隨随險险隻只雙双雜杂離离難难雲云電电霧雾靈灵靜静響响頁页頂顶項项順顺須须預预頓顿領领頭头頻频顆颗題题額额願愿類类顯显風风飛飞飲饮飾饰養养餘余館馆餵喂饌馔騎骑騰腾驅驱驗验驚惊髏髅體体鬥斗魘魇鮮鲜鱗鳞鳥鸟鳴鸣鵝鹅鹽盐麼么黃黄點点齊齐齒齿龍龙龕龛篩筛";
+const ZH_CN_PAIRS="緋绯髮发瀕濒甦苏凜凛櫻樱嵐岚颯飒丟丢並并亂乱佇伫佈布佔占併并來来個个們们備备傳传傷伤傾倾僕仆價价儀仪儲储內内兩两別别刪删則则剛刚創创劃划劍剑劑剂動动務务勝胜勢势勵励匯汇區区卻却員员問问啟启喚唤喪丧單单嗎吗嘆叹嘯啸噴喷嚇吓圍围圓圆圖图團团執执堅坚場场塗涂塵尘墜坠墮堕墳坟壇坛壓压壘垒壞坏壯壮夠够夢梦夾夹奧奥學学實实審审寫写寬宽寶宝將将專专尋寻對对導导屍尸層层屬属崗岗師师帳帐帶带幣币幾几廳厅張张強强彈弹後后徑径從从復复恆恒恥耻惡恶態态慣惯慮虑憤愤憶忆應应懸悬懼惧戰战戲戏拋抛捨舍捲卷掃扫掛挂換换揮挥損损搶抢撐撑撥拨撲扑擇择擊击擋挡據据擠挤擬拟擴扩擺摆攔拦敗败敵敌數数斬斩斷断於于時时暈晕暫暂書书會会東东桿杆條条棄弃業业極极樂乐樓楼標标樣样樹树機机橫横檔档檢检檻槛欄栏權权歡欢歸归殘残殺杀殼壳氣气決决沒没淨净淵渊減减渦涡測测湊凑湧涌準准溝沟溫温滅灭滿满漸渐漿浆潰溃澤泽濾滤瀆渎瀏浏為为無无煉炼煙烟熱热熾炽燈灯燒烧營营燼烬爍烁爐炉爛烂爭争爾尔牆墙狀状獄狱獎奖獨独獲获獵猎獸兽獻献現现環环甕瓮產产畫画異异當当疊叠瘋疯療疗癒愈發发盡尽盤盘確确碼码礎础禦御禱祷種种稱称穫获竄窜竊窃筆笔節节範范簡简籠笼籤签紀纪約约紅红紋纹純纯級级細细紹绍終终組组絆绊結结絕绝給给絨绒統统絲丝經经綠绿維维網网綴缀緊紧線线編编緩缓練练縮缩總总績绩繃绷繞绕繪绘繳缴繼继續续纏缠罰罚義义習习聖圣聲声聳耸職职聽听脈脉脫脱腦脑腳脚膚肤膽胆臉脸臟脏臨临與与舉举舊旧荊荆莊庄萊莱萬万蓋盖蕩荡藍蓝藥药處处虛虚號号蝕蚀螢萤蟲虫蠱蛊蠻蛮術术衛卫衝冲裏里補补裝装裡里製制複复褻亵見见規规視视親亲覺觉覽览觀观觸触訂订計计訓训記记設设訴诉詛诅詞词詢询試试話话該该詳详認认語语誠诚誤误說说調调請请諧谐講讲證证識识譯译護护讀读變变讓让豐丰貝贝負负責责買买費费貼贴資资質质賭赌賴赖購购贅赘贏赢蹟迹蹤踪躍跃車车軍军較较載载輕轻輪轮輯辑輸输轉转迴回這这連连進进遊游運运過过達达遞递遠远適适遲迟選选遺遗還还邊边邏逻醫医釋释針针鈕钮銀银銅铜鋒锋鋪铺鋸锯鋼钢錄录錘锤錢钱錨锚錯错鍊炼鍛锻鍵键鎖锁鎢钨鎧铠鏈链鏡镜鏢镖鏽锈鐘钟鐵铁鑰钥長长門门閃闪閉闭開开閒闲間间閱阅關关陰阴陸陆陽阳階阶隕陨際际隨随險险隻只雙双雜杂離离難难雲云電电霧雾靈灵靜静響响頁页頂顶項项順顺須须預预頓顿領领頭头頻频顆颗題题額额願愿類类顯显風风飛飞飲饮飾饰養养餘余館馆餵喂饌馔騎骑騰腾驅驱驗验驚惊髏髅體体鬥斗魘魇鮮鲜鱗鳞鳥鸟鳴鸣鵝鹅鹽盐麼么黃黄點点齊齐齒齿龍龙龕龛篩筛";
 const ZH_CN_MAP={};
 for(let i=0;i<ZH_CN_PAIRS.length;i+=2) ZH_CN_MAP[ZH_CN_PAIRS[i]]=ZH_CN_PAIRS[i+1];
 const ZH_CN_PHRASES=[
@@ -3063,6 +3201,7 @@ const KW_EN={
   exhaust:"Exhaust",ethereal:"Ethereal",innate:"Innate",retain:"Retain",unplayable:"Unplayable",
   channel:"Channel",evoke:"Evoke",orbs:"Orb",
   orbLightning:"Lightning Orb",orbFrost:"Frost Orb",orbFlame:"Flame Orb",orbPlasma:"Plasma Orb",
+  bloodRage:"Blood Rage",deathDodge:"Death Dodge",
 };
 const KW_EN_FORMS=[
   ["Lightning Orb","orbLightning"],["Frost Orb","orbFrost"],["Flame Orb","orbFlame"],["Plasma Orb","orbPlasma"],
@@ -3073,6 +3212,7 @@ const KW_EN_FORMS=[
   ["Ritual","ritual"],["Exhaust","exhaust"],["Ethereal","ethereal"],["Innate","innate"],
   ["Retain","retain"],["Unplayable","unplayable"],["Channel","channel"],["Evoke","evoke"],
   ["Exhausted","exhaust"],["Channeled","channel"],["Evoked","evoke"],["Retained","retain"],
+  ["Blood Rage","bloodRage"],["Death Dodge","deathDodge"],
 ];
 const KW_EN_MAP={};
 KW_EN_FORMS.forEach(f=>KW_EN_MAP[f[0]]=f[1]);
@@ -3096,7 +3236,7 @@ function enPluralFix(s){
 const LEADERBOARD_KEY="spire-leaderboard-v1";
 const PLAYER_NAME_KEY="spire-player-name";
 /* ================= 圖片檔案對照表 =================
-   職業立繪（5）、卡牌備用圖（16）、怪物立繪（58）都是 assets/ 下的獨立 webp 檔，
+   職業立繪（6）、卡牌備用圖（19）、怪物立繪（58）都是 assets/ 下的獨立 webp 檔，
    用到才載入，主檔不用先背全部圖片（v1.36.1 前是 data URI 內嵌，主檔約 5.9MB）。
    圖片已依實際顯示尺寸壓縮（立繪 600x650、卡圖 540x280、怪物 384px），畫質與原圖接近。
    立繪預裁 12:13、卡圖預裁 27:14，與顯示框同比例：img 的 object-fit:fill 是 iPhone
@@ -3109,6 +3249,7 @@ const PLAYER_NAME_KEY="spire-player-name";
    之後若要換圖：把新圖放進 assets/（檔名＝key.webp）即可，玩法程式不用改。 */
 const ART_FILES={
 "hero-warrior":"assets/hero-warrior.webp",
+"hero-warrior-f":"assets/hero-warrior-f.webp",
 "hero-mage":"assets/hero-mage.webp",
 "hero-necro":"assets/hero-necro.webp",
 "hero-plague-f":"assets/hero-plague-f.webp",
@@ -3129,6 +3270,9 @@ const ART_FILES={
 "card-warrior-attack":"assets/card-warrior-attack.webp",
 "card-warrior-power":"assets/card-warrior-power.webp",
 "card-warrior-skill":"assets/card-warrior-skill.webp",
+"card-warrior-f-attack":"assets/card-warrior-f-attack.webp",
+"card-warrior-f-power":"assets/card-warrior-f-power.webp",
+"card-warrior-f-skill":"assets/card-warrior-f-skill.webp",
 "mon-boneDragon":"assets/mon-boneDragon.webp",
 "mon-chaosMage":"assets/mon-chaosMage.webp",
 "mon-corpseGiant":"assets/mon-corpseGiant.webp",
@@ -3207,7 +3351,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
    同字不同義的片語不標：能量「保留」、精靈瓶「自動消耗」、事件的「儀式匕首」。 */
 const KEYWORD_KEYS={
   "力量":"str","敏捷":"dex","專注":"focus","虛弱":"weak","易傷":"vuln","脆弱":"frail",
-  "中毒":"poison","寄生":"parasite","厄運":"doom","鎖定":"lockOn","再生":"regen","荊棘":"thorns",
+  "中毒":"poison","寄生":"parasite","殘血狂怒":"bloodRage","迴避死亡":"deathDodge","厄運":"doom","鎖定":"lockOn","再生":"regen","荊棘":"thorns",
   "神器":"artifact","無形":"intangible","儀式":"ritual",
   "消耗":"exhaust","虛無":"ethereal","固有":"innate","保留":"retain","無法打出":"unplayable",
   /* 法師元素球：說明見下方 orbInfoData／orbKeywordData（依目前專注算實際數值） */
@@ -3224,6 +3368,8 @@ const KEYWORD_SUMMARY={
   frail:"獲得的格擋 -25%，層數是剩餘回合數。",
   poison:"回合開始受到等同層數的傷害，然後 -1 層。",
   parasite:"不消退。每回合開始受到層數一半（向上取整）傷害，你回復其一半。",
+  bloodRage:"每缺少 10% 生命，攻擊傷害 +6%（最高 +54%）。",
+  deathDodge:"受到致命傷害時，機率以 1 點生命活下來。",
   doom:"每回合開始受到等同層數的傷害，層數不消退。",
   lockOn:"元素球對其傷害 +50%，層數是剩餘回合數。",
   regen:"回合開始回復等同層數的生命，然後 -1 層。",
@@ -3256,7 +3402,7 @@ function kwSpan(label,tab){
 }
 function kwWrap(text,tab){
   if(LANG==="en") return kwWrapEn(text,tab); /* 英文已翻譯好，只標英文關鍵字 */
-  return String(text).replace(/(能量保留|自動消耗|儀式匕首|寄生蟲|無法打出|閃電球|冰霜球|烈焰球|電漿球|元素球|力量|敏捷|專注|虛弱|易傷|脆弱|中毒|寄生|厄運|鎖定|再生|荊棘|神器|無形|儀式|消耗|虛無|固有|保留|引導|激發)/g,
+  return String(text).replace(/(能量保留|自動消耗|儀式匕首|寄生蟲|無法打出|閃電球|冰霜球|烈焰球|電漿球|元素球|殘血狂怒|迴避死亡|力量|敏捷|專注|虛弱|易傷|脆弱|中毒|寄生|厄運|鎖定|再生|荊棘|神器|無形|儀式|消耗|虛無|固有|保留|引導|激發)/g,
     m=>KEYWORD_SKIP.has(m)?m:kwSpan(m,tab));
 }
 /* 純文字：先跳脫再標關鍵字（英文先翻譯整句再標英文關鍵字） */
@@ -3689,6 +3835,12 @@ const CLASSES={
     mech:"<b>力量與格擋</b>的正面碾壓。越打越強，用重擊與全身撞擊把防禦變成傷害，靠燃燒之血續航。",
     relic:"burningBlood",stars:"★★☆",
     deck:[["w_strike",5],["w_defend",3],["w_bash",1],["w_lootcorpse",1]]},
+  /* 性轉外觀（大廳商店解鎖）：獨立職業，選角畫面在戰士卡片上切換原版／女版 */
+  warriorF:{id:"warriorF",name:"女戰士",en:"WARRIOR · BLOOD RAGE",img:artSrc("hero-warrior-f"),color:"#f04e6e",hp:80,gold:80,
+    skinOf:"warrior",
+    mech:"<b>殘血狂怒</b>：生命越低傷害越高——每缺少 10% 生命，攻擊傷害 +6%（最高 +54%）；<b>迴避死亡</b>：受到致命傷害時 15% 機率以 1 點生命活下來。越殘血，越危險，也越強。",
+    relic:"crimsonRibbon",stars:"★★★",
+    deck:[["wf_strike",4],["wf_defend",4],["wf_woundblade",1],["wf_bloodpact",1]]},
   mage:{id:"mage",name:"法師",en:"MAGE",img:artSrc("hero-mage"),color:"#6f7df0",hp:72,gold:80,
     mech:"<b>元素球</b>自動攻擊與防禦：閃電球打隨機敵人、冰霜球給格擋、烈焰球燒全體、電漿球給能量。專注提升球的威力。",
     relic:"crackedCore",stars:"★★★",
@@ -3936,6 +4088,45 @@ const CARD_LIST=[
 {id:"p_epidemic",cls:"plague",name:"疫情爆發",cost:2,type:"skill",rarity:"rare",target:"all",icon:"bug",poison:8,draw:2,desc:"所有敵人獲得 {poison} 層中毒。抽 {draw} 張牌。",up:{poison:11}},
 {id:"p_oath",cls:"plague",name:"醫者誓言",cost:1,type:"power",rarity:"rare",target:"none",icon:"heart",regen:3,pow:"oath",powN:1,desc:"獲得 {regen} 層再生。你打出的牌回復生命時，額外回復 {powN} 點。",up:{regen:4,powN:2}},
 {id:"p_finaldose",cls:"plague",name:"最終劑量",cost:2,type:"skill",rarity:"rare",target:"enemy",icon:"flask",poison:15,exh:1,desc:"給予 {poison} 層中毒。",up:{poison:22}},
+/* ---- 女戰士（性轉外觀，殘血狂怒／迴避死亡）：起始 4 + 卡池 30（普通10/罕見13/稀有7） ---- */
+/* ---- 女戰士 starter ---- */
+{id:"wf_strike",cls:"warriorF",name:"緋刃斬",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"sword",dmg:6,desc:"造成 {dmg} 點傷害。",up:{dmg:9}},
+{id:"wf_defend",cls:"warriorF",name:"緋甲守勢",cost:1,type:"skill",rarity:"starter",target:"none",icon:"shield",block:5,desc:"獲得 {block} 點格擋。",up:{block:8}},
+{id:"wf_woundblade",cls:"warriorF",name:"傷痕重斬",cost:2,type:"attack",rarity:"starter",target:"enemy",icon:"axe",dmg:10,sp:"wfDrawLow",desc:"造成 {dmg} 點傷害。若生命不高於一半，抽 1 張牌。",up:{dmg:13}},
+{id:"wf_bloodpact",cls:"warriorF",name:"緋紅血誓",cost:0,type:"skill",rarity:"starter",target:"none",icon:"drop",loseHp:3,str:1,desc:"失去 {loseHp} 點生命。獲得 {str} 點力量。",up:{str:2}},
+/* ---- 女戰士 common ---- */
+{id:"wf_spin",cls:"warriorF",name:"旋身斬",cost:1,type:"attack",rarity:"common",target:"all",icon:"wind",dmg:7,desc:"對所有敵人造成 {dmg} 點傷害。",up:{dmg:10}},
+{id:"wf_twin",cls:"warriorF",name:"緋影連斬",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"sword",dmg:4,hits:2,desc:"造成 {dmg} 點傷害 {hits} 次。",up:{dmg:5}},
+{id:"wf_pierce",cls:"warriorF",name:"破甲刺",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"target",dmg:8,vuln:1,desc:"造成 {dmg} 點傷害。給予 {vuln} 層易傷。",up:{dmg:11}},
+{id:"wf_brace",cls:"warriorF",name:"咬牙格擋",cost:1,type:"skill",rarity:"common",target:"none",icon:"shield",block:7,draw:1,desc:"獲得 {block} 點格擋。抽 {draw} 張牌。",up:{block:10}},
+{id:"wf_counter",cls:"warriorF",name:"血甲反擊",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"shield",dmg:6,block:4,desc:"獲得 {block} 點格擋。造成 {dmg} 點傷害。",up:{dmg:8,block:6}},
+{id:"wf_rageblade",cls:"warriorF",name:"不屈怒斬",cost:0,type:"attack",rarity:"common",target:"enemy",icon:"flame",dmg:4,bonus:4,sp:"wfLowBonus",desc:"造成 {dmg} 點傷害。若生命不高於一半，額外造成 {bonus} 點傷害。",up:{dmg:6,bonus:6}},
+{id:"wf_bloodprice",cls:"warriorF",name:"血之代價",cost:0,type:"skill",rarity:"common",target:"none",icon:"drop",loseHp:3,energy:1,draw:1,exh:1,desc:"失去 {loseHp} 點生命。獲得 {energy} 點能量，抽 {draw} 張牌。",up:{energy:2}},
+{id:"wf_tendon",cls:"warriorF",name:"斷筋斬",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"sword",dmg:7,weak:1,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱。",up:{dmg:9,weak:2}},
+{id:"wf_stance",cls:"warriorF",name:"殘心守勢",cost:1,type:"skill",rarity:"common",target:"none",icon:"shield",block:9,bonus:4,sp:"wfLowBlock",desc:"獲得 {block} 點格擋。若生命不高於一半，額外獲得 {bonus} 點格擋。",up:{block:12}},
+{id:"wf_heavy",cls:"warriorF",name:"蓄勢重斬",cost:2,type:"attack",rarity:"common",target:"enemy",icon:"axe",dmg:15,desc:"造成 {dmg} 點傷害。",up:{dmg:20}},
+/* ---- 女戰士 uncommon ---- */
+{id:"wf_bloodrush",cls:"warriorF",name:"血氣奔湧",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"flame",loseHp:3,draw:3,exh:1,desc:"失去 {loseHp} 點生命。抽 {draw} 張牌。",up:{draw:4}},
+{id:"wf_execute",cls:"warriorF",name:"處決",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"axe",dmg:9,bonus:9,sp:"wfExecute",desc:"造成 {dmg} 點傷害。若目標生命不高於 30%，額外造成 {bonus} 點傷害。",up:{dmg:12,bonus:12}},
+{id:"wf_scars",cls:"warriorF",name:"傷痕累累",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"drop",dmg:6,sp:"wfMissing",desc:"造成 {dmg} 點傷害，再造成等同你已損失生命四分之一（向上取整）的傷害。",up:{dmg:9}},
+{id:"wf_breath",cls:"warriorF",name:"絕境呼吸",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"wind",block:6,draw:1,sp:"wfBreath",desc:"獲得 {block} 點格擋。抽 {draw} 張牌。若生命不高於一半，獲得 1 點能量並再抽 1 張牌。",up:{block:9}},
+{id:"wf_fury",cls:"warriorF",name:"緋紅怒意",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"flame",pow:"wfFury",powN:2,desc:"殘血狂怒每階增傷額外 +{powN}%。",up:{powN:3}},
+{id:"wf_bloodarmor",cls:"warriorF",name:"血鎧",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"shield",pow:"wfBloodArmor",powN:4,desc:"每回合結束時，若生命不高於一半，獲得 {powN} 點格擋。",up:{powN:6}},
+{id:"wf_thornarmor",cls:"warriorF",name:"荊棘緋甲",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"leaf",block:10,thorns:5,desc:"獲得 {block} 點格擋與 {thorns} 層荊棘。",up:{block:14,thorns:7}},
+{id:"wf_roar",cls:"warriorF",name:"震懾咆哮",cost:1,type:"skill",rarity:"uncommon",target:"all",icon:"wind",weak:2,vuln:1,exh:1,desc:"所有敵人獲得 {weak} 層虛弱與 {vuln} 層易傷。",up:{weak:3}},
+{id:"wf_mountain",cls:"warriorF",name:"崩山拳",cost:2,type:"attack",rarity:"uncommon",target:"enemy",icon:"hand",dmg:12,weak:1,vuln:1,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱與 {vuln} 層易傷。",up:{dmg:16}},
+{id:"wf_whirlwind",cls:"warriorF",name:"緋紅旋風",cost:"X",type:"attack",rarity:"uncommon",target:"all",icon:"wind",dmg:4,sp:"whirlwind",desc:"對所有敵人造成 {dmg} 點傷害 X 次。",up:{dmg:6}},
+{id:"wf_drinkblood",cls:"warriorF",name:"飲血斬",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"drop",dmg:8,heal:3,sp:"wfDrink",desc:"造成 {dmg} 點傷害。回復 {heal} 點生命；若生命不高於一半，額外回復 3 點。",up:{dmg:11,heal:4}},
+{id:"wf_laststand",cls:"warriorF",name:"背水一戰",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"shield",str:1,sp:"entrench",desc:"使你目前的格擋翻倍。獲得 {str} 點力量。",up:{cost:1}},
+{id:"wf_instinct",cls:"warriorF",name:"瀕死本能",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"eye",pow:"wfUndying",powN:10,desc:"迴避死亡機率 +{powN}%。",up:{powN:15}},
+/* ---- 女戰士 rare ---- */
+{id:"wf_finale",cls:"warriorF",name:"緋紅終幕",cost:3,type:"attack",rarity:"rare",target:"all",icon:"sword",dmg:18,bonus:12,sp:"wfFinale",desc:"對所有敵人造成 {dmg} 點傷害。若生命不高於一半，對所有敵人額外造成 {bonus} 點傷害。",up:{dmg:24}},
+{id:"wf_form",cls:"warriorF",name:"緋紅形態",cost:3,type:"power",rarity:"rare",target:"none",icon:"flame",pow:"wfForm",powN:1,sp:"wfForm",desc:"每回合開始時，獲得 {powN} 點力量。殘血狂怒每階增傷額外 +4%，迴避死亡機率 +10%。",up:{cost:2}},
+{id:"wf_reap",cls:"warriorF",name:"血色收割",cost:2,type:"attack",rarity:"rare",target:"all",icon:"axe",dmg:9,exh:1,sp:"wfReap",desc:"對所有敵人造成 {dmg} 點傷害。每擊中一名敵人，回復 3 點生命。",up:{dmg:12}},
+{id:"wf_aegis",cls:"warriorF",name:"不滅緋甲",cost:2,type:"skill",rarity:"rare",target:"none",icon:"shield",block:28,exh:1,desc:"獲得 {block} 點格擋。",up:{block:38}},
+{id:"wf_rage",cls:"warriorF",name:"緋怒爆發",cost:1,type:"skill",rarity:"rare",target:"none",icon:"flame",draw:2,exh:1,sp:"wfRage",desc:"抽 {draw} 張牌。獲得等同殘血狂怒階數的力量。",up:{cost:0}},
+{id:"wf_comeback",cls:"warriorF",name:"絕境逆轉",cost:2,type:"skill",rarity:"rare",target:"none",icon:"heart",pct:25,str:2,exh:1,sp:"wfComeback",desc:"回復最大生命的 {pct}%。獲得 {str} 點力量。",up:{pct:35,str:3}},
+{id:"wf_greatsword",cls:"warriorF",name:"斷罪大劍",cost:3,type:"attack",rarity:"rare",target:"enemy",icon:"sword",dmg:28,vuln:2,desc:"造成 {dmg} 點傷害。給予 {vuln} 層易傷。",up:{dmg:38}},
 /* ---- 女瘟疫醫生（性轉外觀，蠱蟲寄生）：起始 4 + 卡池 30（普通10/罕見13/稀有7） ---- */
 {id:"pf_blade",cls:"plagueF",name:"蠱刃",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"sword",dmg:5,parasite:2,desc:"造成 {dmg} 點傷害。給予 {parasite} 層寄生。",up:{dmg:7,parasite:3}},
 {id:"pf_cloak",cls:"plagueF",name:"蠱紋斗篷",cost:1,type:"skill",rarity:"starter",target:"none",icon:"shield",block:5,desc:"獲得 {block} 點格擋。",up:{block:8}},
@@ -4005,8 +4196,9 @@ function cardPool(cls,rarity){
 /* 無盡模式：給牌時全職業卡池全部開放混搭（起始牌組開局自己選 10 張，遺物仍是主職業） */
 function mixedPool(rarity){
   if(typeof G!=="undefined"&&G&&G.mode==="endless"){
-    /* 女瘟疫醫生卡池：解鎖後（或正用她爬無盡時）才混入，未解鎖不出現 */
+    /* 性轉職業卡池：解鎖後（或正用她爬無盡時）才混入，未解鎖不出現 */
     const classes=["warrior","mage","necro","plague"];
+    if(skinUnlocked("warriorF")||G.cls==="warriorF") classes.push("warriorF");
     if(skinUnlocked("plagueF")||G.cls==="plagueF") classes.push("plagueF");
     return CARD_LIST.filter(c=>classes.includes(c.cls)&&(!rarity||c.rarity===rarity)&&c.rarity!=="starter"&&!c.retired&&!c.token);
   }
@@ -4045,6 +4237,9 @@ function cardDesc(inst){
       v=Math.floor((base+(st.str||0))*(st.weak>0?0.75:1));
       if(inst.id==="w_heavy") v=Math.floor((d.dmg+(st.str||0)*3)*(st.weak>0?0.75:1));
       if(inst.id==="w_bodyslam") v=G.combat.block;
+      /* 女戰士殘血狂怒：卡面數字即時跟著目前生命（與 calcAttack 同算法） */
+      const brp=bloodRagePct();
+      if(brp>0) v=Math.floor(v*(1+brp/100));
     }
     if(k==="block"&&typeof G!=="undefined"&&G&&G.combat&&!["secondWind","autoShield","boneArmor","soulShield","rage"].includes(d.sp)){
       const st=G.combat.st;
@@ -4065,16 +4260,16 @@ function cardDesc(inst){
 }
 const TYPE_NAME={attack:"攻擊",skill:"技能",power:"能力",status:"狀態"};
 const RARITY_NAME={starter:"初始",common:"普通",uncommon:"罕見",rare:"稀有",colorless:"無色",status:"狀態",curse:"詛咒",token:"戰利品"};
-/* 卡牌插圖：247 張卡各一張專屬圖，獨立檔案 assets/cards/<卡片id>.webp（540x280，
+/* 卡牌插圖：281 張卡各一張專屬圖，獨立檔案 assets/cards/<卡片id>.webp（540x280，
    預裁 27:14 與卡圖框同比例，fill 不拉伸、iPhone 不黑圖），只載入畫面上用到的圖，
-   主檔不內嵌 247 張、手機開啟不用先抓完全部。升級版沿用同圖，靠 CSS 增亮＋金框區分。
+   主檔不內嵌 281 張、手機開啟不用先抓完全部。升級版沿用同圖，靠 CSS 增亮＋金框區分。
    若專屬圖載入失敗（例如只匯出單一 HTML 檔），退回舊的職業×類型共用圖（assets/card-*.webp）。 */
 function cardArt(d){ return "assets/cards/"+d.id+".webp"; }
 function cardArtFallback(d){
   if(d.cls==="status") return artSrc("card-status");
   if(d.cls==="curse") return artSrc("card-curse");
   if(d.cls==="colorless") return artSrc(d.type==="attack"?"card-colorless-attack":"card-colorless-skill");
-  return artSrc("card-"+(d.cls==="plagueF"?"plague":d.cls)+"-"+d.type);
+  return artSrc("card-"+(d.cls==="plagueF"?"plague":d.cls==="warriorF"?"warrior-f":d.cls)+"-"+d.type);
 }
 /* 閒置時只預載四職業起始牌的圖（開局手牌立刻用到）；其餘卡圖用到才載入，省手機流量 */
 function preloadCardArt(){
@@ -4105,6 +4300,7 @@ const RELIC_LIST=[
 {id:"crackedCore",name:"破裂核心",icon:"gem",tier:"starter",desc:"每場戰鬥開始時引導 1 個閃電球與 1 個冰霜球。"},
 {id:"boneWhisper",name:"亡者低語",icon:"skull",tier:"starter",desc:"每場戰鬥開始時召喚 1 隻骷髏。"},
 {id:"plagueMask",name:"鳥嘴面具",icon:"mask",tier:"starter",desc:"每場戰鬥開始時獲得 1 層神器，所有敵人獲得 2 層中毒。"},
+{id:"crimsonRibbon",name:"緋紅髮帶",icon:"feather",tier:"starter",desc:"迴避死亡的基礎機率 +10%（女戰士合計 25%，能力牌可再提高）。成功迴避死亡後，獲得 12 點格擋。"},
 {id:"guJar",name:"母蠱甕",icon:"flask",tier:"starter",desc:"每場戰鬥開始時所有敵人獲得 3 層寄生。每當敵人因寄生受到傷害，你額外回復 1 點生命。"},
 {id:"vajra",name:"金剛杵",icon:"zap",tier:"common",desc:"每場戰鬥開始時獲得 1 點力量。"},
 {id:"oddlySmooth",name:"光滑石",icon:"gem",tier:"common",desc:"每場戰鬥開始時獲得 1 點敏捷。"},
@@ -4471,17 +4667,18 @@ function selectMode(m){
 /* ===== 無盡模式選卡：開局自己選 10 張起始卡 =====
    選好職業（外觀／生命／金幣／起始遺物沿用該職業）後進選卡畫面，
    從全部職業卡池＋無色卡任選 10 張：普通／罕見／稀有／初始全開放，
-   同一張最多 2 張；狀態與詛咒卡不在池裡。女瘟疫醫生未解鎖時她的卡
+   同一張最多 2 張；狀態與詛咒卡不在池裡。性轉職業未解鎖時她們的卡
    顯示「需解鎖」不可選（跟 mixedPool 同規則：正用她出發時可選）。
    已選清單固定在畫面下方可移除重選；選滿 10 張自動跳確認，
    按確認才真正開局（覆蓋存檔警告寫在確認視窗裡），取消回去改牌組。
    返回選角不會清掉已選（保留進度），換職業出發也保留同一份已選。 */
 let endlessDraft=null;   /* {clsId,picked:[cardId],clsFilter,rarityFilter,query} */
 let draftActive=false;
-const ED_CLASS_ORDER=["warrior","mage","necro","plague","plagueF","colorless"];
+const ED_CLASS_ORDER=["warrior","warriorF","mage","necro","plague","plagueF","colorless"];
 const ED_RARITY_ORDER={starter:0,common:1,uncommon:2,rare:3,colorless:4};
 function endlessCardLocked(c){
-  return c.cls==="plagueF"&&!skinUnlocked("plagueF")&&(!endlessDraft||endlessDraft.clsId!=="plagueF");
+  const cls=CLASSES[c.cls];
+  return !!(cls&&cls.skinOf&&!skinUnlocked(c.cls)&&(!endlessDraft||endlessDraft.clsId!==c.cls));
 }
 function endlessDraftPool(){
   return CARD_LIST.filter(c=>!c.retired&&!c.token&&c.cls!=="status"&&c.cls!=="curse")
@@ -4550,7 +4747,7 @@ function edSearch(v){ endlessDraft.query=v; renderDraft(); }
 function edPick(id){
   const D=endlessDraft, c=CARD[id];
   if(!D||!c) return;
-  if(endlessCardLocked(c)){ toast("女瘟疫醫生的卡需先在大廳商店解鎖（500 大廳金幣）才能選"); return; }
+  if(endlessCardLocked(c)){ toast(CLASSES[c.cls].name+"的卡需先在大廳商店解鎖（500 大廳金幣）才能選"); return; }
   if(D.picked.filter(x=>x===id).length>=2){ toast("同一張卡最多選 2 張，「"+c.name+"」已經選滿了"); return; }
   if(D.picked.length>=10){ toast("已選滿 10 張，先在下方已選清單移除一張再換"); return; }
   D.picked.push(id); SFX.card(); renderDraft();
@@ -4680,19 +4877,20 @@ const LOBBY_KEY="spire-lobby-v1";
 const SKIN_CATALOG=[
   {id:"plagueF",base:"plague",price:500,
    desc:"蠱蟲寄生：疊寄生層數，每回合啃食宿主並吸血回復，疊高後引爆打爆發。自己的起始牌組、起始遺物「母蠱甕」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版中毒屍爆完全不同。"},
-  {id:"warriorSkin",base:"warrior",price:null,desc:"戰士的性轉外觀與專屬卡池製作中，敬請期待。"},
+  {id:"warriorF",base:"warrior",price:500,
+   desc:"殘血狂怒：生命越低傷害越高，每缺少 10% 生命攻擊傷害 +6%（最高 +54%）；受到致命傷害時 15% 機率迴避死亡、以 1 點生命活下來。自己的起始牌組、起始遺物「緋紅髮帶」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版力量格擋完全不同。"},
   {id:"mageSkin",base:"mage",price:null,desc:"法師的性轉外觀與專屬卡池製作中，敬請期待。"},
   {id:"necroSkin",base:"necro",price:null,desc:"死靈法師的性轉外觀與專屬卡池製作中，敬請期待。"},
 ];
 function readLobby(){
-  const dflt={coins:0,skins:{},variant:{plague:"plague"}};
+  const dflt={coins:0,skins:{},variant:{warrior:"warrior",plague:"plague"}};
   try{
     const raw=JSON.parse(localStorage.getItem(LOBBY_KEY));
     if(!raw||typeof raw!=="object") return dflt;
     return {
       coins:Math.max(0,Math.floor(Number(raw.coins)||0)),
       skins:(raw.skins&&typeof raw.skins==="object")?raw.skins:{},
-      variant:(raw.variant&&typeof raw.variant==="object")?raw.variant:{plague:"plague"},
+      variant:(raw.variant&&typeof raw.variant==="object")?raw.variant:{warrior:"warrior",plague:"plague"},
     };
   }catch(e){ return dflt; }
 }
@@ -4710,29 +4908,45 @@ function skinUnlocked(id){ return !!readLobby().skins[id]; }
 function setSkinUnlocked(id,on){
   const data=readLobby();
   if(on) data.skins[id]=true; else delete data.skins[id];
-  if(id==="plagueF"&&!on&&data.variant.plague==="plagueF") data.variant.plague="plague";
+  const base=CLASSES[id]&&CLASSES[id].skinOf;
+  if(base&&!on&&data.variant[base]===id) data.variant[base]=base;
   writeLobby(data);
 }
-function plagueVariant(){
-  const v=readLobby().variant.plague;
-  return (v==="plagueF"&&skinUnlocked("plagueF"))?"plagueF":"plague";
-}
-/* 未解鎖時滑到性轉＝預覽狀態：卡片顯示女版立繪與資訊，但不能開始
+/* 性轉滑動切換（戰士／瘟疫醫生共用）：VARIANT_OF[原版]=性轉職業 id。
+   未解鎖時滑到性轉＝預覽狀態：卡片顯示女版立繪與資訊，但不能開始
    （開始按鈕變成前往大廳商店解鎖，startRun 也擋著）。滑回原版或解鎖後清除。 */
-let plaguePreviewLocked=false;
-function plagueShownId(){
-  return skinUnlocked("plagueF")?plagueVariant():(plaguePreviewLocked?"plagueF":"plague");
+const VARIANT_OF={warrior:"warriorF",plague:"plagueF"};
+const VARIANT_LABEL={warrior:["力量格擋","殘血狂怒"],plague:["中毒屍爆","蠱蟲寄生"]};
+const previewLocked={};
+function variantId(base){
+  const skinId=VARIANT_OF[base], v=readLobby().variant[base];
+  return (v===skinId&&skinUnlocked(skinId))?skinId:base;
 }
-function setPlagueVariant(v){
-  if(v==="plagueF"&&!skinUnlocked("plagueF")){
-    plaguePreviewLocked=true; selectedClass="plagueF"; SFX.card(); render(); return;
+function shownVariantId(base){
+  const skinId=VARIANT_OF[base];
+  return skinUnlocked(skinId)?variantId(base):(previewLocked[base]?skinId:base);
+}
+function setVariant(base,v){
+  const skinId=VARIANT_OF[base];
+  if(v===skinId&&!skinUnlocked(skinId)){
+    previewLocked[base]=true; selectedClass=skinId; SFX.card(); render(); return;
   }
-  plaguePreviewLocked=false;
+  previewLocked[base]=false;
   const data=readLobby();
-  data.variant.plague=v;
+  data.variant[base]=v;
   writeLobby(data);
   selectedClass=v;
   SFX.card(); render();
+}
+function unlockedSkinNames(){
+  return SKIN_CATALOG.filter(x=>x.price!==null&&skinUnlocked(x.id)).map(x=>CLASSES[x.id].name);
+}
+function lobbyStatusText(){
+  const wf=skinUnlocked("warriorF"), pf=skinUnlocked("plagueF");
+  if(wf&&pf) return "女戰士、女瘟疫醫生已解鎖";
+  if(wf) return "女戰士已解鎖 · 女瘟疫醫生 500 金幣";
+  if(pf) return "女瘟疫醫生已解鎖 · 女戰士 500 金幣";
+  return "購買性轉外觀，女戰士、女瘟疫醫生各 500 金幣";
 }
 /* 滑動開關操作：拖曳跟著手指走，放開過半就切換、沒過半滑回去；
    點按（幾乎沒移動）直接切換。所有事件都 stopPropagation，
@@ -4761,12 +4975,13 @@ function variantSwitchUp(ev){
   if(!d||ev.pointerId!==d.id) return;
   variantDrag=null;
   ev.stopPropagation();
-  const cur=d.el.classList.contains("on-f")?"plagueF":"plague";
+  const base=d.el.dataset.base, skinId=VARIANT_OF[base];
+  const cur=d.el.classList.contains("on-f")?skinId:base;
   d.el.classList.remove("dragging","drag-f");
-  if(!d.moved){ setPlagueVariant(cur==="plagueF"?"plague":"plagueF"); return; }
-  const target=d.p>0.5?"plagueF":"plague";
+  if(!d.moved){ setVariant(base,cur===skinId?base:skinId); return; }
+  const target=d.p>0.5?skinId:base;
   if(target===cur){ d.el.style.removeProperty("--vs-p"); return; }
-  setPlagueVariant(target);
+  setVariant(base,target);
 }
 function variantSwitchCancel(ev){
   const d=variantDrag;
@@ -4776,12 +4991,13 @@ function variantSwitchCancel(ev){
   d.el.style.removeProperty("--vs-p");
 }
 function variantSwitchKey(ev){
-  const cur=ev.currentTarget.classList.contains("on-f")?"plagueF":"plague";
-  if(ev.key==="ArrowLeft"){ ev.preventDefault(); ev.stopPropagation(); setPlagueVariant("plague"); }
-  else if(ev.key==="ArrowRight"){ ev.preventDefault(); ev.stopPropagation(); setPlagueVariant("plagueF"); }
+  const base=ev.currentTarget.dataset.base, skinId=VARIANT_OF[base];
+  const cur=ev.currentTarget.classList.contains("on-f")?skinId:base;
+  if(ev.key==="ArrowLeft"){ ev.preventDefault(); ev.stopPropagation(); setVariant(base,base); }
+  else if(ev.key==="ArrowRight"){ ev.preventDefault(); ev.stopPropagation(); setVariant(base,skinId); }
   else if(ev.key==="Enter"||ev.key===" "){
     ev.preventDefault(); ev.stopPropagation();
-    setPlagueVariant(cur==="plagueF"?"plague":"plagueF");
+    setVariant(base,cur===skinId?base:skinId);
   }
 }
 /* 結算大廳金幣：層數×3＋擊殺×2＋精英×15＋Boss×40，通關再 +100。
@@ -4815,7 +5031,7 @@ function startRun(clsId,force,mode,customDeck){
     const deckOk=Array.isArray(customDeck)&&customDeck.length===10
       &&customDeck.every(id=>{ const c=CARD[id];
         return c&&!c.retired&&!c.token&&c.cls!=="status"&&c.cls!=="curse"
-          &&!(c.cls==="plagueF"&&!skinUnlocked("plagueF")&&clsId!=="plagueF"); })
+          &&!(CLASSES[c.cls]&&CLASSES[c.cls].skinOf&&!skinUnlocked(c.cls)&&clsId!==c.cls); })
       &&customDeck.every(id=>customDeck.filter(x=>x===id).length<=2);
     if(!deckOk){ openEndlessDraft(clsId); return; }
   }
@@ -5149,13 +5365,19 @@ function parseSaveCode(text){
     payload.lobby={
       coins:Math.max(0,Math.floor(L.coins)),
       skins:skins,
-      variant:{plague:(L.variant&&L.variant.plague==="plagueF"&&skins.plagueF)?"plagueF":"plague"},
+      variant:{
+        warrior:(L.variant&&L.variant.warrior==="warriorF"&&skins.warriorF)?"warriorF":"warrior",
+        plague:(L.variant&&L.variant.plague==="plagueF"&&skins.plagueF)?"plagueF":"plague",
+      },
     };
   }else payload.lobby=null;
   payload.save=payload.save||null;
   payload.leaderboard=payload.leaderboard.filter(x=>x&&typeof x.score==="number").slice(0,50);
   payload.playerName=typeof payload.playerName==="string"?payload.playerName.slice(0,16):"";
   return {ok:true,payload:payload};
+}
+function unlockedSkinNamesFrom(skins){
+  return SKIN_CATALOG.filter(x=>x.price!==null&&skins&&skins[x.id]).map(x=>CLASSES[x.id].name);
 }
 function saveCodeSummaryHTML(payload){
   const g=payload.save&&payload.save.game;
@@ -5169,13 +5391,13 @@ function saveCodeSummaryHTML(payload){
     爬塔進度：${progress}<br>
     無盡模式：${payload.endless?"<b>已解鎖</b>":"未解鎖"}<br>
     本機排行榜：${board.length?"<b>"+board.length+" 筆</b>（最高 "+board[0].score+" 分）":"無紀錄"}<br>
-    大廳商店：${payload.lobby?"<b>"+payload.lobby.coins+" 大廳金幣</b>"+(payload.lobby.skins.plagueF?" · 女瘟疫醫生已解鎖":" · 尚未解鎖外觀"):"舊版存檔碼，未包含（匯入後維持現狀）"}
+    大廳商店：${payload.lobby?"<b>"+payload.lobby.coins+" 大廳金幣</b>"+(unlockedSkinNamesFrom(payload.lobby.skins).length?" · "+unlockedSkinNamesFrom(payload.lobby.skins).join("、")+"已解鎖":" · 尚未解鎖外觀"):"舊版存檔碼，未包含（匯入後維持現狀）"}
   </div>`;
 }
 function showSaveCode(importText){
   const payload=buildSaveCodePayload();
   const code=saveCodeEncode(payload);
-  const empty=!payload.save&&!payload.endless&&!payload.leaderboard.length&&!payload.lobby.coins&&!payload.lobby.skins.plagueF;
+  const empty=!payload.save&&!payload.endless&&!payload.leaderboard.length&&!payload.lobby.coins&&!unlockedSkinNames().length;
   openModal(`<div class="save-code">
     <h2>${icon("save")} 存檔碼</h2>
     <p class="modal-sub">把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀包成一串文字碼保存起來；換手機或換瀏覽器時，在主畫面貼上匯入，就能接著玩。</p>
@@ -5267,7 +5489,8 @@ function applySaveCode(payload){
     return;
   }
   if(!payload.endless) selectedMode="normal";
-  if(selectedClass==="plagueF"&&!skinUnlocked("plagueF")) selectedClass="plague";
+  if(CLASSES[selectedClass]&&CLASSES[selectedClass].skinOf&&!skinUnlocked(selectedClass))
+    selectedClass=CLASSES[selectedClass].skinOf;
   pendingImportText="";
   render();
   SFX.coin();
@@ -5442,54 +5665,57 @@ function potionClick(i){
 /* ================= class select ================= */
 function classSelectHTML(){
   const cards=Object.values(CLASSES).filter(c=>!c.skinOf).map(base=>{
-    /* 瘟疫醫生卡片用滑動開關切換原版／性轉（獨立職業）；
+    /* 有性轉版的職業（戰士／瘟疫醫生）卡片用滑動開關切換原版／性轉（獨立職業）；
        未解鎖滑到性轉是預覽：看得到立繪與資訊，但開始按鈕變成去商店解鎖 */
-    const cls=base.id==="plague"?CLASSES[plagueShownId()]:base;
+    const skinId=VARIANT_OF[base.id]||null;
+    const skinCls=skinId?CLASSES[skinId]:null;
+    const cls=skinId?CLASSES[shownVariantId(base.id)]:base;
     const relic=RELIC[cls.relic];
-    const isSel=selectedClass===cls.id||(base.id==="plague"&&["plague","plagueF"].includes(selectedClass));
-    const plagueLocked=base.id==="plague"&&!skinUnlocked("plagueF");
-    const lockedPreview=plagueLocked&&cls.id==="plagueF";
-    const variantHTML=base.id!=="plague"?""
-      :`<div class="variant-switch ${cls.id==="plagueF"?"on-f":""}" role="switch" aria-checked="${cls.id==="plagueF"}"
-          aria-label="瘟疫醫生外觀切換：原版／性轉" tabindex="0"
+    const isSel=selectedClass===cls.id||(skinId&&selectedClass===skinId&&cls.id===base.id)||selectedClass===base.id&&cls.id===skinId;
+    const skinLocked=!!skinId&&!skinUnlocked(skinId);
+    const lockedPreview=skinLocked&&cls.id===skinId;
+    const labels=skinId?VARIANT_LABEL[base.id]:null;
+    const variantHTML=!skinId?""
+      :`<div class="variant-switch ${cls.id===skinId?"on-f":""}" data-base="${base.id}" role="switch" aria-checked="${cls.id===skinId}"
+          aria-label="${base.name}外觀切換：原版／性轉" tabindex="0"
           onpointerdown="variantSwitchDown(event)" onpointermove="variantSwitchMove(event)"
           onpointerup="variantSwitchUp(event)" onpointercancel="variantSwitchCancel(event)"
           onclick="event.stopPropagation()" onkeydown="variantSwitchKey(event)">
           <span class="vs-thumb" aria-hidden="true"></span>
-          <span class="vs-label vs-left"><b>原版</b><small>中毒屍爆</small></span>
-          <span class="vs-label vs-right"><b>${plagueLocked?icon("key"):""}性轉</b><small>蠱蟲寄生</small></span>
+          <span class="vs-label vs-left"><b>原版</b><small>${labels[0]}</small></span>
+          <span class="vs-label vs-right"><b>${skinLocked?icon("key"):""}性轉</b><small>${labels[1]}</small></span>
         </div>`;
-    const portraitHTML=base.id!=="plague"
+    const portraitHTML=!skinId
       ?`<div class="portrait"><img src="${cls.img}" alt="${cls.name}立繪">
         <div class="cls-title"><div class="en">${cls.en}</div><h2 style="color:${cls.color}">${cls.name}</h2></div>
       </div>`
-      :`<div class="portrait variant-portrait ${cls.id==="plagueF"?"show-f":""} ${lockedPreview?"locked-preview":""}">
-        <img class="vp-a" src="${CLASSES.plague.img}" alt="瘟疫醫生立繪" aria-hidden="${cls.id==="plagueF"}">
-        <img class="vp-b" src="${CLASSES.plagueF.img}" alt="女瘟疫醫生立繪" aria-hidden="${cls.id!=="plagueF"}">
+      :`<div class="portrait variant-portrait ${cls.id===skinId?"show-f":""} ${lockedPreview?"locked-preview":""}">
+        <img class="vp-a" src="${base.img}" alt="${base.name}立繪" aria-hidden="${cls.id===skinId}">
+        <img class="vp-b" src="${skinCls.img}" alt="${skinCls.name}立繪" aria-hidden="${cls.id!==skinId}">
         <div class="cls-title"><div class="en">${cls.en}</div><h2 style="color:${cls.color}">${cls.name}</h2></div>
         ${lockedPreview?`<div class="lock-badge">${icon("key")} 未解鎖 · 商店 500 金幣</div>`:""}
       </div>`;
     const endlessActive=selectedMode==="endless"&&endlessUnlocked();
-    /* 資訊區預留最高版高度（見 .variant-info）：瘟疫醫生原版／性轉的
+    /* 資訊區預留最高版高度（見 .variant-info）：原版／性轉的
        機制與初始遺物文字長度不同，兩版疊同一格只顯示目前那版，
        滑動切換時卡片高度不變，下面的開始按鈕就不會跳 */
     const infoPane=(c,on)=>`<div class="vi-pane ${on?"on":""}"${on?"":' aria-hidden="true"'}>
         <div class="mech">${kwHTML(c.mech)}</div>
         <div class="starter-relic">初始遺物 <b>${esc(RELIC[c.relic].name)}</b>：${kwText(RELIC[c.relic].desc)}</div>
       </div>`;
-    const infoHTML=base.id==="plague"
-      ?`<div class="variant-info">${infoPane(CLASSES.plague,cls.id==="plague")}${infoPane(CLASSES.plagueF,cls.id==="plagueF")}</div>`
+    const infoHTML=skinId
+      ?`<div class="variant-info">${infoPane(base,cls.id===base.id)}${infoPane(skinCls,cls.id===skinId)}</div>`
       :`<div class="mech">${kwHTML(cls.mech)}</div>
         <div class="starter-relic">初始遺物 <b>${esc(relic.name)}</b>：${kwText(relic.desc)}</div>`;
     /* 出發按鈕同理疊所有可能標籤（一般／無盡／未解鎖去商店），
        標籤換行行數不同也不撐高卡片 */
-    const actVariants=base.id==="plague"
+    const actVariants=skinId
       ?[
-        {label:"以瘟疫醫生出發",on:cls.id==="plague"&&!endlessActive,gold:isSel,act:"startRun('plague')"},
-        {label:"以女瘟疫醫生出發",on:cls.id==="plagueF"&&!lockedPreview&&!endlessActive,gold:isSel,act:"startRun('plagueF')"},
+        {label:"以"+base.name+"出發",on:cls.id===base.id&&!endlessActive,gold:isSel,act:"startRun('"+base.id+"')"},
+        {label:"以"+skinCls.name+"出發",on:cls.id===skinId&&!lockedPreview&&!endlessActive,gold:isSel,act:"startRun('"+skinId+"')"},
         {label:icon("key")+" 大廳商店解鎖",on:lockedPreview,gold:true,act:"showLobbyShop()"},
-        {label:"以瘟疫醫生選起始卡",on:cls.id==="plague"&&endlessActive,gold:isSel,act:"startRun('plague')"},
-        {label:"以女瘟疫醫生選起始卡",on:cls.id==="plagueF"&&!lockedPreview&&endlessActive,gold:isSel,act:"startRun('plagueF')"},
+        {label:"以"+base.name+"選起始卡",on:cls.id===base.id&&endlessActive,gold:isSel,act:"startRun('"+base.id+"')"},
+        {label:"以"+skinCls.name+"選起始卡",on:cls.id===skinId&&!lockedPreview&&endlessActive,gold:isSel,act:"startRun('"+skinId+"')"},
       ]
       :[
         {label:"以"+cls.name+"出發",on:!endlessActive,gold:isSel,act:"startRun('"+cls.id+"')"},
@@ -5497,7 +5723,7 @@ function classSelectHTML(){
       ];
     const actionsHTML=`<div class="va-stack">${actVariants.map(v=>
       `<button type="button" class="btn btn-sm ${v.gold?"btn-gold":""} ${v.on?"on":""}"${v.on?` onclick="event.stopPropagation();${v.act}"`:' tabindex="-1" aria-hidden="true"'}>${v.label}</button>`).join("")}</div>`;
-    return `<div class="class-card ${isSel?"sel":""}" ${base.id==="plague"?`data-variant="${cls.id}"`:""} onclick="selectClass('${cls.id}')" role="button" tabindex="0"
+    return `<div class="class-card ${isSel?"sel":""}" ${skinId?`data-variant="${cls.id}"`:""} onclick="selectClass('${cls.id}')" role="button" tabindex="0"
       onkeydown="if(event.key==='Enter')selectClass('${cls.id}')" aria-label="選擇${cls.name}">
       ${portraitHTML}
       <div class="class-body">
@@ -5516,16 +5742,16 @@ function classSelectHTML(){
     </div>`;
   }).join("");
   const endlessActive=selectedMode==="endless"&&endlessUnlocked();
-  const startLocked=selectedClass==="plagueF"&&!skinUnlocked("plagueF");
+  const startLocked=!!(CLASSES[selectedClass]&&CLASSES[selectedClass].skinOf&&!skinUnlocked(selectedClass));
   /* 開始按鈕標籤疊所有職業／模式／未解鎖版本預留寬高（見 .start-stack），
      滑動切換性轉或換職業時按鈕大小與位置都不變 */
   const startLabels=[
     ...Object.values(CLASSES).map(c=>({label:"以"+c.name+"開始爬塔",on:!startLocked&&!endlessActive&&selectedClass===c.id})),
     ...Object.values(CLASSES).map(c=>({label:"以"+c.name+"選 10 張起始卡",on:!startLocked&&endlessActive&&selectedClass===c.id})),
-    {label:icon("key")+" 女瘟疫醫生需大廳商店解鎖",on:startLocked},
+    ...Object.values(CLASSES).filter(c=>c.skinOf).map(c=>({label:icon("key")+" "+c.name+"需大廳商店解鎖",on:startLocked&&selectedClass===c.id})),
   ];
   /* aria-label 只給目前標籤：疊著的隱藏標籤不能被螢幕閱讀器整串唸出來 */
-  const startAria=startLocked?"女瘟疫醫生需大廳商店解鎖"
+  const startAria=startLocked?CLASSES[selectedClass].name+"需大廳商店解鎖"
     :endlessActive?"以"+CLASSES[selectedClass].name+"選 10 張起始卡"
     :"以"+CLASSES[selectedClass].name+"開始爬塔";
   const startBtnHTML=`<button type="button" class="btn btn-gold" aria-label="${startAria}" onclick="${startLocked?"showLobbyShop()":"startRun('"+selectedClass+"')"}"><span class="start-stack" aria-hidden="true">${startLabels.map(v=>`<span class="${v.on?"on":""}">${v.label}</span>`).join("")}</span></button>`;
@@ -5567,7 +5793,7 @@ function modeBarHTML(){
     </button>
     <button type="button" class="mode-btn ${selectedMode==="endless"?"sel":""} ${unlocked?"":"locked"}" onclick="selectMode('endless')" aria-pressed="${selectedMode==="endless"}">
       <span>${icon(unlocked?"refresh":"key")} 無盡模式${unlocked?"":"（未解鎖）"}</span>
-      <small>${unlocked?(skinUnlocked("plagueF")?"開局自己選 10 張起始卡，五職業＋無色自由混搭，五章一輪無限循環":"開局自己選 10 張起始卡，四職業＋無色自由混搭，五章一輪無限循環，怪物隨輪次變強"):"在一般模式破關一次後解鎖"}</small>
+      <small>${unlocked?("開局自己選 10 張起始卡，"+["四","五","六"][unlockedSkinNames().length]+"職業＋無色自由混搭，五章一輪無限循環"+(unlockedSkinNames().length?"":"，怪物隨輪次變強")):"在一般模式破關一次後解鎖"}</small>
     </button>
     <button type="button" class="mode-btn" onclick="showLeaderboard()">
       <span>${icon("crown")} 本機排行榜</span>
@@ -5579,7 +5805,7 @@ function modeBarHTML(){
     </button>
     <button type="button" class="mode-btn" onclick="showLobbyShop()">
       <span>${icon("shop")} 大廳商店</span>
-      <small>${lobbyCoins()} 大廳金幣 · ${skinUnlocked("plagueF")?"女瘟疫醫生已解鎖":"購買性轉外觀，女瘟疫醫生 500 金幣"}</small>
+      <small>${lobbyCoins()} 大廳金幣 · ${lobbyStatusText()}</small>
     </button>
   </div>`;
 }
@@ -6136,7 +6362,7 @@ function endHTML(){
     ${G.lobbyReward?`<div class="score-box"><h3>${icon("coin")} 大廳金幣結算</h3>
       ${G.lobbyReward.parts.map(([label,n,each])=>`<div class="score-row"><span>${label}</span><span class="sr-calc">${n} × ${each} = ${n*each}</span></div>`).join("")}
       <div class="score-row total"><span>本局獲得</span><span>+${G.lobbyReward.total} 大廳金幣</span></div>
-      <div class="score-row"><span>目前共有</span><span>${G.lobbyBalance} 大廳金幣${skinUnlocked("plagueF")?" · 女瘟疫醫生已解鎖":" · 女瘟疫醫生外觀 500 金幣"}</span></div>
+      <div class="score-row"><span>目前共有</span><span>${G.lobbyBalance} 大廳金幣 · ${lobbyStatusText()}</span></div>
     </div>`:""}
     ${uploadHTML}
     <p style="margin-top:16px">牌組 ${G.deck.length} 張 · 金幣 ${G.gold} · 用時 ${time}</p>
@@ -6196,8 +6422,8 @@ function buySkin(id){
       if(lobbyCoins()<item.price){ toast("大廳金幣不足"); showLobbyShop(); return; }
       addLobbyCoins(-item.price);
       setSkinUnlocked(id,true);
-      plaguePreviewLocked=false;
-      const data=readLobby(); data.variant.plague=id; writeLobby(data);
+      previewLocked[item.base]=false;
+      const data=readLobby(); data.variant[item.base]=id; writeLobby(data);
       selectedClass=id;
       SFX.victory();
       showLobbyShop();
@@ -6211,7 +6437,7 @@ function useSkinFromShop(id){
   closeModal();
   if(G&&G.screen!=="end"){ toast("已解鎖，下一局在選角畫面切換使用"); return; }
   G=null;
-  setPlagueVariant(id);
+  setVariant(CLASSES[id].skinOf,id);
 }
 
 /* ================= Admin 工具（帳號密碼登入） =================
@@ -6326,7 +6552,8 @@ function showAdminPanel(){
       <button type="button" class="btn" onclick="adminAddLobby(1000)">+1000</button>
       <input type="number" id="admin-lobby-n" value="500" aria-label="自訂大廳金幣數量">
       <button type="button" class="btn btn-gold" onclick="adminAddLobby()">加入自訂數量</button>
-      <button type="button" class="btn btn-ghost" onclick="adminToggleSkin()">${skinUnlocked("plagueF")?"鎖定女瘟疫醫生":"解鎖女瘟疫醫生"}</button>
+      <button type="button" class="btn btn-ghost" onclick="adminToggleSkin('warriorF')">${skinUnlocked("warriorF")?"鎖定女戰士":"解鎖女戰士"}</button>
+      <button type="button" class="btn btn-ghost" onclick="adminToggleSkin('plagueF')">${skinUnlocked("plagueF")?"鎖定女瘟疫醫生":"解鎖女瘟疫醫生"}</button>
     </div>
     <h3>局內資源${G?"":"（需先開始一局或開人偶戰）"}</h3>
     <div class="admin-row">
@@ -6380,10 +6607,11 @@ function adminAddLobby(n){
   SFX.coin(); showAdminPanel(); if(!G) render();
   toast("大廳金幣 "+(n>=0?"+":"")+n+"，目前 "+lobbyCoins());
 }
-function adminToggleSkin(){
-  plaguePreviewLocked=false;
-  setSkinUnlocked("plagueF",!skinUnlocked("plagueF"));
-  if(selectedClass==="plagueF"&&!skinUnlocked("plagueF")) selectedClass="plague";
+function adminToggleSkin(id){
+  const base=CLASSES[id].skinOf;
+  previewLocked[base]=false;
+  setSkinUnlocked(id,!skinUnlocked(id));
+  if(selectedClass===id&&!skinUnlocked(id)) selectedClass=base;
   showAdminPanel(); if(!G) render();
 }
 function adminAddGold(n){
@@ -6655,6 +6883,8 @@ function showHelp(){
       <div><b>中毒</b>：回合開始時受到等量傷害，然後 -1 層。無視格擋。</div>
       <div><b>厄運</b>：死靈法師專屬，回合開始受等量傷害且不消退。</div>
       <div><b>寄生</b>：女瘟疫醫生專屬，層數不消退。敵人回合開始時受到等同層數一半（向上取整）的傷害（無視格擋），你回復等同該傷害一半（向下取整）的生命。疊高後用「引爆蠱蟲」等牌移除寄生，打出等同層數倍數的爆發傷害並大量回血。神器可以擋下寄生。</div>
+      <div><b>殘血狂怒</b>：女戰士專屬，生命越低傷害越高。每缺少完整的 10% 最大生命算 1 階（10% 以下最高 9 階），每階攻擊傷害 +6%，最高 +54%；卡面傷害即時跟著生命變化，戰鬥中點她身上的「殘血狂怒 +X%」標籤看目前階數。能力牌「緋紅怒意」「緋紅形態」可提高每階加成。</div>
+      <div><b>迴避死亡</b>：女戰士專屬。戰鬥中受到致命傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打牌失去生命都算），15% 機率以 1 點生命活下來並跳出飄字；格擋先抵擋，每次致命傷害各自判定，多段攻擊每一下都可能觸發。起始遺物「緋紅髮帶」+10%（合計 25%）並在成功後給 12 點格擋；迴避失敗才消耗精靈瓶／蜥蜴尾巴，戰鬥外事件扣血不觸發。</div>
       <div><b>力量 / 敏捷</b>：攻擊傷害 / 格擋 +層數，本場戰鬥有效。</div>
       <div><b>專注</b>：法師元素球效果 +層數，本場戰鬥有效。</div>
       <div><b>元素球</b>：回合結束時觸發被動，引導超過欄位或用卡牌激發時觸發激發效果。閃電：隨機敵人 4+專注傷害，激發 8+專注；冰霜：格擋 2+專注，激發 5+專注；烈焰：所有敵人 3+專注傷害，激發 6+專注；電漿：下回合 +1 能量，激發立刻 +2 能量。</div>
@@ -6663,9 +6893,9 @@ function showHelp(){
       <div><b>荊棘</b>：被攻擊時反彈等量傷害，本場戰鬥有效。 <b>再生</b>：回合開始回復等量生命並 -1 層。 <b>鎖定</b>：元素球對其傷害 +50%，每回合 -1 層。</div>
       <div><b>卡牌關鍵字</b>（顯示在卡面下方）：<b>消耗</b>=打出後本場戰鬥移除，不進棄牌堆；<b>虛無</b>=回合結束時若在手牌中自動消失；<b>固有</b>=戰鬥第一回合必定抽到；<b>保留</b>=回合結束時不棄掉；<b>無法打出</b>=只能佔位置或等它消失。</div>
       <div><b>招式預告</b>：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。</div>
-      <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；女瘟疫醫生未解鎖時她的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
+      <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時她們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
       <div><b>存檔碼</b>：主畫面「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。</div>
-      <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（第一批：女瘟疫醫生 500 金幣，蠱蟲寄生機制與專屬卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽），其他職業外觀陸續推出。</div>
+      <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女瘟疫醫生、女戰士各 500 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽），其他職業外觀陸續推出。</div>
       <div><b>狀態牌 / 詛咒牌</b>：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。</div>
     </div>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
@@ -6795,9 +7025,33 @@ function flushFx(){
   });
   C.shakeQueue=[];
 }
+/* ===== 女戰士：殘血狂怒／迴避死亡 =====
+   殘血狂怒階數：每缺少完整的 10% 最大生命 1 階，最高 9 階；
+   女戰士每階攻擊傷害 +6%，能力牌（緋紅怒意／緋紅形態）再提高每階加成。
+   其他職業在無盡模式拿到她的能力牌時，只有能力給的每階加成。
+   迴避死亡機率：女戰士基礎 15%，緋紅髮帶 +10%，能力牌再往上加，上限 90%。 */
+function bloodRageTiers(){
+  if(typeof G==="undefined"||!G||!G.maxHp) return 0;
+  return Math.max(0,Math.min(9,Math.floor((G.maxHp-Math.max(0,G.hp))*10/G.maxHp)));
+}
+function bloodRagePerTier(){
+  if(typeof G==="undefined"||!G) return 0;
+  return (G.cls==="warriorF"?6:0)+powerStacks("wfFury");
+}
+function bloodRagePct(){ return bloodRageTiers()*bloodRagePerTier(); }
+function deathDodgePct(){
+  if(typeof G==="undefined"||!G) return 0;
+  const pct=(G.cls==="warriorF"?15:0)+(hasRelic("crimsonRibbon")?10:0)+powerStacks("wfUndying");
+  return Math.min(90,pct);
+}
 function calcAttack(base,atkSt,defSt){
   let dmg=base+(atkSt.str||0);
   if(atkSt.weak>0) dmg=Math.floor(dmg*.75);
+  /* 殘血狂怒只加在玩家的攻擊上（敵人攻擊不吃），力量／虛弱後、易傷前 */
+  if(typeof G!=="undefined"&&G&&G.combat&&atkSt===G.combat.st){
+    const brp=bloodRagePct();
+    if(brp>0) dmg=Math.floor(dmg*(1+brp/100));
+  }
   if(defSt&&defSt.vuln>0) dmg=Math.floor(dmg*1.5);
   return Math.max(0,dmg);
 }
@@ -6846,8 +7100,22 @@ function applyHpLoss(n,opts){
   if(C&&hasRelic("helix")&&!C.helixUsed){ C.helixUsed=true; queueFloat("player","防止傷害","info"); return 0; }
   if(hasRelic("tungsten")) n=Math.max(0,n-1);
   if(n<=0) return 0;
+  /* 女戰士迴避死亡：戰鬥中致命傷害先判定，成功只扣到剩 1 點生命；
+     每次致命傷害各自判定（多段攻擊每一下都算），失敗才走精靈瓶／蜥蜴尾巴 */
+  let dodged=false;
+  if(C&&!C.adminDummy&&G.hp-n<=0){
+    const pct=deathDodgePct();
+    if(pct>0&&Math.random()*100<pct){ dodged=true; n=Math.max(0,G.hp-1); }
+  }
   G.hp-=n; G.stats.damageTaken+=n;
-  queueFloat("player","-"+n,opts.cls||"dmg");
+  if(dodged){
+    G.hp=1;
+    queueFloat("player","迴避死亡！","dodge");
+    C.log="迴避死亡！以 1 點生命活了下來。";
+    SFX.power();
+    if(hasRelic("crimsonRibbon")) gainBlock(12);
+  }
+  if(n>0) queueFloat("player","-"+n,opts.cls||"dmg");
   if(C) C.shakeQueue.push("player");
   SFX.hurt();
   if(C){
@@ -6939,12 +7207,14 @@ function addPower(id,stacks,def,up){
     corruption:"腐化",juggernaut:"重甲衝鋒",heatsinks:"散熱器",helloWorld:"你好世界",loop:"迴圈",static:"靜電釋放",
     storm:"風暴",biased:"偏見認知",creative:"創意 AI",echo:"回聲形態",electro:"電動力學",machine:"機器學習",
     boneLord:"骸骨君王",soulHarvest:"靈魂收穫",undying:"不死意志",noxious:"毒氣",miasma:"培養皿",
-    plagueHeart:"瘟疫之心",oath:"醫者誓言",magnetism:"磁力",guNest:"蠱巢",guMother:"溫蠱爐",guHeart:"母蠱之心",guOath:"共生誓約"};
+    plagueHeart:"瘟疫之心",oath:"醫者誓言",magnetism:"磁力",guNest:"蠱巢",guMother:"溫蠱爐",guHeart:"母蠱之心",guOath:"共生誓約",
+    wfFury:"緋紅怒意",wfBloodArmor:"血鎧",wfUndying:"瀕死本能",wfForm:"緋紅形態"};
   const icons={demon:"demon",metal:"shield",rupture:"drop",barricade:"shield",berserk:"flame",brutality:"drop",
     corruption:"skull",juggernaut:"shield",heatsinks:"flame",helloWorld:"book",loop:"refresh",static:"zap",
     storm:"wind",biased:"eye",creative:"book",echo:"refresh",electro:"zap",machine:"book",
     boneLord:"crown",soulHarvest:"ghost",undying:"heart",noxious:"wind",miasma:"flask",
-    plagueHeart:"heart",oath:"heart",magnetism:"magnet",guNest:"bug",guMother:"flask",guHeart:"heart",guOath:"heart"};
+    plagueHeart:"heart",oath:"heart",magnetism:"magnet",guNest:"bug",guMother:"flask",guHeart:"heart",guOath:"heart",
+    wfFury:"flame",wfBloodArmor:"shield",wfUndying:"eye",wfForm:"flame"};
   /* 說明文在獲得能力時就把 {powN} 等佔位符換成實際數值，
      之後點狀態標籤看說明時顯示的才是真的效果（升級版用 descUp） */
   const fallbackDesc={boneLord:"本場戰鬥你的骷髏傷害 +"+stacks+"。",
@@ -7034,6 +7304,7 @@ function startPlayerTurn(){
   if(G.hp<=0) return;
   // powers at turn start
   if(powerStacks("demon")) C.st.str+=powerStacks("demon");
+  if(powerStacks("wfForm")) C.st.str+=powerStacks("wfForm");
   if(powerStacks("noxious")) aliveEnemies().forEach(e=>applyStatus(e.st,"poison",powerStacks("noxious")));
   if(powerStacks("guNest")) aliveEnemies().forEach(e=>applyStatus(e.st,"parasite",powerStacks("guNest")));
   if(hasRelic("mercury")) aliveEnemies().forEach(e=>damageEnemy(e,3,{}));
@@ -7615,6 +7886,27 @@ const SPECIALS={
   pfBloodBlade(inst,d,target){ if(target)
     damageEnemy(target,calcAttack((target.st.parasite||0)-(G.combat.st.str||0),G.combat.st,target.st),{isAttack:true}); },
   pfForm(){ addPower("guMother",2,null); },
+  /* 女戰士：殘血流派 */
+  wfDrawLow(){ if(G.hp<=G.maxHp/2) drawCards(1); },
+  wfLowBonus(inst,d,target){ if(target&&G.hp<=G.maxHp/2)
+    damageEnemy(target,calcAttack(d.bonus,G.combat.st,target.st),{isAttack:true}); },
+  wfLowBlock(inst,d){ if(G.hp<=G.maxHp/2) gainBlock(d.bonus); },
+  wfExecute(inst,d,target){ if(target&&!target.dead&&target.hp<=target.maxHp*0.3)
+    damageEnemy(target,calcAttack(d.bonus,G.combat.st,target.st),{isAttack:true}); },
+  wfMissing(inst,d,target){ if(target&&!target.dead){
+    const extra=Math.ceil(Math.max(0,G.maxHp-G.hp)/4);
+    if(extra>0) damageEnemy(target,calcAttack(extra-(G.combat.st.str||0),G.combat.st,target.st),{isAttack:true}); } },
+  wfBreath(){ if(G.hp<=G.maxHp/2){ G.combat.energy+=1; drawCards(1); } },
+  wfDrink(){ if(G.hp<=G.maxHp/2){ const healed=healPlayer(3);
+    if(healed>0) queueFloat("player","+"+healed,"heal"); } },
+  wfFinale(inst,d){ if(G.hp<=G.maxHp/2)
+    aliveEnemies().forEach(e=>damageEnemy(e,calcAttack(d.bonus,G.combat.st,e.st),{isAttack:true})); },
+  wfForm(){ addPower("wfFury",4,null); addPower("wfUndying",10,null); },
+  wfReap(inst,d,target,x,ctx){ const healed=healPlayer(3*ctx.targetsBefore);
+    if(healed>0) queueFloat("player","+"+healed,"heal"); },
+  wfRage(){ G.combat.st.str+=bloodRageTiers(); },
+  wfComeback(inst,d){ const healed=healPlayer(Math.floor(G.maxHp*(d.pct||25)/100));
+    if(healed>0){ queueFloat("player","+"+healed,"heal"); SFX.heal(); } },
   pfKing(){ let total=0;
     aliveEnemies().slice().forEach(e=>{ const amt=e.st.parasite||0;
       if(amt>0) total+=damageEnemy(e,amt*2,{ignoreBlock:true,cls:"poison"}); });
@@ -7686,6 +7978,7 @@ async function endTurn(){
   audio();
   // end of player turn
   if(powerStacks("metal")) gainBlock(powerStacks("metal"));
+  if(powerStacks("wfBloodArmor")&&G.hp<=G.maxHp/2) gainBlock(powerStacks("wfBloodArmor"));
   if(C.flexStr){ C.st.str-=C.flexStr; C.flexStr=0; }
   C.hand.slice().forEach(c=>{
     if(c.id==="s_burn") applyHpLoss(2,{});
@@ -7905,6 +8198,7 @@ const STATUS_DEFS=[
   ["poison","flask","中毒","poison"],["parasite","bug","寄生","poison"],["doom","moon","厄運","poison"],["lockOn","target","鎖定","bad"],
   ["regen","heart","再生","good"],["thorns","leaf","荊棘","good"],
   ["artifact","gem","神器","good"],["intangible","ghost","無形","good"],["ritual","candle","儀式","bad"],
+  ["bloodRage","flame","殘血狂怒","good"],["deathDodge","eye","迴避死亡","good"],
 ];
 function statusChips(st,isPlayer){
   /* 標籤可點按／懸停看說明（見下方 STATUS_INFO 與事件委派）。
@@ -7912,6 +8206,11 @@ function statusChips(st,isPlayer){
   let html=STATUS_DEFS.filter(([k])=>st[k]).map(([k,ic,label,cls])=>
     `<span class="status-chip ${cls}" data-status="${k}" data-stacks="${st[k]}" role="button" tabindex="0" aria-label="${label} ${st[k]} 層，點一下查看說明">${icon(ic)}${label} ${st[k]}</span>`).join("");
   if(isPlayer&&G.combat){
+    /* 女戰士特性標籤：即時顯示目前增傷%與迴避死亡機率，點按看算法 */
+    if(G.cls==="warriorF"||powerStacks("wfFury")>0)
+      html+=`<span class="status-chip good" data-status="bloodRage" data-stacks="${bloodRagePct()}" role="button" tabindex="0" aria-label="殘血狂怒 +${bloodRagePct()}%，點一下查看說明">${icon("flame")}殘血狂怒 +${bloodRagePct()}%</span>`;
+    if(G.cls==="warriorF"||deathDodgePct()>0)
+      html+=`<span class="status-chip good" data-status="deathDodge" data-stacks="${deathDodgePct()}" role="button" tabindex="0" aria-label="迴避死亡 ${deathDodgePct()}%，點一下查看說明">${icon("eye")}迴避死亡 ${deathDodgePct()}%</span>`;
     html+=G.combat.powers.map((p,i)=>
       `<span class="status-chip good" data-power="${i}" role="button" tabindex="0" aria-label="能力「${esc(p.name)}」，點一下查看說明">${icon(p.icon)}${esc(p.name)}${p.stacks>1?" "+p.stacks:""}</span>`).join("");
   }
@@ -7952,6 +8251,11 @@ const STATUS_INFO={
     now:n=>`目前 ${n} 層：還可以抵擋 ${n} 次負面狀態。`},
   intangible:{desc:"受到的傷害變為 1 點：不管原本多痛，每一下最多扣 1 點（格擋照常先抵擋這 1 點）。層數會撐到對方整回合打完，到自己下一回合開始時才減少 1 層，所以 1 層就能完整擋下對方接下來一整回合的攻擊。",
     now:n=>`目前 ${n} 層：受到的傷害變為 1 點，可擋下對方接下來 ${n} 個回合的攻擊（每到自己回合開始 -1 層）。`},
+  bloodRage:{desc:"女戰士的特性。依目前生命計算階數：每缺少完整的 10% 最大生命算 1 階（生命 90% 以下 1 階、80% 以下 2 階，依此類推，10% 以下最高 9 階），每階攻擊傷害 +6%，最高 +54%。傷害在力量與虛弱計算後乘上此加成（小數捨去），再計算敵人的易傷；卡面傷害數字會即時跟著目前生命變化。能力牌「緋紅怒意」「緋紅形態」可以提高每階加成。",
+    now:n=>{ const pct=G&&G.maxHp?Math.floor((G.maxHp-Math.max(0,G.hp))*100/G.maxHp):0;
+      return `目前 ${G?G.hp:0} / ${G?G.maxHp:0} 生命，缺少 ${pct}%：殘血狂怒 ${bloodRageTiers()} 階，攻擊傷害 +${bloodRagePct()}%（每階 +${bloodRagePerTier()}%）。`; }},
+  deathDodge:{desc:"女戰士的特性。戰鬥中受到會讓生命歸零的傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打出卡牌失去生命都算），有 15% 機率迴避死亡：該次傷害只扣到剩 1 點生命，你不會死亡，並跳出「迴避死亡！」飄字。格擋先抵擋，扣完格擋仍致命才判定；每次致命傷害各自判定，多段攻擊每一下都可能觸發。起始遺物「緋紅髮帶」讓機率 +10%（合計 25%）並在成功後給 12 點格擋，能力牌「瀕死本能」「緋紅形態」可以再提高。迴避失敗才會消耗精靈瓶／蜥蜴尾巴復活；戰鬥外事件失去生命不觸發。",
+    now:n=>`目前迴避死亡機率 ${deathDodgePct()}%（基礎 15%${hasRelic("crimsonRibbon")?"＋緋紅髮帶 10%":""}${powerStacks("wfUndying")?"＋能力 "+powerStacks("wfUndying")+"%":""}）。`},
   ritual:{desc:"每回合結束時獲得等同層數的力量，越拖攻擊越痛。層數不會減少，必須盡快擊殺或用降低力量的牌壓制。",
     now:n=>`目前 ${n} 層：每回合結束力量 +${n}。`},
 };
