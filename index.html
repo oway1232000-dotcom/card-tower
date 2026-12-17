@@ -1364,10 +1364,15 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.39.10";
+const GAME_VERSION="1.39.11";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.39.11",date:"2026-12-17",title:"怪物圖片破圖修復：邊緣殘片與被切的主體重畫",notes:[
+    "全面檢查全部怪物圖片，修復破圖：煉獄騎士、火焰僕從、熔心炎龍、虛空巨獸、熔岩泰坦、火蜥蜴、血魔法師、無光衛兵重畫新圖，主體完整不再被邊緣切掉，也沒有別隻怪物的殘片黏在邊上",
+    "燼火信徒移除左邊緣殘片；烈焰九頭蛇與無光魔王巴爾縮回畫面內，火焰與翅膀不再貼著邊緣被切",
+    "只換圖片不改數值，玩法、卡池與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.39.10",date:"2026-12-17",title:"破盾效果登場，翻屍體不再朝自己劈",notes:[
     "新增破盾效果：玩家或怪物的格擋被打穿時，藍色護盾光圈會先出現裂紋，再碎成碎片飛散，中心對準角色／怪物圖片正中央，一眼看得出格擋被破了",
     "修正「翻屍體」特效：它是撿戰利品的自我牌，不再出現戰士劈砍朝自己打，改為金光閃爍、戰利品飛入手牌的撿取感",
@@ -3068,6 +3073,11 @@ const EN={
 "多隻怪物同時在場時，每一招各自打中自己的目標中心；Boss 的大圖也一樣打在正中央，手機與電腦都適用":"With several monsters on the field, each attack hits its own target's center; big Boss art is hit dead-center too, on phone and desktop alike.",
 "所有職業的卡牌都套用該職業特效：戰士與女戰士左右劈、法師導引球、男法師奧術球、死靈法師骷髏偷揍、女死靈法師亡靈鬼魂穿身、瘟疫與女瘟疫中毒骷髏頭、恢復綠十字，無色卡用通用彗星；自我與能力牌的特效落在角色身上，打向怪物的每一招都打在怪物圖片正中央，特效不擋操作、不拖慢節奏":"Every class card now plays its class effect: Warrior and Female Warrior slash left and right, the Mage throws orbs, the Male Mage throws arcane orbs, the Necromancer's skeleton punches, the Female Necromancer's Undead ghost passes through, Plague and Female Plague raise the poisoned skull, healing shows green crosses, and colorless cards use a generic comet. Self and Power cards play their effect on your character; anything aimed at a monster lands dead-center on its image. Effects never block input or slow the pace.",
 "特效只動畫面不改數值，玩法、卡池與存檔完全不變，更新後接著玩就好":"Effects are visual only — gameplay, card pools, and saves are unchanged, so just keep playing after updating.",
+/* 怪物破圖修復（v1.39.11） */
+"怪物圖片破圖修復：邊緣殘片與被切的主體重畫":"Monster Art Fixes: Edge Fragments and Cut-Off Bodies Redrawn",
+"全面檢查全部怪物圖片，修復破圖：煉獄騎士、火焰僕從、熔心炎龍、虛空巨獸、熔岩泰坦、火蜥蜴、血魔法師、無光衛兵重畫新圖，主體完整不再被邊緣切掉，也沒有別隻怪物的殘片黏在邊上":"Every monster image was checked and the broken ones fixed: Inferno Knight, Flame Minion, Moltenheart Flame Dragon, Void Beast, Magma Titan, Fire Salamander, Blood Mage, and Lightless Guard got redrawn art — bodies are whole, nothing is cut off at the edges, and no fragments of other monsters cling to the borders.",
+"燼火信徒移除左邊緣殘片；烈焰九頭蛇與無光魔王巴爾縮回畫面內，火焰與翅膀不再貼著邊緣被切":"The Cinder Cultist's left-edge fragment is removed; Pyro Hydra and Baal the Lightless Demon King are scaled back inside the frame so flames and wings are no longer sliced by the border.",
+"只換圖片不改數值，玩法、卡池與存檔完全不變，更新後接著玩就好":"Art only — gameplay, card pools, and saves are unchanged, so just keep playing after updating.",
 /* 破盾與自我牌特效（v1.39.10） */
 "破盾效果登場，翻屍體不再朝自己劈":"Shield-Break Effect Arrives; Loot the Corpse No Longer Slashes Yourself",
 "新增破盾效果：玩家或怪物的格擋被打穿時，藍色護盾光圈會先出現裂紋，再碎成碎片飛散，中心對準角色／怪物圖片正中央，一眼看得出格擋被破了":"New shield-break effect: when your or a monster's Block is broken through, the blue shield ring cracks first, then shatters into flying shards, centered on the exact center of the character/monster image — you can see the Block break at a glance.",
