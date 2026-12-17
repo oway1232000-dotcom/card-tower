@@ -567,6 +567,9 @@ body.dragging-card{cursor:grabbing}
 .fx-lootcard svg{width:58%;height:58%}
 .fx-selfglow{border-radius:50%;mix-blend-mode:screen}
 .fx-proj{filter:drop-shadow(0 4px 8px rgba(0,0,0,.55)) drop-shadow(0 0 9px rgba(255,255,255,.35))}
+.fx-supernova{inset:0;width:100%;height:100%}
+.fx-supernova .fx-nova-back{position:absolute;inset:0}
+.fx-supernova canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fx-burst{border-radius:50%;border:3px solid rgba(245,214,123,.95);
   box-shadow:0 0 24px rgba(245,200,90,.8),inset 0 0 26px rgba(245,200,90,.5);mix-blend-mode:screen}
 
@@ -1364,10 +1367,14 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.39.12";
+const GAME_VERSION="1.39.13";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.39.13",date:"2026-12-17",title:"男法師「超新星」衝擊幀特效：全螢幕黑白閃爍",notes:[
+    "男法師稀有卡「超新星」新增專屬衝擊幀特效：打出的瞬間全螢幕黑白反轉快速閃爍，星芒與放射墨線以怪物圖片正中央為中心爆開，約 0.37 秒後顏色回來，留下一道紫色光帶緩緩淡出",
+    "特效只動畫面不改數值，玩法、卡池與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.39.12",date:"2026-12-17",title:"性轉職業解鎖價改回 500 大廳金幣",notes:[
     "價格調整：大廳商店四位性轉職業（女瘟疫醫生、女戰士、男法師、女死靈法師）的解鎖價由 2000 大廳金幣改回 500 大廳金幣，買了永久解鎖；已經解鎖的玩家不受影響",
   ]},
@@ -3099,6 +3106,9 @@ const EN={
 "玩家特效置中：電漿、冰霜、恢復與格擋護盾都在角色正中央":"Player Effects Centered: Plasma, Frost, Healing, and Block Shield on Your Character's Center",
 "玩家身上的特效跟怪物一樣校準：電漿電弧、冰霜雪花與護盾光圈、恢復綠十字，現在都以角色圖片的正中央為中心，不再偏到頭頂或下方":"Effects on your character are calibrated like the monsters': Plasma arcs, the Frost snowflake and shield ring, and healing green crosses are now centered on the exact center of your character's image, instead of sitting above the head or below center.",
 "新增格擋護盾特效：每次獲得格擋，角色圖片正中央會張開藍色護盾與光圈，一眼看得出格擋有加上":"New Block shield effect: whenever you gain Block, a blue shield and ring open at the exact center of your character's image, so you can see the Block land.",
+/* 超新星衝擊幀（v1.39.13） */
+"男法師「超新星」衝擊幀特效：全螢幕黑白閃爍":"Male Mage Supernova Impact Frame: Full-Screen Black-and-White Flash",
+"男法師稀有卡「超新星」新增專屬衝擊幀特效：打出的瞬間全螢幕黑白反轉快速閃爍，星芒與放射墨線以怪物圖片正中央為中心爆開，約 0.37 秒後顏色回來，留下一道紫色光帶緩緩淡出":"The Male Mage rare card Supernova gets a dedicated impact-frame effect: the moment it is played, the whole screen flashes in inverted black and white while a starburst and radial ink strokes explode from the exact center of the monster's image. Color returns after about 0.37 seconds, leaving a violet light ribbon that slowly fades.",
 };
 /* 帶數字／名稱的句型：[正則, (match, tr)=>英文]，tr 可遞迴翻譯擷取到的名稱 */
 const EN_PATTERNS=[
@@ -7687,6 +7697,12 @@ function fxClassEffect(d,uid,snap,hitIdx,ctx){
     return 0;
   }
   if(d.block&&!d.dmg&&!d.poison&&!d.parasite) return 0; /* 純格擋防禦牌（如隔離）：只有身上藍護盾，不套職業攻擊特效打怪 */
+  if(d.id==="mf_nova"){
+    /* 超新星衝擊幀：全體攻擊只播一次全螢幕衝擊幀，中心對準第一隻怪物正中央 */
+    if(ctx){ if(ctx.novaSeen) return 640; ctx.novaSeen=true; }
+    queueFx("supernova",{uid:uid,snap:snap,delay:280});
+    return 640;
+  }
   const proj=FX_PROJECTILE[d.id];
   if(proj){
     if(ctx){ ctx.projSeen=ctx.projSeen||new Set(); ctx.projSeen.add(d.id+":"+uid); }
@@ -8175,9 +8191,140 @@ function fxProjectile(f){
     }
   }
 }
+
+/* 男法師「超新星」衝擊幀（v1.39.13）：全螢幕黑白反轉快速閃爍＋星芒放射，
+   中心對準怪物圖片正中央；約 0.37 秒（11/30 秒）顏色回來，紫色光帶淡出至 0.67 秒。
+   視覺改編自 00GameDevs 的 Impact Frame 2（衝擊幀 2）：
+   原版是 Three.js/WebGL 後製，需要 3D 場景與深度，本遊戲是 2D DOM，
+   改用全螢幕 canvas＋backdrop-filter 重現同等視覺，不載入 Three.js。
+   授權：MIT License，Copyright (c) 2026 00GameDevs (@00vchannel)。
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, subject to the condition that the above copyright
+   notice and this permission notice shall be included in all copies or
+   substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS",
+   WITHOUT WARRANTY OF ANY KIND. */
+function fxSupernova(f){
+  const r=fxEnemyRect(f.uid,f.snap); if(!r) return;
+  const layer=fxLayerEl(); if(!layer||layer.childElementCount>220) return;
+  const wrap=document.createElement("div");
+  wrap.className="fx fx-supernova"; wrap.style.opacity="1";
+  const back=document.createElement("div"); back.className="fx-nova-back";
+  const cv=document.createElement("canvas");
+  wrap.appendChild(back); wrap.appendChild(cv); layer.appendChild(wrap);
+  const vw=innerWidth, vh=innerHeight, dpr=Math.min(1.5,devicePixelRatio||1);
+  cv.width=Math.round(vw*dpr); cv.height=Math.round(vh*dpr);
+  const g=cv.getContext("2d"); g.scale(dpr,dpr);
+  const cx=r.cx, cy=r.cy, unit=Math.min(vw,vh);
+  /* 確定性亂數：放射墨線與碎點每場一致，不閃爍亂跳 */
+  let seed=203171; const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223|0)>>>0)/4294967296;
+  const rays=[]; for(let i=0;i<30;i++) rays.push({a:rnd()*Math.PI*2,l:.45+rnd()*.85,w:.006+rnd()*.02});
+  const specks=[]; for(let i=0;i<90;i++) specks.push({a:rnd()*Math.PI*2,d:rnd(),s:.6+rnd()*1.6});
+  const teeth=[]; for(let i=0;i<56;i++) teeth.push(.75+rnd()*.55);
+  const DUR=11/30, VIS=20/30; /* 與原版相同：0.37 秒回色、0.67 秒光帶淡完 */
+  const delay=f.delay||0; let t0=null, done=false;
+  const cleanup=()=>{ if(done) return; done=true; wrap.remove(); };
+  setTimeout(cleanup,delay+VIS*1000+500); /* 保險絲：rAF 卡住也移除 */
+  const ease=x=>1-Math.pow(1-x,3);
+  function draw(now){
+    if(done) return;
+    if(t0===null) t0=now;
+    const t=(now-t0)/1000;
+    if(t>=VIS){ cleanup(); return; }
+    const frame=Math.floor(t*30);
+    const dark=frame<3||(frame>=5&&frame<7)||frame>=9; /* 原版 darkField 節奏 */
+    if(t<DUR){
+      const bf=dark?"grayscale(1) invert(1) contrast(1.65) brightness(.92)"
+                   :"grayscale(1) contrast(1.75) brightness(1.28)";
+      back.style.backdropFilter=bf; back.style.webkitBackdropFilter=bf;
+      back.style.background=dark?"rgba(0,0,0,.16)":"rgba(255,255,255,.20)";
+    }else{
+      back.style.backdropFilter="none"; back.style.webkitBackdropFilter="none";
+      back.style.background="transparent";
+    }
+    g.clearRect(0,0,vw,vh);
+    const ink=dark?"255,255,255":"12,10,18";
+    if(t<DUR){
+      const p=ease(Math.min(1,t/.30));           /* 爆開進度 */
+      const impl=frame<5?.55+.45*(frame/5):1;    /* 前幾幀先收束再爆 */
+      const grow=p*impl;
+      /* 放射墨線 */
+      g.fillStyle="rgba("+ink+",.92)";
+      rays.forEach(ry=>{
+        const len=unit*1.05*ry.l*grow, wdt=unit*ry.w*(1.4-p*.6);
+        const dx=Math.cos(ry.a), dy=Math.sin(ry.a), px=-dy, py=dx;
+        const bx=cx+dx*unit*.05, by=cy+dy*unit*.05;
+        g.beginPath();
+        g.moveTo(bx+px*wdt,by+py*wdt);
+        g.lineTo(cx+dx*len,cy+dy*len);
+        g.lineTo(bx-px*wdt,by-py*wdt);
+        g.closePath(); g.fill();
+      });
+      /* 日冕齒環 */
+      const rr=unit*(.13+.17*p);
+      g.beginPath();
+      teeth.forEach((tv,i)=>{
+        const a=i/teeth.length*Math.PI*2, rad=rr*tv;
+        const x=cx+Math.cos(a)*rad, y=cy+Math.sin(a)*rad;
+        i?g.lineTo(x,y):g.moveTo(x,y);
+      });
+      g.closePath();
+      g.fillStyle="rgba("+ink+",.30)"; g.fill();
+      g.strokeStyle="rgba("+ink+",.85)"; g.lineWidth=2; g.stroke();
+      /* 四芒星（橫長、直短，穿過怪物正中央） */
+      const Lx=unit*.80*grow, Ly=unit*.60*grow, tw=unit*.030*(1.2-p*.5);
+      const starArm=(tx,ty,bx,by)=>{
+        g.beginPath(); g.moveTo(tx,ty);
+        g.lineTo(cx+bx,cy+by); g.lineTo(cx-bx,cy-by);
+        g.closePath(); g.fill();
+      };
+      g.fillStyle="rgba("+ink+",.96)";
+      starArm(cx-Lx,cy,0,tw); starArm(cx+Lx,cy,0,tw);
+      starArm(cx,cy-Ly,tw*.8,0); starArm(cx,cy+Ly,tw*.8,0);
+      /* 反色小星核＋紫色奧術核心 */
+      const sx=Lx*.30, sy=Ly*.30, sw=tw*.5;
+      g.fillStyle=dark?"rgba(12,10,18,.9)":"rgba(255,255,255,.92)";
+      starArm(cx-sx,cy,0,sw); starArm(cx+sx,cy,0,sw);
+      starArm(cx,cy-sy,sw*.8,0); starArm(cx,cy+sy,sw*.8,0);
+      const core=g.createRadialGradient(cx,cy,0,cx,cy,unit*.10);
+      core.addColorStop(0,"rgba(233,213,255,.95)");
+      core.addColorStop(.4,"rgba(180,120,255,.75)");
+      core.addColorStop(1,"rgba(109,40,201,0)");
+      g.fillStyle=core; g.beginPath(); g.arc(cx,cy,unit*.10,0,7); g.fill();
+      /* 向外飛散的碎點針線 */
+      g.strokeStyle="rgba("+ink+",.8)"; g.lineWidth=1.6; g.beginPath();
+      specks.forEach(sp=>{
+        const d0=unit*(.08+sp.d*.75*p), d1=d0+unit*.05*sp.s;
+        g.moveTo(cx+Math.cos(sp.a)*d0,cy+Math.sin(sp.a)*d0);
+        g.lineTo(cx+Math.cos(sp.a)*d1,cy+Math.sin(sp.a)*d1);
+      });
+      g.stroke();
+    }
+    /* 紫色光帶：回色後橫貫中心緩緩淡出（原版 ribbon） */
+    if(t>.30){
+      const a=Math.max(0,1-(t-.30)/(VIS-.30));
+      const grad=g.createLinearGradient(0,cy-unit*.09,0,cy+unit*.09);
+      grad.addColorStop(0,"rgba(180,120,255,0)");
+      grad.addColorStop(.5,"rgba(216,180,254,"+(.55*a)+")");
+      grad.addColorStop(1,"rgba(180,120,255,0)");
+      g.fillStyle=grad; g.beginPath();
+      const wob=unit*.02;
+      g.moveTo(0,cy+Math.sin(t*9)*wob);
+      for(let x=0;x<=vw;x+=vw/16)
+        g.lineTo(x,cy+Math.sin(x/vw*7.6+t*7)*wob+(x/vw-.5)*unit*.1);
+      for(let x=vw;x>=0;x-=vw/16)
+        g.lineTo(x,cy+unit*.07+Math.sin(x/vw*7.6+t*7)*wob+(x/vw-.5)*unit*.1);
+      g.closePath(); g.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  setTimeout(()=>requestAnimationFrame(draw),delay);
+}
 const FX_SPAWNERS={card:fxFlyCard,slash:fxSlash,orb:fxOrbFly,plasma:fxPlasma,frost:fxFrost,
   skeleton:fxSkeleton,ghost:fxGhost,poison:fxPoisonSkull,heal:fxHeal,burst:fxBurst,shield:fxShield,
-  shieldbreak:fxShieldBreak,selfglow:fxSelfGlow,loot:fxLoot,projectile:fxProjectile};
+  shieldbreak:fxShieldBreak,selfglow:fxSelfGlow,loot:fxLoot,projectile:fxProjectile,supernova:fxSupernova};
 let fxSeq=0;
 function flushFxQueue(){
   if(!fxQueue.length) return;
