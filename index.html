@@ -538,6 +538,29 @@ body.dragging-card{cursor:grabbing}
 .combat-log{position:relative;z-index:2;flex:none;margin-top:8px;text-align:center;color:var(--muted);font-size:13px;height:20px;line-height:20px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
 .combat-log b{color:#e8e3d3}
 
+
+/* ---------- 戰鬥特效精緻版（v1.39.6） ----------
+   全部特效在 #fx-layer 覆蓋層播放（pointer-events:none），只動 transform/opacity，
+   結算照常即時完成、不等動畫，手機不卡不拖節奏；prefers-reduced-motion 時直接略過。 */
+#fx-layer{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden}
+#fx-layer .fx{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity}
+.fx-card{filter:drop-shadow(0 14px 26px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(245,214,123,.55))}
+.fx-card .gcard{margin:0!important;transition:none}
+.fx-trail{border-radius:50%;mix-blend-mode:screen}
+.fx-slash{filter:drop-shadow(0 0 10px rgba(240,60,80,.85)) drop-shadow(0 0 26px rgba(200,20,50,.5))}
+.fx-orb{border-radius:50%;mix-blend-mode:screen;display:grid;place-items:center;color:#fff}
+.fx-orb svg{width:62%;height:62%}
+.fx-ring{border-radius:50%;border:3px solid rgba(140,220,255,.9);
+  box-shadow:0 0 22px rgba(90,180,255,.75),inset 0 0 26px rgba(90,180,255,.45);mix-blend-mode:screen}
+.fx-snow{color:#cfeeff;filter:drop-shadow(0 0 9px rgba(110,200,255,.95))}
+.fx-arc{color:#c99aff;filter:drop-shadow(0 0 8px rgba(160,90,255,.95))}
+.fx-skel{color:#e8f5e0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.65)) drop-shadow(0 0 8px rgba(120,220,150,.5))}
+.fx-ghost{color:#a8f5dc;filter:drop-shadow(0 0 14px rgba(70,230,190,.85))}
+.fx-skull{color:#b8f07a;filter:drop-shadow(0 0 11px rgba(140,230,70,.9))}
+.fx-skull.parasite{color:#ffb8d8;filter:drop-shadow(0 0 11px rgba(240,110,180,.9))}
+.fx-cross{color:#8ff5a0;filter:drop-shadow(0 0 8px rgba(80,230,120,.9))}
+.fx-spark{border-radius:50%;background:radial-gradient(circle,#eaffea,#6fe88a 55%,transparent 72%);mix-blend-mode:screen}
+
 /* hand：選牌列、手牌、按鈕列全部固定高度，選牌／出牌／抽牌／手牌空了都不跳 */
 .hand-zone{margin-top:10px;min-width:0;max-width:100%}
 .sel-bar{
@@ -1324,6 +1347,7 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
 <div id="status-info-root"></div>
 <div id="status-tip" hidden></div>
 <div id="card-zoom" hidden></div>
+<div id="fx-layer" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
@@ -1331,10 +1355,18 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.39.5";
+const GAME_VERSION="1.39.6";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.39.6",date:"2026-12-17",title:"戰鬥特效精緻版：出牌棄牌飛弧線，各職業攻擊都有自己的招式",notes:[
+    "出牌與棄牌大升級：卡牌沿著弧線軌跡飛出，帶金色彗星光暈拖尾——打出的牌飛向目標（非指定目標的牌飛向戰場中央），棄掉的牌依序飛進棄牌堆，每張約 0.4–0.5 秒，多張短間隔依序飛，不拖節奏",
+    "戰士與女戰士：攻擊改為緋紅劍光——單段攻擊左右劈交替，兩段攻擊先左劈再右劈依序落下，不交叉",
+    "法師與男法師：閃電球與烈焰球沿弧線飛去打怪物（黃色／橘色拖尾），電漿球在角色身上竄紫色電弧，冰霜球在角色身上旋轉六角雪花並張開藍色護盾光圈",
+    "死靈法師與女死靈法師：回合結束骷髏會衝過去偷揍敵人再跑回來；女死靈法師的亡靈詞綴觸發時，鬼魂會穿過敵人身體",
+    "瘟疫醫生與女瘟疫醫生：敵人中毒（或被寄生）時，頭上會浮現中毒骷髏頭；回復生命時，角色身上有綠色十字與光點緩緩上升",
+    "性轉職業與原版共用同職業特效；特效只動畫面不改數值，玩法、卡池與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.39.5",date:"2026-12-17",title:"2.0 改版倒數計時：主畫面看得到還剩多久",notes:[
     "主畫面最上方新增 2.0 改版倒數計時橫幅，即時跳秒，顯示距離 2.0 上線還剩幾天幾時幾分幾秒；上線時間會依你所在地區的時區自動換算顯示，各地區看到的剩餘時間相同",
     "其他玩法、數值、卡池與存檔完全不變，更新後接著玩就好",
@@ -2989,6 +3021,14 @@ const EN={
 "主畫面最上方新增 2.0 改版倒數計時橫幅，即時跳秒，顯示距離 2.0 上線還剩幾天幾時幾分幾秒；上線時間會依你所在地區的時區自動換算顯示，各地區看到的剩餘時間相同":"A 2.0 update countdown banner now sits at the top of the main screen, ticking every second to show how many days, hours, minutes, and seconds remain until 2.0 launches. The launch time is converted to your local time zone automatically, and the remaining time is the same in every region.",
 "2.0 改版倒數":"2.0 Update Countdown",
 "2.0 即將上線":"2.0 launching soon",
+/* 戰鬥特效精緻版（v1.39.6） */
+"戰鬥特效精緻版：出牌棄牌飛弧線，各職業攻擊都有自己的招式":"Polished Combat Effects: Cards Fly in Arcs, Every Class Attacks Its Own Way",
+"出牌與棄牌大升級：卡牌沿著弧線軌跡飛出，帶金色彗星光暈拖尾——打出的牌飛向目標（非指定目標的牌飛向戰場中央），棄掉的牌依序飛進棄牌堆，每張約 0.4–0.5 秒，多張短間隔依序飛，不拖節奏":"Playing and discarding cards is upgraded: cards fly out along an arc with a golden comet-glow trail — played cards fly to their target (untargeted cards fly to the center of the battlefield), and discarded cards fly into the discard pile one after another, about 0.4–0.5 seconds each in quick succession, never slowing the pace.",
+"戰士與女戰士：攻擊改為緋紅劍光——單段攻擊左右劈交替，兩段攻擊先左劈再右劈依序落下，不交叉":"Warrior and Female Warrior: attacks now land as crimson sword arcs — single hits alternate left and right slashes, and two-hit attacks slash left then right in sequence, never crossing.",
+"法師與男法師：閃電球與烈焰球沿弧線飛去打怪物（黃色／橘色拖尾），電漿球在角色身上竄紫色電弧，冰霜球在角色身上旋轉六角雪花並張開藍色護盾光圈":"Mage and Male Mage: Lightning and Flame orbs arc over to strike monsters (yellow / orange trails), Plasma orbs crackle with purple arcs on your character, and Frost orbs spin a hexagonal snowflake over a blue shield ring.",
+"死靈法師與女死靈法師：回合結束骷髏會衝過去偷揍敵人再跑回來；女死靈法師的亡靈詞綴觸發時，鬼魂會穿過敵人身體":"Necromancer and Female Necromancer: at end of turn your skeletons dash over, punch an enemy, and run back; when the Female Necromancer's Undead trait triggers, a ghost passes through the enemy's body.",
+"瘟疫醫生與女瘟疫醫生：敵人中毒（或被寄生）時，頭上會浮現中毒骷髏頭；回復生命時，角色身上有綠色十字與光點緩緩上升":"Plague Doctor and Female Plague Doctor: when an enemy is Poisoned (or Parasitized), a poisoned skull rises above its head; when you heal, green crosses and sparkles drift up over your character.",
+"性轉職業與原版共用同職業特效；特效只動畫面不改數值，玩法、卡池與存檔完全不變，更新後接著玩就好":"Gender-swapped classes share their base class's effects. Effects are visual only — gameplay, card pools, and saves are unchanged, so just keep playing after updating.",
 };
 /* 帶數字／名稱的句型：[正則, (match, tr)=>英文]，tr 可遞迴翻譯擷取到的名稱 */
 const EN_PATTERNS=[
@@ -3358,7 +3398,7 @@ function trEnText(s){
   return out;
 }
 /* ---- 简体中文：字元對照（繁簡成對連寫）＋大陸用語片語 ---- */
-const ZH_CN_PAIRS="緋绯髮发瀕濒甦苏凜凛櫻樱嵐岚颯飒丟丢並并亂乱佇伫佈布佔占併并來来個个們们備备傳传傷伤傾倾僕仆價价儀仪儲储內内兩两別别刪删則则剛刚創创劃划劍剑劑剂動动務务勝胜勢势勵励匯汇區区卻却員员問问啟启喚唤喪丧單单嗎吗嘆叹嘯啸噴喷嚇吓圍围圓圆圖图團团執执堅坚場场塗涂塵尘墜坠墮堕墳坟壇坛壓压壘垒壞坏壯壮夠够夢梦夾夹奧奥學学實实審审寫写寬宽寶宝將将專专尋寻對对導导屍尸層层屬属崗岗師师帳帐帶带幣币幾几廳厅張张強强彈弹後后徑径從从復复恆恒恥耻惡恶態态慣惯慮虑憤愤憶忆應应懸悬懼惧戰战戲戏拋抛捨舍捲卷掃扫掛挂換换揮挥損损搶抢撐撑撥拨撲扑擇择擊击擋挡據据擠挤擬拟擴扩擺摆攔拦敗败敵敌數数斬斩斷断於于時时暈晕暫暂書书會会東东桿杆條条棄弃業业極极樂乐樓楼標标樣样樹树機机橫横檔档檢检檻槛欄栏權权歡欢歸归殘残殺杀殼壳氣气決决沒没淨净淵渊減减渦涡測测湊凑湧涌準准溝沟溫温滅灭滿满漸渐漿浆潰溃澤泽濾滤瀆渎瀏浏為为無无煉炼煙烟熱热熾炽燈灯燒烧營营燼烬爍烁爐炉爛烂爭争爾尔牆墙狀状獄狱獎奖獨独獲获獵猎獸兽獻献現现環环甕瓮產产畫画異异當当疊叠瘋疯療疗癒愈發发盡尽盤盘確确碼码礎础禦御禱祷種种稱称穫获竄窜竊窃筆笔節节範范簡简籠笼籤签紀纪約约紅红紋纹純纯級级細细紹绍終终組组絆绊結结絕绝給给絨绒統统絲丝經经綠绿維维網网綴缀緊紧線线編编緩缓練练縮缩總总績绩繃绷繞绕繪绘繳缴繼继續续纏缠罰罚義义習习聖圣聲声聳耸職职聽听脈脉脫脱腦脑腳脚膚肤膽胆臉脸臟脏臨临與与舉举舊旧荊荆莊庄萊莱萬万蓋盖蕩荡藍蓝藥药處处虛虚號号蝕蚀螢萤蟲虫蠱蛊蠻蛮術术衛卫衝冲裏里補补裝装裡里製制複复褻亵見见規规視视親亲覺觉覽览觀观觸触訂订計计訓训記记設设訴诉詛诅詞词詢询試试話话該该詳详認认語语誠诚誤误說说調调請请諧谐講讲證证識识譯译護护讀读變变讓让豐丰貝贝負负責责買买費费貼贴資资質质賭赌賴赖購购贅赘贏赢蹟迹蹤踪躍跃車车軍军較较載载輕轻輪轮輯辑輸输轉转迴回這这連连進进遊游運运過过達达遞递遠远適适遲迟選选遺遗還还邊边邏逻醫医釋释針针鈕钮銀银銅铜鋒锋鋪铺鋸锯鋼钢錄录錘锤錢钱錨锚錯错鍊炼鍛锻鍵键鎖锁鎢钨鎧铠鏈链鏡镜鏢镖鏽锈鐘钟鐵铁鑰钥長长門门閃闪閉闭開开閒闲間间閱阅關关陰阴陸陆陽阳階阶隕陨際际隨随險险隻只雙双雜杂離离難难雲云電电霧雾靈灵靜静響响頁页頂顶項项順顺須须預预頓顿領领頭头頻频顆颗題题額额願愿類类顯显風风飛飞飲饮飾饰養养餘余館馆餵喂饌馔騎骑騰腾驅驱驗验驚惊髏髅體体鬥斗魘魇鮮鲜鱗鳞鳥鸟鳴鸣鵝鹅鹽盐麼么黃黄點点齊齐齒齿龍龙龕龛篩筛響响詠咏鳴鸣夾夹";
+const ZH_CN_PAIRS="軌轨緻致暢畅跡迹緋绯髮发瀕濒甦苏凜凛櫻樱嵐岚颯飒丟丢並并亂乱佇伫佈布佔占併并來来個个們们備备傳传傷伤傾倾僕仆價价儀仪儲储內内兩两別别刪删則则剛刚創创劃划劍剑劑剂動动務务勝胜勢势勵励匯汇區区卻却員员問问啟启喚唤喪丧單单嗎吗嘆叹嘯啸噴喷嚇吓圍围圓圆圖图團团執执堅坚場场塗涂塵尘墜坠墮堕墳坟壇坛壓压壘垒壞坏壯壮夠够夢梦夾夹奧奥學学實实審审寫写寬宽寶宝將将專专尋寻對对導导屍尸層层屬属崗岗師师帳帐帶带幣币幾几廳厅張张強强彈弹後后徑径從从復复恆恒恥耻惡恶態态慣惯慮虑憤愤憶忆應应懸悬懼惧戰战戲戏拋抛捨舍捲卷掃扫掛挂換换揮挥損损搶抢撐撑撥拨撲扑擇择擊击擋挡據据擠挤擬拟擴扩擺摆攔拦敗败敵敌數数斬斩斷断於于時时暈晕暫暂書书會会東东桿杆條条棄弃業业極极樂乐樓楼標标樣样樹树機机橫横檔档檢检檻槛欄栏權权歡欢歸归殘残殺杀殼壳氣气決决沒没淨净淵渊減减渦涡測测湊凑湧涌準准溝沟溫温滅灭滿满漸渐漿浆潰溃澤泽濾滤瀆渎瀏浏為为無无煉炼煙烟熱热熾炽燈灯燒烧營营燼烬爍烁爐炉爛烂爭争爾尔牆墙狀状獄狱獎奖獨独獲获獵猎獸兽獻献現现環环甕瓮產产畫画異异當当疊叠瘋疯療疗癒愈發发盡尽盤盘確确碼码礎础禦御禱祷種种稱称穫获竄窜竊窃筆笔節节範范簡简籠笼籤签紀纪約约紅红紋纹純纯級级細细紹绍終终組组絆绊結结絕绝給给絨绒統统絲丝經经綠绿維维網网綴缀緊紧線线編编緩缓練练縮缩總总績绩繃绷繞绕繪绘繳缴繼继續续纏缠罰罚義义習习聖圣聲声聳耸職职聽听脈脉脫脱腦脑腳脚膚肤膽胆臉脸臟脏臨临與与舉举舊旧荊荆莊庄萊莱萬万蓋盖蕩荡藍蓝藥药處处虛虚號号蝕蚀螢萤蟲虫蠱蛊蠻蛮術术衛卫衝冲裏里補补裝装裡里製制複复褻亵見见規规視视親亲覺觉覽览觀观觸触訂订計计訓训記记設设訴诉詛诅詞词詢询試试話话該该詳详認认語语誠诚誤误說说調调請请諧谐講讲證证識识譯译護护讀读變变讓让豐丰貝贝負负責责買买費费貼贴資资質质賭赌賴赖購购贅赘贏赢蹟迹蹤踪躍跃車车軍军較较載载輕轻輪轮輯辑輸输轉转迴回這这連连進进遊游運运過过達达遞递遠远適适遲迟選选遺遗還还邊边邏逻醫医釋释針针鈕钮銀银銅铜鋒锋鋪铺鋸锯鋼钢錄录錘锤錢钱錨锚錯错鍊炼鍛锻鍵键鎖锁鎢钨鎧铠鏈链鏡镜鏢镖鏽锈鐘钟鐵铁鑰钥長长門门閃闪閉闭開开閒闲間间閱阅關关陰阴陸陆陽阳階阶隕陨際际隨随險险隻只雙双雜杂離离難难雲云電电霧雾靈灵靜静響响頁页頂顶項项順顺須须預预頓顿領领頭头頻频顆颗題题額额願愿類类顯显風风飛飞飲饮飾饰養养餘余館馆餵喂饌馔騎骑騰腾驅驱驗验驚惊髏髅體体鬥斗魘魇鮮鲜鱗鳞鳥鸟鳴鸣鵝鹅鹽盐麼么黃黄點点齊齐齒齿龍龙龕龛篩筛響响詠咏鳴鸣夾夹";
 const ZH_CN_MAP={};
 for(let i=0;i<ZH_CN_PAIRS.length;i+=2) ZH_CN_MAP[ZH_CN_PAIRS[i]]=ZH_CN_PAIRS[i+1];
 const ZH_CN_PHRASES=[
@@ -5463,7 +5503,11 @@ function gainGold(n){
 function healPlayer(n){
   n=Math.max(0,Math.floor(n));
   const before=G.hp; G.hp=Math.min(G.maxHp,G.hp+n);
-  return G.hp-before;
+  const healed=G.hp-before;
+  /* 恢復特效：綠色十字上升＋光點（同一次結算多次回復只播一次，不洗版） */
+  if(healed>0&&typeof G!=="undefined"&&G.combat&&!fxQueue.some(f=>f.type==="heal"))
+    queueFx("heal",{snap:fxLastSnap,delay:120});
+  return healed;
 }
 function loseHpOutside(n){
   if(hasRelic("tungsten")) n=Math.max(0,n-1);
@@ -7407,8 +7451,365 @@ function startCombat(kind,enemyIds,opts){
   startPlayerTurn();
   renderCombat();
 }
+/* ================= 戰鬥特效精緻版（v1.39.6） =================
+   設計：邏輯結算照常即時完成，特效只在 #fx-layer 覆蓋層播放，
+   不等動畫、不擋操作；傷害數字／受擊閃爍可帶 delay 與特效落點對齊。
+   觸發點：出牌／棄牌飛弧線、戰士緋紅劍光、法師導引球（被動＋激發）、
+   死靈骷髏偷揍、亡靈鬼魂穿身、瘟疫中毒骷髏頭、回復綠十字。
+   性轉職業與原版共用同職業特效（以職業家族判定）。 */
+const FX_REDUCED=(()=>{ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } })();
+let fxQueue=[];            /* 待播放特效（render 後 flushFx 統一生成，位置才準） */
+let fxContext=null;         /* 目前結算來源：{kind:"card"|"orb"|"skeleton"|"undead"|..., d, snap, hits:{}} */
+let warriorSlashFlip=false; /* 單段攻擊左右劈交替 */
+let pendingPlayRect=null;   /* 拖曳出牌時卡牌放開的位置（飛行動畫起點） */
+function fxFamily(cls){ return {warrior:"warrior",warriorF:"warrior",mage:"mage",mageF:"mage",
+  necro:"necro",necroF:"necro",plague:"plague",plagueF:"plague"}[cls]||cls; }
+function queueFx(type,opts){ if(FX_REDUCED) return; fxQueue.push(Object.assign({type:type},opts||{})); }
+function fxRectOf(el){ if(!el) return null; const r=el.getBoundingClientRect();
+  if(!r.width&&!r.height) return null;
+  return {left:r.left,top:r.top,width:r.width,height:r.height,cx:r.left+r.width/2,cy:r.top+r.height/2}; }
+/* 結算前先拍下位置：敵人死掉後寬度收起、卡牌離手後消失，特效仍飛向原本位置 */
+function fxSnapshot(){
+  const snap={enemies:{},cards:{}};
+  document.querySelectorAll(".enemy[data-enemy-uid]").forEach(el=>{
+    snap.enemies[el.dataset.enemyUid]=fxRectOf(el.querySelector(".enemy-art"))||fxRectOf(el); });
+  document.querySelectorAll(".hand .gcard[data-card-uid]").forEach(el=>{
+    snap.cards[el.dataset.cardUid]={rect:fxRectOf(el),html:el.outerHTML}; });
+  snap.player=fxRectOf(document.querySelector(".player-portrait"))||
+              fxRectOf(document.querySelector('[data-float="player"]'));
+  snap.field=fxRectOf(document.querySelector(".battlefield"));
+  snap.discard=fxRectOf(document.querySelector('[data-pile="discard"]'));
+  snap.draw=fxRectOf(document.querySelector('[data-pile="draw"]'));
+  snap.exhaust=fxRectOf(document.querySelector('[data-pile="exhaust"]'));
+  snap.skelRow=fxRectOf(document.querySelector(".skeletons-row"));
+  return snap;
+}
+function fxEnemyRect(uid,snap){
+  if(snap&&snap.enemies&&snap.enemies[uid]) return snap.enemies[uid];
+  const el=document.querySelector('[data-float="e'+uid+'"]');
+  return el?(fxRectOf(el.querySelector(".enemy-art"))||fxRectOf(el)):null;
+}
+function fxPlayerRect(snap){
+  return (snap&&snap.player)||fxRectOf(document.querySelector(".player-portrait"))||
+         fxRectOf(document.querySelector('[data-float="player"]'));
+}
+function fxLayerEl(){ return document.getElementById("fx-layer"); }
+function fxSpawn(cls,html,w,h){
+  const layer=fxLayerEl(); if(!layer) return null;
+  if(layer.childElementCount>220) return null; /* 保險絲：特效再多也不拖垮手機 */
+  const el=document.createElement("div");
+  el.className="fx "+cls; el.innerHTML=html||""; el.style.opacity="0";
+  if(w) el.style.width=w+"px"; if(h) el.style.height=h+"px";
+  layer.appendChild(el); return el;
+}
+function fxAnimate(el,frames,opts){
+  if(!el) return;
+  const anim=el.animate(frames,Object.assign({fill:"both",easing:"ease-out"},opts||{}));
+  const done=()=>el.remove();
+  if(anim&&anim.finished) anim.finished.then(done).catch(done);
+  setTimeout(done,((opts&&opts.delay)||0)+((opts&&opts.duration)||500)+400);
+}
+/* 弧線路徑：起訖點＋抬高的中點（二次貝茲取樣成 keyframes） */
+function fxArcFrames(from,to,lift,extra){
+  const mx=(from.cx+to.cx)/2, my=Math.min(from.cy,to.cy)-lift;
+  const frames=[];
+  for(let i=0;i<=8;i++){
+    const t=i/8, u=1-t;
+    const x=u*u*from.cx+2*u*t*mx+t*t*to.cx;
+    const y=u*u*from.cy+2*u*t*my+t*t*to.cy;
+    frames.push(Object.assign({offset:t,
+      transform:"translate("+(x)+"px,"+(y)+"px) translate(-50%,-50%)"},extra?extra(t):{}));
+  }
+  return frames;
+}
+/* 彗星光暈拖尾：沿同一弧線灑一串漸小漸淡的光點 */
+function fxTrail(from,to,color,delay,dur,count,size,lift){
+  count=count||11; size=size||15;
+  for(let i=0;i<count;i++){
+    const dot=fxSpawn("fx-trail","",size,size);
+    if(!dot) return;
+    dot.style.background="radial-gradient(circle,#fffbe8 0%,"+color+" 45%,transparent 72%)";
+    const frames=fxArcFrames(from,to,lift||70,t=>({
+      opacity:t<.12?t/.12*.85:(1-t)*.85,
+      scale:String(Math.max(.12,1-i/count*.75))}));
+    /* scale 需併進 transform 才有效，改寫 frames */
+    frames.forEach(f=>{ f.transform+=" scale("+f.scale+")"; delete f.scale; });
+    fxAnimate(dot,frames,{duration:dur,delay:delay+i*16,easing:"cubic-bezier(.3,.6,.4,1)"});
+  }
+}
+/* 卡牌飛行：複製卡面沿弧線飛向目標，縮小＋微旋轉＋金色拖尾 */
+function fxFlyCard(f){
+  const from=f.from, to=f.to; if(!from||!to) return;
+  const dur=f.dur||460, delay=f.delay||0;
+  fxTrail(from,to,"rgba(245,200,90,.95)",delay,dur,11,16,f.lift||84);
+  const wrap=fxSpawn("fx-card",f.html,from.width,from.height);
+  if(!wrap) return;
+  const card=wrap.firstElementChild;
+  if(card){ card.removeAttribute("onclick"); card.removeAttribute("onpointerdown");
+    card.style.width=from.width+"px"; card.style.height=from.height+"px";
+    card.style.setProperty("--cw",from.width+"px"); }
+  const rot=(to.cx>=from.cx?1:-1)*7;
+  const frames=fxArcFrames(from,to,f.lift||84,t=>({
+    opacity:t<.78?1:Math.max(0,1-(t-.78)/.22)}));
+  frames.forEach((fr,i)=>{ const t=i/8;
+    fr.transform+=" rotate("+(rot*Math.sin(t*Math.PI))+"deg) scale("+(1-.46*t)+")"; });
+  fxAnimate(wrap,frames,{duration:dur,delay:delay,easing:"cubic-bezier(.3,.65,.35,1)"});
+}
+/* 戰士緋紅劍光：月牙劍弧，左劈／右劈鏡像，依序落下不交叉 */
+function fxSlash(f){
+  const r=fxEnemyRect(f.uid,f.snap); if(!r) return;
+  const size=Math.max(96,Math.min(168,r.width*1.15));
+  const el=fxSpawn("fx-slash",
+    '<svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true">'+
+    '<defs><linearGradient id="fxSlashG'+f.seq+'" x1="0" y1="0" x2="1" y2="1">'+
+    '<stop offset="0" stop-color="#fff0f2"/><stop offset=".45" stop-color="#ff5a72"/>'+
+    '<stop offset="1" stop-color="#c40f2e" stop-opacity=".15"/></linearGradient></defs>'+
+    '<path d="M14 96 Q30 26 104 12 Q52 44 40 104 Q24 104 14 96 Z" fill="url(#fxSlashG'+f.seq+')"/>'+
+    '<path d="M20 92 Q36 34 96 18" fill="none" stroke="#ffe3e8" stroke-width="3.4" stroke-linecap="round"/></svg>',
+    size,size);
+  if(!el) return;
+  const dir=f.dir==="right"?-1:1; /* 左劈：由左上往右下；右劈鏡像 */
+  fxAnimate(el,[
+    {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scaleX("+dir+") rotate(-24deg) scale(.72)"},
+    {opacity:1,offset:.32,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scaleX("+dir+") rotate(6deg) scale(1.06)"},
+    {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scaleX("+dir+") rotate(20deg) scale(1.14)"}
+  ],{duration:340,delay:f.delay||0,easing:"cubic-bezier(.2,.7,.3,1)"});
+}
+/* 法師導引球：閃電（黃）／烈焰（橘）弧線飛去打怪物 */
+function fxOrbFly(f){
+  const from=fxPlayerRect(f.snap), to=fxEnemyRect(f.uid,f.snap);
+  if(!from||!to) return;
+  const conf=f.orb==="flame"
+    ?{color:"rgba(255,140,40,.95)",bg:"radial-gradient(circle at 38% 32%,#fff3c4,#ff9a2e 55%,#c2451e)",ic:"flame"}
+    :{color:"rgba(255,216,61,.95)",bg:"radial-gradient(circle at 38% 32%,#fffbe0,#ffd83d 55%,#c79a1e)",ic:"zap"};
+  const start={cx:from.cx,cy:from.top+6};
+  const dur=430, delay=f.delay||0;
+  fxTrail(start,to,conf.color,delay,dur,12,15,96);
+  const el=fxSpawn("fx-orb",icon(conf.ic),34,34);
+  if(!el) return;
+  el.style.background=conf.bg;
+  el.style.boxShadow="0 0 20px "+conf.color;
+  const frames=fxArcFrames(start,to,96,t=>({opacity:t<.85?1:Math.max(0,1-(t-.85)/.15)}));
+  frames.forEach((fr,i)=>{ fr.transform+=" scale("+(1-.25*(i/8))+")"; });
+  fxAnimate(el,frames,{duration:dur,delay:delay,easing:"cubic-bezier(.3,.65,.35,1)"});
+}
+/* 電漿球：角色身上紫色電弧竄動 */
+function fxPlasma(f){
+  const r=fxPlayerRect(f.snap); if(!r) return;
+  for(let i=0;i<3;i++){
+    const w=r.width*(0.75+i*.22), h=r.height*(0.8+i*.16);
+    const el=fxSpawn("fx-arc",
+      '<svg viewBox="0 0 100 120" width="100%" height="100%" aria-hidden="true" fill="none" '+
+      'stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+
+      '<path d="M58 4 L34 44 L50 46 L28 88 L66 40 L50 38 L74 6"/>'+
+      '<path d="M26 30 L44 58 L32 62 L52 104" opacity=".75"/>'+
+      '<path d="M80 34 L62 64 L76 68 L58 108" opacity=".6"/></svg>',w,h);
+    if(!el) return;
+    fxAnimate(el,[
+      {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(.9) rotate(-3deg)"},
+      {opacity:1,offset:.25,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(1.04) rotate(2deg)"},
+      {opacity:.25,offset:.55,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(.97) rotate(-2deg)"},
+      {opacity:.9,offset:.78,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(1.05) rotate(1deg)"},
+      {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(1.1) rotate(0deg)"}
+    ],{duration:520,delay:(f.delay||0)+i*70,easing:"ease-out"});
+  }
+}
+/* 冰霜球：畫好的六角雪花旋轉＋藍色護盾光圈（不用 emoji） */
+function fxFrost(f){
+  const r=fxPlayerRect(f.snap); if(!r) return;
+  const ringSize=Math.max(r.width,r.height)*1.28;
+  const ring=fxSpawn("fx-ring","",ringSize,ringSize);
+  if(ring) fxAnimate(ring,[
+    {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(.72)"},
+    {opacity:1,offset:.3,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(1)"},
+    {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(1.12)"}
+  ],{duration:760,delay:f.delay||0,easing:"ease-out"});
+  let spokes="";
+  for(let i=0;i<6;i++){
+    spokes+='<g transform="rotate('+(i*60)+' 50 50)"><path d="M50 50 V12 M50 24 L40 14 M50 24 L60 14 M50 36 L42 28 M50 36 L58 28"/></g>';
+  }
+  const size=Math.min(104,r.width*.92);
+  const el=fxSpawn("fx-snow",
+    '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" fill="none" '+
+    'stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+
+    spokes+'<circle cx="50" cy="50" r="7"/></svg>',size,size);
+  if(!el) return;
+  fxAnimate(el,[
+    {opacity:0,transform:"translate("+r.cx+"px,"+(r.top+8)+"px) translate(-50%,-50%) rotate(0deg) scale(.6)"},
+    {opacity:1,offset:.28,transform:"translate("+r.cx+"px,"+(r.top+8)+"px) translate(-50%,-50%) rotate(70deg) scale(1)"},
+    {opacity:0,transform:"translate("+r.cx+"px,"+(r.top+8)+"px) translate(-50%,-50%) rotate(150deg) scale(1.08)"}
+  ],{duration:760,delay:f.delay||0,easing:"ease-out"});
+}
+/* 死靈骷髏：衝過去偷揍敵人（揮拳）再跑回來 */
+function fxSkeleton(f){
+  const home=(f.snap&&f.snap.skelRow)||fxPlayerRect(f.snap);
+  const to=fxEnemyRect(f.uid,f.snap);
+  if(!home||!to) return;
+  const start={cx:home.left+18+(f.i||0)*10,cy:home.cy};
+  const punch={cx:to.left+6,cy:to.cy+8};
+  const el=fxSpawn("fx-skel",
+    '<svg viewBox="0 0 48 56" width="100%" height="100%" aria-hidden="true" fill="none" '+
+    'stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+
+    '<path d="M24 4a10 10 0 0 1 10 10c0 4-2 6-4.4 7.4V26H18.4v-4.6C16 20 14 18 14 14A10 10 0 0 1 24 4z" fill="rgba(20,32,24,.85)"/>'+
+    '<circle cx="20" cy="15" r="2" fill="currentColor"/><circle cx="28" cy="15" r="2" fill="currentColor"/>'+
+    '<path d="M21 26v-3M27 26v-3M24 27v13"/>'+
+    '<path d="M15 31c3 2.6 15 2.6 18 0M14.5 35.5c3.2 2.8 15.8 2.8 19 0M16 40c2.8 2.4 13.2 2.4 16 0"/>'+
+    '<path d="M18 44h12M20 44l-5 9M15 53l-3 1M28 44l7 7M35 51l4 1"/>'+
+    '<path d="M24 31l13-5M37 26l5-3M42 23l2-2M24 31l-9 6M15 37l-4 3"/></svg>',50,58);
+  if(!el) return;
+  const midX=(start.cx+punch.cx)/2, midY=Math.min(start.cy,punch.cy)-26;
+  const at=(x,y,rot,sc)=>"translate("+x+"px,"+y+"px) translate(-50%,-50%) rotate("+rot+"deg) scale("+sc+")";
+  fxAnimate(el,[
+    {opacity:0,transform:at(start.cx,start.cy,-6,.9)},
+    {opacity:1,offset:.12,transform:at(start.cx+(punch.cx-start.cx)*.3,start.cy-14,7,1)},
+    {opacity:1,offset:.42,transform:at(midX,midY,-7,1.02)},
+    {opacity:1,offset:.58,transform:at(punch.cx,punch.cy,13,1.12)},   /* 偷揍一拳 */
+    {opacity:1,offset:.68,transform:at(punch.cx-16,punch.cy-8,-9,1)},
+    {opacity:1,offset:.88,transform:at(start.cx+(punch.cx-start.cx)*.25,start.cy-12,6,.96)},
+    {opacity:0,transform:at(start.cx,start.cy,0,.9)}
+  ],{duration:780,delay:f.delay||0,easing:"cubic-bezier(.35,.6,.35,1)"});
+}
+/* 亡靈鬼魂：穿過敵人身體 */
+function fxGhost(f){
+  const from=fxPlayerRect(f.snap), to=fxEnemyRect(f.uid,f.snap);
+  if(!from||!to) return;
+  const start={cx:from.cx,cy:from.cy-6};
+  const end={cx:to.cx+(to.width*.72+34),cy:to.cy-14};
+  fxTrail(start,end,"rgba(110,240,205,.8)",f.delay||0,560,10,14,44);
+  const el=fxSpawn("fx-ghost",
+    '<svg viewBox="0 0 48 56" width="100%" height="100%" aria-hidden="true">'+
+    '<path d="M10 52V26a14 14 0 0 1 28 0v26l-7-5.6L24 52l-7-5.6z" fill="rgba(150,245,220,.34)" '+
+    'stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>'+
+    '<circle cx="18" cy="27" r="2.4" fill="currentColor"/><circle cx="30" cy="27" r="2.4" fill="currentColor"/>'+
+    '<path d="M20 37c2.4 2 5.6 2 8 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',52,60);
+  if(!el) return;
+  const frames=fxArcFrames(start,end,44,t=>({
+    opacity:t<.14?t/.14*.95:(t>.72?Math.max(0,.95-(t-.72)/.28*.95):.95)}));
+  frames.forEach((fr,i)=>{ const t=i/8;
+    fr.transform+=" rotate("+Math.sin(t*Math.PI*2)*6+"deg) scale("+(0.92+.22*Math.sin(t*Math.PI))+")"; });
+  fxAnimate(el,frames,{duration:560,delay:f.delay||0,easing:"cubic-bezier(.3,.6,.4,1)"});
+}
+/* 瘟疫：敵人頭上中毒骷髏頭浮現＋毒泡 */
+function fxPoisonSkull(f){
+  const r=fxEnemyRect(f.uid,f.snap); if(!r) return;
+  const x=r.cx, y=r.top+2;
+  const el=fxSpawn("fx-skull"+(f.parasite?" parasite":""),
+    '<svg viewBox="0 0 48 52" width="100%" height="100%" aria-hidden="true">'+
+    '<path d="M24 3a15 15 0 0 1 15 15c0 6-3 9.4-6.6 11.4V38H15.6v-8.6C12 27.4 9 24 9 18A15 15 0 0 1 24 3z" '+
+    'fill="rgba(24,38,16,.88)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>'+
+    '<circle cx="17.5" cy="19" r="3.2" fill="currentColor"/><circle cx="30.5" cy="19" r="3.2" fill="currentColor"/>'+
+    '<path d="M24 24l-2.6 5h5.2z" fill="currentColor"/>'+
+    '<path d="M19 38v-5M24 38v-5M29 38v-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',46,50);
+  if(el) fxAnimate(el,[
+    {opacity:0,transform:"translate("+x+"px,"+(y+16)+"px) translate(-50%,-50%) scale(.55) rotate(-7deg)"},
+    {opacity:1,offset:.3,transform:"translate("+x+"px,"+(y-6)+"px) translate(-50%,-50%) scale(1.08) rotate(4deg)"},
+    {opacity:1,offset:.62,transform:"translate("+x+"px,"+(y-13)+"px) translate(-50%,-50%) scale(1) rotate(-3deg)"},
+    {opacity:0,transform:"translate("+x+"px,"+(y-30)+"px) translate(-50%,-50%) scale(.92) rotate(2deg)"}
+  ],{duration:820,delay:f.delay||0,easing:"ease-out"});
+  for(let i=0;i<5;i++){
+    const s=7+((i*5)%9);
+    const dot=fxSpawn("fx-trail","",s,s);
+    if(!dot) return;
+    dot.style.background="radial-gradient(circle,#f2ffd8,"+(f.parasite?"rgba(240,110,180,.9)":"rgba(150,230,80,.9)")+" 55%,transparent 74%)";
+    const dx=(i-2)*17, rise=34+((i*13)%26);
+    fxAnimate(dot,[
+      {opacity:0,transform:"translate("+(x+dx)+"px,"+(y+12)+"px) translate(-50%,-50%) scale(.5)"},
+      {opacity:.95,offset:.3,transform:"translate("+(x+dx*1.25)+"px,"+(y-rise*.55)+"px) translate(-50%,-50%) scale(1)"},
+      {opacity:0,transform:"translate("+(x+dx*1.5)+"px,"+(y-rise)+"px) translate(-50%,-50%) scale(1.25)"}
+    ],{duration:720,delay:(f.delay||0)+i*55,easing:"ease-out"});
+  }
+}
+/* 恢復：綠色十字上升＋光點 */
+function fxHeal(f){
+  const r=fxPlayerRect(f.snap); if(!r) return;
+  for(let i=0;i<4;i++){
+    const size=20+((i*7)%12);
+    const el=fxSpawn("fx-cross",
+      '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">'+
+      '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg>',size,size);
+    if(!el) return;
+    const x=r.cx+(i-1.5)*(r.width*.24), y0=r.cy+r.height*.28, rise=r.height*.85+22;
+    fxAnimate(el,[
+      {opacity:0,transform:"translate("+x+"px,"+y0+"px) translate(-50%,-50%) scale(.55)"},
+      {opacity:1,offset:.26,transform:"translate("+(x+(i%2?7:-7))+"px,"+(y0-rise*.5)+"px) translate(-50%,-50%) scale(1)"},
+      {opacity:0,transform:"translate("+x+"px,"+(y0-rise)+"px) translate(-50%,-50%) scale(.85)"}
+    ],{duration:880,delay:(f.delay||0)+i*95,easing:"ease-out"});
+  }
+  for(let i=0;i<7;i++){
+    const s=6+((i*4)%8);
+    const dot=fxSpawn("fx-spark","",s,s);
+    if(!dot) return;
+    const x=r.cx+((i*37)%Math.max(30,r.width))-r.width/2, y0=r.cy+r.height*.3;
+    fxAnimate(dot,[
+      {opacity:0,transform:"translate("+x+"px,"+y0+"px) translate(-50%,-50%) scale(.5)"},
+      {opacity:1,offset:.35,transform:"translate("+(x+(i%2?9:-9))+"px,"+(y0-46-((i*11)%30))+"px) translate(-50%,-50%) scale(1)"},
+      {opacity:0,transform:"translate("+x+"px,"+(y0-92-((i*13)%36))+"px) translate(-50%,-50%) scale(.7)"}
+    ],{duration:900,delay:(f.delay||0)+i*60,easing:"ease-out"});
+  }
+}
+const FX_SPAWNERS={card:fxFlyCard,slash:fxSlash,orb:fxOrbFly,plasma:fxPlasma,frost:fxFrost,
+  skeleton:fxSkeleton,ghost:fxGhost,poison:fxPoisonSkull,heal:fxHeal};
+let fxSeq=0;
+function flushFxQueue(){
+  if(!fxQueue.length) return;
+  const q=fxQueue; fxQueue=[];
+  q.forEach(f=>{ f.seq=++fxSeq; const fn=FX_SPAWNERS[f.type]; if(fn) try{ fn(f); }catch(e){} });
+}
+/* 傷害落點對齊：依結算來源決定特效與數字延遲（毫秒）。
+   戰士單段約 0.28 秒落下（左右交替）；兩段左劈 0.3 秒、右劈 0.5 秒依序；
+   三段以上每段再 +0.18 秒。導引球飛行約 0.43 秒、骷髏偷揍約 0.45 秒、鬼魂穿身約 0.3 秒。 */
+function fxOnDamage(e,opts){
+  const ctx=fxContext;
+  if(!ctx||!e) return 0;
+  ctx.hits=ctx.hits||{};
+  const hitIdx=ctx.hits[e.uid]||0; ctx.hits[e.uid]=hitIdx+1;
+  if(ctx.kind==="orb"&&(ctx.orb==="lightning"||ctx.orb==="flame")){
+    queueFx("orb",{orb:ctx.orb,uid:e.uid,snap:ctx.snap,delay:ctx.delay||0});
+    return 400+(ctx.delay||0);
+  }
+  if(ctx.kind==="skeleton"){
+    queueFx("skeleton",{uid:e.uid,snap:ctx.snap,delay:hitIdx*0+(ctx.delay||0),i:ctx.i||0});
+    return 450+(ctx.delay||0);
+  }
+  if(ctx.kind==="undead"){
+    queueFx("ghost",{uid:e.uid,snap:ctx.snap,delay:0});
+    return 300;
+  }
+  if(ctx.kind==="card"&&ctx.d&&ctx.d.type==="attack"&&opts&&opts.isAttack&&ctx.warrior){
+    let delay,dir;
+    if(ctx.totalHits>=2){ delay=hitIdx===0?300:500+(hitIdx-1)*180; dir=hitIdx%2===0?"left":"right"; }
+    else{ delay=280; dir=ctx.slashDir; }
+    queueFx("slash",{uid:e.uid,snap:ctx.snap,delay:delay,dir:dir});
+    return delay+90;
+  }
+  return 0;
+}
+
+let fxLastSnap=null;
+function fxWithContext(ctx,fn){ const prev=fxContext; fxContext=ctx;
+  try{ return fn(); }finally{ fxContext=prev; } }
+/* 手牌被效果棄掉／消耗／洗回牌堆時，依序飛向對應牌堆 */
+function fxFlyRemovedHandCards(snap,exceptUid,baseDelay){
+  const C=G&&G.combat; if(!C||!snap) return;
+  const inHand=new Set(C.hand.map(c=>c.uid));
+  let i=0;
+  Object.keys(snap.cards).forEach(uidStr=>{
+    const uid=Number(uidStr);
+    if(uid===exceptUid||inHand.has(uid)) return;
+    const info=snap.cards[uidStr]; if(!info||!info.rect) return;
+    let to=snap.discard;
+    if(C.exhaustPile.some(c=>c.uid===uid)) to=snap.exhaust||to;
+    else if(C.draw.some(c=>c.uid===uid)) to=snap.draw||to;
+    if(!to) return;
+    queueFx("card",{from:info.rect,html:info.html,to:{cx:to.cx,cy:to.cy},
+      delay:(baseDelay||40)+i*55,dur:440,lift:64});
+    i++;
+  });
+}
+
 function renderCombat(){ render(); flushFx(); }
-function queueFloat(target,text,cls){ if(G.combat) G.combat.floatQueue.push({target:target,text:text,cls:cls||"dmg"}); }
+function queueFloat(target,text,cls,delay){ if(G.combat) G.combat.floatQueue.push({target:target,text:text,cls:cls||"dmg",delay:delay||0}); }
+function queueShake(target,delay){ if(G.combat) G.combat.shakeQueue.push({target:target,delay:delay||0}); }
 function flushFx(){
   const C=G&&G.combat; if(!C) return;
   const field=document.querySelector(".battlefield"); if(!field) return;
@@ -7417,25 +7818,34 @@ function flushFx(){
     const el=document.querySelector('[data-float="'+f.target+'"]');
     if(!el) return;
     const r=el.getBoundingClientRect();
-    const span=document.createElement("span");
-    span.className="float-num "+f.cls;
-    span.textContent=trText(f.text);
-    span.style.left=(r.left-fr.left+r.width/2+ri(-18,18))+"px";
-    span.style.top=(r.top-fr.top+r.height*0.45-i*6)+"px";
-    field.appendChild(span);
-    setTimeout(()=>span.remove(),1100);
+    const left=r.left-fr.left+r.width/2+ri(-18,18);
+    const top=r.top-fr.top+r.height*0.45-i*6;
+    const spawn=()=>{
+      const span=document.createElement("span");
+      span.className="float-num "+f.cls;
+      span.textContent=trText(f.text);
+      span.style.left=left+"px"; span.style.top=top+"px";
+      field.appendChild(span);
+      setTimeout(()=>span.remove(),1100);
+    };
+    if(f.delay) setTimeout(spawn,f.delay); else spawn();
   });
   C.floatQueue=[];
   C.shakeQueue.forEach(t=>{
-    const parts=String(t).split(":");
-    const el=document.querySelector('[data-float="'+parts[0]+'"]');
-    if(!el) return;
-    const cls=parts[0]==="player"?"shake":(parts[1]==="block"?"hit-block":"hit");
-    el.classList.remove("hit","hit-block","shake");
-    void el.offsetWidth; /* 重新觸發受擊動畫（連擊每一擊都閃） */
-    el.classList.add(cls);
+    const target=typeof t==="string"?t:t.target, delay=typeof t==="string"?0:(t.delay||0);
+    const parts=String(target).split(":");
+    const apply=()=>{
+      const el=document.querySelector('[data-float="'+parts[0]+'"]');
+      if(!el) return;
+      const cls=parts[0]==="player"?"shake":(parts[1]==="block"?"hit-block":"hit");
+      el.classList.remove("hit","hit-block","shake");
+      void el.offsetWidth; /* 重新觸發受擊動畫（連擊每一擊都閃） */
+      el.classList.add(cls);
+    };
+    if(delay) setTimeout(apply,delay); else apply();
   });
   C.shakeQueue=[];
+  flushFxQueue();
 }
 /* ===== 女戰士：殘血狂怒／迴避死亡 =====
    殘血狂怒階數：每缺少完整的 10% 最大生命 1 階，最高 9 階；
@@ -7503,7 +7913,8 @@ function onCardPlayedTraits(inst,d,target){
     const alive=aliveEnemies();
     const t=(target&&!target.dead&&target.hp>0)?target:pick(alive);
     if(t){
-      damageEnemy(t,undeadDamage(),{cls:"undead"});
+      fxWithContext({kind:"undead",snap:fxLastSnap,hits:{}},
+        ()=>damageEnemy(t,undeadDamage(),{cls:"undead"}));
       C.log="亡靈觸發！對「"+t.name+"」造成 "+undeadDamage()+" 點傷害。";
     }
     if(Math.random()*100<undeadEnergyPct()){
@@ -7531,32 +7942,39 @@ function applyStatus(st,key,n){
   if(key==="str"&&n<0&&st.artifact>0){ st.artifact--; return; }
   st[key]=(st[key]||0)+n;
   if(debuffs.includes(key)) st[key]=Math.max(0,st[key]);
+  /* 瘟疫特效：敵人中毒／被寄生時，頭上浮現綠色描邊骷髏頭＋毒泡 */
+  if(n>0&&(key==="poison"||key==="parasite")&&typeof G!=="undefined"&&G.combat){
+    const e=G.combat.enemies.find(x=>x.st===st);
+    if(e) queueFx("poison",{uid:e.uid,snap:fxContext?fxContext.snap:fxLastSnap,
+      parasite:key==="parasite",delay:fxContext&&fxContext.kind==="card"?300:60});
+  }
 }
 function damageEnemy(e,raw,opts){
   opts=opts||{};
   if(!e||e.dead||e.hp<=0||raw<=0) return 0;
   let dmg=Math.floor(raw);
   if(e.st.intangible>0) dmg=Math.min(dmg,1);
+  const fxDelay=fxOnDamage(e,opts); /* 特效落點：劍光／導引球／骷髏／鬼魂與數字同步 */
   if(!opts.ignoreBlock&&e.block>0){
     const absorbed=Math.min(e.block,dmg);
     e.block-=absorbed; dmg-=absorbed;
-    if(absorbed>0) queueFloat("e"+e.uid,"格擋 "+absorbed,"block");
+    if(absorbed>0) queueFloat("e"+e.uid,"格擋 "+absorbed,"block",fxDelay);
   }
-  if(dmg<=0){ SFX.block(); if(G.combat) G.combat.shakeQueue.push("e"+e.uid+":block"); return 0; }
+  if(dmg<=0){ SFX.block(); queueShake("e"+e.uid+":block",fxDelay); return 0; }
   e.hp-=dmg;
   G.stats.damageDealt+=dmg;
   if(G.combat&&G.combat.adminDummy&&G.combat.adminStats&&e.id==="dummy"){
     const AS=G.combat.adminStats;
     AS.total+=dmg; AS.turnDamage+=dmg; AS.maxHit=Math.max(AS.maxHit,dmg);
   }
-  queueFloat("e"+e.uid,"-"+dmg,opts.cls||"dmg");
-  G.combat.shakeQueue.push("e"+e.uid);
+  queueFloat("e"+e.uid,"-"+dmg,opts.cls||"dmg",fxDelay);
+  queueShake("e"+e.uid,fxDelay);
   SFX.hit();
   if(opts.isAttack&&e.st.thorns>0&&G.hp>0) damagePlayer(e.st.thorns,{});
   if(e.hp<=0&&!e.dead){
     e.dead=true; G.stats.kills++;
     SFX.death();
-    queueFloat("e"+e.uid,"擊殺！","gold");
+    queueFloat("e"+e.uid,"擊殺！","gold",fxDelay);
     const sh=powerStacks("soulHarvest");
     if(sh>0){ G.combat.skeletons=Math.min(8,G.combat.skeletons+sh); healPlayer(2); }
   }
@@ -7719,24 +8137,31 @@ function orbDamage(base,e){
   if(e.st.lockOn>0) dmg=Math.floor(dmg*1.5);
   return damageEnemy(e,dmg,{});
 }
+function fxOrbDamage(type,targets,base){
+  targets.forEach((e,i)=>{
+    fxWithContext({kind:"orb",orb:type,snap:fxLastSnap,hits:{},delay:i*80},
+      ()=>orbDamage(base,e));
+  });
+}
 function evokeOrb(type){
   const C=G.combat, focus=C.st.focus||0;
   if(type==="lightning"){
-    if(hasPower("electro")) aliveEnemies().forEach(e=>orbDamage(8+focus,e));
-    else { const t=pick(aliveEnemies()); if(t) orbDamage(8+focus,t); }
+    if(hasPower("electro")) fxOrbDamage(type,aliveEnemies(),8+focus);
+    else { const t=pick(aliveEnemies()); if(t) fxOrbDamage(type,[t],8+focus); }
     SFX.hit();
-  }else if(type==="frost"){ gainBlock(5+focus); SFX.block(); }
-  else if(type==="flame"){ aliveEnemies().forEach(e=>orbDamage(6+focus,e)); SFX.hit(); }
-  else if(type==="plasma"){ C.energy+=2; queueFloat("player","能量 +2","gold"); }
+  }else if(type==="frost"){ queueFx("frost",{snap:fxLastSnap}); gainBlock(5+focus); SFX.block(); }
+  else if(type==="flame"){ fxOrbDamage(type,aliveEnemies(),6+focus); SFX.hit(); }
+  else if(type==="plasma"){ queueFx("plasma",{snap:fxLastSnap});
+    C.energy+=2; queueFloat("player","能量 +2","gold"); }
 }
 function orbPassive(type){
   const C=G.combat, focus=C.st.focus||0;
   if(type==="lightning"){
-    if(hasPower("electro")) aliveEnemies().forEach(e=>orbDamage(3+focus,e));
-    else { const t=pick(aliveEnemies()); if(t) orbDamage(4+focus,t); }
-  }else if(type==="frost") gainBlock(2+focus);
-  else if(type==="flame") aliveEnemies().forEach(e=>orbDamage(3+focus,e));
-  else if(type==="plasma") C.plasmaNext+=1;
+    if(hasPower("electro")) fxOrbDamage(type,aliveEnemies(),3+focus);
+    else { const t=pick(aliveEnemies()); if(t) fxOrbDamage(type,[t],4+focus); }
+  }else if(type==="frost"){ queueFx("frost",{snap:fxLastSnap}); gainBlock(2+focus); }
+  else if(type==="flame") fxOrbDamage(type,aliveEnemies(),3+focus);
+  else if(type==="plasma"){ queueFx("plasma",{snap:fxLastSnap}); C.plasmaNext+=1; }
 }
 function skeletonAttack(){
   const C=G.combat;
@@ -7744,7 +8169,8 @@ function skeletonAttack(){
   for(let i=0;i<C.skeletons;i++){
     const t=pick(aliveEnemies());
     if(!t) break;
-    damageEnemy(t,dmg,{});
+    fxWithContext({kind:"skeleton",snap:fxLastSnap,hits:{},delay:i*115,i:i},
+      ()=>damageEnemy(t,dmg,{}));
   }
   const und=powerStacks("undying");
   if(und>0&&C.skeletons>0) healPlayer(Math.min(5,C.skeletons*und));
@@ -7993,13 +8419,13 @@ function endDrag(ev,cancelled){
     if(dragTargetKind(inst)==="enemy"){
       const btn=enemyElAt(ev.clientX,ev.clientY);
       const enemy=btn?C.enemies.find(e=>e.uid===Number(btn.dataset.enemyUid)&&!e.dead):null;
-      if(enemy){ ds.ghost.remove(); ds.el.classList.remove("drag-source"); playCard(inst,enemy); played=true; }
+      if(enemy){ pendingPlayRect=fxRectOf(ds.ghost); ds.ghost.remove(); ds.el.classList.remove("drag-source"); playCard(inst,enemy); played=true; }
     }else{
       const bf=document.querySelector(".battlefield");
       if(bf){
         const r=bf.getBoundingClientRect();
         if(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom){
-          ds.ghost.remove(); ds.el.classList.remove("drag-source"); playCard(inst,null); played=true;
+          pendingPlayRect=fxRectOf(ds.ghost); ds.ghost.remove(); ds.el.classList.remove("drag-source"); playCard(inst,null); played=true;
         }
       }
     }
@@ -8050,7 +8476,18 @@ const NO_GENERIC_DMG=new Set(["bodySlam","whirlwind","fiendFire","sacrifice","bo
 const NO_GENERIC_BLOCK=new Set(["autoShield","stack","boneArmor","soulShield"]);
 function playCard(inst,target){
   const C=G.combat, d=cDef(inst);
-  if(canPlay(inst)) return;
+  if(canPlay(inst)){ pendingPlayRect=null; return; }
+  const snap=fxSnapshot(); fxLastSnap=snap;
+  /* 打出卡牌：弧線＋金色彗星拖尾飛向目標，非指定目標飛戰場中央 */
+  const cardInfo=snap.cards[inst.uid];
+  const flyFrom=pendingPlayRect||(cardInfo&&cardInfo.rect); pendingPlayRect=null;
+  if(cardInfo&&flyFrom){
+    let to=null;
+    if(target) to=fxEnemyRect(target.uid,snap);
+    if(!to&&snap.field) to={cx:snap.field.cx,cy:snap.field.top+snap.field.height*0.42};
+    if(to) queueFx("card",{from:flyFrom,html:cardInfo.html,
+      to:{cx:to.cx,cy:to.cy},delay:0,dur:460,lift:88});
+  }
   C.busy=true;
   const cost=cardCost(inst);
   let x=0;
@@ -8103,11 +8540,25 @@ function playCard(inst,target){
   }
   if(hasRelic("unceasing")&&C.hand.length===0) drawCards(1);
   onCardPlayedTraits(inst,d,target); /* 男法師奧術迴響／女死靈法師亡靈：每打出一張牌判定一次 */
+  fxFlyRemovedHandCards(snap,inst.uid,90); /* 被效果棄掉／消耗的手牌也飛向牌堆 */
   C.busy=false;
   if(!checkCombatEnd()) renderCombat();
   else renderCombat();
 }
 function resolveCard(inst,target,x){
+  const C=G.combat, d=cDef(inst);
+  /* 戰士劍光判定：原版／女戰士共用；單段左右交替，兩段左 0.3 秒右 0.5 秒 */
+  const multiSp=["whirlwind","fiendFire","sacrifice","soulStorm","randomHits","wfLowBonus","wfExecute","wfMissing","wfFinale"];
+  const totalHits=d.hits||(multiSp.includes(d.sp)?2:1);
+  const warriorFx=d.type==="attack"&&(fxFamily(G.cls)==="warrior"||fxFamily(d.cls)==="warrior");
+  let slashDir=null;
+  if(warriorFx&&totalHits<2){ warriorSlashFlip=!warriorSlashFlip;
+    slashDir=warriorSlashFlip?"left":"right"; }
+  return fxWithContext({kind:"card",d:d,snap:fxLastSnap,hits:{},
+    totalHits:totalHits,warrior:warriorFx,slashDir:slashDir},
+    ()=>resolveCardInner(inst,target,x));
+}
+function resolveCardInner(inst,target,x){
   const C=G.combat, d=cDef(inst);
   const targets=d.target==="enemy"?(target&&!target.dead?[target]:[]):
                 d.target==="all"?aliveEnemies():[];
@@ -8424,6 +8875,7 @@ function usePotion(i){
 function applyPotion(i,target){
   const C=G.combat, id=G.potions[i], pot=POTION[id];
   if(!id) return;
+  const snap=fxSnapshot(); fxLastSnap=snap;
   G.potions[i]=null;
   C.selectedPotion=null;
   const m=hasRelic("sacredBark")?2:1;
@@ -8460,6 +8912,7 @@ function applyPotion(i,target){
     C.discard=C.discard.concat(C.hand); C.hand=[];
     drawCards(n,true);
   }
+  fxFlyRemovedHandCards(snap,null,40);
   C.log="使用「"+pot.name+"」。";
   if(!checkCombatEnd()) renderCombat(); else renderCombat();
 }
@@ -8468,6 +8921,7 @@ function applyPotion(i,target){
 async function endTurn(){
   const C=G.combat;
   if(!C||C.busy||C.over) return;
+  const snap=fxSnapshot(); fxLastSnap=snap;
   C.busy=true; C.selectedUid=null; C.selectedPotion=null;
   audio();
   // end of player turn
@@ -8492,6 +8946,8 @@ async function endTurn(){
     else C.discard.push(c);
   });
   C.hand=keep;
+  /* 棄牌：弧線＋金色彗星拖尾，短間隔依序飛進棄牌堆（保留的牌不飛） */
+  fxFlyRemovedHandCards(snap,null,40);
   // player status decrement（無形不在這裡扣：要撐到敵人打完，
   // 下一回合開始才 -1，見 startPlayerTurn）
   ["weak","vuln","frail"].forEach(k=>{ if(C.st[k]>0) C.st[k]--; });
@@ -8506,6 +8962,7 @@ async function endTurn(){
     if(e.st.intangible>0) e.st.intangible--;
     // poison / doom ticks
     if(e.st.poison>0){
+      queueFx("poison",{uid:e.uid,snap:null,delay:0}); /* 中毒結算：頭上綠骷髏頭 */
       const amt=e.st.poison+powerStacks("miasma");
       damageEnemy(e,amt,{ignoreBlock:true,cls:"poison"});
       if(powerStacks("plagueHeart")) healPlayer(powerStacks("plagueHeart"));
@@ -8523,6 +8980,7 @@ async function endTurn(){
     /* 寄生結算：不消退，扣層數一半（向上取整）無視格擋，
        玩家回復該傷害一半（向下取整）；母蠱甕／溫蠱爐／母蠱之心再額外回復 */
     if((e.st.parasite||0)>0){
+      queueFx("poison",{uid:e.uid,snap:null,parasite:true,delay:0});
       const amt=Math.ceil(e.st.parasite/2)+powerStacks("guMother");
       const dealt=damageEnemy(e,amt,{ignoreBlock:true,cls:"poison"});
       if(dealt>0&&G.hp>0){
@@ -9135,7 +9593,7 @@ function combatHTML(){
     const reason=canPlay(c);
     return cardHTML(c,{
       cls:(C.selectedUid===c.uid?"selected":"")+(reason?" unplayable":""),
-      attrs:`style="margin-left:${i===0?0:-overlap}px;z-index:${C.selectedUid===c.uid?30:i+1}" onclick="selectCard(${c.uid})" onpointerdown="cardPointerDown(event,${c.uid})"`,
+      attrs:`data-card-uid="${c.uid}" style="margin-left:${i===0?0:-overlap}px;z-index:${C.selectedUid===c.uid?30:i+1}" onclick="selectCard(${c.uid})" onpointerdown="cardPointerDown(event,${c.uid})"`,
     });
   }).join("");
   let selBar="";
@@ -9183,9 +9641,9 @@ function combatHTML(){
       <div class="hand${handScrollable?" scrollable":""}">${hand||'<span style="color:var(--muted)">手牌為空</span>'}</div>
       <div class="combat-controls">
         <div class="energy-orb"><div>${C.energy}<small>能量</small></div></div>
-        <button type="button" class="pile-btn" onclick="showPile('draw')">${C.draw.length}<small>抽牌堆</small></button>
-        <button type="button" class="pile-btn" onclick="showPile('discard')">${C.discard.length}<small>棄牌堆</small></button>
-        <button type="button" class="pile-btn" onclick="showPile('exhaust')">${C.exhaustPile.length}<small>消耗堆</small></button>
+        <button type="button" class="pile-btn" data-pile="draw" onclick="showPile('draw')">${C.draw.length}<small>抽牌堆</small></button>
+        <button type="button" class="pile-btn" data-pile="discard" onclick="showPile('discard')">${C.discard.length}<small>棄牌堆</small></button>
+        <button type="button" class="pile-btn" data-pile="exhaust" onclick="showPile('exhaust')">${C.exhaustPile.length}<small>消耗堆</small></button>
         <span class="turn-chip">${kindName} · 第 ${C.turn} 回合</span>
         <button type="button" class="btn btn-gold end-turn" ${C.busy||C.over?"disabled":""} onclick="endTurn()">結束回合</button>
       </div>
