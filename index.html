@@ -561,6 +561,12 @@ body.dragging-card{cursor:grabbing}
 .fx-cross{color:#8ff5a0;filter:drop-shadow(0 0 8px rgba(80,230,120,.9))}
 .fx-shield{color:#8fd0ff;filter:drop-shadow(0 0 12px rgba(90,180,255,.95))}
 .fx-spark{border-radius:50%;background:radial-gradient(circle,#eaffea,#6fe88a 55%,transparent 72%);mix-blend-mode:screen}
+.fx-shard{clip-path:polygon(50% 0,100% 100%,0 78%);background:linear-gradient(160deg,#eaf5ff,#8fd0ff 55%,#3d7ac2);filter:drop-shadow(0 0 7px rgba(120,190,255,.9));mix-blend-mode:screen}
+.fx-crack{color:#eaf5ff;filter:drop-shadow(0 0 8px rgba(140,200,255,.95));mix-blend-mode:screen}
+.fx-lootcard{border-radius:8px;border:2px solid #f5d67b;background:linear-gradient(165deg,#4a3a14,#241a08 60%,#3a2c10);color:#ffe9a8;display:grid;place-items:center;box-shadow:0 0 22px rgba(245,200,90,.85),inset 0 0 14px rgba(245,200,90,.45)}
+.fx-lootcard svg{width:58%;height:58%}
+.fx-selfglow{border-radius:50%;mix-blend-mode:screen}
+.fx-proj{filter:drop-shadow(0 4px 8px rgba(0,0,0,.55)) drop-shadow(0 0 9px rgba(255,255,255,.35))}
 .fx-burst{border-radius:50%;border:3px solid rgba(245,214,123,.95);
   box-shadow:0 0 24px rgba(245,200,90,.8),inset 0 0 26px rgba(245,200,90,.5);mix-blend-mode:screen}
 
@@ -1358,10 +1364,17 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.39.9";
+const GAME_VERSION="1.39.10";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.39.10",date:"2026-12-17",title:"破盾效果登場，翻屍體不再朝自己劈",notes:[
+    "新增破盾效果：玩家或怪物的格擋被打穿時，藍色護盾光圈會先出現裂紋，再碎成碎片飛散，中心對準角色／怪物圖片正中央，一眼看得出格擋被破了",
+    "修正「翻屍體」特效：它是撿戰利品的自我牌，不再出現戰士劈砍朝自己打，改為金光閃爍、戰利品飛入手牌的撿取感",
+    "投射物卡專屬特效：「骨矛」「冥蝶骨矛」白色骨矛從角色射出插在怪物正中央微微晃動；「奧術箭」「星屑箭」「雙星連射」「星雨」箭矢、「星穹長槍」長槍、「小隕星」「隕星墜落」隕星墜下、「寒流」冰錐、「毒鏢」「蠱針」「冥刺」飛鏢毒針、「酸液瓶」「腐血瓶」「瘴氣彈」毒瓶拋物線砸中濺開、「儀式匕首」飛刀旋轉命中、「骨刺」三根骨刺齊射，不再全套職業通用特效",
+    "其他自我與能力牌一併整理：不再把職業攻擊特效打在自己身上（瘟疫格擋牌不再在身上疊中毒骷髏頭），改為對應職業顏色的柔和光暈在角色身上浮現；所有格擋／防禦牌都是藍色護盾光圈、回復牌維持綠色十字",
+    "特效只動畫面不改數值，玩法、卡池與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.39.9",date:"2026-12-17",title:"特效整理：依序播放不重疊，劍光與拖尾更乾淨",notes:[
     "修正特效太擠太怪：打出的卡先飛到目標，職業招式才接著落下，不再卡牌、拖尾、招式全部同時疊在怪物身上；彗星拖尾改為柔和光暈，不再是一串分離的圓點",
     "戰士劍光重畫為細長月牙，不再是一團紅色糊影；骷髏偷揍、亡靈鬼魂與中毒骷髏頭放大看得清楚，女死靈法師的鬼魂不再同一下出現兩隻",
@@ -3055,6 +3068,12 @@ const EN={
 "多隻怪物同時在場時，每一招各自打中自己的目標中心；Boss 的大圖也一樣打在正中央，手機與電腦都適用":"With several monsters on the field, each attack hits its own target's center; big Boss art is hit dead-center too, on phone and desktop alike.",
 "所有職業的卡牌都套用該職業特效：戰士與女戰士左右劈、法師導引球、男法師奧術球、死靈法師骷髏偷揍、女死靈法師亡靈鬼魂穿身、瘟疫與女瘟疫中毒骷髏頭、恢復綠十字，無色卡用通用彗星；自我與能力牌的特效落在角色身上，打向怪物的每一招都打在怪物圖片正中央，特效不擋操作、不拖慢節奏":"Every class card now plays its class effect: Warrior and Female Warrior slash left and right, the Mage throws orbs, the Male Mage throws arcane orbs, the Necromancer's skeleton punches, the Female Necromancer's Undead ghost passes through, Plague and Female Plague raise the poisoned skull, healing shows green crosses, and colorless cards use a generic comet. Self and Power cards play their effect on your character; anything aimed at a monster lands dead-center on its image. Effects never block input or slow the pace.",
 "特效只動畫面不改數值，玩法、卡池與存檔完全不變，更新後接著玩就好":"Effects are visual only — gameplay, card pools, and saves are unchanged, so just keep playing after updating.",
+/* 破盾與自我牌特效（v1.39.10） */
+"破盾效果登場，翻屍體不再朝自己劈":"Shield-Break Effect Arrives; Loot the Corpse No Longer Slashes Yourself",
+"新增破盾效果：玩家或怪物的格擋被打穿時，藍色護盾光圈會先出現裂紋，再碎成碎片飛散，中心對準角色／怪物圖片正中央，一眼看得出格擋被破了":"New shield-break effect: when your or a monster's Block is broken through, the blue shield ring cracks first, then shatters into flying shards, centered on the exact center of the character/monster image — you can see the Block break at a glance.",
+"修正「翻屍體」特效：它是撿戰利品的自我牌，不再出現戰士劈砍朝自己打，改為金光閃爍、戰利品飛入手牌的撿取感":"Fixed the Loot the Corpse effect: it is a self card for picking up loot, so it no longer shows a Warrior slash hitting yourself — instead golden light sparkles and the loot flies into your hand.",
+"投射物卡專屬特效：「骨矛」「冥蝶骨矛」白色骨矛從角色射出插在怪物正中央微微晃動；「奧術箭」「星屑箭」「雙星連射」「星雨」箭矢、「星穹長槍」長槍、「小隕星」「隕星墜落」隕星墜下、「寒流」冰錐、「毒鏢」「蠱針」「冥刺」飛鏢毒針、「酸液瓶」「腐血瓶」「瘴氣彈」毒瓶拋物線砸中濺開、「儀式匕首」飛刀旋轉命中、「骨刺」三根骨刺齊射，不再全套職業通用特效":"Dedicated projectile effects: Bone Spear and Butterfly Bone Spear launch a white bone spear from your character that sticks into the monster's exact center and wobbles. Arcane Bolt, Starshard Bolt, Twin Stars and Star Rain fire arrows; Starvault Lance throws a lance; Meteorlet and Meteor Fall drop meteors; Cold Snap shoots an ice shard; Poison Dart, Gu Needle and Nether Sting fly as darts/needles; Acid Flask, Rotblood Flask and Miasma Bomb arc over and splash; Ritual Dagger spins in; Bone Spikes fire three spikes — no longer one generic class effect for all.",
+"其他自我與能力牌一併整理：不再把職業攻擊特效打在自己身上（瘟疫格擋牌不再在身上疊中毒骷髏頭），改為對應職業顏色的柔和光暈在角色身上浮現；所有格擋／防禦牌都是藍色護盾光圈、回復牌維持綠色十字":"Other self and Power cards are tidied too: class attack effects no longer hit your own character — a soft glow in your class color rises over you instead. Block cards keep the blue shield and healing cards keep the green crosses.",
 /* 特效整理（v1.39.9） */
 "特效整理：依序播放不重疊，劍光與拖尾更乾淨":"Effect cleanup: effects play in sequence without overlapping, cleaner slashes and trails",
 "修正特效太擠太怪：打出的卡先飛到目標，職業招式才接著落下，不再卡牌、拖尾、招式全部同時疊在怪物身上；彗星拖尾改為柔和光暈，不再是一串分離的圓點":"Fixing effects feeling cluttered: the played card flies to its target first, then the class move lands — card, trail and move no longer all pile onto the monster at once. The comet trail is now a soft glow instead of a string of separate dots.",
@@ -7626,9 +7645,38 @@ function fxCardVariant(d){
 /* 全職業卡牌特效（v1.39.7）：依卡牌職業在目標正中央播對應特效，回傳傷害數字延遲。
    戰士左右劈／法師導引球、男法師奧術球／死靈骷髏偷揍／女死靈鬼魂穿身／
    瘟疫骷髏頭／無色通用彗星爆點。全部只播動畫不擋操作，多段多目標短間隔依序。 */
+/* 投射物專屬特效（v1.39.10）：有明確武器／投射物意象的卡不套職業通用 */
+const FX_PROJECTILE={
+  n_spear:"bonespear",nf_spear:"bonespear",n_bonespikes:"bonespike",
+  m_bolt:"arrowArcane",mf_bolt:"arrowStar",mf_twin:"arrowStar",mf_barrage:"arrowStar",
+  mf_lance:"lance",mf_pierce:"stingArcane",mf_meteorlet:"meteor",mf_meteor:"meteor",
+  m_coldsnap:"iceshard",
+  p_dart:"dart",pf_needle:"needle",nf_sting:"sting",
+  p_acidflask:"flaskGreen",pf_acid:"flaskPink",p_miasmabomb:"bomb",
+  c_dagger:"dagger",
+};
 function fxClassEffect(d,uid,snap,hitIdx,ctx){
   const variant=fxCardVariant(d), fam=fxFamily(variant);
   const delay=hitIdx*170;
+  if(!uid){
+    /* 自我／能力牌（v1.39.10）：攻擊特效不打自己。
+       翻屍體＝撿取金光（lootCorpse 已播時 classFx 擋下重播）；
+       格擋牌有藍護盾、回復牌有綠十字，不再疊；法師能力／導引維持電弧；
+       其餘職業色柔光在角色身上浮現。 */
+    if(d.sp==="lootCorpse"){ queueFx("loot",{snap:snap,delay:200}); return 0; }
+    if(d.block||d.heal) return 0; /* 格擋＝藍護盾光圈、回復＝綠十字，不疊職業攻擊特效 */
+    if(fxQueue.some(f=>f.type==="shield"||f.type==="heal"||f.type==="frost")) return 0; /* 特殊格擋／回復牌已播護盾或十字 */
+    if(fam==="mage"&&(d.type==="power"||d.channel)){ queueFx("plasma",{snap:snap,delay:160}); return 0; }
+    queueFx("selfglow",{fam:fam,snap:snap,delay:180});
+    return 0;
+  }
+  if(d.block&&!d.dmg&&!d.poison&&!d.parasite) return 0; /* 純格擋防禦牌（如隔離）：只有身上藍護盾，不套職業攻擊特效打怪 */
+  const proj=FX_PROJECTILE[d.id];
+  if(proj){
+    if(ctx){ ctx.projSeen=ctx.projSeen||new Set(); ctx.projSeen.add(d.id+":"+uid); }
+    queueFx("projectile",{kind:proj,uid:uid,snap:snap,delay:240+delay});
+    return 640+delay;
+  }
   if(fam==="warrior"){
     let dir,dl;
     if(ctx&&ctx.totalHits>=2){ dl=hitIdx===0?300:500+(hitIdx-1)*180; dir=hitIdx%2===0?"left":"right"; }
@@ -7896,8 +7944,224 @@ function fxShield(f){
     {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(.96)"}
   ],{duration:620,delay:f.delay||0,easing:"ease-out"});
 }
+/* 破盾（v1.39.10）：格擋被打穿時，藍色護盾光圈先裂開再碎成碎片，
+   中心對準角色／怪物圖片正中央。uid 有值＝怪物，null＝玩家。 */
+function fxShieldBreak(f){
+  const r=fxTargetRect(f); if(!r) return;
+  const delay=f.delay||0;
+  const ringSize=Math.max(72,Math.min(170,Math.max(r.width,r.height)*1.0));
+  const ring=fxSpawn("fx-ring","",ringSize,ringSize);
+  if(ring) fxAnimate(ring,[
+    {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(.82)"},
+    {opacity:1,offset:.18,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(1)"},
+    {opacity:1,offset:.42,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(1.02)"},
+    {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(1.16)"}
+  ],{duration:640,delay:delay,easing:"ease-out"});
+  let cracks="";
+  for(let i=0;i<7;i++){
+    const a=(i/7)*Math.PI*2+0.35, x1=50+Math.cos(a)*14, y1=50+Math.sin(a)*14;
+    const xm=50+Math.cos(a+0.28)*32, ym=50+Math.sin(a+0.28)*32;
+    const x2=50+Math.cos(a)*49, y2=50+Math.sin(a)*49;
+    cracks+='<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+' L'+xm.toFixed(1)+' '+ym.toFixed(1)+' L'+x2.toFixed(1)+' '+y2.toFixed(1)+'"/>';
+  }
+  const crack=fxSpawn("fx-crack",
+    '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" fill="none" '+
+    'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+cracks+'</svg>',
+    ringSize,ringSize);
+  if(crack) fxAnimate(crack,[
+    {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(.9)"},
+    {opacity:1,offset:.22,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(1)"},
+    {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(1.14)"}
+  ],{duration:560,delay:delay+70,easing:"ease-out"});
+  for(let i=0;i<18;i++){
+    const s=9+((i*7)%13), shard=fxSpawn("fx-shard","",s,s*1.25);
+    if(!shard) return;
+    const ang=(i/18)*Math.PI*2+((i*37)%10)/22, dist=ringSize*(0.42+((i*29)%30)/70);
+    const sx=r.cx+Math.cos(ang)*ringSize*0.34, sy=r.cy+Math.sin(ang)*ringSize*0.34;
+    const ex=r.cx+Math.cos(ang)*dist, ey=r.cy+Math.sin(ang)*dist+34+((i*17)%26);
+    fxAnimate(shard,[
+      {opacity:0,transform:"translate("+sx+"px,"+sy+"px) translate(-50%,-50%) rotate(0deg) scale(.7)"},
+      {opacity:1,offset:.24,transform:"translate("+(sx+(ex-sx)*.45)+"px,"+(sy+(ey-sy)*.3)+"px) translate(-50%,-50%) rotate("+(120+i*23)+"deg) scale(1)"},
+      {opacity:0,transform:"translate("+ex+"px,"+ey+"px) translate(-50%,-50%) rotate("+(260+i*31)+"deg) scale(.8)"}
+    ],{duration:680,delay:delay+150+((i*13)%70),easing:"cubic-bezier(.2,.7,.4,1)"});
+  }
+}
+/* 自我牌柔光（v1.39.10）：職業色光暈＋上升光點，不像攻擊自己 */
+function fxSelfGlow(f){
+  const r=fxPlayerRect(f.snap); if(!r) return;
+  const conf={warrior:"255,110,130",mage:"190,150,255",necro:"130,240,180",
+    plague:"170,240,110",colorless:"245,210,120"}[f.fam]||"245,210,120";
+  const size=Math.max(r.width,r.height)*1.05;
+  const glow=fxSpawn("fx-selfglow","",size,size);
+  if(glow){ glow.style.background="radial-gradient(circle,rgba("+conf+",.5) 0%,rgba("+conf+",.18) 48%,transparent 72%)";
+    fxAnimate(glow,[
+      {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(.7)"},
+      {opacity:1,offset:.32,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(1)"},
+      {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(1.14)"}
+    ],{duration:700,delay:f.delay||0,easing:"ease-out"}); }
+  for(let i=0;i<8;i++){
+    const s=6+((i*5)%8), dot=fxSpawn("fx-trail","",s,s);
+    if(!dot) return;
+    dot.style.background="radial-gradient(circle,#fffbe8,rgba("+conf+",.95) 48%,transparent 72%)";
+    const x=r.cx+((i%4)-1.5)*(r.width*.24), y0=r.cy+r.height*.3;
+    fxAnimate(dot,[
+      {opacity:0,transform:"translate("+x+"px,"+y0+"px) translate(-50%,-50%) scale(.5)"},
+      {opacity:1,offset:.35,transform:"translate("+x+"px,"+r.cy+"px) translate(-50%,-50%) scale(1)"},
+      {opacity:0,transform:"translate("+x+"px,"+(r.cy-r.height*.46)+"px) translate(-50%,-50%) scale(.7)"}
+    ],{duration:820,delay:(f.delay||0)+i*55,easing:"ease-out"});
+  }
+}
+/* 翻屍體撿取（v1.39.10）：角色正中央金光閃爍，戰利品小卡飛入手牌 */
+function fxLoot(f){
+  const r=fxPlayerRect(f.snap); if(!r) return;
+  const delay=f.delay||0;
+  const size=Math.max(r.width,r.height)*1.02;
+  const glow=fxSpawn("fx-selfglow","",size,size);
+  if(glow){ glow.style.background="radial-gradient(circle,rgba(255,222,130,.62) 0%,rgba(245,200,90,.2) 50%,transparent 72%)";
+    fxAnimate(glow,[
+      {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(.65)"},
+      {opacity:1,offset:.3,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(1)"},
+      {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(1.16)"}
+    ],{duration:720,delay:delay,easing:"ease-out"}); }
+  for(let i=0;i<9;i++){
+    const s=6+((i*4)%8), dot=fxSpawn("fx-trail","",s,s);
+    if(!dot) return;
+    dot.style.background="radial-gradient(circle,#fffbe8,rgba(245,200,90,.95) 48%,transparent 72%)";
+    const ang=(i/9)*Math.PI*2, x=r.cx+Math.cos(ang)*r.width*.36, y=r.cy+Math.sin(ang)*r.height*.3;
+    fxAnimate(dot,[
+      {opacity:0,transform:"translate("+r.cx+"px,"+r.cy+"px) translate(-50%,-50%) scale(.4)"},
+      {opacity:1,offset:.4,transform:"translate("+x+"px,"+y+"px) translate(-50%,-50%) scale(1)"},
+      {opacity:0,transform:"translate("+x+"px,"+(y-30)+"px) translate(-50%,-50%) scale(.6)"}
+    ],{duration:700,delay:delay+i*40,easing:"ease-out"});
+  }
+  const handEl=f.cardUid?document.querySelector('.hand .gcard[data-card-uid="'+f.cardUid+'"]'):null;
+  const hr=fxRectOf(handEl)||fxRectOf(document.querySelector(".hand"));
+  if(!hr) return;
+  const from={cx:r.cx,cy:r.cy}, to={cx:hr.cx,cy:hr.cy};
+  fxTrail(from,to,"rgba(245,200,90,.85)",delay+140,460,14,11,64);
+  const el=fxSpawn("fx-lootcard",icon("star"),40,56);
+  if(!el) return;
+  const frames=fxArcFrames(from,to,72,t=>({opacity:t<.12?t/.12:t>.86?Math.max(0,1-(t-.86)/.14):1}));
+  frames.forEach((fr,i)=>{ const t=i/8;
+    fr.transform+=" rotate("+(Math.sin(t*Math.PI)*-9)+"deg) scale("+(0.7+0.45*t)+")"; });
+  fxAnimate(el,frames,{duration:460,delay:delay+140,easing:"cubic-bezier(.3,.65,.35,1)"});
+}
+/* 投射物（v1.39.10）：從角色射出、命中怪物圖片正中央。
+   矛／箭／鏢／針／匕首插在正中央微微晃動；毒瓶拋物線砸中濺開；隕星斜墜。 */
+function fxProjSVG(kind){
+  const bone="#f4f1e4",boneD="#cbbfa3";
+  const spear=(main,edge)=>'<svg viewBox="0 0 120 30" width="100%" height="100%" aria-hidden="true">'+
+    '<path d="M6 15 L78 15" stroke="'+edge+'" stroke-width="9" stroke-linecap="round"/>'+
+    '<path d="M6 15 L78 15" stroke="'+main+'" stroke-width="5.5" stroke-linecap="round"/>'+
+    '<circle cx="14" cy="11" r="4.5" fill="'+main+'"/><circle cx="14" cy="19" r="4.5" fill="'+main+'"/>'+
+    '<path d="M76 4 L116 15 L76 26 L86 15 Z" fill="'+main+'" stroke="'+edge+'" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  const arrow=(main,glow)=>'<svg viewBox="0 0 96 26" width="100%" height="100%" aria-hidden="true">'+
+    '<path d="M8 13 L70 13" stroke="'+main+'" stroke-width="3.4" stroke-linecap="round"/>'+
+    '<path d="M66 3 L92 13 L66 23 L74 13 Z" fill="'+glow+'" stroke="'+main+'" stroke-width="1.4" stroke-linejoin="round"/>'+
+    '<path d="M8 13 L20 4 M8 13 L20 22" stroke="'+main+'" stroke-width="3" stroke-linecap="round"/></svg>';
+  const needle=(main)=>'<svg viewBox="0 0 84 20" width="100%" height="100%" aria-hidden="true">'+
+    '<path d="M6 10 L62 10" stroke="'+main+'" stroke-width="3" stroke-linecap="round"/>'+
+    '<path d="M60 3 L82 10 L60 17 Z" fill="'+main+'"/>'+
+    '<circle cx="10" cy="10" r="4" fill="'+main+'"/></svg>';
+  const flask=(liquid)=>'<svg viewBox="0 0 44 56" width="100%" height="100%" aria-hidden="true">'+
+    '<path d="M18 4h8v10l9 12c4 5 6 9 6 14a19 15 0 1 1-38 0c0-5 2-9 6-14l9-12z" fill="rgba(220,245,255,.28)" stroke="#dff2ff" stroke-width="2.4" stroke-linejoin="round"/>'+
+    '<path d="M10 38c6-4 10 2 16-1s10 1 12 3c1 7-6 12-16 12S9 45 10 38z" fill="'+liquid+'"/>'+
+    '<circle cx="17" cy="42" r="2.6" fill="rgba(255,255,255,.75)"/><circle cx="27" cy="46" r="1.9" fill="rgba(255,255,255,.75)"/></svg>';
+  switch(kind){
+    case "bonespear": return spear(bone,boneD);
+    case "bonespike": return spear(bone,boneD);
+    case "lance": return spear("#e9dcff","#9a6bff");
+    case "arrowArcane": return arrow("#b478ff","#e9dcff");
+    case "arrowStar": return arrow("#f5c95c","#fff3c4");
+    case "dart": return needle("#a8e063");
+    case "needle": return needle("#ff9ecb");
+    case "sting": return needle("#8ff5d2");
+    case "stingArcane": return needle("#c99aff");
+    case "flaskGreen": return flask("rgba(140,230,80,.9)");
+    case "flaskPink": return flask("rgba(240,110,180,.9)");
+    case "bomb": return flask("rgba(110,200,90,.95)");
+    case "dagger": return '<svg viewBox="0 0 84 26" width="100%" height="100%" aria-hidden="true">'+
+      '<path d="M34 13 L80 13 L46 5 L40 13 L46 21 Z" fill="#e8edf5" stroke="#93a3ba" stroke-width="1.6" stroke-linejoin="round"/>'+
+      '<rect x="28" y="5" width="5" height="16" rx="2" fill="#f5c95c"/>'+
+      '<path d="M6 13 L28 13" stroke="#6b4a2a" stroke-width="6" stroke-linecap="round"/>'+
+      '<circle cx="7" cy="13" r="4" fill="#f5c95c"/></svg>';
+    case "iceshard": return '<svg viewBox="0 0 84 30" width="100%" height="100%" aria-hidden="true">'+
+      '<path d="M6 15 L44 4 L82 15 L44 26 Z" fill="rgba(190,232,255,.85)" stroke="#eaf7ff" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<path d="M20 15 L70 15 M44 4 L52 15 L44 26" stroke="rgba(255,255,255,.85)" stroke-width="1.6" fill="none"/></svg>';
+    case "meteor": return '<svg viewBox="0 0 72 72" width="100%" height="100%" aria-hidden="true">'+
+      '<circle cx="44" cy="44" r="19" fill="#8a5a3a" stroke="#5c3a22" stroke-width="2.4"/>'+
+      '<circle cx="37" cy="38" r="5" fill="#6e452a"/><circle cx="51" cy="50" r="4" fill="#6e452a"/>'+
+      '<path d="M30 30 L6 8 M38 26 L18 2 M26 40 L2 24" stroke="#ff9a2e" stroke-width="5" stroke-linecap="round" opacity=".85"/></svg>';
+  }
+  return arrow("#f5c95c","#fff3c4");
+}
+function fxProjectile(f){
+  const from=fxPlayerRect(f.snap), to=fxEnemyRect(f.uid,f.snap);
+  if(!from||!to) return;
+  const kind=f.kind, delay=f.delay||0;
+  const conf={
+    bonespear:{w:134,h:36,trail:"rgba(240,235,215,.75)",lift:26,stick:1},
+    bonespike:{w:82,h:22,trail:"rgba(240,235,215,.7)",lift:20,stick:1,count:3},
+    lance:{w:126,h:32,trail:"rgba(190,150,255,.85)",lift:22,stick:1},
+    arrowArcane:{w:82,h:24,trail:"rgba(190,130,255,.85)",lift:34,stick:1},
+    arrowStar:{w:82,h:24,trail:"rgba(245,205,105,.9)",lift:34,stick:1},
+    dart:{w:60,h:16,trail:"rgba(150,230,80,.85)",lift:18,stick:1},
+    needle:{w:64,h:16,trail:"rgba(240,140,190,.85)",lift:18,stick:1},
+    sting:{w:64,h:16,trail:"rgba(110,240,205,.85)",lift:18,stick:1},
+    stingArcane:{w:70,h:18,trail:"rgba(200,160,255,.85)",lift:20,stick:1},
+    flaskGreen:{w:42,h:54,trail:"rgba(150,230,80,.8)",lift:110,splash:"150,230,80"},
+    flaskPink:{w:42,h:54,trail:"rgba(240,110,180,.8)",lift:110,splash:"240,140,190"},
+    bomb:{w:48,h:60,trail:"rgba(130,220,100,.85)",lift:120,splash:"130,220,100"},
+    dagger:{w:72,h:24,trail:"rgba(220,230,245,.8)",lift:30,stick:1,spin:1},
+    iceshard:{w:78,h:30,trail:"rgba(160,220,255,.9)",lift:26,stick:1},
+    meteor:{w:66,h:66,trail:"rgba(255,150,60,.9)",lift:0,meteor:1,splash:"255,160,80"},
+  }[kind]||{w:82,h:24,trail:"rgba(245,205,105,.9)",lift:30,stick:1};
+  const count=conf.count||1;
+  for(let n=0;n<count;n++){
+    const offY=count>1?(n-1)*26:0;
+    const start=conf.meteor?{cx:to.cx+150,cy:to.cy-230}:{cx:from.cx,cy:from.cy+offY*0.4};
+    const end={cx:to.cx,cy:to.cy+offY}; /* 命中點＝怪物圖片正中央（骨刺上下錯開） */
+    const dur=conf.meteor?430:400, dly=delay+n*90;
+    fxTrail(start,end,conf.trail,dly,dur,13,10,conf.lift);
+    const el=fxSpawn("fx-proj",fxProjSVG(kind),conf.w,conf.h);
+    if(!el) return;
+    const ang=Math.atan2(end.cy-start.cy,end.cx-start.cx)*180/Math.PI;
+    const frames=fxArcFrames(start,end,conf.lift,t=>({opacity:1}));
+    frames.forEach((fr,i)=>{ const t=i/8;
+      const rot=conf.meteor?0:conf.spin?ang+t*540:ang;
+      const sc=conf.meteor?0.75+0.35*t:0.85+0.15*t;
+      fr.transform+=" rotate("+rot+"deg) scale("+sc+")"; });
+    if(conf.stick){
+      /* 矛尖入體後微微晃動再淡出，尖端停在正中央（元素中心略退半身） */
+      const bx=end.cx-Math.cos(ang*Math.PI/180)*conf.w*0.32;
+      const by=end.cy-Math.sin(ang*Math.PI/180)*conf.w*0.32;
+      const at=(rot,op)=>({opacity:op,transform:"translate("+bx+"px,"+by+"px) translate(-50%,-50%) rotate("+rot+"deg) scale(1)"});
+      frames.push(Object.assign(at(ang+4.5,1),{offset:1.18}));
+      frames.push(Object.assign(at(ang-3,1),{offset:1.36}));
+      frames.push(Object.assign(at(ang+1.6,.92),{offset:1.54}));
+      frames.push(Object.assign(at(ang,0),{offset:1.78}));
+      /* offset 超過 1 需正規化：整段時長拉長，飛行佔前 56% */
+      frames.forEach(fr=>{ fr.offset=fr.offset/1.78; });
+      fxAnimate(el,frames,{duration:720,delay:dly,easing:"cubic-bezier(.25,.7,.35,1)"});
+    }else{
+      frames[frames.length-1].opacity=0;
+      fxAnimate(el,frames,{duration:dur,delay:dly,easing:"cubic-bezier(.3,.65,.35,1)"});
+      if(conf.splash) for(let i=0;i<9;i++){
+        const s=7+((i*5)%9), dot=fxSpawn("fx-trail","",s,s);
+        if(!dot) break;
+        dot.style.background="radial-gradient(circle,#fffbe8,rgba("+conf.splash+",.95) 48%,transparent 72%)";
+        const a=(i/9)*Math.PI*2, dist=34+((i*23)%30);
+        fxAnimate(dot,[
+          {opacity:1,transform:"translate("+end.cx+"px,"+end.cy+"px) translate(-50%,-50%) scale(1)"},
+          {opacity:0,transform:"translate("+(end.cx+Math.cos(a)*dist)+"px,"+(end.cy+Math.sin(a)*dist+16)+"px) translate(-50%,-50%) scale(.45)"}
+        ],{duration:440,delay:dly+dur-30,easing:"ease-out"});
+      }
+    }
+  }
+}
 const FX_SPAWNERS={card:fxFlyCard,slash:fxSlash,orb:fxOrbFly,plasma:fxPlasma,frost:fxFrost,
-  skeleton:fxSkeleton,ghost:fxGhost,poison:fxPoisonSkull,heal:fxHeal,burst:fxBurst,shield:fxShield};
+  skeleton:fxSkeleton,ghost:fxGhost,poison:fxPoisonSkull,heal:fxHeal,burst:fxBurst,shield:fxShield,
+  shieldbreak:fxShieldBreak,selfglow:fxSelfGlow,loot:fxLoot,projectile:fxProjectile};
 let fxSeq=0;
 function flushFxQueue(){
   if(!fxQueue.length) return;
@@ -8108,7 +8372,7 @@ function applyStatus(st,key,n){
         ctx.fxSeen.add("poison:"+e.uid);
       }
       queueFx("poison",{uid:e.uid,snap:ctx?ctx.snap:fxLastSnap,
-        parasite:key==="parasite",delay:ctx&&ctx.kind==="card"?260:60});
+        parasite:key==="parasite",delay:ctx&&ctx.kind==="card"?(FX_PROJECTILE[ctx.d.id]?620:260):60});
     }
   }
 }
@@ -8119,6 +8383,7 @@ function damageEnemy(e,raw,opts){
   if(e.st.intangible>0) dmg=Math.min(dmg,1);
   const fxDelay=fxOnDamage(e,opts); /* 特效落點：劍光／導引球／骷髏／鬼魂與數字同步 */
   if(!opts.ignoreBlock&&e.block>0){
+    if(dmg>=e.block) queueFx("shieldbreak",{uid:e.uid,snap:fxContext?fxContext.snap:fxLastSnap,delay:fxDelay});
     const absorbed=Math.min(e.block,dmg);
     e.block-=absorbed; dmg-=absorbed;
     if(absorbed>0) queueFloat("e"+e.uid,"格擋 "+absorbed,"block",fxDelay);
@@ -8195,6 +8460,7 @@ function damagePlayer(raw,opts){
   if(C&&C.st.intangible>0) dmg=Math.min(dmg,1);
   if(opts.isAttack&&hasRelic("torii")&&dmg<=5) dmg=1;
   if(C&&!opts.ignoreBlock&&C.block>0){
+    if(dmg>=C.block) queueFx("shieldbreak",{uid:null,snap:fxLastSnap,delay:60});
     const absorbed=Math.min(C.block,dmg);
     C.block-=absorbed; dmg-=absorbed;
     if(absorbed>0) queueFloat("player","格擋 "+absorbed,"block");
@@ -8728,7 +8994,8 @@ function resolveCard(inst,target,x){
   /* 保證每張卡都有對應特效：沒造成傷害／沒上毒的卡（格擋、抽牌、能力、
      純上易傷虛弱等）在這裡補播——打向怪物的落在怪物圖片正中央，
      自我／能力牌落在角色身上；恢復牌另外補綠十字（滿血沒回也播）。 */
-  if(!ctx.classFx&&!(fxFamily(d.cls)==="colorless"&&ctx.healFx)){
+  const projPending=FX_PROJECTILE[d.id]&&!(ctx.projSeen&&ctx.projSeen.size);
+  if((!ctx.classFx||projPending)&&!(fxFamily(d.cls)==="colorless"&&ctx.healFx)){
     if(d.target==="enemy"&&ctx.targetUid) fxClassEffect(d,ctx.targetUid,ctx.snap,0,ctx);
     else if(d.target==="all"&&ctx.enemyUids.length) ctx.enemyUids.forEach(uid=>fxClassEffect(d,uid,ctx.snap,0,ctx));
     else fxClassEffect(d,null,ctx.snap,0,ctx);
@@ -8818,7 +9085,9 @@ const SPECIALS={
   entrench(){ const C=G.combat; gainBlock(C.block); },
   addWounds(){ addToHand(makeCard("s_wound")); addToHand(makeCard("s_wound")); },
   lootCorpse(inst){ const id=pick(["w_lootweapon","w_lootarmor","w_lootpotion"]);
-    addToHand(makeCard(id,inst.up));
+    const loot=makeCard(id,inst.up); addToHand(loot);
+    if(fxContext&&fxContext.kind==="card") fxContext.classFx=true;
+    queueFx("loot",{snap:fxLastSnap,delay:200,cardUid:loot.uid});
     queueFloat("player","「"+CARD[id].name+"」！","info"); SFX.coin(); },
   secondWind(inst,d){ const C=G.combat;
     const nonAtk=C.hand.filter(c=>cDef(c).type!=="attack");
