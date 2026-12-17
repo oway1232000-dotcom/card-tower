@@ -105,6 +105,15 @@ svg.ic{width:18px;height:18px;flex:none}
 .hero p{color:var(--muted); margin:6px auto 0; max-width:640px; line-height:1.7; font-size:15px}
 .journey-badge{display:inline-flex; gap:8px; align-items:center; margin-top:14px; padding:7px 16px; border-radius:999px;
   border:1px solid rgba(227,179,65,.45); background:rgba(227,179,65,.08); color:var(--gold2); font-weight:900; font-size:13.5px; letter-spacing:.12em}
+/* 2.0 改版倒數橫幅（v1.39.5）：主畫面最上方膠囊，手機可換行不溢出 */
+.v2-countdown{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:2px 12px;
+  width:fit-content; max-width:100%; margin:0 auto 16px; padding:8px 18px; border-radius:999px;
+  border:1px solid rgba(227,179,65,.65); background:rgba(227,179,65,.14); color:var(--gold2);
+  font-size:14px; line-height:1.5}
+.v2-cd-main{display:inline-flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px}
+.v2-cd-main .ic{width:16px; height:16px}
+#v2-countdown-time{font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:.04em; color:#fff3d6}
+.v2-cd-sub{font-size:12.5px; color:var(--muted)}
 .class-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:26px}
 .class-card{
   text-align:left; padding:0; overflow:hidden; border-radius:18px; border:2px solid #2b3049;
@@ -1322,10 +1331,14 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.39.4";
+const GAME_VERSION="1.39.5";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.39.5",date:"2026-12-17",title:"2.0 改版倒數計時：主畫面看得到還剩多久",notes:[
+    "主畫面最上方新增 2.0 改版倒數計時橫幅，即時跳秒，顯示距離 2.0 上線還剩幾天幾時幾分幾秒；上線時間會依你所在地區的時區自動換算顯示，各地區看到的剩餘時間相同",
+    "其他玩法、數值、卡池與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.39.4",date:"2026-12-17",title:"Boss 遺物「咖啡滴漏」退場：休息處終於能回血了",notes:[
     "遺物「咖啡滴漏」（每回合能量 +1，但不能在休息處回復生命）正式退場：之後不會再出現在 Boss 遺物、商店或事件獎勵，休息處休息回血不再被它擋下。已經持有咖啡滴漏的舊存檔照常接著玩——這局保留每回合 +1 能量，但休息處可以正常回復生命了",
     "其他玩法、數值、卡池與存檔完全不變，更新後接著玩就好",
@@ -2971,9 +2984,19 @@ const EN={
 /* 咖啡滴漏退場（v1.39.4） */
 "Boss 遺物「咖啡滴漏」退場：休息處終於能回血了":"Boss Relic “Coffee Dripper” Retires: Rest Sites Can Heal Again",
 "遺物「咖啡滴漏」（每回合能量 +1，但不能在休息處回復生命）正式退場：之後不會再出現在 Boss 遺物、商店或事件獎勵，休息處休息回血不再被它擋下。已經持有咖啡滴漏的舊存檔照常接著玩——這局保留每回合 +1 能量，但休息處可以正常回復生命了":"The Coffee Dripper relic (Gain 1 Energy each turn, but you cannot heal at Rest Sites) is officially retired: it will no longer appear as a Boss relic, in shops, or in event rewards, and resting to heal at Rest Sites is no longer blocked by it. Old saves that already hold the Coffee Dripper keep playing as usual — you keep the +1 Energy for this run, and Rest Sites can heal you again.",
+/* 2.0 改版倒數（v1.39.5） */
+"2.0 改版倒數計時：主畫面看得到還剩多久":"2.0 Update Countdown: See How Long Is Left on the Main Screen",
+"主畫面最上方新增 2.0 改版倒數計時橫幅，即時跳秒，顯示距離 2.0 上線還剩幾天幾時幾分幾秒；上線時間會依你所在地區的時區自動換算顯示，各地區看到的剩餘時間相同":"A 2.0 update countdown banner now sits at the top of the main screen, ticking every second to show how many days, hours, minutes, and seconds remain until 2.0 launches. The launch time is converted to your local time zone automatically, and the remaining time is the same in every region.",
+"2.0 改版倒數":"2.0 Update Countdown",
+"2.0 即將上線":"2.0 launching soon",
 };
 /* 帶數字／名稱的句型：[正則, (match, tr)=>英文]，tr 可遞迴翻譯擷取到的名稱 */
 const EN_PATTERNS=[
+/* 2.0 改版倒數橫幅（v1.39.5）：剩餘時間與上線時間行 */
+[/^(\d+) 天 (\d+) 時 (\d+) 分 (\d+) 秒$/,(m)=>m[1]+"d "+m[2]+"h "+m[3]+"m "+m[4]+"s"],
+[/^上線時間：(?:(\d+)月(\d+)日|(\d+)\/(\d+))\s*(\d{1,2}:\d{2})（你的當地時間）$/,(m)=>
+  "Launch time: "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+(m[1]||m[3])-1]
+  +" "+(m[2]||m[4])+", "+m[5]+" (your local time)"],
 [/^· 無盡模式第 (\d+) 輪 · 第 (\d+) 章 · 已爬 (\d+) 層 · ([^（]+)$/,(m,tr)=>" · Endless Loop "+m[1]+" · Act "+m[2]+" · Floor "+m[3]+" · "+tr(m[4])],
 [/^· 第 (\d+) 章 · 已爬 (\d+) 層 · ([^（]+)$/,(m,tr)=>" · Act "+m[1]+" · Floor "+m[2]+" · "+tr(m[3])],
 [/^ · 無盡模式第 (\d+) 輪 · 第 (\d+) 章 · 已爬 (\d+) 層 · (.+)（生命 (\d+) \/ (\d+) · 牌組 (\d+) 張）$/,(m,tr)=>" · Endless Loop "+m[1]+" · Act "+m[2]+" · Floor "+m[3]+" · "+tr(m[4])+" (HP "+m[5]+" / "+m[6]+" · Deck "+m[7]+" cards)"],
@@ -5867,6 +5890,7 @@ function render(){
   }
   if(!G){
     patchApp(classSelectHTML());
+    startV2Countdown(); /* 2.0 倒數跳秒（只更新橫幅文字） */
     if(screenChanged) window.scrollTo(0,0);
     refreshCardZoomAfterRender();
     return;
@@ -5973,6 +5997,78 @@ function potionClick(i){
 }
 
 /* ================= class select ================= */
+/* ================= 2.0 改版倒數（v1.39.5） =================
+   目標是絕對時間點：台北 2026-12-19 12:00 = UTC 04:00，各地區
+   剩餘時間相同；上線時間用玩家當地時區換算顯示。橫幅 HTML 先
+   算好當下剩餘填入（繁中原文，出口 trHTML 翻譯），interval 每
+   500ms 只更新橫幅文字、不整頁 render；離開主畫面（元素不在）
+   就清除計時器，回到主畫面 render 時再啟動。到點後改顯示
+   「2.0 即將上線」並停止跳秒。 */
+const V2_LAUNCH_AT=Date.UTC(2026,11,19,4,0,0);
+let v2CountdownTimer=null;
+const v2Pad=n=>String(n).padStart(2,"0");
+function v2CountdownParts(){
+  const ms=V2_LAUNCH_AT-Date.now();
+  if(ms<=0) return null;
+  const sec=Math.floor(ms/1000);
+  return {d:Math.floor(sec/86400),h:Math.floor(sec%86400/3600),
+    m:Math.floor(sec%3600/60),s:sec%60};
+}
+/* 繁中原文格式（render 填入用，出口翻譯） */
+function v2CountdownTextTW(p){
+  return p.d+" 天 "+v2Pad(p.h)+" 時 "+v2Pad(p.m)+" 分 "+v2Pad(p.s)+" 秒";
+}
+/* interval 直接寫 textContent 不經 trHTML，依 LANG 組字串 */
+function v2CountdownText(p){
+  if(!p) return LANG==="en"?"2.0 launching soon"
+    :LANG==="zh-CN"?zhCN("2.0 即將上線"):"2.0 即將上線";
+  if(LANG==="en") return p.d+"d "+v2Pad(p.h)+"h "+v2Pad(p.m)+"m "+v2Pad(p.s)+"s";
+  const t=v2CountdownTextTW(p);
+  return LANG==="zh-CN"?zhCN(t):t;
+}
+function v2LaunchLocalText(){
+  const loc=LANG==="en"?"en":LANG==="zh-CN"?"zh-CN":"zh-TW";
+  return new Date(V2_LAUNCH_AT).toLocaleString(loc,
+    {month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
+}
+function v2LaunchLineText(){
+  if(LANG==="en") return "Launch time: "+v2LaunchLocalText()+" (your local time)";
+  const t="上線時間："+v2LaunchLocalText()+"（你的當地時間）";
+  return LANG==="zh-CN"?zhCN(t):t;
+}
+function v2CountdownHTML(){
+  const p=v2CountdownParts();
+  if(!p) return `<div class="v2-countdown" role="timer" aria-label="2.0 改版倒數">
+      <span class="v2-cd-main">${icon("bell")}<span id="v2-countdown-time">2.0 即將上線</span></span>
+    </div>`;
+  const launchTW=new Date(V2_LAUNCH_AT).toLocaleString("zh-TW",
+    {month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
+  return `<div class="v2-countdown" role="timer" aria-label="2.0 改版倒數">
+      <span class="v2-cd-main">${icon("bell")}<b id="v2-countdown-label">2.0 改版倒數</b><span id="v2-countdown-time">${v2CountdownTextTW(p)}</span></span>
+      <span class="v2-cd-sub" id="v2-countdown-launch">上線時間：${launchTW}（你的當地時間）</span>
+    </div>`;
+}
+function v2CountdownTick(){
+  const el=document.getElementById("v2-countdown-time");
+  if(!el){ clearInterval(v2CountdownTimer); v2CountdownTimer=null; return; }
+  const p=v2CountdownParts();
+  el.textContent=v2CountdownText(p);
+  const label=document.getElementById("v2-countdown-label");
+  const sub=document.getElementById("v2-countdown-launch");
+  if(p){
+    if(label) label.style.display="";
+    if(sub){ sub.style.display=""; sub.textContent=v2LaunchLineText(); }
+  }else{
+    if(label) label.style.display="none";
+    if(sub) sub.style.display="none";
+    clearInterval(v2CountdownTimer); v2CountdownTimer=null;
+  }
+}
+function startV2Countdown(){
+  if(v2CountdownTimer) return;
+  if(!document.getElementById("v2-countdown-time")) return;
+  v2CountdownTimer=setInterval(v2CountdownTick,500);
+}
 function classSelectHTML(){
   const cards=Object.values(CLASSES).filter(c=>!c.skinOf).map(base=>{
     /* 有性轉版的職業（戰士／瘟疫醫生）卡片用滑動開關切換原版／性轉（獨立職業）；
@@ -6067,6 +6163,7 @@ function classSelectHTML(){
   const startBtnHTML=`<button type="button" class="btn btn-gold" aria-label="${startAria}" onclick="${startLocked?"showLobbyShop()":"startRun('"+selectedClass+"')"}"><span class="start-stack" aria-hidden="true">${startLabels.map(v=>`<span class="${v.on?"on":""}">${v.label}</span>`).join("")}</span></button>`;
   return `<div class="fade-in">
     <div class="hero">
+      ${v2CountdownHTML()}
       <div class="kicker">ROGUELIKE 卡牌冒險</div>
       <h1>異界旅途</h1>
       <p>選擇職業，沿著分岔的路線穿越五章：沉鐘地牢、腐心沼澤、倒懸尖塔、熔心深淵，直到無光王座。用能量打出卡牌、收集遺物與藥水，擊敗每一章的 Boss，最後打倒無光魔王巴爾——死亡，就是重新開始。</p>
