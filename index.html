@@ -1322,10 +1322,14 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.39.3";
+const GAME_VERSION="1.39.4";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.39.4",date:"2026-12-17",title:"Boss 遺物「咖啡滴漏」退場：休息處終於能回血了",notes:[
+    "遺物「咖啡滴漏」（每回合能量 +1，但不能在休息處回復生命）正式退場：之後不會再出現在 Boss 遺物、商店或事件獎勵，休息處休息回血不再被它擋下。已經持有咖啡滴漏的舊存檔照常接著玩——這局保留每回合 +1 能量，但休息處可以正常回復生命了",
+    "其他玩法、數值、卡池與存檔完全不變，更新後接著玩就好",
+  ]},
   {version:"1.39.3",date:"2026-12-16",title:"男法師卡圖重繪：全部換成男法師本人",notes:[
     "修正上一版的疏漏：男法師的專屬卡插圖裡，有幾張還留著更名前的女法師形象。現在全部重繪為與立繪同一人的男法師（銀紫短髮、紫眼、星屑耳環、星紋戒指與深紫星空法袍），包含星紗護盾、星詠調律、迴響火花、星環結界、閃爍步、洞察星圖、迴響增幅、星下冥想、鏡像咒、星詠形態、無限迴響，以及技能／能力備用圖；純法術特效、沒有人物的卡圖維持原樣",
     "選角畫面、戰鬥手牌、獎勵選卡、商店與無盡模式選卡看到的男法師卡圖，都不會再出現女法師形象",
@@ -1990,7 +1994,7 @@ const EN={
 "空鳥籠":"Empty Cage","獲得時：隨機移除牌組中 2 張牌。":"Upon pickup, remove 2 random cards from your deck.",
 "星盤":"Astrolabe","獲得時：隨機將牌組中 3 張非詛咒牌變換為隨機職業牌，並升級它們。":"Upon pickup, transform 3 random non-Curse cards in your deck into random cards of your class and Upgrade them.",
 "潘朵拉魔盒":"Pandora's Box","獲得時：將牌組中所有初始牌變換為隨機職業牌。":"Upon pickup, transform all Starter cards in your deck into random cards of your class.",
-"咖啡滴漏":"Coffee Dripper","每回合能量 +1。不能在休息處回復生命。":"Gain 1 Energy each turn. You cannot heal at Rest Sites.",
+"咖啡滴漏":"Coffee Dripper","每回合能量 +1。（已退場遺物：之後不會再出現；已持有的這局保留效果，休息處照常可以回復生命。）":"Gain 1 Energy each turn. (Retired relic: it will no longer appear; if you already have it, you keep the effect for this run and can heal at Rest Sites as usual.)",
 "融合之錘":"Fusion Hammer","每回合能量 +1。（已退場遺物：之後不會再出現；已持有的這局保留效果，休息處照常可以升級卡牌。）":"Gain 1 Energy each turn. (Retired relic: it will no longer appear; if you already have it, you keep the effect for this run and can Upgrade cards at Rest Sites as usual.)",
 "詛咒鑰匙":"Cursed Key","每回合能量 +1。開啟寶箱時，獲得一張詛咒「疑慮」。":"Gain 1 Energy each turn. When you open a Treasure chest, gain a Doubt Curse.",
 "靈質":"Ectoplasm","每回合能量 +1。不能再獲得金幣。":"Gain 1 Energy each turn. You can no longer gain Gold.",
@@ -2340,7 +2344,6 @@ const EN={
 "離開商店，繼續爬塔":"Leave Shop and Continue Climbing",
 "按確認才扣錢並加入牌組；按取消不扣錢。卡面上的黃色關鍵字可以點按看效果。":"Confirm to pay and add it to your deck; cancel to pay nothing. Yellow keywords on the card can be tapped to see their effects.",
 "點擊卡牌後會先跳出確認視窗，按「確認移除這張牌」才扣錢移除；按取消可以回來重選，不會扣錢。想先看清楚，滑鼠移到卡上、或長按卡牌可放大檢視。":"Tap a card to open a confirmation window; only “Confirm remove” charges you and removes it. Cancel to choose again for free. To look closely, hover with the mouse or long-press to enlarge.",
-"咖啡滴漏讓你無法休息回復":"Coffee Dripper prevents resting to heal",
 "升級牌組中的一張牌（選好後先確認）":"Upgrade a card in your deck (confirm after choosing)",
 "直接出發":"Head Out Now","不休息，繼續爬塔（會先確認）":"Don't rest; keep climbing (asks first)",
 "鍛造":"Smith","確認直接出發？":"Head out now?",
@@ -2965,6 +2968,9 @@ const EN={
 "男法師卡圖重繪：全部換成男法師本人":"Male Mage Card Art Redrawn: Every Card Now Shows the Male Mage Himself",
 "修正上一版的疏漏：男法師的專屬卡插圖裡，有幾張還留著更名前的女法師形象。現在全部重繪為與立繪同一人的男法師（銀紫短髮、紫眼、星屑耳環、星紋戒指與深紫星空法袍），包含星紗護盾、星詠調律、迴響火花、星環結界、閃爍步、洞察星圖、迴響增幅、星下冥想、鏡像咒、星詠形態、無限迴響，以及技能／能力備用圖；純法術特效、沒有人物的卡圖維持原樣":"Fixing an oversight from the last version: a few of the Male Mage's dedicated card illustrations still showed the pre-rename Female Mage. They have all been redrawn as the same Male Mage from his portrait (silver-lavender hair, purple eyes, star earring, star-rune ring, and deep purple starry robe), including Starveil Shield, Star Attunement, Echo Spark, Star Ring Ward, Flicker Step, Star Chart Insight, Echo Amplification, Meditation Under Stars, Mirror Spell, Star Chant Form, and Infinite Echo, plus the Skill/Power fallback art. Pure spell-effect art with no character in it is unchanged.",
 "選角畫面、戰鬥手牌、獎勵選卡、商店與無盡模式選卡看到的男法師卡圖，都不會再出現女法師形象":"The Male Mage's card art on the class select screen, in your combat hand, in card rewards, in shops, and in the Endless Mode draft will no longer show the Female Mage anywhere.",
+/* 咖啡滴漏退場（v1.39.4） */
+"Boss 遺物「咖啡滴漏」退場：休息處終於能回血了":"Boss Relic “Coffee Dripper” Retires: Rest Sites Can Heal Again",
+"遺物「咖啡滴漏」（每回合能量 +1，但不能在休息處回復生命）正式退場：之後不會再出現在 Boss 遺物、商店或事件獎勵，休息處休息回血不再被它擋下。已經持有咖啡滴漏的舊存檔照常接著玩——這局保留每回合 +1 能量，但休息處可以正常回復生命了":"The Coffee Dripper relic (Gain 1 Energy each turn, but you cannot heal at Rest Sites) is officially retired: it will no longer appear as a Boss relic, in shops, or in event rewards, and resting to heal at Rest Sites is no longer blocked by it. Old saves that already hold the Coffee Dripper keep playing as usual — you keep the +1 Energy for this run, and Rest Sites can heal you again.",
 };
 /* 帶數字／名稱的句型：[正則, (match, tr)=>英文]，tr 可遞迴翻譯擷取到的名稱 */
 const EN_PATTERNS=[
@@ -4658,7 +4664,7 @@ const RELIC_LIST=[
 {id:"emptyCage",name:"空鳥籠",icon:"wind",tier:"rare",desc:"獲得時：隨機移除牌組中 2 張牌。"},
 {id:"astrolabe",name:"星盤",icon:"star",tier:"rare",desc:"獲得時：隨機將牌組中 3 張非詛咒牌變換為隨機職業牌，並升級它們。"},
 {id:"pandora",name:"潘朵拉魔盒",icon:"chest",tier:"rare",desc:"獲得時：將牌組中所有初始牌變換為隨機職業牌。"},
-{id:"coffee",name:"咖啡滴漏",icon:"flask",tier:"boss",desc:"每回合能量 +1。不能在休息處回復生命。",energy:1},
+{id:"coffee",retired:1,name:"咖啡滴漏",icon:"flask",tier:"boss",desc:"每回合能量 +1。（已退場遺物：之後不會再出現；已持有的這局保留效果，休息處照常可以回復生命。）",energy:1},
 {id:"fusionHammer",retired:1,name:"融合之錘",icon:"hammer",tier:"boss",desc:"每回合能量 +1。（已退場遺物：之後不會再出現；已持有的這局保留效果，休息處照常可以升級卡牌。）",energy:1},
 {id:"cursedKey",name:"詛咒鑰匙",icon:"key",tier:"boss",desc:"每回合能量 +1。開啟寶箱時，獲得一張詛咒「疑慮」。",energy:1},
 {id:"ectoplasm",name:"靈質",icon:"ghost",tier:"boss",desc:"每回合能量 +1。不能再獲得金幣。",energy:1},
@@ -5543,8 +5549,8 @@ function continueGame(){
       else { g.event=null; if(g.screen==="event") g.screen="map"; }
     }else if(g.event.result===null){ g.event=null; if(g.screen==="event") g.screen="map"; }
   }
-  /* v1.37.0 融合之錘退場：舊存檔待領獎勵/寶箱裡的遺物說明同步成新版，
-     已持有的融合之錘保留 +1 能量、休息處不再擋鍛造（定義保留、只是不再掉落） */
+  /* v1.37.0 融合之錘／v1.39.4 咖啡滴漏退場：舊存檔待領獎勵/寶箱裡的遺物說明同步成新版，
+     已持有的退場遺物保留 +1 能量，休息處不再擋鍛造／回血（定義保留、只是不再掉落） */
   [g.reward,g.treasure].forEach(x=>{ if(x&&x.relic&&RELIC[x.relic.id]) x.relic=RELIC[x.relic.id]; });
   if(g.screen==="combat"&&!g.combat) g.screen="map";
   if(g.screen==="reward"&&!g.reward) g.screen="map";
@@ -6444,8 +6450,8 @@ function restHTML(){
   return `<div class="fade-in">
     <div class="screen-head"><h2>休息處</h2><p>篝火劈啪作響，暫時的安全感讓你喘了口氣。生命 ${G.hp} / ${G.maxHp}。</p></div>
     <div class="choice-list">
-      <button class="choice-btn" ${hasRelic("coffee")?"disabled":""} onclick="restHeal()">
-        ${icon("camp")} 休息<small>${hasRelic("coffee")?"咖啡滴漏讓你無法休息回復":"回復 "+healAmt+" 點生命（30% 最大生命）"}</small></button>
+      <button class="choice-btn" onclick="restHeal()">
+        ${icon("camp")} 休息<small>回復 ${healAmt} 點生命（30% 最大生命）</small></button>
       <button class="choice-btn" onclick="restUpgrade()">
         ${icon("hammer")} 鍛造<small>升級牌組中的一張牌（選好後先確認）</small></button>
       <button class="choice-btn" onclick="confirmRestLeave()">${icon("tower")} 直接出發<small>不休息，繼續爬塔（會先確認）</small></button>
