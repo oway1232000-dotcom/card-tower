@@ -1364,10 +1364,13 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="1.39.11";
+const GAME_VERSION="1.39.12";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"1.39.12",date:"2026-12-17",title:"性轉職業解鎖價改回 500 大廳金幣",notes:[
+    "價格調整：大廳商店四位性轉職業（女瘟疫醫生、女戰士、男法師、女死靈法師）的解鎖價由 2000 大廳金幣改回 500 大廳金幣，買了永久解鎖；已經解鎖的玩家不受影響",
+  ]},
   {version:"1.39.11",date:"2026-12-17",title:"怪物圖片破圖修復：邊緣殘片與被切的主體重畫",notes:[
     "全面檢查全部怪物圖片，修復破圖：煉獄騎士、火焰僕從、熔心炎龍、虛空巨獸、熔岩泰坦、火蜥蜴、血魔法師、無光衛兵重畫新圖，主體完整不再被邊緣切掉，也沒有別隻怪物的殘片黏在邊上",
     "燼火信徒移除左邊緣殘片；烈焰九頭蛇與無光魔王巴爾縮回畫面內，火焰與翅膀不再貼著邊緣被切",
@@ -2526,7 +2529,7 @@ const EN={
 "（神聖樹皮：效果翻倍）":"(Sacred Bark: effect doubled)",
 "在戰鬥中點擊藥水會先顯示說明，按「使用」才生效。":"In combat, tapping a potion shows its description first; it only takes effect when you press “Use”.",
 "（未解鎖）":"(Locked)","女瘟疫醫生已解鎖":"Female Plague Doctor unlocked",
-"購買性轉外觀，女瘟疫醫生 2000 金幣":"Buy gender-swapped look: Female Plague Doctor, 2000 Gold",
+"購買性轉外觀，女瘟疫醫生 500 金幣":"Buy gender-swapped look: Female Plague Doctor, 500 Gold",
 "（回復 2 生命）":"(heal 2 HP)","歌唱碗會在確認後回復 2 點生命。":"Singing Bowl will heal 2 HP after you confirm.",
 "按確認才會放棄；按取消回到選卡畫面，可以重新選一張。":"Confirm to give them up; cancel to return to the card pick and choose again.",
 "按確認才扣錢；按取消不扣錢。說明裡的黃色關鍵字可以點按看效果。":"Confirm to pay; cancel pays nothing. Yellow keywords in the description can be tapped to see their effects.",
@@ -2575,7 +2578,7 @@ const EN={
 "無盡模式 / 本機排行榜":"Endless Mode / Local Leaderboard",
 "：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時他們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。":": Unlocked on the main screen after clearing the game. Pick a class first (look, HP, and starting relic come from that class), then choose any 10 cards from all class pools plus Colorless as your starting deck — every rarity is available, up to 2 copies of the same card, and gender-swapped class cards cannot be picked until that class is unlocked. A confirmation pops up at 10 cards before the run starts. Rewards, shops, and event card grants mix all class pools. Five acts loop endlessly; each loop enemies gain +35% HP and +18% damage, and you heal 30% after each act Boss. Death settlement scores by formula (floors×100 + kills×10 + Elites×150 + Bosses×500 + loops completed×1000); enter your name to record it in the local leaderboard top 50.",
 "：主畫面「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。":": “Save Code” on the main screen exports your current progress, Endless unlock, local leaderboard, and Lobby Coins / unlocked looks as a text code to keep; switch phones or browsers, paste to import (with a confirmation warning about overwriting), and keep playing. A malformed code never touches your current save.",
-"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女戰士、男法師、女死靈法師、女瘟疫醫生各 2000 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽）。四位性轉職業已全部推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (Female Warrior, Male Mage, Female Necromancer, and Female Plague Doctor, 2000 coins each, each with their own mechanic and card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). All four gender-swapped classes are now available.",
+"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女戰士、男法師、女死靈法師、女瘟疫醫生各 500 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽）。四位性轉職業已全部推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (Female Warrior, Male Mage, Female Necromancer, and Female Plague Doctor, 500 coins each, each with their own mechanic and card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). All four gender-swapped classes are now available.",
 "狀態牌 / 詛咒牌":"Status Cards / Curse Cards",
 "：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。":": Negative cards enemies stuff into your deck (Status cards only exist for that combat) or Curses gained from events (they stay in your deck). Each card face states its effect and timing; long-press or hover to enlarge and read it clearly.",
 "爬塔進度":"Climbing progress",
@@ -2758,7 +2761,7 @@ const EN={
 "清空重選":"Clear All","回到搜尋／篩選":"Back to Search / Filters",
 "確認這 10 張，開始無盡模式":"Confirm These 10 and Start Endless",
 "清空已選的卡？":"Clear your picked cards?",
-"女瘟疫醫生的卡需先在大廳商店解鎖（2000 大廳金幣）才能選":"Female Plague Doctor cards must be unlocked in the Lobby Shop first (2000 Lobby Coins)",
+"女瘟疫醫生的卡需先在大廳商店解鎖（500 大廳金幣）才能選":"Female Plague Doctor cards must be unlocked in the Lobby Shop first (500 Lobby Coins)",
 "已選滿 10 張，先在下方已選清單移除一張再換":"You already have 10 cards. Remove one from your picks below first, then swap.",
 "用這 10 張開始無盡模式？":"Start Endless Mode with these 10 cards?",
 "注意：開始後會覆蓋目前儲存的爬塔進度。":"Note: starting will overwrite your currently saved climbing progress.",
@@ -2782,7 +2785,7 @@ const EN={
 /* 性轉滑動開關（v1.36.2） */
 "原版":"Original","性轉":"Swapped","中毒屍爆":"Poison & Corpse","蠱蟲寄生":"Gu Parasite",
 "瘟疫醫生外觀切換：原版／性轉":"Plague Doctor look switch: Original / Swapped",
-"未解鎖 · 商店 2000 金幣":"Locked · Shop 2000 coins",
+"未解鎖 · 商店 500 金幣":"Locked · Shop 500 coins",
 "大廳商店解鎖":"Unlock in Lobby Shop",
 "女瘟疫醫生需大廳商店解鎖":"Female Plague Doctor — unlock in Lobby Shop",
 "瘟疫醫生立繪":"Plague Doctor portrait","女瘟疫醫生立繪":"Female Plague Doctor portrait",
@@ -2887,12 +2890,12 @@ const EN={
 "迴避死亡！以 1 點生命活了下來。":"Death Dodged! Survived at 1 HP.",
 "已解鎖，下一局在選角畫面切換使用":"Unlocked — switch to her on the class select screen next run",
 "女戰士、女瘟疫醫生已解鎖":"Female Warrior and Female Plague Doctor unlocked",
-"女戰士已解鎖 · 女瘟疫醫生 2000 金幣":"Female Warrior unlocked · Female Plague Doctor 2000 coins",
-"女瘟疫醫生已解鎖 · 女戰士 2000 金幣":"Female Plague Doctor unlocked · Female Warrior 2000 coins",
-"購買性轉外觀，女戰士、女瘟疫醫生各 2000 金幣":"Buy gender-swapped looks — Female Warrior and Female Plague Doctor, 2000 coins each",
+"女戰士已解鎖 · 女瘟疫醫生 500 金幣":"Female Warrior unlocked · Female Plague Doctor 500 coins",
+"女瘟疫醫生已解鎖 · 女戰士 500 金幣":"Female Plague Doctor unlocked · Female Warrior 500 coins",
+"購買性轉外觀，女戰士、女瘟疫醫生各 500 金幣":"Buy gender-swapped looks — Female Warrior and Female Plague Doctor, 500 coins each",
 "· 女戰士、女瘟疫醫生已解鎖":"· Female Warrior and Female Plague Doctor unlocked",
 "· 女戰士已解鎖":"· Female Warrior unlocked",
-"· 女戰士外觀 2000 金幣":"· Female Warrior look: 2000 coins",
+"· 女戰士外觀 500 金幣":"· Female Warrior look: 500 coins",
 "開局自己選 10 張起始卡，六職業＋無色自由混搭，五章一輪無限循環":"Pick your own 10 starting cards; all six class pools plus Colorless freely mixed; five acts loop endlessly",
 "每缺少 10% 生命，攻擊傷害 +6%（最高 +54%）。":"Attack damage +6% for every 10% HP missing (up to +54%).",
 "受到致命傷害時，機率以 1 點生命活下來。":"When you would take lethal damage, chance to survive at 1 HP.",
@@ -2910,7 +2913,7 @@ const EN={
 "其他職業、怪物與既有存檔不變，更新後接著玩就好":"Other classes, monsters, and existing saves are unchanged — just update and keep playing",
 /* 女戰士說明更新（v1.38.0） */
 "：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時他們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。":": Unlocked on the main screen after clearing the game. Pick a class first (look, HP, and starting relic come from that class), then choose any 10 cards from all class pools plus Colorless as your starting deck — every rarity is available, up to 2 copies of the same card, and gender-swapped class cards cannot be picked until that class is unlocked. A confirmation pops up at 10 cards before the run starts. Rewards, shops, and event card grants mix all class pools. Five acts loop endlessly; each loop enemies gain +35% HP and +18% damage, and you heal 30% after each act Boss. Death settlement scores by formula (floors×100 + kills×10 + Elites×150 + Bosses×500 + loops completed×1000); enter your name to record it in the local leaderboard top 50.",
-"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女瘟疫醫生、女戰士各 2000 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽），其他職業外觀陸續推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (Female Plague Doctor and Female Warrior, 2000 coins each, each with their own mechanic and card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). Other class looks are coming in batches.",
+"：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女瘟疫醫生、女戰士各 500 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽），其他職業外觀陸續推出。":": At the end of each run, win or lose, you earn “Lobby Coins” based on floors climbed, kills, Elites, and Bosses defeated (separate from in-run Gold, kept across runs, +100 for clearing). The “Lobby Shop” on the main screen sells gender-swapped class looks for Lobby Coins (Female Plague Doctor and Female Warrior, 500 coins each, each with their own mechanic and card pool). Purchases are permanently unlocked; use the sliding switch on the class select screen (Original left, Swapped right; you can slide over to preview before unlocking). Other class looks are coming in batches.",
 "開局自己選 10 張起始卡，四職業＋無色自由混搭，五章一輪無限循環，怪物隨輪次變強":"Pick your own 10 starting cards; all four class pools plus Colorless freely mixed; five acts loop endlessly, enemies grow stronger each loop",
 /* 男法師與女死靈法師（v1.39.0） */
 "星屑箭":"Stardust Bolt",
@@ -3073,6 +3076,9 @@ const EN={
 "多隻怪物同時在場時，每一招各自打中自己的目標中心；Boss 的大圖也一樣打在正中央，手機與電腦都適用":"With several monsters on the field, each attack hits its own target's center; big Boss art is hit dead-center too, on phone and desktop alike.",
 "所有職業的卡牌都套用該職業特效：戰士與女戰士左右劈、法師導引球、男法師奧術球、死靈法師骷髏偷揍、女死靈法師亡靈鬼魂穿身、瘟疫與女瘟疫中毒骷髏頭、恢復綠十字，無色卡用通用彗星；自我與能力牌的特效落在角色身上，打向怪物的每一招都打在怪物圖片正中央，特效不擋操作、不拖慢節奏":"Every class card now plays its class effect: Warrior and Female Warrior slash left and right, the Mage throws orbs, the Male Mage throws arcane orbs, the Necromancer's skeleton punches, the Female Necromancer's Undead ghost passes through, Plague and Female Plague raise the poisoned skull, healing shows green crosses, and colorless cards use a generic comet. Self and Power cards play their effect on your character; anything aimed at a monster lands dead-center on its image. Effects never block input or slow the pace.",
 "特效只動畫面不改數值，玩法、卡池與存檔完全不變，更新後接著玩就好":"Effects are visual only — gameplay, card pools, and saves are unchanged, so just keep playing after updating.",
+/* 性轉職業解鎖價改回 500（v1.39.12） */
+"性轉職業解鎖價改回 500 大廳金幣":"Gender-Swapped Classes Back to 500 Lobby Coins",
+"價格調整：大廳商店四位性轉職業（女瘟疫醫生、女戰士、男法師、女死靈法師）的解鎖價由 2000 大廳金幣改回 500 大廳金幣，買了永久解鎖；已經解鎖的玩家不受影響":"Price adjustment: the unlock price for all four gender-swapped classes in the Lobby Shop (Female Plague Doctor, Female Warrior, Male Mage, and Female Necromancer) is back from 2000 Lobby Coins to 500 Lobby Coins, permanently unlocked once bought. Players who already unlocked them are unaffected.",
 /* 怪物破圖修復（v1.39.11） */
 "怪物圖片破圖修復：邊緣殘片與被切的主體重畫":"Monster Art Fixes: Edge Fragments and Cut-Off Bodies Redrawn",
 "全面檢查全部怪物圖片，修復破圖：煉獄騎士、火焰僕從、熔心炎龍、虛空巨獸、熔岩泰坦、火蜥蜴、血魔法師、無光衛兵重畫新圖，主體完整不再被邊緣切掉，也沒有別隻怪物的殘片黏在邊上":"Every monster image was checked and the broken ones fixed: Inferno Knight, Flame Minion, Moltenheart Flame Dragon, Void Beast, Magma Titan, Fire Salamander, Blood Mage, and Lightless Guard got redrawn art — bodies are whole, nothing is cut off at the edges, and no fragments of other monsters cling to the borders.",
@@ -3158,7 +3164,7 @@ const EN_PATTERNS=[
 [/^・([\s\S]+)$/,(m,tr)=>"• "+tr(m[1])],
 [/^無盡模式前 50 名 · 最高 (\d+) 分（(.+)）$/,(m)=>"Endless mode top 50 · Best "+m[1]+" pts ("+m[2]+")"],
 [/^(\d+) 大廳金幣 · 女瘟疫醫生已解鎖$/,(m)=>m[1]+" Lobby Coins · Female Plague Doctor unlocked"],
-[/^(\d+) 大廳金幣 · 購買性轉外觀，女瘟疫醫生 2000 金幣$/,(m)=>m[1]+" Lobby Coins · Buy gender-swapped looks — Female Plague Doctor for 2000 coins"],
+[/^(\d+) 大廳金幣 · 購買性轉外觀，女瘟疫醫生 500 金幣$/,(m)=>m[1]+" Lobby Coins · Buy gender-swapped looks — Female Plague Doctor for 500 coins"],
 [/^無盡模式第 (\d+) 輪（怪物生命 ×([\d.]+)、傷害 ×([\d.]+)）$/,(m)=>"Endless mode Loop "+m[1]+" (enemy HP ×"+m[2]+", damage ×"+m[3]+")"],
 [/^無盡模式第 (\d+) 輪$/,(m)=>"Endless mode Loop "+m[1]],
 /* 繼續面板／存檔碼摘要 */
@@ -3337,7 +3343,7 @@ const EN_PATTERNS=[
 [/^(.+)在(.+)倒下，爬升了 (\d+) 層。尖塔不會消失，下一位挑戰者已經在路上了。$/,(m,tr)=>tr(m[1])+" fell in "+tr(m[2])+" after climbing "+m[3]+" floors. The spire will not disappear, and the next challenger is already on the way."],
 [/^牌組 (\d+) 張 · 金幣 (\d+) · 用時 (\d+) 分 (\d+) 秒$/,(m)=>"Deck "+m[1]+" cards · Gold "+m[2]+" · Time "+m[3]+"m "+m[4]+"s"],
 [/^(\d+) 大廳金幣 · 女瘟疫醫生已解鎖$/,(m)=>m[1]+" Lobby Coins · Female Plague Doctor unlocked"],
-[/^(\d+) 大廳金幣 · 女瘟疫醫生外觀 2000 金幣$/,(m)=>m[1]+" Lobby Coins · Female Plague Doctor look: 2000 coins"],
+[/^(\d+) 大廳金幣 · 女瘟疫醫生外觀 500 金幣$/,(m)=>m[1]+" Lobby Coins · Female Plague Doctor look: 500 coins"],
 [/^已記錄到本機排行榜，目前第 (\d+) 名。$/,(m)=>"Recorded on the local leaderboard, currently ranked #"+m[1]+"."],
 [/^(.+?)：([\s\S]+)$/,(m,tr)=>{ const a=tr(m[1]),b=tr(m[2]); return CJK_RE.test(a)?null:a+": "+b; }],
 [/^你撬開神龕底座，拿走藏在裡面的「(.+)」。$/,(m,tr)=>"You pry open the shrine base and take the “"+tr(m[1])+"” hidden inside."],
@@ -3399,11 +3405,11 @@ const EN_PATTERNS=[
 [/^亡靈 (\d+) 點傷害，(\d+)% 機率回復 1 點能量，點一下查看說明$/,(m)=>"Undead "+m[1]+" damage, "+m[2]+"% chance to gain 1 Energy, tap to view details"],
 [/^奧術迴響！「(.+)」費用 -1（現在 (\d+) 費）。$/,(m,tr)=>"Arcane Echo! “"+tr(m[1])+"” costs 1 less (now "+m[2]+")."],
 [/^亡靈觸發！對「(.+)」造成 (\d+) 點傷害。$/,(m,tr)=>"Undead triggered! Dealt "+m[2]+" damage to “"+tr(m[1])+"”."],
-[/^購買性轉外觀，(.+)各 2000 金幣$/,(m,tr)=>"Buy gender-swapped looks — "+m[1].split("、").map(x=>tr(x)).join(", ")+", 2000 coins each"],
-[/^(.+)已解鎖 · (.+)各 2000 金幣$/,(m,tr)=>m[1].split("、").map(x=>tr(x)).join(", ")+" unlocked · "+m[2].split("、").map(x=>tr(x)).join(", ")+" 2000 coins each"],
+[/^購買性轉外觀，(.+)各 500 金幣$/,(m,tr)=>"Buy gender-swapped looks — "+m[1].split("、").map(x=>tr(x)).join(", ")+", 500 coins each"],
+[/^(.+)已解鎖 · (.+)各 500 金幣$/,(m,tr)=>m[1].split("、").map(x=>tr(x)).join(", ")+" unlocked · "+m[2].split("、").map(x=>tr(x)).join(", ")+" 500 coins each"],
 [/^(\d+) 大廳金幣 · (.+)$/,(m,tr)=>m[1]+" Lobby Coins · "+tr(m[2])],
 [/^· (.+)已解鎖$/,(m,tr)=>"· "+m[1].split("、").map(x=>tr(x)).join(", ")+" unlocked"],
-[/^(.+)的卡需先在大廳商店解鎖（2000 大廳金幣）才能選$/,(m,tr)=>tr(m[1])+" cards must be unlocked in the Lobby Shop first (2000 Lobby Coins)"],
+[/^(.+)的卡需先在大廳商店解鎖（500 大廳金幣）才能選$/,(m,tr)=>tr(m[1])+" cards must be unlocked in the Lobby Shop first (500 Lobby Coins)"],
 [/^殘血狂怒 \+(\d+)%$/,(m)=>"Blood Rage +"+m[1]+"%"],
 [/^迴避死亡 (\d+)%$/,(m)=>"Death Dodge "+m[1]+"%"],
 [/^殘血狂怒 \+(\d+)%，點一下查看說明$/,(m)=>"Blood Rage +"+m[1]+"%, tap for details"],
@@ -5180,7 +5186,7 @@ function edSearch(v){ endlessDraft.query=v; renderDraft(); }
 function edPick(id){
   const D=endlessDraft, c=CARD[id];
   if(!D||!c) return;
-  if(endlessCardLocked(c)){ toast(CLASSES[c.cls].name+"的卡需先在大廳商店解鎖（2000 大廳金幣）才能選"); return; }
+  if(endlessCardLocked(c)){ toast(CLASSES[c.cls].name+"的卡需先在大廳商店解鎖（500 大廳金幣）才能選"); return; }
   if(D.picked.filter(x=>x===id).length>=2){ toast("同一張卡最多選 2 張，「"+c.name+"」已經選滿了"); return; }
   if(D.picked.length>=10){ toast("已選滿 10 張，先在下方已選清單移除一張再換"); return; }
   D.picked.push(id); SFX.card(); renderDraft();
@@ -5308,13 +5314,13 @@ function endlessDraftHTML(){
    每個外觀是獨立職業（自己的牌組／遺物／卡池），選角畫面切換。 */
 const LOBBY_KEY="spire-lobby-v1";
 const SKIN_CATALOG=[
-  {id:"plagueF",base:"plague",price:2000,
+  {id:"plagueF",base:"plague",price:500,
    desc:"蠱蟲寄生：疊寄生層數，每回合啃食宿主並吸血回復，疊高後引爆打爆發。自己的起始牌組、起始遺物「母蠱甕」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版中毒屍爆完全不同。"},
-  {id:"warriorF",base:"warrior",price:2000,
+  {id:"warriorF",base:"warrior",price:500,
    desc:"殘血狂怒：生命越低傷害越高，每缺少 10% 生命攻擊傷害 +6%（最高 +54%）；受到致命傷害時 15% 機率迴避死亡、以 1 點生命活下來。自己的起始牌組、起始遺物「緋紅髮帶」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版力量格擋完全不同。"},
-  {id:"mageF",base:"mage",price:2000,
+  {id:"mageF",base:"mage",price:500,
    desc:"奧術迴響：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。自己的起始牌組、起始遺物「星紋戒指」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版元素球完全不同。"},
-  {id:"necroF",base:"necro",price:2000,
+  {id:"necroF",base:"necro",price:500,
    desc:"亡靈：打出帶亡靈詞綴的卡時，額外造成 1 點傷害，同時 10% 機率回復 1 點能量，與骷髏召喚系統並存。自己的起始牌組、起始遺物「冥蝶髮簪」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版骷髏厄運完全不同。"},
 ];
 function readLobby(){
@@ -5380,8 +5386,8 @@ function lobbyStatusText(){
   const unlocked=SKIN_CATALOG.filter(x=>skinUnlocked(x.id)).map(x=>CLASSES[x.id].name);
   const locked=SKIN_CATALOG.filter(x=>!skinUnlocked(x.id)).map(x=>CLASSES[x.id].name);
   if(!locked.length) return "四位性轉職業已全部解鎖";
-  if(!unlocked.length) return "購買性轉外觀，"+locked.join("、")+"各 2000 金幣";
-  return unlocked.join("、")+"已解鎖 · "+locked.join("、")+"各 2000 金幣";
+  if(!unlocked.length) return "購買性轉外觀，"+locked.join("、")+"各 500 金幣";
+  return unlocked.join("、")+"已解鎖 · "+locked.join("、")+"各 500 金幣";
 }
 /* 滑動開關操作：拖曳跟著手指走，放開過半就切換、沒過半滑回去；
    點按（幾乎沒移動）直接切換。所有事件都 stopPropagation，
@@ -5436,7 +5442,7 @@ function variantSwitchKey(ev){
   }
 }
 /* 結算大廳金幣：層數×3＋擊殺×2＋精英×15＋Boss×40，通關再 +100。
-   通關一局約 500 上下；性轉外觀 2000 大廳金幣，打幾局存得到。 */
+   通關一局約 500 上下；性轉外觀 500 大廳金幣，打幾局存得到。 */
 function lobbyRewardFor(victory){
   const S=G.stats;
   const parts=[
@@ -6208,7 +6214,7 @@ function classSelectHTML(){
         <img class="vp-a" src="${base.img}" alt="${base.name}立繪" aria-hidden="${cls.id===skinId}">
         <img class="vp-b" src="${skinCls.img}" alt="${skinCls.name}立繪" aria-hidden="${cls.id!==skinId}">
         <div class="cls-title"><div class="en">${cls.en}</div><h2 style="color:${cls.color}">${cls.name}</h2></div>
-        ${lockedPreview?`<div class="lock-badge">${icon("key")} 未解鎖 · 商店 2000 金幣</div>`:""}
+        ${lockedPreview?`<div class="lock-badge">${icon("key")} 未解鎖 · 商店 500 金幣</div>`:""}
       </div>`;
     const endlessActive=selectedMode==="endless"&&endlessUnlocked();
     /* 資訊區預留最高版高度（見 .variant-info）：原版／性轉的
@@ -7415,7 +7421,7 @@ function showHelp(){
       <div><b>招式預告</b>：戰鬥中點一下怪物（或牠頭上的意圖），可查看牠的全部招式、目標、發動條件與出現機率，並預告本回合與未來 3 回合各出什麼招。預告是預先排好的佇列，必定照順序發動；同一招不會連續出現 3 次。選好要打的牌再點怪物會直接出牌，不會誤開面板。</div>
       <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時他們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
       <div><b>存檔碼</b>：主畫面「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。</div>
-      <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女戰士、男法師、女死靈法師、女瘟疫醫生各 2000 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽）。四位性轉職業已全部推出。</div>
+      <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女戰士、男法師、女死靈法師、女瘟疫醫生各 500 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽）。四位性轉職業已全部推出。</div>
       <div><b>狀態牌 / 詛咒牌</b>：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。</div>
     </div>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
