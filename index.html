@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b0d14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="異界旅途">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>異界旅途</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1564,10 +1570,15 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="2.0.1";
+const GAME_VERSION="2.0.2";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"2.0.2",date:"2026-12-19",title:"戰士 App 圖示登場：加入主畫面更酷",notes:[
+    "新增戰士 App 圖示：用瀏覽器「加入主畫面」後，手機桌面會顯示戰士圖示，不再是文字圖示；已經加過的玩家請先移除舊捷徑，再重新加入主畫面",
+    "修正事件「瘟疫村莊」邏輯：出手救治需要真的有一瓶藥水才能換遺物，身上沒藥水時該選項不能選，不再白嫖遺物",
+    "存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.0.1",date:"2026-12-19",title:"修正新手教學沒有出現：實戰教學登場",notes:[
     "修正新手教學沒有出現的問題：新手教學改為本局第一場實戰，第一次遊玩用所選職業邊打邊學看意圖、拖牌出牌、格擋、結束回合、選獎勵與看地圖，獎勵真的加入牌組，可跳過，玩過後不再出現",
     "老玩家想重看教學：到設定點「🎓 新手教學」開啟，下一局一般模式第一場就會進入實戰教學",
@@ -1595,10 +1606,6 @@ const CHANGELOG=[
   {version:"1.39.14",date:"2026-12-17",title:"全卡特效大升級：命中爆點與法陣登場",notes:[
     "使用 @00vchannel 所釋出的素材，全部卡牌特效升級：戰士劈砍多了殘影弧刃追擊，導引球命中時爆開火球／雷弧／星環，電漿與冰霜在角色身上展開法陣，骷髏偷揍與鬼魂穿身都有命中震波，中毒、恢復、格擋與自我能力牌腳下浮現對應顏色的法陣，骨矛、箭矢、毒瓶、隕星等投射物命中也都有專屬爆點",
     "所有爆點與法陣的中心都對準怪物／角色圖片正中央；特效只動畫面不改數值，玩法、卡池與存檔完全不變，更新後接著玩就好",
-  ]},
-  {version:"1.39.13",date:"2026-12-17",title:"男法師「超新星」衝擊幀特效：全螢幕黑白閃爍",notes:[
-    "男法師稀有卡「超新星」新增專屬衝擊幀特效：打出的瞬間全螢幕黑白反轉快速閃爍，星芒與放射墨線以怪物圖片正中央為中心爆開，約 0.37 秒後顏色回來，留下一道紫色光帶緩緩淡出",
-    "特效只動畫面不改數值，玩法、卡池與存檔完全不變，更新後接著玩就好",
   ]},
 ];
 const UPDATE_DATE=CHANGELOG[0].date;
@@ -2174,7 +2181,7 @@ const EN={
 "鏡中的你還在微笑。你加快腳步離開。":"Your reflection is still smiling. You quicken your pace and leave.",
 "瘟疫村莊":"Plague Village",
 "一個小村莊籠罩在病氣之中，村民們躺在路邊呻吟。村長抓住你的衣角：「求求你……救救我們……」":"A small village is shrouded in sickness, villagers groaning by the roadside. The village chief grabs your sleeve: “Please… save us…”",
-"出手救治":"Help treat them","失去一瓶藥水（若有），獲得一件遺物":"Lose a potion (if you have one), gain a relic",
+"出手救治":"Help treat them","失去一瓶藥水，獲得一件遺物":"Lose a potion, gain a relic","你身上沒有藥水，村民們只能搖頭嘆息。":"You have no potion on you; the villagers can only shake their heads and sigh.",
 "搜刮村莊":"Loot the village","獲得 90 金幣，獲得詛咒「寄生蟲」":"Gain 90 Gold, gain a Parasite Curse",
 "放火燒村":"Burn the village","升級一張隨機牌":"Upgrade a random card",
 "你搜刮了空無一人的房屋，離開時覺得皮膚下有什麼在蠕動。":"You loot the empty houses. As you leave, something seems to squirm beneath your skin.",
@@ -5092,7 +5099,7 @@ const EVENTS=[
 {id:"village",title:"瘟疫村莊",icon:"camp",
  text:"一個小村莊籠罩在病氣之中，村民們躺在路邊呻吟。村長抓住你的衣角：「求求你……救救我們……」",
  choices:[
-  {label:"出手救治",sub:"失去一瓶藥水（若有），獲得一件遺物",apply:()=>{const i=G.potions.findIndex(p=>p);if(i>=0)G.potions[i]=null;const r=gainRandomRelic(["common","uncommon"]);return "村民們漸漸康復，村長將祖傳的"+(r?("「"+r.name+"」"):"寶物")+"交給你。";}},
+  {label:"出手救治",sub:"失去一瓶藥水，獲得一件遺物",can:()=>G.potions.some(p=>p),apply:()=>{const i=G.potions.findIndex(p=>p);if(i<0)return "你身上沒有藥水，村民們只能搖頭嘆息。";G.potions[i]=null;const r=gainRandomRelic(["common","uncommon"]);return "村民們漸漸康復，村長將祖傳的"+(r?("「"+r.name+"」"):"寶物")+"交給你。";}},
   {label:"搜刮村莊",sub:"獲得 90 金幣，獲得詛咒「寄生蟲」",apply:()=>{gainGold(90);addCardToDeck("x_parasite");return "你搜刮了空無一人的房屋，離開時覺得皮膚下有什麼在蠕動。";}},
   {label:"放火燒村",sub:"升級一張隨機牌",apply:()=>{upgradeRandomCards(1);return "火焰淨化了一切。你在火光中領悟了新的技巧。";}},
  ]},
@@ -11941,6 +11948,10 @@ Object.assign(EN,{
 "新手教學改為本局第一場實戰：第一次遊玩用所選職業邊打邊學看意圖、拖牌出牌、格擋、結束回合、選獎勵與看地圖，獎勵真的加入牌組，可跳過，玩過後不再出現":"The beginner tutorial is now the real first battle of your run: on your first play, learn intents, drag-to-play, Block, End Turn, rewards and the map with your chosen class; the reward card really joins your deck. Skippable, and it never shows again",
 "修正新手教學沒有出現的問題：新手教學改為本局第一場實戰，第一次遊玩用所選職業邊打邊學看意圖、拖牌出牌、格擋、結束回合、選獎勵與看地圖，獎勵真的加入牌組，可跳過，玩過後不再出現":"Fixed the beginner tutorial not appearing: it is now the real first battle of your run — on your first play, learn intents, drag-to-play, Block, End Turn, rewards and the map with your chosen class; the reward card really joins your deck. Skippable, and it never shows again",
 "修正新手教學沒有出現：實戰教學登場":"Fixed the Beginner Tutorial Not Appearing: Hands-On Tutorial Is Here",
+"戰士 App 圖示登場：加入主畫面更酷":"Warrior App Icon Is Here: Cooler on Your Home Screen",
+"新增戰士 App 圖示：用瀏覽器「加入主畫面」後，手機桌面會顯示戰士圖示，不再是文字圖示；已經加過的玩家請先移除舊捷徑，再重新加入主畫面":"New Warrior app icon: after using your browser's Add to Home Screen, your phone shows the Warrior icon instead of a text icon; if you already added it, delete the old shortcut and add it again",
+"修正事件「瘟疫村莊」邏輯：出手救治需要真的有一瓶藥水才能換遺物，身上沒藥水時該選項不能選，不再白嫖遺物":"Fixed the Plague Village event: helping treat them now really requires a potion to trade for the relic — with no potion the option is unavailable, no more free relic",
+"存檔相容，舊存檔照常接著玩":"Saves are compatible — old saves keep playing",
 "老玩家想重看教學：到設定點「🎓 新手教學」開啟，下一局一般模式第一場就會進入實戰教學":"Veterans who want to see the tutorial again: enable 🎓 Beginner Tutorial in Settings, and the first battle of your next Normal Mode run becomes the hands-on tutorial",
 "修正打完教學戰回到地圖時，發光節點圖標跑掉的問題":"Fixed glowing map node icons drifting out of place when returning to the map after the tutorial battle",
 "更新紀錄視窗做小一點：字體與間距縮小，一屏看得到更多條目；存檔相容，舊存檔照常接著玩":"Update notes window is smaller: tighter font and spacing fit more entries per screen; saves are compatible — old saves keep playing",
