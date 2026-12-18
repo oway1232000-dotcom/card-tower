@@ -908,6 +908,34 @@ body:has(.combat-screen) .update-banner{position:fixed;left:50%;transform:transl
   padding:32px 14px;padding-bottom:max(32px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .modal.update-log-modal{width:90%;max-width:774px;max-height:100%;overflow-y:auto;
   overscroll-behavior:contain;padding:20px}
+/* 更新紀錄畫面精簡版（2026-12-19 使用者要求做小一點）：
+   只縮更新紀錄 modal（與新版本公告條），不影響其他 modal。
+   手機一屏看到更多條目：字 14→12.5px、行距 1.8→1.55、條目間距減半、
+   視窗加寬到 94% 讓長句少折行；保留最近 5 版與捲動。 */
+.modal.update-log-modal{width:94%;max-width:680px;padding:14px 16px 12px;border-radius:14px}
+.modal.update-log-modal h2{font-size:19px;margin:0 0 3px}
+.modal.update-log-modal .modal-sub{font-size:12px;line-height:1.5;margin:0}
+.modal.update-log-modal .changelog{margin-top:10px}
+.modal.update-log-modal .changelog-entry{padding:0 0 12px 20px;margin-left:8px}
+.modal.update-log-modal .changelog-entry:last-child{padding-bottom:2px}
+.modal.update-log-modal .changelog-entry::before{left:-6px;top:2px;width:9px;height:9px}
+.modal.update-log-modal .changelog-head{gap:4px 7px}
+.modal.update-log-modal .version-pill{font-size:11px;padding:1px 7px}
+.modal.update-log-modal .changelog-head h3{font-size:14.5px;line-height:1.35}
+.modal.update-log-modal .changelog-date{font-size:11px}
+.modal.update-log-modal .update-notes{margin-top:3px;padding-left:16px;font-size:12.5px;line-height:1.55}
+.modal.update-log-modal .update-notes li{margin:2px 0;overflow-wrap:anywhere}
+.modal.update-log-modal .center-actions{margin-top:8px}
+.modal.update-log-modal .center-actions .btn{min-height:40px;padding:8px 18px;font-size:14px}
+@media (max-width:680px){
+  .modal-back:has(>.update-log-modal){padding:18px 8px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .modal.update-log-modal{padding:12px 13px 10px}
+  .modal.update-log-modal h2{font-size:17.5px}
+  .modal.update-log-modal .changelog-head h3{font-size:13.5px}
+  .modal.update-log-modal .update-notes{font-size:12px;line-height:1.5}
+}
+.update-banner h3{font-size:15px}
+.update-banner p{font-size:12.5px;line-height:1.55}
 .glossary{display:grid;grid-template-columns:1fr 1fr;gap:9px 22px;margin-top:14px;font-size:13.5px;line-height:1.65;color:#d8d3c4}
 .glossary b{color:var(--gold2)}
 #toast{
@@ -1441,6 +1469,85 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
 @keyframes v2lowhp{0%,100%{box-shadow:inset 0 0 70px 18px rgba(220,40,50,.28)}50%{box-shadow:inset 0 0 110px 42px rgba(220,40,50,.5)}}
 @media (prefers-reduced-motion: reduce){#v2-lowhp.on{animation:none;box-shadow:inset 0 0 80px 24px rgba(220,40,50,.35)}}
 </style>
+<style>
+/* 新手教學教練條（demo 注入，整合時併入主 CSS） */
+body.tut-on{padding-top:var(--tutH,92px)}
+body.tut-on .topbar{top:var(--tutH,92px)}
+#tut-coach{
+  position:fixed;top:0;left:0;right:0;z-index:220;
+  display:flex;align-items:center;gap:12px;
+  padding:10px 14px calc(10px + env(safe-area-inset-top,0px));
+  background:linear-gradient(180deg,rgba(38,30,10,.97),rgba(24,20,8,.97));
+  border-bottom:2px solid #e3b341;box-shadow:0 6px 24px rgba(0,0,0,.55);
+}
+#tut-coach .tut-main{flex:1;min-width:0;max-width:860px;margin:0 auto}
+#tut-coach .tut-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#tut-coach .tut-chip{
+  background:linear-gradient(180deg,#ffd76a,#c9a227);color:#2a1f05;
+  font-size:12px;font-weight:900;padding:2px 9px;border-radius:999px;white-space:nowrap}
+#tut-coach .tut-title{font-weight:900;font-size:16.5px;color:#f5d67b;letter-spacing:.03em}
+#tut-coach .tut-progress{margin-left:auto;color:#a7adc2;font-size:12.5px;font-weight:700}
+#tut-coach .tut-body{margin-top:3px;font-size:14.5px;line-height:1.5;color:#ece7d9}
+#tut-coach .tut-body b{color:#f5d67b}
+#tut-coach .tut-actions{display:flex;flex-direction:column;gap:6px;align-items:stretch;flex:none}
+#tut-coach .tut-btn{
+  min-height:42px;padding:8px 16px;border-radius:10px;border:1px solid #f5d67b;
+  background:linear-gradient(180deg,#e3b341,#b9862a);color:#2a1e05;
+  font-size:15px;font-weight:900;white-space:nowrap;cursor:pointer;
+  animation:tutBtnPulse 1.2s ease-in-out infinite}
+#tut-coach .tut-skip{
+  background:transparent;border:none;color:#a7adc2;font-size:12.5px;
+  cursor:pointer;padding:2px;white-space:nowrap}
+#tut-coach .tut-skip:hover{color:#ece7d9}
+@keyframes tutBtnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#tut-coach.tut-shake{animation:tutShake .4s ease}
+@keyframes tutShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tut-hl{
+  outline:3px solid #ffd76a!important;outline-offset:2px;
+  box-shadow:0 0 0 5px rgba(255,215,106,.28),0 0 22px rgba(255,215,106,.75)!important;
+  animation:tutHlPulse 1.1s ease-in-out infinite;position:relative;z-index:5}
+/* 地圖節點本來絕對定位，高亮不可把它拉回文件流（2026-12-19 修正圖標跑掉） */
+.map-node.tut-hl{position:absolute}
+@keyframes tutHlPulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(255,215,106,.22),0 0 14px rgba(255,215,106,.55)}
+  50%{box-shadow:0 0 0 7px rgba(255,215,106,.38),0 0 28px rgba(255,215,106,.95)}}
+.tut-dim{opacity:.38!important;filter:saturate(.35)}
+#tut-finger{
+  position:fixed;left:0;top:0;z-index:215;font-size:34px;pointer-events:none;
+  display:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.7))}
+@media (max-width:680px){
+  #tut-coach{gap:8px;padding:8px 10px}
+  #tut-coach .tut-title{font-size:15px}
+  #tut-coach .tut-body{font-size:13.5px;line-height:1.45}
+  #tut-coach .tut-btn{font-size:13.5px;padding:8px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tut-hl,#tut-coach .tut-btn{animation:none}
+  #tut-finger{display:none!important}
+}
+body.tut-on .battlefield{padding-top:24px}
+body.tut-on .enemy{margin-top:4px}
+/* 教練條佔高時戰鬥改可捲動，避免戰場被壓縮切掉意圖徽章 */
+body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
+@media (max-width:680px){
+  /* 教練條取代 sel-bar 提示；戰場壓一點，手機一屏看得到手牌 */
+  body.tut-on .sel-bar{display:none}
+  body.tut-on .battlefield{padding-top:14px}
+  body.tut-on .enemies{height:238px}
+  body.tut-on .enemy{height:228px}
+  body.tut-on .enemy-art{height:80px}
+  body.tut-on .player-side{height:238px}
+  body.tut-on .player-portrait{width:80px;height:102px}
+  body.tut-on .battlefield .status-row{height:38px;min-height:38px}
+}
+@media (min-width:681px){
+  body.tut-on .battlefield{height:348px}
+  body.tut-on .battle-row,body.tut-on .enemies{height:296px}
+  body.tut-on .enemy{height:296px}
+  body.tut-on .player-side{height:296px}
+}
+
+</style>
 </head>
 <body>
 <div id="update-banner" class="update-banner" role="alert" hidden></div>
@@ -1457,15 +1564,21 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="2.0.0";
+const GAME_VERSION="2.0.1";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
+  {version:"2.0.1",date:"2026-12-19",title:"修正新手教學沒有出現：實戰教學登場",notes:[
+    "修正新手教學沒有出現的問題：新手教學改為本局第一場實戰，第一次遊玩用所選職業邊打邊學看意圖、拖牌出牌、格擋、結束回合、選獎勵與看地圖，獎勵真的加入牌組，可跳過，玩過後不再出現",
+    "老玩家想重看教學：到設定點「🎓 新手教學」開啟，下一局一般模式第一場就會進入實戰教學",
+    "修正打完教學戰回到地圖時，發光節點圖標跑掉的問題",
+    "更新紀錄視窗做小一點：字體與間距縮小，一屏看得到更多條目；存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.0.0",date:"2026-12-19",title:"2.0 大改版：每日簽到、主畫面分類與新手教學",notes:[
     "使用 @00vchannel 所釋出的素材，戰鬥特效維持精緻版：出牌棄牌弧線彗星拖尾、各職業專屬招式、破盾與投射物特效全部保留",
     "新增每日簽到：跨日後第一次進遊戲自動跳出領取（也可從主畫面大廳開啟），連續 7 天依序 100／150／200／250／300／400／600 大廳金幣，一週共 2000；斷簽歸 0，連續簽到才拿得到後面獎勵",
     "主畫面重新分類為開始冒險／大廳／設定；大廳整合商店、簽到與禮包碼，設定整合音樂、音效、開場過場、一般模式戰績統計、本機排行榜與存檔碼",
-    "新手教學僅第一次遊玩出現，六步學會拖牌出牌、敵人意圖、格擋、結束回合、獎勵與地圖，可跳過，玩過後不再出現",
+    "新手教學改為本局第一場實戰：第一次遊玩用所選職業邊打邊學看意圖、拖牌出牌、格擋、結束回合、選獎勵與看地圖，獎勵真的加入牌組，可跳過，玩過後不再出現",
     "開場過場登場：選角後播放，可點擊跳過，也能在設定關閉",
     "電腦版拖曳出牌新增瞄準準心：卡牌留在原地，滑鼠拉出紅色虛線拋物線與圓圈十字準心，準心移到怪物身上即鎖定，放開出牌；手機版維持原本拖曳，不跳準心",
     "新增專屬音效：翻屍體翻到武器卡是拔劍聲、生命藥水是軟木塞撥開聲，魔法麵包是吃洋芋片聲、魔法水是喝水聲；抽牌、出牌、格擋、回血與金幣也換上卡牌音效",
@@ -1486,9 +1599,6 @@ const CHANGELOG=[
   {version:"1.39.13",date:"2026-12-17",title:"男法師「超新星」衝擊幀特效：全螢幕黑白閃爍",notes:[
     "男法師稀有卡「超新星」新增專屬衝擊幀特效：打出的瞬間全螢幕黑白反轉快速閃爍，星芒與放射墨線以怪物圖片正中央為中心爆開，約 0.37 秒後顏色回來，留下一道紫色光帶緩緩淡出",
     "特效只動畫面不改數值，玩法、卡池與存檔完全不變，更新後接著玩就好",
-  ]},
-  {version:"1.39.12",date:"2026-12-17",title:"性轉職業解鎖價改回 500 大廳金幣",notes:[
-    "價格調整：大廳商店四位性轉職業（女瘟疫醫生、女戰士、男法師、女死靈法師）的解鎖價由 2000 大廳金幣改回 500 大廳金幣，買了永久解鎖；已經解鎖的玩家不受影響",
   ]},
 ];
 const UPDATE_DATE=CHANGELOG[0].date;
@@ -5408,6 +5518,7 @@ function startRun(clsId,force,mode,customDeck){
     return;
   }
   const cls=CLASSES[clsId];
+  const tutOldSave=!!readSave(); /* 教學判定要在自動存檔覆蓋前先記下有無舊進度 */
   G={
     cls:clsId, hp:cls.hp, maxHp:cls.hp, gold:cls.gold,
     deck:[], relics:[], potions:[null,null,null], potionSlots:3,
@@ -5427,7 +5538,7 @@ function startRun(clsId,force,mode,customDeck){
   draftActive=false; endlessDraft=null; selectedClass=clsId; selectedMode=mode;
   audio();
   render();
-  v2AfterStart();
+  v2AfterStart(tutOldSave);
   toast((mode==="endless"?"無盡模式第 1 輪 · ":"")+ACTS[0].name+" — 選擇你的路線");
 }
 function genMap(act){
@@ -5641,6 +5752,7 @@ function continueGame(){
   G=g; selectedClass=g.cls;
   audio(); render();
   v2MaybeBossStory(); /* Boss 劇情未看完就離開，回來立刻重播，不跳過 */
+  tutResume(); /* 教學中存檔離開，回來接回同一步，不重打不重給獎勵 */
   toast("已回到上次的進度 — "+CLASSES[g.cls].name+(g.mode==="endless"?" · 無盡模式第 "+g.loop+" 輪":"")+" · 第 "+g.act+" 章");
 }
 function saveAndLeave(){
@@ -5859,6 +5971,14 @@ function applySaveCode(payload){
     writeLeaderboard(payload.leaderboard);
     if(payload.lobby) writeLobby(payload.lobby); /* 舊版存檔碼沒有大廳資料，維持現狀 */
     if(payload.v2meta&&typeof payload.v2meta==="object") v2SaveMeta(payload.v2meta);
+    else { const m=v2Meta(); m.tutorialSeen=true; v2SaveMeta(m); } /* 舊版存檔碼=老玩家，不強制教學 */
+    if(payload.v2meta&&!payload.v2meta.tutorialSeen&&!payload.v2meta.tutorialForce){
+      const sg=payload.save&&payload.save.game;
+      const inTut=!!(sg&&sg.tutorial&&sg.tutorial.active);
+      if(!inTut&&(payload.endless||payload.leaderboard.length||(sg&&(sg.floorCount>0||sg.act>1)))){
+        const m=v2Meta(); m.tutorialSeen=true; v2SaveMeta(m);
+      }
+    }
     if(payload.playerName) localStorage.setItem(PLAYER_NAME_KEY,payload.playerName);
     else localStorage.removeItem(PLAYER_NAME_KEY);
   }catch(e){
@@ -10770,10 +10890,10 @@ function initUpdateNotice(){
 /* ================= v2.0.0 ================= */
 const V2_META_KEY="spire-v2-meta-v1";
 function v2Meta(){
-  const d={signin:{day:0,last:"",popped:""},gift:false,story:{},career:{runs:0,wins:0,deaths:0,floors:0,kills:0,bosses:0,byClass:{}},tutorialSeen:false,cutsceneOff:false,ach:{}};
+  const d={signin:{day:0,last:"",popped:""},gift:false,story:{},career:{runs:0,wins:0,deaths:0,floors:0,kills:0,bosses:0,byClass:{}},tutorialSeen:false,tutorialForce:false,cutsceneOff:false,ach:{}};
   try{const r=JSON.parse(localStorage.getItem(V2_META_KEY)); if(r&&typeof r==="object"){
     d.signin=Object.assign(d.signin,r.signin||{}); d.gift=!!r.gift; d.story=r.story||{};
-    d.career=Object.assign(d.career,r.career||{}); d.tutorialSeen=!!r.tutorialSeen;
+    d.career=Object.assign(d.career,r.career||{}); d.tutorialSeen=!!r.tutorialSeen; d.tutorialForce=!!r.tutorialForce;
     d.cutsceneOff=!!r.cutsceneOff; d.ach=r.ach||{};}}catch(e){}
   return d;
 }
@@ -10785,12 +10905,28 @@ function v2InitRun(clsId,mode){
   if(mode!=="endless"&&v2Family(clsId)==="warrior"){G.relics.push("roomKey");G.keyState="held";}
   if(v2Meta().story.mage==="familiar")G.familiar=true;
 }
-function v2AfterStart(){
+function tutIsOldPlayer(m){
+  const c=m.career||{};
+  if(c.runs||c.wins||c.deaths||c.floors||c.kills||c.bosses) return true;
+  if(Object.keys(m.story||{}).length) return true;
+  if(endlessUnlocked()) return true;
+  /* 大廳金幣/外觀/簽到/禮包碼不算老玩家：新玩家可能先領禮包買性轉職業再打第一局，
+     那一局照樣要給教學（八職業都要能觸發）；老玩家由舊存檔/戰績/排行榜/無盡判定 */
+  if(readLeaderboard().length) return true;
+  return false;
+}
+function v2AfterStart(hadOldSave){
   const m=v2Meta();
-  const showTut=!m.tutorialSeen;
-  if(showTut){m.tutorialSeen=true;v2SaveMeta(m);}
-  if(!m.cutsceneOff)v2Cutscene(()=>{if(showTut)v2Tutorial(0);});
-  else if(showTut)v2Tutorial(0);
+  /* 教學 B 本局第一場：只在第一次遊玩、一般模式、過場後觸發一次。
+     老玩家（覆蓋舊存檔開新局/已有戰績金幣外觀等）直接標記看過，不強制。
+     例外：設定頁手動開啟新手教學（tutorialForce）時無視老玩家判定強制觸發，
+     觸發後清除 tutorialForce 並標記看過；無盡模式不觸發也不消耗。 */
+  const showTut=!!G&&G.mode!=="endless"&&(m.tutorialForce||(!m.tutorialSeen&&!hadOldSave&&!tutIsOldPlayer(m)));
+  if(showTut){m.tutorialSeen=true;m.tutorialForce=false;v2SaveMeta(m);}
+  else if(!m.tutorialForce&&!m.tutorialSeen&&(hadOldSave||tutIsOldPlayer(m))){m.tutorialSeen=true;v2SaveMeta(m);}
+  if(showTut){ G.tutorial={active:true,step:0,rewardDone:false}; saveGame(); }
+  if(!m.cutsceneOff)v2Cutscene(()=>{if(showTut)tutStart();});
+  else if(showTut)tutStart();
 }
 function v2Cutscene(done){
   const el=document.createElement("div");el.id="v2-cutscene";
@@ -10808,22 +10944,415 @@ function v2Cutscene(done){
   let closed=false;const close=()=>{if(closed)return;closed=true;if(bell){try{bell.pause();bell.currentTime=0;}catch(e){}}el.remove();if(done)done();};
   el.onclick=close;setTimeout(close,7800);
 }
-const V2_TUT=[
-["👆 拖牌出牌","把卡牌拖到怪物身上打出，或點選卡牌再點敵人。攻擊牌打怪物，技能牌用在自己身上。"],
-["👁️ 看敵人意圖","怪物頭上的圖示是牠這回合要做的事：攻擊數字就是傷害。點怪物可看全部招式和未來 3 回合。"],
-["🛡️ 格擋","打出防禦牌獲得格擋，抵擋這回合的傷害。格擋在回合結束時消失，要算好時機。"],
-["⏭️ 結束回合","能量用完或不想出牌時按結束回合，手牌棄掉，怪物行動，然後抽新的 5 張。"],
-["🎁 戰鬥獎勵","打贏選 1 張新卡加入牌組，或跳過。牌組越精簡越強，不要什麼都拿。"],
-["🗺️ 看地圖","爬塔選路線：戰鬥、精英更難但獎勵好、事件、休息回血或升級、商店買牌刪牌。"]];
-function v2Tutorial(i){
-  if(i>=V2_TUT.length){closeModal();return;}
-  openModal(`<h2>🎓 新手教學（${i+1} / ${V2_TUT.length}）</h2>
-  <p class="modal-sub" style="font-size:17px"><b>${V2_TUT[i][0]}</b><br>${V2_TUT[i][1]}</p>
-  <div class="center-actions">
-  ${i>0?`<button class="btn" onclick="v2Tutorial(${i-1})">← 上一步</button>`:""}
-  <button class="btn btn-gold" onclick="v2Tutorial(${i+1})">${i===V2_TUT.length-1?"完成教學 ✓":"下一步 →"}</button>
-  <button class="btn btn-ghost" onclick="closeModal()">跳過教學</button></div>`);
+/* ============================================================
+   新手教學 B「本局第一場」（2026-12-19 使用者定案，取代舊 6 張投影片）
+   第一次遊玩、開場過場後，用玩家選的職業直接打本局第一場 scripted
+   教學戰：看意圖 → 拖牌出牌 → 格擋 → 結束回合 → 收尾 → 真獎勵選卡
+   → 真地圖點節點接續本局。教練條＋高亮＋壓暗＋手指動畫，做錯擋下
+   提示、做對才進下一步，全程可跳過。獎勵卡真的加入牌組、金幣/生命/
+   牌組/地圖狀態延續不重置；教學進度存在 G.tutorial，中途存檔離開
+   再繼續會接回同一步，不重打、不重複給獎勵。只出現一次：觸發當下
+   就把 tutorialSeen 寫入 meta（含存檔碼匯出入）；老玩家（已有存檔／
+   戰績／大廳金幣或外觀／無盡解鎖／排行榜）不強制教學。
+   八職業手牌都取自該職業真實起始牌組（重排本場抽牌堆，不多不少），
+   史萊姆血量依各職業起始遺物/被動（元素球、骷髏、毒、寄生、亡靈）
+   逐一算好：兩回合照步驟打完、不會死、能量夠。
+   ============================================================ */
+let tutActive=false, tutStep=0, tutSawInfo=false, tutRewardDone=false, tutLangShown="";
+const TUT_CFG={
+ warrior:{atk:"w_strike",def:"w_defend",ehp:18,
+  hand:["w_strike","w_defend","w_strike","w_defend","w_bash"],
+  draw:["w_strike","w_strike","w_strike","w_defend","w_lootcorpse"],
+  flavor:{tw:"戰士靠力量與格擋正面碾壓，勝利還能靠燃燒之血回血。",
+          en:"The Warrior crushes foes head-on with Strength and Block, and Burning Blood heals after victory.",
+          cn:"战士靠力量与格挡正面碾压，胜利还能靠燃烧之血回血。"}},
+ warriorF:{atk:"wf_strike",def:"wf_defend",ehp:18,
+  hand:["wf_strike","wf_defend","wf_strike","wf_defend","wf_woundblade"],
+  draw:["wf_strike","wf_strike","wf_defend","wf_defend","wf_bloodpact"],
+  flavor:{tw:"女戰士血越低打越痛（殘血狂怒），但教學先滿血穩穩打就好。",
+          en:"The Blood-Rage Warrior hits harder at low HP, but for this lesson, full HP and steady play is just fine.",
+          cn:"女战士血越低打越痛（残血狂怒），但教学先满血稳稳打就好。"}},
+ mage:{atk:"m_bolt",def:"m_shield",ehp:22,
+  hand:["m_bolt","m_shield","m_bolt","m_shield","m_zap"],
+  draw:["m_bolt","m_bolt","m_shield","m_shield","m_dualcast"],
+  flavor:{tw:"法師身邊的閃電球與冰霜球每回合結束會自動打 4 點、給 2 格擋，算進去剛好。",
+          en:"Your Lightning and Frost Orbs act on their own at end of turn (4 damage, 2 Block) — already counted in.",
+          cn:"法师身边的闪电球与冰霜球每回合结束会自动打 4 点、给 2 格挡，算进去刚好。"}},
+ mageF:{atk:"mf_bolt",def:"mf_shield",ehp:18,
+  hand:["mf_bolt","mf_shield","mf_bolt","mf_shield","mf_spark"],
+  draw:["mf_bolt","mf_bolt","mf_shield","mf_shield","mf_attune"],
+  flavor:{tw:"男法師出牌有機率觸發奧術迴響讓手牌變便宜，觸發了也沒關係，照步驟打。",
+          en:"Playing cards may trigger Arcane Echo and discount a card in hand — if it happens, just keep following the steps.",
+          cn:"男法师出牌有机率触发奥术回响让手牌变便宜，触发了也没关系，照步骤打。"}},
+ necro:{atk:"n_spear",def:"n_shield",ehp:22,
+  hand:["n_spear","n_shield","n_spear","n_shield","n_raise"],
+  draw:["n_spear","n_spear","n_shield","n_shield","n_curse"],
+  flavor:{tw:"死靈法師開場就有一隻骷髏，每回合結束會自動打 4 點，算進去剛好。",
+          en:"You start with a skeleton that automatically deals 4 damage at end of turn — already counted in.",
+          cn:"死灵法师开场就有一只骷髅，每回合结束会自动打 4 点，算进去刚好。"}},
+ necroF:{atk:"nf_spear",def:"nf_shield",ehp:26,
+  hand:["nf_spear","nf_shield","nf_spear","nf_shield","nf_raise"],
+  draw:["nf_spear","nf_spear","nf_shield","nf_shield","nf_whisper"],
+  flavor:{tw:"女死靈法師的亡靈牌打出時會再多打 1 點，身邊的骷髏回合結束也會打 4 點，都算進去了。",
+          en:"Your Undead cards deal 1 extra damage when played, and your skeleton deals 4 at end of turn — all counted in.",
+          cn:"女死灵法师的亡灵牌打出时会再多打 1 点，身边的骷髅回合结束也会打 4 点，都算进去了。"}},
+ plague:{atk:"p_blade",def:"p_suit",ehp:19,
+  hand:["p_blade","p_suit","p_blade","p_suit","p_mist"],
+  draw:["p_blade","p_blade","p_suit","p_suit","p_firstaid"],
+  flavor:{tw:"瘟疫醫生的毒刃會上中毒，中毒在敵人回合開始跳傷害，史萊姆身上已經有毒了。",
+          en:"Your Poison Blade applies Poison, which ticks at the start of the enemy turn — the slime is already poisoned.",
+          cn:"瘟疫医生的毒刃会上中毒，中毒在敌人回合开始跳伤害，史莱姆身上已经有毒了。"}},
+ plagueF:{atk:"pf_blade",def:"pf_cloak",ehp:18,
+  hand:["pf_blade","pf_cloak","pf_blade","pf_cloak","pf_seed"],
+  draw:["pf_blade","pf_blade","pf_cloak","pf_cloak","pf_drain"],
+  flavor:{tw:"女瘟疫醫生的蠱刃會上寄生，寄生每回合啃食敵人還能吸血，史萊姆身上已經有蠱了。",
+          en:"Your Gu Blade applies Parasite, which gnaws the enemy each turn and drains HP back to you — the slime already carries Gu.",
+          cn:"女瘟疫医生的蛊刃会上寄生，寄生每回合啃食敌人还能吸血，史莱姆身上已经有蛊了。"}},
+};
+function tutCfg(){ return TUT_CFG[G&&G.cls]||TUT_CFG.warrior; }
+function tutL(){ return LANG==="en"?"en":LANG==="zh-CN"?"cn":"tw"; }
+function tutCardName(id){ const n=CARD[id].name; return LANG==="en"?trText(n):LANG==="zh-CN"?zhCN(n):n; }
+function tutEnemyName(){ return LANG==="en"?trText("毒液史萊姆"):LANG==="zh-CN"?zhCN("毒液史萊姆"):"毒液史萊姆"; }
+function tutSteps(){
+  const cfg=tutCfg(), L=tutL(), atk=tutCardName(cfg.atk), def=tutCardName(cfg.def),
+        foe=tutEnemyName(), dmg=CARD[cfg.atk].dmg, blk=CARD[cfg.def].block,
+        ehp=(G&&G.combat&&G.combat.enemies[0])?Math.max(0,G.combat.enemies[0].hp):cfg.ehp;
+  const T={
+   tw:[
+    {title:"👁️ 先看敵人意圖",btn:"看懂了，開始打 →",
+     body:foe+"頭上的 <b>⚔️ 5</b> 是牠的意圖：你結束回合後，牠會打你 <b>5 點</b>。點怪物還能看全部招式＋未來 3 回合預告。"},
+    {title:"👆 拖牌出牌",
+     body:"把「<b>"+atk+"</b>」拖到"+foe+"身上放開（或點"+atk+"、再點"+foe+"）。左下是能量 <b>3</b>，"+atk+"花 1 點、造成 "+dmg+" 點傷害。"+cfg.flavor.tw},
+    {title:"🛡️ 格擋",
+     body:"牠等下要打 5 點。把「<b>"+def+"</b>」拖到戰場上（或點兩下）獲得 <b>"+blk+" 點格擋</b>，剛好全部擋下。格擋只擋這一回合。"},
+    {title:"⏭️ 結束回合",
+     body:"能量剩 1，這回合先這樣。按「<b>結束回合</b>」：手牌棄掉、"+foe+"行動，然後你抽新的 5 張、能量補滿。"},
+    {title:"⚔️ 收尾",
+     body:"格擋擋下了攻擊，你<b>一滴血都沒掉</b>！新回合了，再用兩張「<b>"+atk+"</b>」打倒牠（牠剩 "+ehp+" 血）。"},
+    {title:"🎁 戰鬥獎勵",
+     body:"打贏了！選 <b>1 張</b>新卡加入牌組，或跳過保持牌組精簡——牌組越精簡越強，不要什麼都拿。點卡會先跳確認，不怕誤觸。"},
+    {title:"🗺️ 看地圖選路線",
+     body:"發光的節點可以走：<b>戰鬥</b>、<b>精英</b>（更難、掉遺物）、<b>事件</b>、<b>休息</b>（回血／升級）、<b>商店</b>、<b>Boss</b>。路線選了不能回頭，點一個發光節點出發！"},
+   ],
+   en:[
+    {title:"👁️ Read the Enemy Intent",btn:"Got it, let's fight →",
+     body:"The <b>⚔️ 5</b> above the "+foe+" is its intent: after you end your turn, it will hit you for <b>5</b>. Tap the monster to see all its moves plus a 3-turn preview."},
+    {title:"👆 Drag a Card to Play It",
+     body:"Drag “<b>"+atk+"</b>” onto the "+foe+" and release (or tap "+atk+", then tap the "+foe+"). Bottom-left is your Energy <b>3</b>; "+atk+" costs 1 and deals "+dmg+" damage. "+cfg.flavor.en},
+    {title:"🛡️ Block",
+     body:"It is about to hit for 5. Drag “<b>"+def+"</b>” onto the battlefield (or double-tap it) to gain <b>"+blk+" Block</b> — exactly enough to stop it all. Block only lasts this turn."},
+    {title:"⏭️ End Your Turn",
+     body:"1 Energy left; that is enough for now. Press “<b>End Turn</b>”: your hand is discarded, the "+foe+" acts, then you draw 5 new cards and your Energy refills."},
+    {title:"⚔️ Finish It",
+     body:"Your Block stopped the attack — you <b>lost no HP at all</b>! New turn: play two more “<b>"+atk+"</b>” to defeat it ("+ehp+" HP left)."},
+    {title:"🎁 Battle Reward",
+     body:"You won! Pick <b>1</b> new card to add to your deck, or skip to keep it lean — a leaner deck is stronger, so don't take everything. Tapping a card asks for confirmation first."},
+    {title:"🗺️ Read the Map, Pick a Route",
+     body:"Glowing nodes are reachable: <b>Battle</b>, <b>Elite</b> (harder, drops a relic), <b>Event</b>, <b>Rest</b> (heal / upgrade), <b>Shop</b>, <b>Boss</b>. There is no turning back once you choose — tap a glowing node to set out!"},
+   ],
+   cn:[
+    {title:"👁️ 先看敌人意图",btn:"看懂了，开始打 →",
+     body:foe+"头上的 <b>⚔️ 5</b> 是它的意图：你结束回合后，它会打你 <b>5 点</b>。点怪物还能看全部招式＋未来 3 回合预告。"},
+    {title:"👆 拖牌出牌",
+     body:"把“<b>"+atk+"</b>”拖到"+foe+"身上放开（或点"+atk+"、再点"+foe+"）。左下是能量 <b>3</b>，"+atk+"花 1 点、造成 "+dmg+" 点伤害。"+cfg.flavor.cn},
+    {title:"🛡️ 格挡",
+     body:"它等下要打 5 点。把“<b>"+def+"</b>”拖到战场上（或点两下）获得 <b>"+blk+" 点格挡</b>，刚好全部挡下。格挡只挡这一回合。"},
+    {title:"⏭️ 结束回合",
+     body:"能量剩 1，这回合先这样。按“<b>结束回合</b>”：手牌弃掉、"+foe+"行动，然后你抽新的 5 张、能量补满。"},
+    {title:"⚔️ 收尾",
+     body:"格挡挡下了攻击，你<b>一滴血都没掉</b>！新回合了，再用两张“<b>"+atk+"</b>”打倒它（它剩 "+ehp+" 血）。"},
+    {title:"🎁 战斗奖励",
+     body:"打赢了！选 <b>1 张</b>新卡加入牌组，或跳过保持牌组精简——牌组越精简越强，不要什么都拿。点卡会先跳确认，不怕误触。"},
+    {title:"🗺️ 看地图选路线",
+     body:"发光的节点可以走：<b>战斗</b>、<b>精英</b>（更难、掉遗物）、<b>事件</b>、<b>休息</b>（回血／升级）、<b>商店</b>、<b>Boss</b>。路线选了不能回头，点一个发光节点出发！"},
+   ]};
+  return T[L];
 }
+function tutWrong(){
+  const cfg=tutCfg(), atk=tutCardName(cfg.atk), def=tutCardName(cfg.def);
+  const W={
+   tw:["先看懂意圖，點「看懂了」再出牌喔","先把「"+atk+"」拖到"+tutEnemyName()+"身上",
+       "先打出「"+def+"」獲得格擋","這回合先按「結束回合」","用「"+atk+"」收尾就好",
+       "先選一張獎勵卡（或跳過）","點一個發光的節點出發"],
+   en:["Read the intent first, then tap “Got it”","Drag “"+atk+"” onto the "+tutEnemyName()+" first",
+       "Play “"+def+"” to gain Block first","Press “End Turn” for now",
+       "Finish it with “"+atk+"”","Pick a reward card first (or skip it)",
+       "Tap a glowing node to set out"],
+   cn:["先看懂意图，点“看懂了”再出牌哦","先把“"+atk+"”拖到"+tutEnemyName()+"身上",
+       "先打出“"+def+"”获得格挡","这回合先按“结束回合”","用“"+atk+"”收尾就好",
+       "先选一张奖励卡（或跳过）","点一个发光的节点出发"]};
+  return W[tutL()][tutStep];
+}
+function tutText(key){
+  const M={
+   chip:{tw:"🎓 教學戰鬥",en:"🎓 Tutorial Battle",cn:"🎓 教学战斗"},
+   skip:{tw:"跳過教學",en:"Skip Tutorial",cn:"跳过教学"},
+   next:{tw:"下一步",en:"Next",cn:"下一步"},
+   rewardDone:{tw:"選好了！按下面的「<b>繼續爬塔</b>」，去看看地圖怎麼走。",
+               en:"Done! Press “<b>Continue Climbing</b>” below to see how the map works.",
+               cn:"选好了！按下面的“<b>继续爬塔</b>”，去看看地图怎么走。"},
+   acting:{tw:"史萊姆行動中……看，<b>5 點攻擊全被格擋擋下</b>！",
+           en:"The slime acts… see, <b>all 5 damage was stopped by your Block</b>!",
+           cn:"史莱姆行动中……看，<b>5 点攻击全被格挡挡下</b>！"},
+   potion:{tw:"教學戰鬥先不用藥水，照教練指示出牌",
+           en:"No potions in the tutorial battle — follow the coach",
+           cn:"教学战斗先不用药水，照教练指示出牌"},
+   wait:{tw:"等這一回合結束再跳過喔",en:"Wait for this turn to finish before skipping",
+         cn:"等这一回合结束再跳过哦"},
+   skipped:{tw:"已跳過教學，直接從地圖開始爬塔",en:"Tutorial skipped — start climbing from the map",
+            cn:"已跳过教学，直接从地图开始爬塔"},
+   done:{tw:"🎓 教學完成，祝爬塔順利！",en:"🎓 Tutorial complete — good luck climbing!",
+         cn:"🎓 教学完成，祝爬塔顺利！"},
+  };
+  return M[key][tutL()];
+}
+/* ---------- 教練條 UI ---------- */
+function tutCoachEl(){
+  let el=document.getElementById("tut-coach");
+  if(!el){
+    el=document.createElement("div"); el.id="tut-coach";
+    el.innerHTML=`<div class="tut-main">
+        <div class="tut-head"><span class="tut-chip"></span>
+        <span class="tut-title"></span><span class="tut-progress"></span></div>
+        <div class="tut-body"></div>
+      </div>
+      <div class="tut-actions">
+        <button type="button" class="tut-btn tut-next" onclick="tutNext()"></button>
+        <button type="button" class="tut-skip" onclick="tutSkip()"></button>
+      </div>`;
+    document.body.appendChild(el);
+    const finger=document.createElement("div"); finger.id="tut-finger"; finger.textContent="👆";
+    document.body.appendChild(finger);
+  }
+  return el;
+}
+function tutSyncState(){
+  if(G&&tutActive) G.tutorial={active:true,step:tutStep,rewardDone:tutRewardDone};
+}
+function tutShow(){
+  if(!tutActive||!G) return;
+  const el=tutCoachEl(), s=tutSteps()[tutStep];
+  tutLangShown=LANG;
+  el.style.display="flex";
+  el.querySelector(".tut-chip").textContent=tutText("chip");
+  el.querySelector(".tut-title").textContent=s.title;
+  el.querySelector(".tut-body").innerHTML=(tutStep===5&&tutRewardDone)?tutText("rewardDone"):s.body;
+  el.querySelector(".tut-progress").textContent=(tutStep+1)+" / 7";
+  const btn=el.querySelector(".tut-next");
+  if(s.btn){ btn.style.display=""; btn.textContent=s.btn; }
+  else { btn.style.display="none"; btn.textContent=tutText("next"); }
+  el.querySelector(".tut-skip").textContent=tutText("skip");
+  document.body.classList.add("tut-on");
+  tutSyncState();
+  requestAnimationFrame(tutLayout);
+  tutHighlight();
+}
+function tutLayout(){
+  const el=document.getElementById("tut-coach"); if(!el) return;
+  document.documentElement.style.setProperty("--tutH",(el.offsetHeight||92)+"px");
+}
+function tutHide(){
+  const el=document.getElementById("tut-coach"); if(el) el.style.display="none";
+  const f=document.getElementById("tut-finger"); if(f) f.style.display="none";
+  document.body.classList.remove("tut-on");
+  document.querySelectorAll(".tut-hl,.tut-dim").forEach(e=>e.classList.remove("tut-hl","tut-dim"));
+}
+function tutNudge(msg){
+  toast(msg||tutWrong());
+  const el=document.getElementById("tut-coach");
+  if(el){ el.classList.remove("tut-shake"); void el.offsetWidth; el.classList.add("tut-shake"); }
+  if(window.SFX&&SFX.card) SFX.card();
+}
+function tutGoto(i){ tutStep=i; tutShow(); saveGame(); }
+window.tutNext=function(){ if(tutActive&&tutStep===0) tutGoto(1); };
+window.tutSkip=function(){
+  if(!tutActive||!G) return;
+  if(G.combat&&(G.combat.busy||G.combat.over)){ tutNudge(tutText("wait")); return; }
+  closeModal();
+  if(tutStep<=4){
+    /* 跳過教學戰：不給獎勵也不扣血/金幣，直接回本局地圖 */
+    G.combat=null; G.screen="map"; render();
+  }else if(tutStep===5){
+    /* 跳過剩餘教學：已拿的金幣/藥水保留，卡牌獎勵放棄，進地圖 */
+    if(G.reward) G.reward.cardTaken=true;
+    G.reward=null; gotoMap();
+  }
+  tutFinish(true);
+  toast(tutText("skipped"));
+};
+function tutFinish(skipped){
+  tutActive=false; tutHide();
+  if(G){ G.tutorial={active:false,done:true,skipped:!!skipped}; saveGame(); }
+}
+/* ---------- 高亮目標、壓暗其他 ---------- */
+function handCardEls(id){
+  if(!G||!G.combat) return [];
+  const uids=new Set(G.combat.hand.filter(c=>c.id===id).map(c=>String(c.uid)));
+  return [...document.querySelectorAll(".hand .gcard[data-card-uid]")]
+    .filter(e=>uids.has(e.dataset.cardUid));
+}
+function tutHighlight(){
+  if(!tutActive||!G) return;
+  const cfg=tutCfg();
+  document.querySelectorAll(".tut-hl,.tut-dim").forEach(e=>e.classList.remove("tut-hl","tut-dim"));
+  const hl=sel=>document.querySelectorAll(sel).forEach(e=>e.classList.add("tut-hl"));
+  const dimCardsExcept=id=>{
+    document.querySelectorAll(".hand .gcard").forEach(e=>{
+      const c=G.combat?G.combat.hand.find(x=>String(x.uid)===e.dataset.cardUid):null;
+      if(!c||c.id!==id) e.classList.add("tut-dim");
+    });
+  };
+  if(tutStep===0){ hl(".enemy .intent"); hl(".enemy .intent-label"); }
+  else if(tutStep===1){ handCardEls(cfg.atk).forEach(e=>e.classList.add("tut-hl"));
+    hl(".enemy"); hl(".energy-orb"); dimCardsExcept(cfg.atk); }
+  else if(tutStep===2){ handCardEls(cfg.def).forEach(e=>e.classList.add("tut-hl"));
+    hl(".player-side"); dimCardsExcept(cfg.def); }
+  else if(tutStep===3){ hl(".end-turn"); hl(".energy-orb");
+    document.querySelectorAll(".hand .gcard").forEach(e=>e.classList.add("tut-dim")); }
+  else if(tutStep===4){ handCardEls(cfg.atk).forEach(e=>e.classList.add("tut-hl"));
+    hl(".enemy"); dimCardsExcept(cfg.atk); }
+  else if(tutStep===5){
+    if(tutRewardDone) hl(".center-actions .btn-gold");
+    else hl(".card-grid .gcard");
+  }
+  else if(tutStep===6){ hl(".map-node.avail"); hl(".map-legend"); }
+  if(tutStep!==3){ const et=document.querySelector(".end-turn"); if(et) et.classList.add("tut-dim"); }
+  tutFinger();
+}
+let fingerAnim=null;
+function tutFinger(){
+  const f=document.getElementById("tut-finger"); if(!f) return;
+  const cfg=tutCfg(); let from=null,to=null;
+  if(tutStep===1){ from=handCardEls(cfg.atk)[0]; to=document.querySelector(".enemy"); }
+  else if(tutStep===2){ from=handCardEls(cfg.def)[0]; to=document.querySelector(".player-side"); }
+  else if(tutStep===4){ from=handCardEls(cfg.atk)[0]; to=document.querySelector(".enemy"); }
+  if(!from||!to||document.querySelector(".modal-back")){ f.style.display="none"; return; }
+  const a=from.getBoundingClientRect(), b=to.getBoundingClientRect();
+  const x1=a.left+a.width/2, y1=a.top+a.height/2, x2=b.left+b.width/2, y2=b.top+b.height/2;
+  f.style.display="block";
+  if(fingerAnim) fingerAnim.cancel();
+  fingerAnim=f.animate([
+    {transform:`translate(${x1}px,${y1}px) translate(-50%,-30%) scale(1)`,opacity:0},
+    {transform:`translate(${x1}px,${y1}px) translate(-50%,-30%) scale(.85)`,opacity:1,offset:.18},
+    {transform:`translate(${(x1+x2)/2}px,${Math.min(y1,y2)-70}px) translate(-50%,-30%) scale(.85)`,opacity:1,offset:.55},
+    {transform:`translate(${x2}px,${y2}px) translate(-50%,-30%) scale(1)`,opacity:1,offset:.85},
+    {transform:`translate(${x2}px,${y2}px) translate(-50%,-30%) scale(1.15)`,opacity:0},
+  ],{duration:1600,iterations:Infinity,easing:"ease-in-out"});
+}
+/* ---------- 本局第一場 scripted 開局 ---------- */
+function tutStart(){
+  if(!G||G.mode==="endless"||!TUT_CFG[G.cls]) return;
+  closeModal();
+  const cfg=tutCfg();
+  startCombat("battle",["slime"]);
+  const C=G.combat, e=C.enemies[0];
+  /* scripted：每回合固定打 5，血量依職業算好兩回合收尾 */
+  e.hp=e.maxHp=cfg.ehp; e.block=0; e.turns=0;
+  e.moves=[{id:"tackle",w:1,dmg:5}];
+  e.intentQueue=[0,1,2,3].map(()=>({id:"tackle",w:1,dmg:5}));
+  e.intent=e.intentQueue[0];
+  /* 手牌/第二回合抽牌只重排本場真實起始牌組，不增減牌 */
+  const pool=[...C.hand,...C.draw];
+  const take=id=>{ const i=pool.findIndex(c=>c.id===id); return i>=0?pool.splice(i,1)[0]:makeCard(id); };
+  C.hand=cfg.hand.map(take);
+  const drawTop=cfg.draw.map(take);
+  C.draw=[...pool,...drawTop.slice().reverse()]; /* pop 依序抽到 drawTop */
+  C.discard=[]; C.exhaustPile=[]; C.energy=3; C.block=0; C.selectedUid=null; C.selectedPotion=null;
+  C.log="敵人出現了！";
+  tutActive=true; tutStep=0; tutSawInfo=false; tutRewardDone=false;
+  tutSyncState();
+  renderCombat(); tutShow(); saveGame();
+  window.scrollTo(0,0);
+  setTimeout(()=>window.scrollTo(0,0),150);
+}
+function tutResume(){
+  if(!G||!G.tutorial||!G.tutorial.active) return;
+  tutStep=Math.min(6,Math.max(0,G.tutorial.step||0));
+  tutRewardDone=!!G.tutorial.rewardDone||!!(G.reward&&G.reward.cardTaken);
+  tutSawInfo=false;
+  /* 過場中離開：存檔在地圖、還沒進教學戰，回來直接開打 */
+  if(tutStep===0&&G.screen==="map"&&!G.combat&&!G.floorCount){ tutStart(); return; }
+  if(G.screen==="reward"&&tutStep<5) tutStep=5;
+  if(G.screen==="map"&&tutStep<6&&tutStep>0){ tutFinish(true); return; }
+  tutActive=true;
+  tutShow();
+}
+/* ---------- 擋下錯誤操作、做對才進下一步 ---------- */
+const _tutPlayCard=playCard;
+playCard=function(inst,target){
+  if(tutActive){
+    const cfg=tutCfg();
+    const want={1:cfg.atk,2:cfg.def,4:cfg.atk}[tutStep];
+    if(!want||inst.id!==want){ tutNudge(); return; }
+  }
+  const step=tutStep;
+  _tutPlayCard(inst,target);
+  if(!tutActive) return;
+  if(step===1) setTimeout(()=>{ if(tutActive&&tutStep===1) tutGoto(2); },650);
+  else if(step===2) setTimeout(()=>{ if(tutActive&&tutStep===2) tutGoto(3); },650);
+  else if(step===4) setTimeout(tutHighlight,650);
+};
+const _tutEndTurn=endTurn;
+endTurn=async function(){
+  if(tutActive&&tutStep!==3){ tutNudge(); return; }
+  if(tutActive){
+    const el=document.getElementById("tut-coach");
+    if(el) el.querySelector(".tut-body").innerHTML=tutText("acting");
+  }
+  await _tutEndTurn();
+  if(tutActive&&tutStep===3&&G&&G.combat&&!G.combat.over) tutGoto(4);
+};
+const _tutContinueAfterReward=continueAfterReward;
+continueAfterReward=function(){
+  if(tutActive&&tutStep===5){
+    if(!G.reward||!G.reward.cardTaken){ tutNudge(); return; }
+    _tutContinueAfterReward();
+    if(G&&G.screen==="map"){ tutGoto(6);
+      setTimeout(()=>{ const el=document.querySelector(".map-node.avail");
+        if(el) el.scrollIntoView({block:"center",behavior:"smooth"}); },120);
+    }
+    return;
+  }
+  _tutContinueAfterReward();
+};
+const _tutEnterNode=enterNode;
+enterNode=function(id){
+  if(tutActive){
+    if(tutStep===6){ tutFinish(false); toast(tutText("done")); _tutEnterNode(id); return; }
+    tutNudge(); return;
+  }
+  _tutEnterNode(id);
+};
+const _tutPotionClick=potionClick;
+potionClick=function(i){
+  if(tutActive){ tutNudge(tutText("potion")); return; }
+  _tutPotionClick(i);
+};
+const _tutShowEnemyInfo=showEnemyInfo;
+showEnemyInfo=function(uid){
+  _tutShowEnemyInfo(uid);
+  if(tutActive&&tutStep===0) tutSawInfo=true;
+};
+const _tutCloseModal=closeModal;
+closeModal=function(){
+  _tutCloseModal();
+  if(tutActive&&tutStep===0&&tutSawInfo){ tutSawInfo=false; tutGoto(1); }
+  else if(tutActive) setTimeout(tutHighlight,60);
+};
+/* 獎勵畫面到達/選好後推進教練；離開本局（儲存離開）先收起教練條，
+   存檔裡的 G.tutorial 還在，繼續遊戲時 tutResume 接回同一步 */
+setInterval(()=>{
+  if(!tutActive) return;
+  if(!G){ tutActive=false; tutHide(); return; }
+  if(LANG!==tutLangShown){ tutShow(); return; }
+  if(G.screen==="reward"&&tutStep<5){ tutRewardDone=!!(G.reward&&G.reward.cardTaken); tutGoto(5); return; }
+  if(tutStep===5&&!tutRewardDone&&G.reward&&G.reward.cardTaken){
+    tutRewardDone=true; tutShow(); saveGame(); return;
+  }
+  if(!document.querySelector(".modal-back")&&!dragState) tutHighlight();
+},500);
+window.addEventListener("resize",()=>{ if(tutActive){ tutLayout(); tutHighlight(); } });
+
 function genExtraMap(){
   const mk=(id,floor,type,x)=>({id:id,floor:floor,col:1,x:x||50,type:type,next:[],prev:[]});
   const shop=mk(uid(),0,"shop"),rest=mk(uid(),1,"rest"),boss=mk(uid(),2,"boss");
@@ -11321,6 +11850,7 @@ function showSettingsHub(){
   <button class="choice-btn" onclick="showMusicSettings()">🎵 背景音樂<small>目前 ${musicOn?musicVolume+"%":"關"}，點開調整音量</small></button>
   <button class="choice-btn" onclick="toggleSound();showSettingsHub()">${soundOn?"🔊":"🔇"} 音效<small>目前${soundOn?"開":"關"}，點一下切換</small></button>
   <button class="choice-btn" onclick="v2ToggleCutscene()">🎬 開場過場<small>目前${m.cutsceneOff?"關閉":"開啟"}，點一下切換</small></button>
+  <button class="choice-btn" onclick="v2EnableTutorial()">🎓 新手教學<small>${m.tutorialForce?"已開啟：下一局一般模式第一場會進入實戰教學":"下一局一般模式第一場會進入實戰教學，點一下開啟"}</small></button>
   <button class="choice-btn" onclick="showCareerStats()">📊 戰績統計<small>一般模式生涯戰績</small></button>
   <button class="choice-btn" onclick="showLeaderboard()">👑 本機排行榜<small>無盡模式前 50 名</small></button>
   <button class="choice-btn" onclick="showSaveCode()">💾 存檔碼<small>匯出／匯入進度，換手機接著玩</small></button>
@@ -11329,6 +11859,9 @@ function showSettingsHub(){
   <div class="center-actions"><button class="btn" onclick="closeModal()">關閉</button></div>`);
 }
 function v2ToggleCutscene(){const m=v2Meta();m.cutsceneOff=!m.cutsceneOff;v2SaveMeta(m);showSettingsHub();}
+/* 設定頁手動開啟新手教學：老玩家也能重看。下一局一般模式第一場強制進入實戰教學，
+   觸發後 v2AfterStart 會清除 tutorialForce。 */
+function v2EnableTutorial(){const m=v2Meta();m.tutorialForce=true;m.tutorialSeen=false;v2SaveMeta(m);showSettingsHub();toast("🎓 新手教學已開啟：下一局一般模式第一場會進入實戰教學");}
 function showCareerStats(){
   const c=v2Meta().career;
   const rows=Object.keys(c.byClass||{}).map(k=>`<div class="score-row"><span>${esc((CLASSES[k]||{}).name||k)}</span><span>${c.byClass[k].runs} 局 · 通關 ${c.byClass[k].wins}</span></div>`).join("");
@@ -11392,6 +11925,10 @@ Object.assign(EN,{
 "🎁 禮包碼":"🎁 Gift Code","輸入禮包碼兌換獎勵":"Enter a gift code to redeem rewards",
 "⚙️ 設定":"⚙️ Settings","🎵 背景音樂":"🎵 Background Music","🔊 音效":"🔊 Sound","🔇 音效":"🔇 Sound",
 "🎬 開場過場":"🎬 Opening Cutscene","📊 戰績統計":"📊 Career Stats","一般模式生涯戰績":"Normal Mode career record",
+"🎓 新手教學":"🎓 Beginner Tutorial",
+"下一局一般模式第一場會進入實戰教學，點一下開啟":"The first battle of your next Normal Mode run becomes the hands-on tutorial — tap to enable",
+"已開啟：下一局一般模式第一場會進入實戰教學":"On: the first battle of your next Normal Mode run will be the hands-on tutorial",
+"🎓 新手教學已開啟：下一局一般模式第一場會進入實戰教學":"🎓 Beginner Tutorial on: the first battle of your next Normal Mode run will be the hands-on tutorial",
 "👑 本機排行榜":"👑 Local Leaderboard","💾 存檔碼":"💾 Save Code","❓ 玩法說明":"❓ How to Play","規則與關鍵字說明":"Rules and keyword explanations",
 "語言切換在主畫面標題下方。":"Language switch is under the title on the main screen.",
 "目前開，點一下切換":"Currently on — tap to toggle","目前關，點一下切換":"Currently off — tap to toggle",
@@ -11401,7 +11938,12 @@ Object.assign(EN,{
 "使用 @00vchannel 所釋出的素材，戰鬥特效維持精緻版：出牌棄牌弧線彗星拖尾、各職業專屬招式、破盾與投射物特效全部保留":"Using assets released by @00vchannel, battle effects stay in their polished form: arc-and-comet-trail card play/discard, class signature moves, shield-break and projectile effects all retained",
 "，點開調整音量":", tap to adjust volume","目前關，點開調整音量":"Currently off — tap to adjust volume",
 "新增每日簽到：跨日後第一次進遊戲自動跳出領取（也可從主畫面大廳開啟），連續 7 天依序 100／150／200／250／300／400／600 大廳金幣，一週共 2000；斷簽歸 0，連續簽到才拿得到後面獎勵":"Daily Sign-In added: pops up automatically on your first entry after midnight (also in the Lobby), 100/150/200/250/300/400/600 Lobby Coins over 7 days, 2000 a week; missing a day resets progress",
-"新手教學僅第一次遊玩出現，六步學會拖牌出牌、敵人意圖、格擋、結束回合、獎勵與地圖，可跳過，玩過後不再出現":"Beginner tutorial appears only on your first play: six steps covering drag-to-play, enemy intents, Block, End Turn, rewards and the map. Skippable, and it never shows again",
+"新手教學改為本局第一場實戰：第一次遊玩用所選職業邊打邊學看意圖、拖牌出牌、格擋、結束回合、選獎勵與看地圖，獎勵真的加入牌組，可跳過，玩過後不再出現":"The beginner tutorial is now the real first battle of your run: on your first play, learn intents, drag-to-play, Block, End Turn, rewards and the map with your chosen class; the reward card really joins your deck. Skippable, and it never shows again",
+"修正新手教學沒有出現的問題：新手教學改為本局第一場實戰，第一次遊玩用所選職業邊打邊學看意圖、拖牌出牌、格擋、結束回合、選獎勵與看地圖，獎勵真的加入牌組，可跳過，玩過後不再出現":"Fixed the beginner tutorial not appearing: it is now the real first battle of your run — on your first play, learn intents, drag-to-play, Block, End Turn, rewards and the map with your chosen class; the reward card really joins your deck. Skippable, and it never shows again",
+"修正新手教學沒有出現：實戰教學登場":"Fixed the Beginner Tutorial Not Appearing: Hands-On Tutorial Is Here",
+"老玩家想重看教學：到設定點「🎓 新手教學」開啟，下一局一般模式第一場就會進入實戰教學":"Veterans who want to see the tutorial again: enable 🎓 Beginner Tutorial in Settings, and the first battle of your next Normal Mode run becomes the hands-on tutorial",
+"修正打完教學戰回到地圖時，發光節點圖標跑掉的問題":"Fixed glowing map node icons drifting out of place when returning to the map after the tutorial battle",
+"更新紀錄視窗做小一點：字體與間距縮小，一屏看得到更多條目；存檔相容，舊存檔照常接著玩":"Update notes window is smaller: tighter font and spacing fit more entries per screen; saves are compatible — old saves keep playing",
 "開場過場登場：選角後播放，可點擊跳過，也能在設定關閉":"Opening cutscene added: plays after class select, tap to skip, can be turned off in Settings",
 "電腦版拖曳出牌新增瞄準準心：卡牌留在原地，滑鼠拉出紅色虛線拋物線與圓圈十字準心，準心移到怪物身上即鎖定，放開出牌；手機版維持原本拖曳，不跳準心":"Desktop drag-to-play now shows an aiming reticle: the card stays in place while a red dashed arc and circle-crosshair follow your mouse and lock onto the monster; release to play. Mobile keeps the original drag with no reticle",
 "新增專屬音效：翻屍體翻到武器卡是拔劍聲、生命藥水是軟木塞撥開聲，魔法麵包是吃洋芋片聲、魔法水是喝水聲；抽牌、出牌、格擋、回血與金幣也換上卡牌音效":"New dedicated sound effects: looting a weapon card plays a sword unsheathing, the life potion pops its cork, Magic Bread crunches like chips and Magic Water sounds like drinking; drawing, playing, blocking, healing and coins got card-game sounds too",
@@ -11472,7 +12014,7 @@ Object.assign(EN,{
 "按「確認前往」才會前進；按取消留在地圖，可以改走其他路線。路線一旦選定就不能回頭。":"Confirm to proceed; cancel to stay on the map and choose another route. Once a route is chosen, there is no turning back.",
 "確認前往":"Confirm","取消，留在地圖":"Cancel, stay on map",
 "刪除存檔？":"Delete save?","儲存的爬塔進度將會消失，無法復原。":"Your saved climb will be lost and cannot be recovered.","刪除存檔":"Delete Save",
-"放棄這一局？":"Abandon this run?","目前進度與存檔將會消失，回到主畫面。只是想休息一下的話，點頂欄的「儲存離開」就好。":"Your current progress and save will be lost, returning you to the main screen. If you just want a break, use “Save & Leave” in the top bar.","繼續爬塔":"Keep Climbing",
+"放棄這一局？":"Abandon this run?","目前進度與存檔將會消失，回到主畫面。只是想休息一下的話，點頂欄的「儲存離開」就好。":"Your current progress and save will be lost, returning you to the main screen. If you just want a break, use “Save & Leave” in the top bar.","繼續爬塔":"Continue Climbing",
 "按「確認要這張卡片」才會加入牌組；按取消回到選卡畫面，可以重選或跳過。卡面上的黃色關鍵字可以點按看效果。":"Confirm to add this card to your deck; cancel to return to the reward screen and pick again or skip. Yellow keywords on the card can be tapped to see their effects.",
 "按確認才會放棄；按取消回到選卡畫面，可以重新選一張。":"Confirm to give it up; cancel to return to the reward screen and pick a card instead.",
 "按確認才扣錢並加入牌組；按取消不扣錢。卡面上的黃色關鍵字可以點按看效果。":"Confirm to pay and add it to your deck; cancel to pay nothing. Yellow keywords on the card can be tapped to see their effects.",
