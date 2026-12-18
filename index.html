@@ -22,6 +22,8 @@
   --green:#58c472; --blue:#5aa7e8; --purple:#a678e8; --poison:#8fd94f;
   --warrior:#d64541; --mage:#6f7df0; --necro:#3fae6a; --plague:#a8b83a; --plaguef:#e06aa0;
   --radius:14px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box}
 html{scrollbar-color:#3a4160 var(--bg)}
@@ -32,6 +34,7 @@ body{
     radial-gradient(800px 500px at 85% 110%, #1d2a24 0%, transparent 55%),
     linear-gradient(180deg,#0d0f18, var(--bg) 320px);
   min-height:100dvh;
+  padding-top:var(--safe-top);
   padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
 }
 h1,h2,h3{font-family:"Noto Serif TC",serif}
@@ -68,7 +71,7 @@ svg.ic{width:18px;height:18px;flex:none}
 
 /* ---------- top bar ---------- */
 .topbar{
-  position:sticky; top:0; z-index:40; margin:0 -14px; padding:8px 14px;
+  position:sticky; top:var(--safe-top); z-index:40; margin:0 -14px; padding:8px 14px;
   background:rgba(11,13,20,.92); backdrop-filter:blur(8px); border-bottom:1px solid #262c44;
 }
 .topbar-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
@@ -782,7 +785,7 @@ body.lang-en .vs-label small{font-size:9.5px;letter-spacing:0}
 
 /* ---------- modal / toast ---------- */
 .modal-back{position:fixed;inset:0;z-index:140;background:rgba(5,6,10,.78);backdrop-filter:blur(3px);
-  display:flex;align-items:flex-start;justify-content:center;padding:26px 14px;overflow-y:auto}
+  display:flex;align-items:flex-start;justify-content:center;padding:calc(26px + var(--safe-top)) 14px calc(26px + var(--safe-bottom));overflow-y:auto}
 .modal{background:linear-gradient(180deg,#20243a,#151826);border:1px solid #3d4568;border-radius:18px;
   max-width:860px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.7)}
 .modal h2{margin:0 0 6px;font-size:24px}
@@ -796,7 +799,7 @@ body.lang-en .vs-label small{font-size:9.5px;letter-spacing:0}
    確認視窗裡的卡用放大版樣式（.zoom-card）：卡面本身不吃點擊，
    但黃色關鍵字照常可點按／懸停看效果，關閉說明後回到確認視窗。 */
 .modal.confirm-modal{max-width:480px}
-.modal-back:has(>.confirm-modal){align-items:center;padding-bottom:max(26px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.modal-back:has(>.confirm-modal){align-items:center;padding-top:calc(26px + var(--safe-top));padding-bottom:max(26px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .confirm-box{text-align:center}
 .confirm-box h2{font-size:23px}
 .confirm-card-wrap{display:flex;justify-content:center;margin:16px 0 6px}
@@ -911,7 +914,7 @@ body:has(.combat-screen) .update-banner{position:fixed;left:50%;transform:transl
    內容改在視窗內捲動，四周固定留空白遮罩（上下至少 32px、手機左右約 32px），
    點視窗外空白處（modalBackdropClick）就能關閉，不用捲到最下面。 */
 .modal-back:has(>.update-log-modal){display:grid;place-items:center;overflow:hidden;
-  padding:32px 14px;padding-bottom:max(32px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  padding:calc(32px + var(--safe-top)) 14px;padding-bottom:max(32px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .modal.update-log-modal{width:90%;max-width:774px;max-height:100%;overflow-y:auto;
   overscroll-behavior:contain;padding:20px}
 /* 更新紀錄畫面精簡版（2026-12-19 使用者要求做小一點）：
@@ -934,7 +937,7 @@ body:has(.combat-screen) .update-banner{position:fixed;left:50%;transform:transl
 .modal.update-log-modal .center-actions{margin-top:8px}
 .modal.update-log-modal .center-actions .btn{min-height:40px;padding:8px 18px;font-size:14px}
 @media (max-width:680px){
-  .modal-back:has(>.update-log-modal){padding:18px 8px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .modal-back:has(>.update-log-modal){padding:calc(18px + var(--safe-top)) 8px 18px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   .modal.update-log-modal{padding:12px 13px 10px}
   .modal.update-log-modal h2{font-size:17.5px}
   .modal.update-log-modal .changelog-head h3{font-size:13.5px}
@@ -974,7 +977,7 @@ body:has(.combat-screen) .update-banner{position:fixed;left:50%;transform:transl
 .ed-sub{color:var(--muted);line-height:1.75;font-size:14.5px;margin:0;max-width:760px}
 .ed-sub b{color:var(--gold2)}
 .ed-hint{color:#d8d3c4;line-height:1.7;font-size:13.5px;margin:8px 0 0;max-width:760px}
-.ed-controls{position:sticky;top:8px;z-index:40;margin-top:16px;border:1px solid var(--line);border-radius:14px;
+.ed-controls{position:sticky;top:calc(8px + var(--safe-top));z-index:40;margin-top:16px;border:1px solid var(--line);border-radius:14px;
   background:rgba(18,20,31,.96);backdrop-filter:blur(8px);padding:12px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
 .ed-search-row{display:flex;gap:9px;align-items:center}
 .ed-search-ic{color:var(--gold2);display:grid;place-items:center;flex:none;padding-left:4px}
@@ -1441,10 +1444,10 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
 .v2-story-vig{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(ellipse at 50% 45%,transparent 42%,rgba(0,0,0,.72) 100%),
   linear-gradient(180deg,rgba(0,0,0,.45),transparent 30%,transparent 52%,rgba(0,0,0,.88) 92%)}
-.v2-story-title{position:absolute;left:0;right:0;top:max(22px,env(safe-area-inset-top,0px));padding:0 70px;
+.v2-story-title{position:absolute;left:0;right:0;top:calc(22px + var(--safe-top));padding:0 70px;
   text-align:center;font-size:15px;letter-spacing:.18em;color:rgba(242,193,78,.82);
   text-shadow:0 2px 14px #000;animation:v2fade 1.2s ease}
-.v2-story-skip{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:16px;z-index:3;
+.v2-story-skip{position:absolute;top:calc(14px + var(--safe-top));right:16px;z-index:3;
   background:none;border:none;color:rgba(232,220,187,.55);font-size:14px;letter-spacing:.15em;
   cursor:pointer;padding:10px 6px;font-family:inherit}
 .v2-story-skip:hover{color:#ffd76a}
@@ -1482,7 +1485,7 @@ body.tut-on .topbar{top:var(--tutH,92px)}
 #tut-coach{
   position:fixed;top:0;left:0;right:0;z-index:220;
   display:flex;align-items:center;gap:12px;
-  padding:10px 14px calc(10px + env(safe-area-inset-top,0px));
+  padding:calc(10px + var(--safe-top)) 14px 10px;
   background:linear-gradient(180deg,rgba(38,30,10,.97),rgba(24,20,8,.97));
   border-bottom:2px solid #e3b341;box-shadow:0 6px 24px rgba(0,0,0,.55);
 }
@@ -1570,7 +1573,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
    每次發布新版本時：把 GAME_VERSION 往上加，並在 CHANGELOG 最上面加一筆。
    玩家開啟遊戲時會看到「新版本已上線」公告；還開著舊分頁的玩家，
    遊戲會定期檢查，發現新版就跳出「有新版本，請更新」提示。 */
-const GAME_VERSION="2.0.2";
+const GAME_VERSION="2.0.3";
 /* 更新紀錄（由新到舊）：每次發布新版本，在最上面加一筆，並把 GAME_VERSION 改成同一版號。
    最上面一筆就是新版本公告顯示的內容；玩家點主畫面版本號可查看全部紀錄。 */
 const CHANGELOG=[
