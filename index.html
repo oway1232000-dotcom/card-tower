@@ -1467,6 +1467,10 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 "use strict";
 const GAME_VERSION="2.0.5";
 const CHANGELOG=[
+  {version:"2.0.5",date:"2026-12-19",title:"英文新手教學簡化：短句更好懂",notes:[
+    "英文新手教學文字簡化：教練條改短句，八職業七步都縮短，英文玩家更容易看懂",
+    "繁體中文與简体中文教學不變；存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.0.2",date:"2026-12-19",title:"戰士 App 圖示登場：加入主畫面更酷",notes:[
     "新增戰士 App 圖示：用瀏覽器「加入主畫面」後，手機桌面會顯示戰士圖示，不再是文字圖示；已經加過的玩家請先移除舊捷徑，再重新加入主畫面",
     "修正事件「瘟疫村莊」邏輯：出手救治需要真的有一瓶藥水才能換遺物，身上沒藥水時該選項不能選，不再白嫖遺物",
@@ -1495,10 +1499,6 @@ const CHANGELOG=[
   ]},
   {version:"1.39.15",date:"2026-12-17",title:"更新紀錄措辭修正：特效素材標示",notes:[
     "更新紀錄措辭修正：特效素材標示改為「使用 @00vchannel 所釋出的素材」；只改文字，玩法、卡池與存檔完全不變",
-  ]},
-  {version:"1.39.14",date:"2026-12-17",title:"全卡特效大升級：命中爆點與法陣登場",notes:[
-    "使用 @00vchannel 所釋出的素材，全部卡牌特效升級：戰士劈砍多了殘影弧刃追擊，導引球命中時爆開火球／雷弧／星環，電漿與冰霜在角色身上展開法陣，骷髏偷揍與鬼魂穿身都有命中震波，中毒、恢復、格擋與自我能力牌腳下浮現對應顏色的法陣，骨矛、箭矢、毒瓶、隕星等投射物命中也都有專屬爆點",
-    "所有爆點與法陣的中心都對準怪物／角色圖片正中央；特效只動畫面不改數值，玩法、卡池與存檔完全不變，更新後接著玩就好",
   ]},
 ];
 const UPDATE_DATE=CHANGELOG[0].date;
@@ -11192,6 +11192,9 @@ Object.assign(EN,{
 "修正新手教學沒有出現的問題：新手教學改為本局第一場實戰，第一次遊玩用所選職業邊打邊學看意圖、拖牌出牌、格擋、結束回合、選獎勵與看地圖，獎勵真的加入牌組，可跳過，玩過後不再出現":"Fixed the beginner tutorial not appearing: it is now the real first battle of your run — on your first play, learn intents, drag-to-play, Block, End Turn, rewards and the map with your chosen class; the reward card really joins your deck. Skippable, and it never shows again",
 "修正新手教學沒有出現：實戰教學登場":"Fixed the Beginner Tutorial Not Appearing: Hands-On Tutorial Is Here",
 "戰士 App 圖示登場：加入主畫面更酷":"Warrior App Icon Is Here: Cooler on Your Home Screen",
+"英文新手教學簡化：短句更好懂":"English Beginner Tutorial Simplified: Shorter, Clearer Lines",
+"英文新手教學文字簡化：教練條改短句，八職業七步都縮短，英文玩家更容易看懂":"English beginner tutorial text simplified: coach lines are now short sentences across all 7 steps for all eight classes, easier for English players to follow",
+"繁體中文與简体中文教學不變；存檔相容，舊存檔照常接著玩":"Traditional and Simplified Chinese tutorials are unchanged; saves are compatible — old saves keep playing",
 "新增戰士 App 圖示：用瀏覽器「加入主畫面」後，手機桌面會顯示戰士圖示，不再是文字圖示；已經加過的玩家請先移除舊捷徑，再重新加入主畫面":"New Warrior app icon: after using your browser's Add to Home Screen, your phone shows the Warrior icon instead of a text icon; if you already added it, delete the old shortcut and add it again",
 "修正事件「瘟疫村莊」邏輯：出手救治需要真的有一瓶藥水才能換遺物，身上沒藥水時該選項不能選，不再白嫖遺物":"Fixed the Plague Village event: helping treat them now really requires a potion to trade for the relic — with no potion the option is unavailable, no more free relic",
 "存檔相容，舊存檔照常接著玩":"Saves are compatible — old saves keep playing",
