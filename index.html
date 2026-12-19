@@ -2,6 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta name="game-version" content="2.0.7">
+<!-- GAME_VERSION="2.0.7" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -1465,7 +1467,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.0.6";
+const GAME_VERSION="2.0.7";
 const CHANGELOG=[
   {version:"2.0.6",date:"2026-12-19",title:"Boss 開場垃圾話：八職業專屬回嗆",notes:[
     "五章 Boss 開場先嗆你三句，你的職業再專屬回嗆一句：八個職業對每位 Boss 都有不同台詞，暗場點一下一句，不想看可跳過",
@@ -1531,6 +1533,7 @@ function langSwitchHTML(){
   return `<div class="lang-switch" role="group" aria-label="語言 / Language">${btn("zh-TW","繁體中文")}${btn("en","English")}${btn("zh-CN","简体中文")}</div>`;
 }
 const EN={
+"本次為修正與改進；存檔相容，舊存檔照常接著玩。":"This update brings fixes and improvements. Saves stay compatible — old saves keep working.",
 "Boss 開場垃圾話：八職業專屬回嗆":"Boss Trash Talk: Class-Specific Comebacks",
 "五章 Boss 開場先嗆你三句，你的職業再專屬回嗆一句：八個職業對每位 Boss 都有不同台詞，暗場點一下一句，不想看可跳過":"Each act's Boss trash-talks you for three lines, then your class fires back with its own comeback: all eight classes have unique lines for every Boss. Tap through the dark scene, or skip it",
 "15 隻精英也各有一句開場垃圾話；無盡模式重打 Boss 每次都會播，可點右上跳過":"All 15 Elites get an opening taunt too. In Endless mode Boss taunts replay every time — tap Skip at the top right if you don't want to watch",
@@ -10136,7 +10139,7 @@ function showVersionAnnouncement(){
     <div class="ub-ic">${icon("bell")}</div>
     <div class="ub-text">
       <h3>新版本 v${GAME_VERSION} 已上線！</h3>
-      <p>${UPDATE_NOTES.map(n=>"・"+esc(n)).join("<br>")}</p>
+      <p>${CHANGELOG[0].version===GAME_VERSION?UPDATE_NOTES.map(n=>"・"+esc(n)).join("<br>"):"本次為修正與改進；存檔相容，舊存檔照常接著玩。"}</p>
     </div>
     <div class="ub-actions">
       <button type="button" class="btn" onclick="ackVersionAnnouncement();showUpdateNotes()">查看紀錄</button>
@@ -10152,17 +10155,17 @@ function showNewerVersionPrompt(newVersion){
       <p>你目前玩的是 v${GAME_VERSION}。點「立即更新」重新整理到最新版（本局進度已自動儲存，更新後點「繼續遊戲」就能接著爬）。</p>
     </div>
     <div class="ub-actions">
-      <button type="button" class="btn btn-gold" onclick="applyUpdate()">立即更新</button>
+      <button type="button" class="btn btn-gold" onclick="applyUpdate('${esc(newVersion)}')">立即更新</button>
       <button type="button" class="btn" onclick="dismissNewerVersion('${esc(newVersion)}')">稍後</button>
     </div>`);
 }
-function applyUpdate(){ location.reload(); }
+function applyUpdate(v){ try{ saveGame(); }catch(e){} location.replace(location.pathname+"?v="+encodeURIComponent(v||GAME_VERSION)+"&_="+Date.now()); }
 function dismissNewerVersion(v){ dismissedNewerVersion=v; hideUpdateBanner(); }
 function showUpdateNotes(){
   const entries=CHANGELOG.map((e,i)=>`
     <section class="changelog-entry${i===0?" latest":""}">
       <div class="changelog-head">
-        <span class="version-pill">${e.version==="首發"?"首發":"v"+esc(e.version)}${i===0?" · 目前版本":""}</span>
+        <span class="version-pill">${e.version==="首發"?"首發":"v"+esc(e.version)}${e.version===GAME_VERSION?" · 目前版本":""}</span>
         <h3>${esc(e.title)}</h3>
         <span class="changelog-date">${esc(e.date)}</span>
       </div>
@@ -10176,13 +10179,14 @@ function showUpdateNotes(){
 let lastVersionCheck=0;
 function checkForNewerVersion(){
   if(!/^https?:$/.test(location.protocol)) return;
-  if(Date.now()-lastVersionCheck<60000) return;
+  if(Date.now()-lastVersionCheck<20000) return;
   lastVersionCheck=Date.now();
   const url=location.pathname+"?_vcheck="+Date.now();
-  fetch(url,{cache:"no-store",headers:{Range:"bytes=0-98303"}})
+  fetch(url,{cache:"no-store",headers:{Range:"bytes=0-8191"}})
     .then(r=>r.ok?r.text():"")
     .then(text=>{
-      const m=text.match(/GAME_VERSION\s*=\s*"([0-9][^"]*)"/);
+      const m=text.match(/<meta name="game-version" content="([0-9][^"]*)"/)
+        ||text.match(/GAME_VERSION\s*=\s*"([0-9][^"]*)"/);
       if(!m) return;
       const latest=m[1];
       if(isNewerVersion(latest,GAME_VERSION)&&latest!==dismissedNewerVersion){
@@ -10193,8 +10197,8 @@ function checkForNewerVersion(){
 }
 function initUpdateNotice(){
   if(seenVersion()!==GAME_VERSION) showVersionAnnouncement();
-  setTimeout(checkForNewerVersion,10000);
-  setInterval(checkForNewerVersion,5*60*1000);
+  setTimeout(checkForNewerVersion,3000);
+  setInterval(checkForNewerVersion,3*60*1000);
   document.addEventListener("visibilitychange",()=>{
     if(document.visibilityState==="visible") checkForNewerVersion();
   });
