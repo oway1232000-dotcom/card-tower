@@ -1465,8 +1465,13 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.0.5";
+const GAME_VERSION="2.0.6";
 const CHANGELOG=[
+  {version:"2.0.6",date:"2026-12-19",title:"Boss 開場垃圾話：八職業專屬回嗆",notes:[
+    "五章 Boss 開場先嗆你三句，你的職業再專屬回嗆一句：八個職業對每位 Boss 都有不同台詞，暗場點一下一句，不想看可跳過",
+    "15 隻精英也各有一句開場垃圾話；無盡模式重打 Boss 每次都會播，可點右上跳過",
+    "使用 @00vchannel 所釋出的素材；存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.0.5",date:"2026-12-19",title:"英文新手教學簡化：短句更好懂",notes:[
     "英文新手教學文字簡化：教練條改短句，八職業七步都縮短，英文玩家更容易看懂",
     "繁體中文與简体中文教學不變；存檔相容，舊存檔照常接著玩",
@@ -1497,9 +1502,6 @@ const CHANGELOG=[
     "性轉職業解鎖價調整為各 2000 大廳金幣，已經解鎖的玩家保留解鎖；禮包碼功能上線，在大廳輸入兌換",
     "更新紀錄只保留最近 5 版並清理未引用圖片，開啟更快；存檔相容，舊存檔照常接著玩",
   ]},
-  {version:"1.39.15",date:"2026-12-17",title:"更新紀錄措辭修正：特效素材標示",notes:[
-    "更新紀錄措辭修正：特效素材標示改為「使用 @00vchannel 所釋出的素材」；只改文字，玩法、卡池與存檔完全不變",
-  ]},
 ];
 const UPDATE_DATE=CHANGELOG[0].date;
 const UPDATE_NOTES=CHANGELOG[0].notes;
@@ -1529,6 +1531,10 @@ function langSwitchHTML(){
   return `<div class="lang-switch" role="group" aria-label="語言 / Language">${btn("zh-TW","繁體中文")}${btn("en","English")}${btn("zh-CN","简体中文")}</div>`;
 }
 const EN={
+"Boss 開場垃圾話：八職業專屬回嗆":"Boss Trash Talk: Class-Specific Comebacks",
+"五章 Boss 開場先嗆你三句，你的職業再專屬回嗆一句：八個職業對每位 Boss 都有不同台詞，暗場點一下一句，不想看可跳過":"Each act's Boss trash-talks you for three lines, then your class fires back with its own comeback: all eight classes have unique lines for every Boss. Tap through the dark scene, or skip it",
+"15 隻精英也各有一句開場垃圾話；無盡模式重打 Boss 每次都會播，可點右上跳過":"All 15 Elites get an opening taunt too. In Endless mode Boss taunts replay every time — tap Skip at the top right if you don't want to watch",
+"使用 @00vchannel 所釋出的素材；存檔相容，舊存檔照常接著玩":"Assets released by @00vchannel are used. Saves stay compatible — old saves keep working",
 "打擊":"Strike","防禦":"Defend","重擊":"Bash","順劈斬":"Cleave","鐵浪":"Iron Wave",
 "金臂勾":"Clothesline","頭槌":"Headbutt","劍柄打擊":"Pommel Strike","聳肩無視":"Shrug It Off",
 "堅毅":"True Grit","雙重打擊":"Twin Strike","憤怒":"Anger","全身撞擊":"Body Slam",
@@ -3217,7 +3223,7 @@ function trEnText(s){
   if(CJK_RE.test(out)) __untranslated.add(s);
   return out;
 }
-const ZH_CN_PAIRS="軟软簽签禮礼兌兑週周僅仅麵面紙纸劇剧鑄铸軌轨緻致暢畅跡迹緋绯髮发瀕濒甦苏凜凛櫻樱嵐岚颯飒丟丢並并亂乱佇伫佈布佔占併并來来個个們们備备傳传傷伤傾倾僕仆價价儀仪儲储內内兩两別别刪删則则剛刚創创劃划劍剑劑剂動动務务勝胜勢势勵励匯汇區区卻却員员問问啟启喚唤喪丧單单嗎吗嘆叹嘯啸噴喷嚇吓圍围圓圆圖图團团執执堅坚場场塗涂塵尘墜坠墮堕墳坟壇坛壓压壘垒壞坏壯壮夠够夢梦夾夹奧奥學学實实審审寫写寬宽寶宝將将專专尋寻對对導导屍尸層层屬属崗岗師师帳帐帶带幣币幾几廳厅張张強强彈弹後后徑径從从復复恆恒恥耻惡恶態态慣惯慮虑憤愤憶忆應应懸悬懼惧戰战戲戏拋抛捨舍捲卷掃扫掛挂換换揮挥損损搶抢撐撑撥拨撲扑擇择擊击擋挡據据擠挤擬拟擴扩擺摆攔拦敗败敵敌數数斬斩斷断於于時时暈晕暫暂書书會会東东桿杆條条棄弃業业極极樂乐樓楼標标樣样樹树機机橫横檔档檢检檻槛欄栏權权歡欢歸归殘残殺杀殼壳氣气決决沒没淨净淵渊減减渦涡測测湊凑湧涌準准溝沟溫温滅灭滿满漸渐漿浆潰溃澤泽濾滤瀆渎瀏浏為为無无煉炼煙烟熱热熾炽燈灯燒烧營营燼烬爍烁爐炉爛烂爭争爾尔牆墙狀状獄狱獎奖獨独獲获獵猎獸兽獻献現现環环甕瓮產产畫画異异當当疊叠瘋疯療疗癒愈發发盡尽盤盘確确碼码礎础禦御禱祷種种稱称穫获竄窜竊窃筆笔節节範范簡简籠笼籤签紀纪約约紅红紋纹純纯級级細细紹绍終终組组絆绊結结絕绝給给絨绒統统絲丝經经綠绿維维網网綴缀緊紧線线編编緩缓練练縮缩總总績绩繃绷繞绕繪绘繳缴繼继續续纏缠罰罚義义習习聖圣聲声聳耸職职聽听脈脉脫脱腦脑腳脚膚肤膽胆臉脸臟脏臨临與与舉举舊旧荊荆莊庄萊莱萬万蓋盖蕩荡藍蓝藥药處处虛虚號号蝕蚀螢萤蟲虫蠱蛊蠻蛮術术衛卫衝冲裏里補补裝装裡里製制複复褻亵見见規规視视親亲覺觉覽览觀观觸触訂订計计訓训記记設设訴诉詛诅詞词詢询試试話话該该詳详認认語语誠诚誤误說说調调請请諧谐講讲證证識识譯译護护讀读變变讓让豐丰貝贝負负責责買买費费貼贴資资質质賭赌賴赖購购贅赘贏赢蹟迹蹤踪躍跃車车軍军較较載载輕轻輪轮輯辑輸输轉转迴回這这連连進进遊游運运過过達达遞递遠远適适遲迟選选遺遗還还邊边邏逻醫医釋释針针鈕钮銀银銅铜鋒锋鋪铺鋸锯鋼钢錄录錘锤錢钱錨锚錯错鍊炼鍛锻鍵键鎖锁鎢钨鎧铠鏈链鏡镜鏢镖鏽锈鐘钟鐵铁鑰钥長长門门閃闪閉闭開开閒闲間间閱阅關关陰阴陸陆陽阳階阶隕陨際际隨随險险隻只雙双雜杂離离難难雲云電电霧雾靈灵靜静響响頁页頂顶項项順顺須须預预頓顿領领頭头頻频顆颗題题額额願愿類类顯显風风飛飞飲饮飾饰養养餘余館馆餵喂饌馔騎骑騰腾驅驱驗验驚惊髏髅體体鬥斗魘魇鮮鲜鱗鳞鳥鸟鳴鸣鵝鹅鹽盐麼么黃黄點点齊齐齒齿龍龙龕龛篩筛響响詠咏鳴鸣夾夹";
+const ZH_CN_PAIRS="軟软簽签禮礼兌兑週周僅仅麵面紙纸劇剧鑄铸軌轨緻致暢畅跡迹緋绯髮发瀕濒甦苏凜凛櫻樱嵐岚颯飒丟丢並并亂乱佇伫佈布佔占併并來来個个們们備备傳传傷伤傾倾僕仆價价儀仪儲储內内兩两別别刪删則则剛刚創创劃划劍剑劑剂動动務务勝胜勢势勵励匯汇區区卻却員员問问啟启喚唤喪丧單单嗎吗嘆叹嘯啸噴喷嚇吓圍围圓圆圖图團团執执堅坚場场塗涂塵尘墜坠墮堕墳坟壇坛壓压壘垒壞坏壯壮夠够夢梦夾夹奧奥學学實实審审寫写寬宽寶宝將将專专尋寻對对導导屍尸層层屬属崗岗師师帳帐帶带幣币幾几廳厅張张強强彈弹後后徑径從从復复恆恒恥耻惡恶態态慣惯慮虑憤愤憶忆應应懸悬懼惧戰战戲戏拋抛捨舍捲卷掃扫掛挂換换揮挥損损搶抢撐撑撥拨撲扑擇择擊击擋挡據据擠挤擬拟擴扩擺摆攔拦敗败敵敌數数斬斩斷断於于時时暈晕暫暂書书會会東东桿杆條条棄弃業业極极樂乐樓楼標标樣样樹树機机橫横檔档檢检檻槛欄栏權权歡欢歸归殘残殺杀殼壳氣气決决沒没淨净淵渊減减渦涡測测湊凑湧涌準准溝沟溫温滅灭滿满漸渐漿浆潰溃澤泽濾滤瀆渎瀏浏為为無无煉炼煙烟熱热熾炽燈灯燒烧營营燼烬爍烁爐炉爛烂爭争爾尔牆墙狀状獄狱獎奖獨独獲获獵猎獸兽獻献現现環环甕瓮產产畫画異异當当疊叠瘋疯療疗癒愈發发盡尽盤盘確确碼码礎础禦御禱祷種种稱称穫获竄窜竊窃筆笔節节範范簡简籠笼籤签紀纪約约紅红紋纹純纯級级細细紹绍終终組组絆绊結结絕绝給给絨绒統统絲丝經经綠绿維维網网綴缀緊紧線线編编緩缓練练縮缩總总績绩繃绷繞绕繪绘繳缴繼继續续纏缠罰罚義义習习聖圣聲声聳耸職职聽听脈脉脫脱腦脑腳脚膚肤膽胆臉脸臟脏臨临與与舉举舊旧荊荆莊庄萊莱萬万蓋盖蕩荡藍蓝藥药處处虛虚號号蝕蚀螢萤蟲虫蠱蛊蠻蛮術术衛卫衝冲裏里補补裝装裡里製制複复褻亵見见規规視视親亲覺觉覽览觀观觸触訂订計计訓训記记設设訴诉詛诅詞词詢询試试話话該该詳详認认語语誠诚誤误說说調调請请諧谐講讲證证識识譯译護护讀读變变讓让豐丰貝贝負负責责買买費费貼贴資资質质賭赌賴赖購购贅赘贏赢蹟迹蹤踪躍跃車车軍军較较載载輕轻輪轮輯辑輸输轉转迴回這这連连進进遊游運运過过達达遞递遠远適适遲迟選选遺遗還还邊边邏逻醫医釋释針针鈕钮銀银銅铜鋒锋鋪铺鋸锯鋼钢錄录錘锤錢钱錨锚錯错鍊炼鍛锻鍵键鎖锁鎢钨鎧铠鏈链鏡镜鏢镖鏽锈鐘钟鐵铁鑰钥長长門门閃闪閉闭開开閒闲間间閱阅關关陰阴陸陆陽阳階阶隕陨際际隨随險险隻只雙双雜杂離离難难雲云電电霧雾靈灵靜静響响頁页頂顶項项順顺須须預预頓顿領领頭头頻频顆颗題题額额願愿類类顯显風风飛飞飲饮飾饰養养餘余館馆餵喂饌馔騎骑騰腾驅驱驗验驚惊髏髅體体鬥斗魘魇鮮鲜鱗鳞鳥鸟鳴鸣鵝鹅鹽盐麼么黃黄點点齊齐齒齿龍龙龕龛篩筛響响詠咏鳴鸣夾夹係系傢家兇凶嗆呛報报塊块幫帮牠它穩稳聞闻謝谢鑽钻辦办隊队飽饱餓饿轟轰貨货";
 const ZH_CN_MAP={};
 for(let i=0;i<ZH_CN_PAIRS.length;i+=2) ZH_CN_MAP[ZH_CN_PAIRS[i]]=ZH_CN_PAIRS[i+1];
 const ZH_CN_PHRASES=[
@@ -7106,6 +7112,7 @@ function startCombat(kind,enemyIds,opts){
   startPlayerTurn();
   renderCombat();
   if(enemyIds.includes("trueBaal")) setTimeout(v2TrueBaalDialogue,450);
+  else if((kind==="boss"||kind==="elite")&&enemyIds.length===1) setTimeout(()=>tauntScene(kind,enemyIds[0]),450);
 }
 const FX_REDUCED=(()=>{ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } })();
 let fxQueue=[];             
@@ -10805,16 +10812,19 @@ function v2StorySceneShow(){
   const shown=o.lines.slice(Math.max(0,o.idx-2),o.idx+1).map((l,i,arr)=>{
     const cur=i===arr.length-1;
     const t=typeof l==="string"?l:l.t, who=typeof l==="string"?"":(l.who||""), cls=typeof l==="string"?"":(l.cls||"");
-    return `<div class="v2-story-line ${cls} ${cur?"cur":"old"}">${who?`<span class="who">${who}</span>`:""}${t}</div>`;
+    const sty=typeof l==="string"?"":(l.style||"");
+    return `<div class="v2-story-line ${cls} ${cur?"cur":"old"}"${sty?` style="${sty}"`:""}>${who?`<span class="who">${who}</span>`:""}${t}</div>`;
   }).join("");
-  const art=o.art&&ART_FILES[o.art]?`<img class="v2-story-art" src="${ART_FILES[o.art]}" alt="">`:"";
+  const curL=o.lines[o.idx], artKey=(curL&&typeof curL==="object"&&curL.art)||o.art;
+  const artPath=artKey?(ART_FILES[artKey]||artKey):"";
+  const art=artPath?`<img class="v2-story-art" src="${artPath}" alt="">`:"";
   const choices=(last&&o.choices)?`<div class="v2-story-choices">${o.choices.map((c,i)=>
     `<button class="v2-story-choice" onclick="event.stopPropagation();v2StoryChoice(${i})">${c.label}</button>`).join("")}</div>`:"";
   const hint=choices?"":`<div class="v2-story-hint">${o.hint||(last?(en?"Tap to continue ▾":"點擊繼續 ▾"):(en?"Tap ▾":"點擊 ▾"))}</div>`;
   const html=`<div class="v2-story" role="dialog" aria-modal="true" onclick="v2StoryTap()">
     ${art}<div class="v2-story-dim"></div><div class="v2-story-vig"></div>
     ${o.title?`<div class="v2-story-title" ${o.idx>0?'style="animation:none"':""}>${o.title}</div>`:""}
-    ${o.skip&&!last?`<button class="v2-story-skip" onclick="event.stopPropagation();v2StorySkip()">${en?"Skip":"跳過"} ›</button>`:""}
+    ${o.skip&&(!last||o.skipLast)?`<button class="v2-story-skip" onclick="event.stopPropagation();v2StorySkip()">${en?"Skip":"跳過"} ›</button>`:""}
     <div class="v2-story-lines" ${choices?'style="bottom:30%"':""}>${shown}</div>
     ${choices}${hint}</div>`;
   $("#modal-root").innerHTML=trHTML(html);
@@ -10941,6 +10951,28 @@ necro:[["巴爾","帶著一群骨頭來見我？"],["死靈法師","牠們生前
 necroF:[["巴爾","冥蝶……亡者都在看你呢。"],["女死靈法師","牠們在等你加入。"],["巴爾","好大的口氣。來，證明給亡者看。"]],
 plague:[["巴爾","醫生。這裡沒有病人，只有死人。"],["瘟疫醫生","那正好，我專治絕症。"],["巴爾","你的毒，毒得死黑暗本身嗎？"]],
 plagueF:[["巴爾","蠱母……你身體裡的東西，在叫我呢。"],["女瘟疫醫生","牠們餓了。"],["巴爾","那就來吧，看誰先被吃掉。"]]};
+/* Boss/elite opening trash talk + class comeback (v2.0.6) */
+const BOSS_TAUNT={"warden": {"zh": ["又一個自己走進牢房的蠢貨。", "鐘聲響了九次，你是第九個想出去的。", "前八個的骨頭，還在牆角排隊呢。"], "en": ["Another fool who walked into his own cell.", "The bell rang nine times. You're the ninth who wants out.", "The first eight's bones are still queuing in the corner."], "r": {"warrior": ["前八個我翻過了，只剩你還沒翻。", "I looted the first eight. You're the only one left."], "warriorF": ["排隊太慢了，我直接插隊送你過去。", "Queuing's too slow. I'll cut in and send you over."], "mage": ["鐘響九次？第十次，是為你敲的。", "Nine rings? The tenth is for you."], "mageF": ["牢房？星光照得到的地方，關不住我。", "A cell? Where starlight reaches, nothing holds me."], "necro": ["前八個？叫他們起來，我缺人手。", "The first eight? Wake them up. I need hands."], "necroF": ["牆角那幾位，冥蝶說他們想跟你算帳。", "The corner crew — my ghost butterflies say they want a word."], "plague": ["牢房空氣真差，難怪你臉色不好——我來治。", "This cell's air is foul. No wonder you look ill — let me treat you."], "plagueF": ["骨頭排隊？我的蠱蟲最喜歡排隊鑽了。", "Bones queuing? My gu bugs love burrowing in line."]}}, "plagueMother": {"zh": ["聞到了嗎？這是家的味道。", "我的孩子們餓了很久，你來得正好。", "別怕，毒進去就不痛了……大概。"], "en": ["Smell that? That's the scent of home.", "My children have starved so long. You came just in time.", "Don't fear. Once the poison's in, it won't hurt... probably."], "r": {"warrior": ["你孩子餓了？我這把劍，管飽。", "Your kids are hungry? My sword will fill them up."], "warriorF": ["毒？越痛，我砍得越兇。", "Poison? The more it hurts, the harder I cut."], "mage": ["家的味道？抱歉，我帶了麵包，不吃你這套。", "Home cooking? Sorry, I brought bread. Not eating yours."], "mageF": ["毒進去不痛？那我讓你痛個明白。", "Poison won't hurt? Then I'll make sure you feel it."], "necro": ["你的孩子死後，記得來我這報到。", "When your children die, have them report to me."], "necroF": ["冥蝶不怕毒——牠們本來就住在墳裡。", "Ghost butterflies don't fear poison — they live in graves."], "plague": ["同行啊。你的毒方，過期了。", "A colleague, then. Your recipe's expired."], "plagueF": ["母蠱說，你的孩子……看起來很好吃。", "Mother Gu says your children look... delicious."]}}, "spireKing": {"zh": ["跪下。朕的塔，不收站著的死人。", "你爬了這麼高，就為了摔得更碎？", "敕令已下——你的名字，從活人名單劃掉了。"], "en": ["Kneel. My spire takes no standing dead.", "You climbed this high just to shatter harder?", "The decree is issued — your name is struck from the living."], "r": {"warrior": ["要跪你先跪，我看著。", "You kneel first. I'll watch."], "warriorF": ["敕令？撕了。我的名字，我自己寫。", "Decree? Torn. My name, I write it myself."], "mage": ["摔得更碎？不好意思，我會飛——法球先上。", "Shatter? Sorry, I fly — orbs first."], "mageF": ["君王？星辰之下，你也只是個凡人。", "A king? Under the stars, you're just a mortal."], "necro": ["活人名單劃掉？沒關係，我那邊有名單收。", "Struck from the living? Fine — my list takes names too."], "necroF": ["跪下的是你。冥蝶已經在量你的棺材了。", "You'll kneel. My butterflies are measuring your coffin."], "plague": ["陛下臉色發青，要不要先看醫生？", "Your Majesty looks pale. See a doctor first?"], "plagueF": ["王座借我坐坐？母蠱想在上面產卵。", "Mind if I take the throne? Mother Gu wants to lay eggs on it."]}}, "abyssDragon": {"zh": ["小蟲子，你的盔甲聞起來……快熟了。", "這片熔岩海，吞過比你大十倍的東西。", "來，讓我看看你能撐幾口火。"], "en": ["Little bug, your armor smells... nearly cooked.", "This lava sea has swallowed things ten times your size.", "Come. Show me how many breaths of fire you can take."], "r": {"warrior": ["熟不熟，打完你就知道——先翻你的屍。", "Cooked or not, you'll know soon — then I loot you."], "warriorF": ["火再大點，我還沒熱身呢。", "More fire. I'm not even warmed up."], "mage": ["幾口火？我的冰球說，它先來。", "Breaths of fire? My frost orb says it goes first."], "mageF": ["熔岩海吞過大的？星火，專燒大傢伙。", "Swallowed big things? Starfire burns big things best."], "necro": ["龍骨可是好材料，謝謝你送上門。", "Dragon bone is fine material. Thanks for delivering."], "necroF": ["冥蝶怕火？牠們是從灰燼裡飛出來的。", "Butterflies fear fire? Mine flew out of the ashes."], "plague": ["龍肉有毒嗎？切一塊回去研究研究。", "Is dragon meat poisonous? I'll take a cut to study."], "plagueF": ["蠱蟲耐熱的，我養了一整甕。", "Heat-proof gu bugs — I keep a whole jar."]}}, "demonKing": {"zh": ["你終於爬到我面前了。", "可惜，這裡沒有光，也沒有出口。", "坐下吧——王座旁邊，剛好缺一具骸骨。"], "en": ["You've finally crawled before me.", "Pity. Here there is no light, and no exit.", "Sit. Beside the throne, a skeleton is missing."], "r": {"warrior": ["王座旁缺骸骨？那位置，留給你自己。", "Missing a skeleton? That spot's yours."], "warriorF": ["沒有出口？那就把你打成出口。", "No exit? Then I'll beat you into one."], "mage": ["沒有光？我這裡有——法球，亮起來。", "No light? I brought some — orbs, shine."], "mageF": ["巴爾，星光照不到的地方，我來照。", "Baal, where starlight can't reach, I will."], "necro": ["骸骨我多得是，你要哪一具陪你？", "I have skeletons to spare. Which one keeps you company?"], "necroF": ["冥蝶飛到王座了——牠說，你該退位了。", "A butterfly reached the throne — it says: abdicate."], "plague": ["魔王也會生病吧？我來幫你看看。", "Even demon kings get sick. Let me take a look."], "plagueF": ["母蠱在甕裡跳了——她說你的血，很香。", "Mother Gu is stirring — she says your blood smells sweet."]}}};
+const ELITE_TAUNT={"minotaur": ["哞——！你的骨頭，聽起來很脆！", "Moo—! Your bones sound crunchy!"], "darkKnight": ["拔劍吧。影子裡，沒有投降這個詞。", "Draw your sword. In the shadows, there's no surrender."], "ogre": ["嘿嘿……今天的晚餐，自己送上門了。", "Heh heh... tonight's dinner delivered itself."], "plagueBeast": ["嘶——靠近一點，讓我把病傳給你。", "Hiss— come closer. Let me share my sickness."], "deathKnight": ["你的靈魂，我先預訂了。", "Your soul. I've reserved it."], "twoHead": ["左頭：「打他！」右頭：「吃他！」——好，就這麼辦。", "Left head: 'Hit him!' Right head: 'Eat him!' — settled."], "demonLord": ["吾主在上看著呢，你最好死得好看一點。", "My lord watches from above. Die beautifully."], "voidBeast": ["虛空餓了。你，只是開胃菜。", "The void hungers. You're just the appetizer."], "fallenAngel": ["天堂不要我，地獄不敢收——你呢，想去哪？", "Heaven refused me, hell dares not take me — where will you go?"], "pyroHydra": ["砍掉一顆頭，我還你兩顆。試試看啊。", "Cut one head, I return two. Try me."], "infernoKnight": ["我的劍燒了三百年，你是下一塊柴。", "My sword has burned three hundred years. You're the next log."], "magmaTitan": ["轟——站穩了，小東西。", "Boom— stand firm, little thing."], "abyssGeneral": ["全軍聽令——把他，碾碎。", "All troops, hear me — crush him."], "nightmareBeast": ["閉上眼吧，我在你的夢裡等你。", "Close your eyes. I wait in your dreams."], "fallenSeraph": ["六翼已折，審判照舊——你，有罪。", "Six wings broken, judgment stands — you are guilty."]};
+function tauntScene(kind,enemyId){
+  if(enemyId==="trueBaal")return false;
+  const en=LANG==="en", def=ENEMY[enemyId]; if(!def)return false;
+  const who=cls=>({t:en?"\u201c"+cls[1]+"\u201d":"「"+cls[0]+"」"});
+  let lines=null;
+  if(kind==="boss"&&BOSS_TAUNT[enemyId]){
+    const B=BOSS_TAUNT[enemyId];
+    lines=B.zh.map((z,i)=>Object.assign(who([z,B.en[i]]),{who:en?(EN[def.name]||def.name):def.name,cls:"baal"}));
+    const r=B.r[G.cls]||B.r.warrior, clsDef=CLASSES[G.cls]||CLASSES.warrior;
+    lines.push(Object.assign(who(r),{who:en?(EN[clsDef.name]||clsDef.name):clsDef.name,cls:"hero",
+      style:"color:"+clsDef.color,art:clsDef.img}));
+  }else if(kind==="elite"&&ELITE_TAUNT[enemyId]){
+    lines=[Object.assign(who(ELITE_TAUNT[enemyId]),{who:en?(EN[def.name]||def.name):def.name,cls:"baal"})];
+  }
+  if(!lines)return false;
+  v2StoryScene({art:"mon-"+enemyId,title:en?(EN[def.name]||def.name):def.name,lines:lines,skip:true,skipLast:true,
+    onDone:()=>{closeModal();},onSkip:()=>{closeModal();}});
+  return true;
+}
 let v2DlgIdx=0;
 function v2TrueBaalDialogue(){
   v2DlgIdx=0;v2DlgShow();
