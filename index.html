@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.0.8">
-<!-- GAME_VERSION="2.0.8" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.0.9">
+<!-- GAME_VERSION="2.0.9" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -448,10 +448,10 @@ svg.ic{width:18px;height:18px;flex:none}
   background:radial-gradient(ellipse at center,rgba(0,0,0,.62),transparent 68%)}
 .monster-figure{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;
   transform-origin:50% 92%;animation:monsterIdle 3.4s ease-in-out infinite alternate}
-.monster-img{height:100%;width:auto;max-width:138%;flex:none;object-fit:contain;display:block;pointer-events:none;
+.monster-img{height:100%;width:auto;max-width:138%;flex:none;object-fit:contain;display:block;pointer-events:none;filter:brightness(1.06) drop-shadow(0 0 7px rgba(190,200,255,.40));
   -webkit-user-select:none;user-select:none}
-.enemy.elite .monster-img{filter:drop-shadow(0 0 13px rgba(240,120,180,.28))}
-.enemy.boss .monster-img{filter:drop-shadow(0 0 16px rgba(224,82,77,.38))}
+.enemy.elite .monster-img{filter:brightness(1.06) drop-shadow(0 0 7px rgba(190,200,255,.40)) drop-shadow(0 0 13px rgba(240,120,180,.28))}
+.enemy.boss .monster-img{filter:brightness(1.06) drop-shadow(0 0 7px rgba(190,200,255,.40)) drop-shadow(0 0 16px rgba(224,82,77,.38))}
 @keyframes monsterIdle{from{transform:translateY(0) scale(1,1)}to{transform:translateY(-4px) scale(1.008,1.018)}}
 .enemy-art[data-art="fly"] .monster-figure{animation:monsterHover 2.6s ease-in-out infinite alternate}
 @keyframes monsterHover{from{transform:translateY(2px)}to{transform:translateY(-8px)}}
@@ -1483,7 +1483,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.0.8";
+const GAME_VERSION="2.0.9";
 const CHANGELOG=[
   {version:"2.0.8",date:"2026-12-19",title:"雙存檔槽登場：兩局同時爬，互不干擾",notes:[
     "新增第二個存檔槽：主畫面有存檔槽 1 與存檔槽 2，各存一局、互不干擾，想開新局試別的職業，不用刪掉正在玩的那一局",
