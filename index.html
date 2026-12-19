@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.0.7">
-<!-- GAME_VERSION="2.0.7" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.0.8">
+<!-- GAME_VERSION="2.0.8" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -162,6 +162,22 @@ svg.ic{width:18px;height:18px;flex:none}
 .continue-panel p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
 .continue-panel .cp-actions{display:flex;gap:10px;flex-wrap:wrap}
 .continue-panel .btn-gold{font-size:16px;padding:12px 26px}
+.save-slots{max-width:760px;margin:22px auto 0;text-align:left}
+.save-slots-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 2px 10px}
+.save-slots-head h3{margin:0;font-size:17px;color:var(--gold2)}
+.save-slots-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.save-slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.save-slot{padding:16px;border-radius:16px;border:1.5px solid #3a3f5e;background:linear-gradient(180deg,rgba(35,39,63,.9),rgba(22,25,42,.9));cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.save-slot.sel{border-color:#c9a227;box-shadow:0 0 0 1px #c9a227,0 8px 24px rgba(0,0,0,.35)}
+.save-slot.empty{border-style:dashed}
+.save-slot-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.save-slot-name{font-weight:900;font-size:16px;color:var(--gold2)}
+.save-slot-badge{font-size:11.5px;padding:2px 8px;border-radius:99px;border:1px solid #4a5178;color:var(--muted)}
+.save-slot.sel .save-slot-badge{border-color:#c9a227;color:#ffd76a}
+.save-slot p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65;min-height:66px}
+.save-slot-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.save-slot-actions .btn-gold{font-size:15px;padding:10px 18px}
+@media(max-width:560px){.save-slot-grid{grid-template-columns:1fr}.save-slot p{min-height:0}}
 .rules-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
 .rule-box{background:rgba(23,26,40,.75);border:1px solid #2b3049;border-radius:14px;padding:14px 16px}
 .rule-box h3{margin:0 0 6px;font-size:15.5px;color:var(--gold2)}
@@ -1467,8 +1483,13 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.0.7";
+const GAME_VERSION="2.0.8";
 const CHANGELOG=[
+  {version:"2.0.8",date:"2026-12-19",title:"雙存檔槽登場：兩局同時爬，互不干擾",notes:[
+    "新增第二個存檔槽：主畫面有存檔槽 1 與存檔槽 2，各存一局、互不干擾，想開新局試別的職業，不用刪掉正在玩的那一局",
+    "點存檔卡選擇目前槽位，開始冒險會存進所選槽位；空槽位可一鍵用該槽開始新局。開新局若目標槽有進度會先警告，另一槽是空的時可直接改用空槽開始，原進度原封不動",
+    "繼續遊戲、刪除存檔、死亡、通關與放棄只作用該槽位，另一個槽位不受影響；存檔碼升級為同時包含兩個槽位，舊存檔自動變成存檔槽 1、舊存檔碼匯入進存檔槽 1，存檔相容",
+  ]},
   {version:"2.0.6",date:"2026-12-19",title:"Boss 開場垃圾話：八職業專屬回嗆",notes:[
     "五章 Boss 開場先嗆你三句，你的職業再專屬回嗆一句：八個職業對每位 Boss 都有不同台詞，暗場點一下一句，不想看可跳過",
     "15 隻精英也各有一句開場垃圾話；無盡模式重打 Boss 每次都會播，可點右上跳過",
@@ -1488,22 +1509,7 @@ const CHANGELOG=[
     "老玩家想重看教學：到設定點「🎓 新手教學」開啟，下一局一般模式第一場就會進入實戰教學",
     "修正打完教學戰回到地圖時，發光節點圖標跑掉的問題",
     "更新紀錄視窗做小一點：字體與間距縮小，一屏看得到更多條目；存檔相容，舊存檔照常接著玩",
-  ]},
-  {version:"2.0.0",date:"2026-12-19",title:"2.0 大改版：每日簽到、主畫面分類與新手教學",notes:[
-    "使用 @00vchannel 所釋出的素材，戰鬥特效維持精緻版：出牌棄牌弧線彗星拖尾、各職業專屬招式、破盾與投射物特效全部保留",
-    "新增每日簽到：跨日後第一次進遊戲自動跳出領取（也可從主畫面大廳開啟），連續 7 天依序 100／150／200／250／300／400／600 大廳金幣，一週共 2000；斷簽歸 0，連續簽到才拿得到後面獎勵",
-    "主畫面重新分類為開始冒險／大廳／設定；大廳整合商店、簽到與禮包碼，設定整合音樂、音效、開場過場、一般模式戰績統計、本機排行榜與存檔碼",
-    "新手教學改為本局第一場實戰：第一次遊玩用所選職業邊打邊學看意圖、拖牌出牌、格擋、結束回合、選獎勵與看地圖，獎勵真的加入牌組，可跳過，玩過後不再出現",
-    "開場過場登場：選角後播放，可點擊跳過，也能在設定關閉",
-    "電腦版拖曳出牌新增瞄準準心：卡牌留在原地，滑鼠拉出紅色虛線拋物線與圓圈十字準心，準心移到怪物身上即鎖定，放開出牌；手機版維持原本拖曳，不跳準心",
-    "新增專屬音效：翻屍體翻到武器卡是拔劍聲、生命藥水是軟木塞撥開聲，魔法麵包是吃洋芋片聲、魔法水是喝水聲；抽牌、出牌、格擋、回血與金幣也換上卡牌音效",
-    "法師與男法師起始牌組新增魔法麵包（0 費回復 6 生命）與魔法水（0 費獲得 1 能量）各 1 張，無法升級、打出後消耗，也會出現在卡池",
-    "無力感：每通過一章，最大生命減少開局最大生命的 10%（戰士與女戰士免疫）；休息處新增恢復 5% 最大生命選項，與鍛造升級互斥，不超過開局最大生命",
-    "商店新增刪除遺物服務：150 金幣起、每次刪除後 +75、每間商店限 1 次，起始遺物不可刪，刪除前先確認",
-    "咖啡滴漏與融合之錘回到 Boss 遺物池（副作用照舊：不能休息回血／不能鍛造升級），不想留可以用商店刪除遺物服務移除",
-    "性轉職業解鎖價調整為各 2000 大廳金幣，已經解鎖的玩家保留解鎖；禮包碼功能上線，在大廳輸入兌換",
-    "更新紀錄只保留最近 5 版並清理未引用圖片，開啟更快；存檔相容，舊存檔照常接著玩",
-  ]},
+  ]}
 ];
 const UPDATE_DATE=CHANGELOG[0].date;
 const UPDATE_NOTES=CHANGELOG[0].notes;
@@ -1533,6 +1539,20 @@ function langSwitchHTML(){
   return `<div class="lang-switch" role="group" aria-label="語言 / Language">${btn("zh-TW","繁體中文")}${btn("en","English")}${btn("zh-CN","简体中文")}</div>`;
 }
 const EN={
+
+"雙存檔槽登場：兩局同時爬，互不干擾":"Two Save Slots: Run Two Climbs Side by Side",
+"新增第二個存檔槽：主畫面有存檔槽 1 與存檔槽 2，各存一局、互不干擾，想開新局試別的職業，不用刪掉正在玩的那一局":"A second save slot is here: the main screen now has Save Slot 1 and Save Slot 2, each holding its own run. Start a new run to try another class without deleting the run you are playing.",
+"點存檔卡選擇目前槽位，開始冒險會存進所選槽位；空槽位可一鍵用該槽開始新局。開新局若目標槽有進度會先警告，另一槽是空的時可直接改用空槽開始，原進度原封不動":"Tap a save card to select the current slot; starting an adventure saves into the selected slot, and an empty slot can start a new run in one tap. If the target slot already has progress, you get a warning first — and if the other slot is empty, you can switch to it on the spot and keep the original progress untouched.",
+"繼續遊戲、刪除存檔、死亡、通關與放棄只作用該槽位，另一個槽位不受影響；存檔碼升級為同時包含兩個槽位，舊存檔自動變成存檔槽 1、舊存檔碼匯入進存檔槽 1，存檔相容":"Continue, Delete Save, death, clearing the game, and Abandon only affect that slot; the other slot is untouched. Save codes now include both slots. Your old save automatically becomes Save Slot 1, and old save codes import into Save Slot 1 — saves stay compatible.",
+"存檔槽位":"Save Slots",
+"兩個槽位各存一局，互不干擾。開始冒險會存進目前選擇的槽位；死亡、放棄、刪除只清該槽位。":"Each slot holds its own run. Starting an adventure saves into the selected slot; death, Abandon, and Delete only clear that slot.",
+"目前選擇":"Selected",
+"點卡片選擇":"Tap card to select",
+"空槽位。":"Empty slot.",
+"空槽位":"Empty slot",
+"用這個槽位開始新的一局，不會動到另一個槽位的進度。":"Start a new run in this slot without touching the other slot's progress.",
+"想接著玩的話，回主畫面點該槽位的「繼續遊戲」。":"To keep playing it, go back to the main screen and tap “Continue” on that slot.",
+"把兩個存檔槽的進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀包成一串文字碼保存起來；換手機或換瀏覽器時，在設定貼上匯入，就能接著玩。舊版存檔碼匯入時，進度會放進存檔槽 1。":"Pack both save slots' progress, the Endless unlock, the local leaderboard, and Lobby Coins / unlocked looks into one text code to keep. On a new phone or browser, paste it in Settings to import and keep playing. Old save codes import their progress into Save Slot 1.",
 "本次為修正與改進；存檔相容，舊存檔照常接著玩。":"This update brings fixes and improvements. Saves stay compatible — old saves keep working.",
 "Boss 開場垃圾話：八職業專屬回嗆":"Boss Trash Talk: Class-Specific Comebacks",
 "五章 Boss 開場先嗆你三句，你的職業再專屬回嗆一句：八個職業對每位 Boss 都有不同台詞，暗場點一下一句，不想看可跳過":"Each act's Boss trash-talks you for three lines, then your class fires back with its own comeback: all eight classes have unique lines for every Boss. Tap through the dark scene, or skip it",
@@ -2263,7 +2283,6 @@ const EN={
 "無名旅人":"Nameless Traveler",
 "每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發大廳金幣（通關再加 100）。外觀買了永久解鎖，每個外觀都是獨立職業：自己的牌組、遺物、卡池與機制，在選角畫面切換。":"At the end of each run, win or lose, you earn Lobby Coins based on floors climbed, kills, Elites, and Bosses defeated (+100 for clearing). Looks are permanently unlocked once bought, and each look is its own class: its own deck, relic, card pool, and mechanics, switchable on the class select screen.",
 "與局內金幣分開，跨局保存，也會包進存檔碼":"Separate from in-run Gold; kept across runs and included in save codes",
-"把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀包成一串文字碼保存起來；換手機或換瀏覽器時，在設定貼上匯入，就能接著玩。":"Pack your current progress, Endless unlock, local leaderboard, and Lobby Coins / unlocked looks into a text code. Switch phones or browsers, paste it in Settings to import, and keep playing.",
 "匯出存檔碼":"Export Save Code","下面這串碼包含：":"This code contains:",
 "目前還沒有進度、解鎖或排行榜紀錄，這串碼是空的——先爬一局再來匯出吧。":"You have no progress, unlocks, or leaderboard records yet, so this code is empty — climb a run first, then export.",
 "你的存檔碼":"Your save code","複製存檔碼":"Copy Save Code","匯入存檔碼":"Import Save Code",
@@ -2878,6 +2897,26 @@ const EN={
 "更新紀錄措辭修正：特效素材標示改為「使用 @00vchannel 所釋出的素材」；只改文字，玩法、卡池與存檔完全不變":"Changelog wording fix: effect assets are now credited as \u201cusing assets released by @00vchannel\u201d. Text only — gameplay, card pools, and saves are untouched.",
 };
 const EN_PATTERNS=[
+[/^存檔槽 (\d+)$/,(m)=>"Save Slot "+m[1]],
+[/^用槽位 (\d+) 開始新局$/,(m)=>"Start New Run in Slot "+m[1]],
+[/^用空的存檔槽 (\d+) 開始$/,(m)=>"Start in Empty Save Slot "+m[1]],
+[/^覆蓋存檔槽 (\d+)，開始新局$/,(m)=>"Overwrite Save Slot "+m[1]+" and Start"],
+[/^刪除存檔槽 (\d+)？$/,(m)=>"Delete Save Slot "+m[1]+"?"],
+[/^刪除存檔槽 (\d+)$/,(m)=>"Delete Save Slot "+m[1]],
+[/^已選擇存檔槽 (\d+)（有進度，開始新局會先警告覆蓋）$/,(m)=>"Save Slot "+m[1]+" selected (has progress; starting a new run will warn before overwriting)"],
+[/^已選擇存檔槽 (\d+)（空槽位，可以直接開始新局）$/,(m)=>"Save Slot "+m[1]+" selected (empty; you can start a new run right away)"],
+[/^存檔槽 (\d+) 有儲存的爬塔進度，開始新局會覆蓋它。$/,(m)=>"Save Slot "+m[1]+" has saved climbing progress; starting a new run will overwrite it."],
+[/^存檔槽 (\d+) 是空的——用空槽位開始，槽位 (\d+) 的進度會原封不動留著。$/,(m)=>"Save Slot "+m[1]+" is empty — start there and Slot "+m[2]+"'s progress stays exactly as it is."],
+[/^存檔槽 (\d+) 的爬塔進度將會消失，無法復原。存檔槽 (\d+) 不受影響。$/,(m)=>"Save Slot "+m[1]+"'s climbing progress will be gone for good. Save Slot "+m[2]+" is not affected."],
+[/^注意：開始後會覆蓋存檔槽 (\d+) 目前儲存的爬塔進度；也可以先回主畫面改選空的存檔槽 (\d+)，這一局就能留著。$/,(m)=>"Note: starting will overwrite the climbing progress currently saved in Save Slot "+m[1]+". You can also go back to the main screen and pick the empty Save Slot "+m[2]+" instead to keep this run."],
+[/^注意：開始後會覆蓋存檔槽 (\d+) 目前儲存的爬塔進度。$/,(m)=>"Note: starting will overwrite the climbing progress currently saved in Save Slot "+m[1]+"."],
+[/^進度已儲存到存檔槽 (\d+)，下次打開點該槽位的「繼續遊戲」就能接著爬$/,(m)=>"Progress saved to Save Slot "+m[1]+". Next time, tap “Continue” on that slot to keep climbing."],
+[/^目前進度與存檔槽 (\d+) 將會消失，回到主畫面；另一個槽位不受影響。只是想休息一下的話，點頂欄的「儲存離開」就好。$/,(m)=>"Your current progress and Save Slot "+m[1]+" will be gone, and you will return to the main screen; the other slot is not affected. If you just want a break, tap “Save & Leave” in the top bar."],
+[/^存檔碼裡存檔槽 (\d+) 的爬塔進度已損壞，無法匯入；現有存檔沒有被更動。$/,(m)=>"The climbing progress for Save Slot "+m[1]+" in this save code is damaged and cannot be imported; your current saves were not changed."],
+[/^存檔槽 (\d+)：空槽位$/,(m)=>"Save Slot "+m[1]+": Empty slot"],
+[/^存檔槽 (\d+)：(.+)$/,(m,tr)=>"Save Slot "+m[1]+": "+tr(m[2])],
+[/^存檔槽 (\d+) · (.+)$/,(m,tr)=>"Save Slot "+m[1]+" · "+tr(m[2])],
+[/^存檔槽 (\d+) — (.+)$/,(m,tr)=>"Save Slot "+m[1]+" — "+tr(m[2])],
 [/^(\d+) 天 (\d+) 時 (\d+) 分 (\d+) 秒$/,(m)=>m[1]+"d "+m[2]+"h "+m[3]+"m "+m[4]+"s"],
 [/^上線時間：(?:(\d+)月(\d+)日|(\d+)\/(\d+))\s*(\d{1,2}:\d{2})（你的當地時間）$/,(m)=>
   "Launch time: "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+(m[1]||m[3])-1]
@@ -3226,7 +3265,7 @@ function trEnText(s){
   if(CJK_RE.test(out)) __untranslated.add(s);
   return out;
 }
-const ZH_CN_PAIRS="軟软簽签禮礼兌兑週周僅仅麵面紙纸劇剧鑄铸軌轨緻致暢畅跡迹緋绯髮发瀕濒甦苏凜凛櫻樱嵐岚颯飒丟丢並并亂乱佇伫佈布佔占併并來来個个們们備备傳传傷伤傾倾僕仆價价儀仪儲储內内兩两別别刪删則则剛刚創创劃划劍剑劑剂動动務务勝胜勢势勵励匯汇區区卻却員员問问啟启喚唤喪丧單单嗎吗嘆叹嘯啸噴喷嚇吓圍围圓圆圖图團团執执堅坚場场塗涂塵尘墜坠墮堕墳坟壇坛壓压壘垒壞坏壯壮夠够夢梦夾夹奧奥學学實实審审寫写寬宽寶宝將将專专尋寻對对導导屍尸層层屬属崗岗師师帳帐帶带幣币幾几廳厅張张強强彈弹後后徑径從从復复恆恒恥耻惡恶態态慣惯慮虑憤愤憶忆應应懸悬懼惧戰战戲戏拋抛捨舍捲卷掃扫掛挂換换揮挥損损搶抢撐撑撥拨撲扑擇择擊击擋挡據据擠挤擬拟擴扩擺摆攔拦敗败敵敌數数斬斩斷断於于時时暈晕暫暂書书會会東东桿杆條条棄弃業业極极樂乐樓楼標标樣样樹树機机橫横檔档檢检檻槛欄栏權权歡欢歸归殘残殺杀殼壳氣气決决沒没淨净淵渊減减渦涡測测湊凑湧涌準准溝沟溫温滅灭滿满漸渐漿浆潰溃澤泽濾滤瀆渎瀏浏為为無无煉炼煙烟熱热熾炽燈灯燒烧營营燼烬爍烁爐炉爛烂爭争爾尔牆墙狀状獄狱獎奖獨独獲获獵猎獸兽獻献現现環环甕瓮產产畫画異异當当疊叠瘋疯療疗癒愈發发盡尽盤盘確确碼码礎础禦御禱祷種种稱称穫获竄窜竊窃筆笔節节範范簡简籠笼籤签紀纪約约紅红紋纹純纯級级細细紹绍終终組组絆绊結结絕绝給给絨绒統统絲丝經经綠绿維维網网綴缀緊紧線线編编緩缓練练縮缩總总績绩繃绷繞绕繪绘繳缴繼继續续纏缠罰罚義义習习聖圣聲声聳耸職职聽听脈脉脫脱腦脑腳脚膚肤膽胆臉脸臟脏臨临與与舉举舊旧荊荆莊庄萊莱萬万蓋盖蕩荡藍蓝藥药處处虛虚號号蝕蚀螢萤蟲虫蠱蛊蠻蛮術术衛卫衝冲裏里補补裝装裡里製制複复褻亵見见規规視视親亲覺觉覽览觀观觸触訂订計计訓训記记設设訴诉詛诅詞词詢询試试話话該该詳详認认語语誠诚誤误說说調调請请諧谐講讲證证識识譯译護护讀读變变讓让豐丰貝贝負负責责買买費费貼贴資资質质賭赌賴赖購购贅赘贏赢蹟迹蹤踪躍跃車车軍军較较載载輕轻輪轮輯辑輸输轉转迴回這这連连進进遊游運运過过達达遞递遠远適适遲迟選选遺遗還还邊边邏逻醫医釋释針针鈕钮銀银銅铜鋒锋鋪铺鋸锯鋼钢錄录錘锤錢钱錨锚錯错鍊炼鍛锻鍵键鎖锁鎢钨鎧铠鏈链鏡镜鏢镖鏽锈鐘钟鐵铁鑰钥長长門门閃闪閉闭開开閒闲間间閱阅關关陰阴陸陆陽阳階阶隕陨際际隨随險险隻只雙双雜杂離离難难雲云電电霧雾靈灵靜静響响頁页頂顶項项順顺須须預预頓顿領领頭头頻频顆颗題题額额願愿類类顯显風风飛飞飲饮飾饰養养餘余館馆餵喂饌馔騎骑騰腾驅驱驗验驚惊髏髅體体鬥斗魘魇鮮鲜鱗鳞鳥鸟鳴鸣鵝鹅鹽盐麼么黃黄點点齊齐齒齿龍龙龕龛篩筛響响詠咏鳴鸣夾夹係系傢家兇凶嗆呛報报塊块幫帮牠它穩稳聞闻謝谢鑽钻辦办隊队飽饱餓饿轟轰貨货";
+const ZH_CN_PAIRS="軟软簽签禮礼兌兑週周僅仅麵面紙纸劇剧鑄铸軌轨緻致暢畅跡迹緋绯髮发瀕濒甦苏凜凛櫻樱嵐岚颯飒丟丢並并亂乱佇伫佈布佔占併并來来個个們们備备傳传傷伤傾倾僕仆價价儀仪儲储內内兩两別别刪删則则剛刚創创劃划劍剑劑剂動动務务勝胜勢势勵励匯汇區区卻却員员問问啟启喚唤喪丧單单嗎吗嘆叹嘯啸噴喷嚇吓圍围圓圆圖图團团執执堅坚場场塗涂塵尘墜坠墮堕墳坟壇坛壓压壘垒壞坏壯壮夠够夢梦夾夹奧奥學学實实審审寫写寬宽寶宝將将專专尋寻對对導导屍尸層层屬属崗岗師师帳帐帶带幣币幾几廳厅張张強强彈弹後后徑径從从復复恆恒恥耻惡恶態态慣惯慮虑憤愤憶忆應应懸悬懼惧戰战戲戏拋抛捨舍捲卷掃扫掛挂換换揮挥損损搶抢撐撑撥拨撲扑擇择擊击擋挡據据擠挤擬拟擴扩擺摆攔拦敗败敵敌數数斬斩斷断於于時时暈晕暫暂書书會会東东桿杆條条棄弃業业極极樂乐樓楼標标樣样樹树機机橫横檔档檢检檻槛欄栏權权歡欢歸归殘残殺杀殼壳氣气決决沒没淨净淵渊減减渦涡測测湊凑湧涌準准溝沟溫温滅灭滿满漸渐漿浆潰溃澤泽濾滤瀆渎瀏浏為为無无煉炼煙烟熱热熾炽燈灯燒烧營营燼烬爍烁爐炉爛烂爭争爾尔牆墙狀状獄狱獎奖獨独獲获獵猎獸兽獻献現现環环甕瓮產产畫画異异當当疊叠瘋疯療疗癒愈發发盡尽盤盘確确碼码礎础禦御禱祷種种稱称穫获竄窜竊窃筆笔節节範范簡简籠笼籤签紀纪約约紅红紋纹純纯級级細细紹绍終终組组絆绊結结絕绝給给絨绒統统絲丝經经綠绿維维網网綴缀緊紧線线編编緩缓練练縮缩總总績绩繃绷繞绕繪绘繳缴繼继續续纏缠罰罚義义習习聖圣聲声聳耸職职聽听脈脉脫脱腦脑腳脚膚肤膽胆臉脸臟脏臨临與与舉举舊旧荊荆莊庄萊莱萬万蓋盖蕩荡藍蓝藥药處处虛虚號号蝕蚀螢萤蟲虫蠱蛊蠻蛮術术衛卫衝冲裏里補补裝装裡里製制複复褻亵見见規规視视親亲覺觉覽览觀观觸触訂订計计訓训記记設设訴诉詛诅詞词詢询試试話话該该詳详認认語语誠诚誤误說说調调請请諧谐講讲證证識识譯译護护讀读變变讓让豐丰貝贝負负責责買买費费貼贴資资質质賭赌賴赖購购贅赘贏赢蹟迹蹤踪躍跃車车軍军較较載载輕轻輪轮輯辑輸输轉转迴回這这連连進进遊游運运過过達达遞递遠远適适遲迟選选遺遗還还邊边邏逻醫医釋释針针鈕钮銀银銅铜鋒锋鋪铺鋸锯鋼钢錄录錘锤錢钱錨锚錯错鍊炼鍛锻鍵键鎖锁鎢钨鎧铠鏈链鏡镜鏢镖鏽锈鐘钟鐵铁鑰钥長长門门閃闪閉闭開开閒闲間间閱阅關关陰阴陸陆陽阳階阶隕陨際际隨随險险隻只雙双雜杂離离難难雲云電电霧雾靈灵靜静響响頁页頂顶項项順顺須须預预頓顿領领頭头頻频顆颗題题額额願愿類类顯显風风飛飞飲饮飾饰養养餘余館馆餵喂饌馔騎骑騰腾驅驱驗验驚惊髏髅體体鬥斗魘魇鮮鲜鱗鳞鳥鸟鳴鸣鵝鹅鹽盐麼么黃黄點点齊齐齒齿龍龙龕龛篩筛響响詠咏鳴鸣夾夹係系傢家兇凶嗆呛報报塊块幫帮牠它穩稳聞闻謝谢鑽钻辦办隊队飽饱餓饿轟轰貨货擾扰繼继著着";
 const ZH_CN_MAP={};
 for(let i=0;i<ZH_CN_PAIRS.length;i+=2) ZH_CN_MAP[ZH_CN_PAIRS[i]]=ZH_CN_PAIRS[i+1];
 const ZH_CN_PHRASES=[
@@ -4927,7 +4966,7 @@ function openEndlessConfirm(){
     cls:"ed-confirm",
     bodyHTML:`<div class="ed-confirm-grid">${grid}</div>
       <p class="confirm-desc" style="max-width:640px">以${cls.name}出發，生命 ${cls.hp}，起始遺物「${esc(relic.name)}」。確認後就用上面這 10 張當起始牌組，進入無盡模式第 1 輪；之後獎勵、商店與事件給牌照常全職業混搭。按取消回去改牌組，不會開始，也不會覆蓋存檔。</p>
-      ${readSave()?`<p class="confirm-desc" style="max-width:640px;color:#ff9d8a"><b>注意：開始後會覆蓋目前儲存的爬塔進度。</b></p>`:""}`,
+      ${readSave(activeSaveSlot())?`<p class="confirm-desc" style="max-width:640px;color:#ff9d8a"><b>注意：開始後會覆蓋存檔槽 ${activeSaveSlot()} 目前儲存的爬塔進度${readSave(activeSaveSlot()===1?2:1)?"":"；也可以先回主畫面改選空的存檔槽 "+(activeSaveSlot()===1?2:1)+"，這一局就能留著"}。</b></p>`:""}`,
     confirmLabel:"確認開始無盡模式",
     cancelLabel:"回去改牌組",
     onConfirm:()=>{
@@ -5167,15 +5206,21 @@ function startRun(clsId,force,mode,customDeck){
       &&customDeck.every(id=>customDeck.filter(x=>x===id).length<=2);
     if(!deckOk){ openEndlessDraft(clsId); return; }
   }
-  if(!force&&readSave()){
-    openModal(`<h2>開始新的一局？</h2><p class="modal-sub">你有儲存的爬塔進度，開始新局會覆蓋它。想接著玩的話，點「繼續遊戲」。</p>
-      <div class="center-actions"><button class="btn btn-alert" onclick="closeModal();startRun('${clsId}',true,'${mode}')">覆蓋存檔，開始新局</button>
+  const targetSlot=normalizeSaveSlot(pendingSaveSlot||activeSaveSlot());
+  if(!force&&readSave(targetSlot)){
+    const otherSlot=targetSlot===1?2:1, otherEmpty=!readSave(otherSlot);
+    window.__pendingStartDeck=customDeck||null;
+    openModal(`<h2>開始新的一局？</h2><p class="modal-sub">存檔槽 ${targetSlot} 有儲存的爬塔進度，開始新局會覆蓋它。${otherEmpty?"存檔槽 "+otherSlot+" 是空的——用空槽位開始，槽位 "+targetSlot+" 的進度會原封不動留著。":"想接著玩的話，回主畫面點該槽位的「繼續遊戲」。"}</p>
+      <div class="center-actions">${otherEmpty?`<button class="btn btn-gold" onclick="closeModal();resumeStartRun('${clsId}','${mode}',${otherSlot})">用空的存檔槽 ${otherSlot} 開始</button>`:""}
+      <button class="btn btn-alert" onclick="closeModal();resumeStartRun('${clsId}','${mode}',${targetSlot})">覆蓋存檔槽 ${targetSlot}，開始新局</button>
       <button class="btn btn-primary" onclick="closeModal()">取消</button></div>`);
     return;
   }
+  setActiveSaveSlot(targetSlot);
   const cls=CLASSES[clsId];
-  const tutOldSave=!!readSave();  
+  const tutOldSave=!!(readSave(1)||readSave(2));
   G={
+    saveSlot:targetSlot,
     cls:clsId, hp:cls.hp, maxHp:cls.hp, gold:cls.gold,
     deck:[], relics:[], potions:[null,null,null], potionSlots:3,
     act:1, map:null, pos:null, visited:[], floorCount:0, mode:mode, loop:1,
@@ -5195,7 +5240,7 @@ function startRun(clsId,force,mode,customDeck){
   audio();
   render();
   v2AfterStart(tutOldSave);
-  toast((mode==="endless"?"無盡模式第 1 輪 · ":"")+ACTS[0].name+" — 選擇你的路線");
+  toast("存檔槽 "+targetSlot+" · "+(mode==="endless"?"無盡模式第 1 輪 · ":"")+ACTS[0].name+" — 選擇你的路線");
 }
 function genMap(act){
   if(act===6) return genExtraMap();
@@ -5328,7 +5373,26 @@ function tryRevive(){
   return false;
 }
 
-const SAVE_KEY="spire-save-v1";
+const SAVE_KEY="spire-save-v1"; /* 正式版：槽位 1 沿用舊 SAVE_KEY，舊存檔自動變成槽位 1，不用搬家 */
+const SAVE_SLOT2_KEY="spire-save-v2-slot2";
+const ACTIVE_SAVE_SLOT_KEY="spire-active-save-slot";
+function normalizeSaveSlot(slot){ return Number(slot)===2?2:1; }
+function saveSlotKey(slot){ return normalizeSaveSlot(slot)===2?SAVE_SLOT2_KEY:SAVE_KEY; }
+function activeSaveSlot(){ try{ return normalizeSaveSlot(localStorage.getItem(ACTIVE_SAVE_SLOT_KEY)); }catch(e){ return 1; } }
+function setActiveSaveSlot(slot){ slot=normalizeSaveSlot(slot); pendingSaveSlot=slot;
+  try{ localStorage.setItem(ACTIVE_SAVE_SLOT_KEY,String(slot)); }catch(e){} return slot; }
+let pendingSaveSlot=1;
+try{ pendingSaveSlot=activeSaveSlot(); }catch(e){}
+function selectSaveSlot(slot,goStart){
+  setActiveSaveSlot(slot); SFX.card();
+  if(goStart){ homeStep="mode"; }
+  render();
+  toast("已選擇存檔槽 "+normalizeSaveSlot(slot)+(readSave(slot)?"（有進度，開始新局會先警告覆蓋）":"（空槽位，可以直接開始新局）"));
+}
+function resumeStartRun(clsId,mode,slot){
+  setActiveSaveSlot(slot);
+  startRun(clsId,true,mode,window.__pendingStartDeck||undefined);
+}
 const SCREEN_LABEL={map:"地圖",combat:"戰鬥中",reward:"戰鬥獎勵",shop:"商店",rest:"休息處",event:"事件",treasure:"寶箱"};
 function saveGame(manual){
   if(!G||G.adminTest||G.screen==="end"||G.hp<=0) return false;  
@@ -5344,25 +5408,32 @@ function saveGame(manual){
       (clone.combat.enemies||[]).forEach(e=>{ delete e.lunging; });
       clone.combat.selectedUid=null; clone.combat.selectedPotion=null; clone.combat.busy=false;
     }
-    localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,savedAt:Date.now(),game:clone}));
+    const slot=normalizeSaveSlot(G.saveSlot||activeSaveSlot());
+    clone.saveSlot=slot;
+    localStorage.setItem(saveSlotKey(slot),JSON.stringify({v:1,savedAt:Date.now(),game:clone}));
+    setActiveSaveSlot(slot);
     return true;
   }catch(e){
     if(manual) toast("無法儲存：這個瀏覽器封鎖了本機儲存");
     return false;
   }
 }
-function readSave(){
+function readSave(slot){
   try{
-    const raw=localStorage.getItem(SAVE_KEY);
+    const raw=localStorage.getItem(saveSlotKey(slot||activeSaveSlot()));
     if(!raw) return null;
     const data=JSON.parse(raw), g=data&&data.game;
     if(!g||!CLASSES[g.cls]||!(g.hp>0)||!Array.isArray(g.deck)||!g.map||!SCREEN_LABEL[g.screen]) return null;
     return data;
   }catch(e){ return null; }
 }
-function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
-function continueGame(){
-  const data=readSave();
+function clearSave(slot){
+  const target=normalizeSaveSlot(slot||(G&&G.saveSlot)||activeSaveSlot());
+  try{ localStorage.removeItem(saveSlotKey(target)); }catch(e){}
+}
+function continueGame(slot){
+  slot=setActiveSaveSlot(slot||activeSaveSlot());
+  const data=readSave(slot);
   if(!data){ toast("找不到存檔"); render(); return; }
   const g=data.game;
   if(g.event&&g.event.def){
@@ -5390,39 +5461,58 @@ function continueGame(){
   })(g);
   UID=maxUid+1;
   if(g.stats&&g.stats.start&&data.savedAt) g.stats.start+=Math.max(0,Date.now()-data.savedAt);
-  G=g; selectedClass=g.cls;
+  g.saveSlot=slot; G=g; selectedClass=g.cls;
   audio(); render();
   v2MaybeBossStory();  
   tutResume();  
-  toast("已回到上次的進度 — "+CLASSES[g.cls].name+(g.mode==="endless"?" · 無盡模式第 "+g.loop+" 輪":"")+" · 第 "+g.act+" 章");
+  toast("存檔槽 "+slot+" — "+CLASSES[g.cls].name+(g.mode==="endless"?" · 無盡模式第 "+g.loop+" 輪":"")+" · 第 "+g.act+" 章");
 }
 function saveAndLeave(){
   if(G&&G.adminTest){ toast("人偶測試中：按戰場下方的「結束測試」離開"); return; }
   if(G&&G.combat&&(G.combat.busy||G.combat.over)){ toast("等這個回合結束再儲存離開"); return; }
   if(!saveGame(true)) return;
   homeStep="home"; G=null; render();
-  toast("進度已儲存，下次打開點「繼續遊戲」就能接著爬");
+  toast("進度已儲存到存檔槽 "+activeSaveSlot()+"，下次打開點該槽位的「繼續遊戲」就能接著爬");
 }
-function confirmDeleteSave(){
-  openModal(`<h2>刪除存檔？</h2><p class="modal-sub">儲存的爬塔進度將會消失，無法復原。</p>
-    <div class="center-actions"><button class="btn btn-alert" onclick="clearSave();closeModal();render()">刪除存檔</button>
+function confirmDeleteSave(slot){
+  slot=normalizeSaveSlot(slot||activeSaveSlot());
+  const other=slot===1?2:1;
+  openModal(`<h2>刪除存檔槽 ${slot}？</h2><p class="modal-sub">存檔槽 ${slot} 的爬塔進度將會消失，無法復原。存檔槽 ${other} 不受影響。</p>
+    <div class="center-actions"><button class="btn btn-alert" onclick="clearSave(${slot});closeModal();render()">刪除存檔槽 ${slot}</button>
     <button class="btn" onclick="closeModal()">取消</button></div>`);
 }
-function continuePanelHTML(){
-  const data=readSave(); if(!data) return "";
+function saveSlotCardHTML(slot){
+  const data=readSave(slot), sel=activeSaveSlot()===slot;
+  const badge=sel?'<span class="save-slot-badge">目前選擇</span>':'<span class="save-slot-badge">點卡片選擇</span>';
+  if(!data){
+    return `<div class="save-slot empty ${sel?"sel":""}" role="button" tabindex="0" aria-pressed="${sel}"
+      onclick="selectSaveSlot(${slot})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSaveSlot(${slot})}">
+      <div class="save-slot-top"><span class="save-slot-name">${icon("save")} 存檔槽 ${slot}</span>${badge}</div>
+      <p>空槽位。<br>用這個槽位開始新的一局，不會動到另一個槽位的進度。</p>
+      <div class="save-slot-actions">
+        <button type="button" class="btn btn-gold" onclick="event.stopPropagation();selectSaveSlot(${slot},true)">用槽位 ${slot} 開始新局</button>
+      </div>
+    </div>`;
+  }
   const g=data.game, cls=CLASSES[g.cls];
   const when=new Date(data.savedAt).toLocaleString(LANG==="en"?"en-US":LANG==="zh-CN"?"zh-CN":"zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
-  return `<div class="continue-panel">
-    <div class="cp-info">
-      <h3>${icon("save")} 有儲存的進度</h3>
-      <p><b style="color:${cls.color}">${cls.name}</b>${g.mode==="endless"?" · 無盡模式第 "+(g.loop||1)+" 輪":""} · 第 ${g.act} 章 · 已爬 ${g.floorCount} 層 · ${SCREEN_LABEL[g.screen]}<br>
-      生命 ${g.hp} / ${g.maxHp} · 金幣 ${g.gold} · 牌組 ${g.deck.length} 張 · 遺物 ${g.relics.length} 件<br>
-      ${when} 儲存（存在這台裝置的瀏覽器裡）</p>
+  return `<div class="save-slot ${sel?"sel":""}" role="button" tabindex="0" aria-pressed="${sel}"
+    onclick="selectSaveSlot(${slot})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSaveSlot(${slot})}">
+    <div class="save-slot-top"><span class="save-slot-name">${icon("save")} 存檔槽 ${slot}</span>${badge}</div>
+    <p><b style="color:${cls.color}">${cls.name}</b>${g.mode==="endless"?" · 無盡模式第 "+(g.loop||1)+" 輪":""} · 第 ${g.act} 章 · 已爬 ${g.floorCount} 層 · ${SCREEN_LABEL[g.screen]}<br>
+    生命 ${g.hp} / ${g.maxHp} · 金幣 ${g.gold} · 牌組 ${g.deck.length} 張 · 遺物 ${g.relics.length} 件<br>
+    ${when} 儲存（存在這台裝置的瀏覽器裡）</p>
+    <div class="save-slot-actions">
+      <button type="button" class="btn btn-gold" onclick="event.stopPropagation();continueGame(${slot})">繼續遊戲</button>
+      <button type="button" class="btn btn-ghost" onclick="event.stopPropagation();confirmDeleteSave(${slot})">刪除存檔</button>
     </div>
-    <div class="cp-actions">
-      <button type="button" class="btn btn-gold" onclick="continueGame()">繼續遊戲</button>
-      <button type="button" class="btn btn-ghost" onclick="confirmDeleteSave()">刪除存檔</button>
-    </div>
+  </div>`;
+}
+function continuePanelHTML(){
+  return `<div class="save-slots">
+    <div class="save-slots-head"><h3>${icon("save")} 存檔槽位</h3>
+    <p>兩個槽位各存一局，互不干擾。開始冒險會存進目前選擇的槽位；死亡、放棄、刪除只清該槽位。</p></div>
+    <div class="save-slot-grid">${saveSlotCardHTML(1)}${saveSlotCardHTML(2)}</div>
   </div>`;
 }
 
@@ -5443,7 +5533,8 @@ function saveCodeEncode(payload){
 function buildSaveCodePayload(){
   return {
     app:"spire-save-code", v:1, exportedAt:Date.now(), fromVersion:GAME_VERSION,
-    save:readSave(), endless:endlessUnlocked(),
+    save:readSave(activeSaveSlot()), saves:{1:readSave(1),2:readSave(2)}, activeSlot:activeSaveSlot(),
+    endless:endlessUnlocked(),
     leaderboard:readLeaderboard(), playerName:lastPlayerName(),
     lobby:readLobby(), v2meta:v2Meta(),
   };
@@ -5468,10 +5559,22 @@ function parseSaveCode(text){
   }
   if(!payload||payload.app!=="spire-save-code"||payload.v!==1)
     return {ok:false,error:"這串碼不是《異界旅途》的存檔碼（或版本不符），無法匯入；現有存檔沒有被更動。"};
-  if(payload.save!==null&&payload.save!==undefined){
-    const g=payload.save&&payload.save.game;
-    if(!g||!CLASSES[g.cls]||!(g.hp>0)||!Array.isArray(g.deck)||!g.map||!SCREEN_LABEL[g.screen])
+  const validSaveData=d=>{ const g=d&&d.game;
+    return !!(g&&CLASSES[g.cls]&&g.hp>0&&Array.isArray(g.deck)&&g.map&&SCREEN_LABEL[g.screen]); };
+  if(payload.saves&&typeof payload.saves==="object"){
+    for(const slot of [1,2]){
+      const d=payload.saves[slot];
+      if(d!==null&&d!==undefined&&!validSaveData(d))
+        return {ok:false,error:"存檔碼裡存檔槽 "+slot+" 的爬塔進度已損壞，無法匯入；現有存檔沒有被更動。"};
+    }
+    payload.saves={1:payload.saves[1]||null,2:payload.saves[2]||null};
+    payload.activeSlot=normalizeSaveSlot(payload.activeSlot);
+    payload.save=payload.saves[payload.activeSlot];
+  }else{
+    if(payload.save!==null&&payload.save!==undefined&&!validSaveData(payload.save))
       return {ok:false,error:"存檔碼裡的爬塔進度已損壞，無法匯入；現有存檔沒有被更動。"};
+    payload.saves={1:payload.save||null,2:null};  /* 舊版存檔碼：進槽位 1 */
+    payload.activeSlot=1;
   }
   if(typeof payload.endless!=="boolean"||!Array.isArray(payload.leaderboard))
     return {ok:false,error:"存檔碼內容不完整，無法匯入；現有存檔沒有被更動。"};
@@ -5502,15 +5605,18 @@ function unlockedSkinNamesFrom(skins){
   return SKIN_CATALOG.filter(x=>x.price!==null&&skins&&skins[x.id]).map(x=>CLASSES[x.id].name);
 }
 function saveCodeSummaryHTML(payload){
-  const g=payload.save&&payload.save.game;
   const board=payload.leaderboard||[];
-  const progress=g
-    ?"<b>"+esc(CLASSES[g.cls].name)+"</b>"+(g.mode==="endless"?" · 無盡模式第 "+(g.loop||1)+" 輪":"")
-      +" · 第 "+g.act+" 章 · 已爬 "+g.floorCount+" 層 · "+SCREEN_LABEL[g.screen]
-      +"（生命 "+g.hp+" / "+g.maxHp+" · 牌組 "+g.deck.length+" 張）"
-    :"無進行中的進度";
+  const slotLine=slot=>{
+    const d=payload.saves&&payload.saves[slot], g=d&&d.game;
+    return "存檔槽 "+slot+"："+(g
+      ?"<b>"+esc(CLASSES[g.cls].name)+"</b>"+(g.mode==="endless"?" · 無盡模式第 "+(g.loop||1)+" 輪":"")
+        +" · 第 "+g.act+" 章 · 已爬 "+g.floorCount+" 層 · "+SCREEN_LABEL[g.screen]
+        +"（生命 "+g.hp+" / "+g.maxHp+" · 牌組 "+g.deck.length+" 張）"
+      :"空槽位");
+  };
   return `<div class="sc-summary">
-    爬塔進度：${progress}<br>
+    ${slotLine(1)}<br>
+    ${slotLine(2)}<br>
     無盡模式：${payload.endless?"<b>已解鎖</b>":"未解鎖"}<br>
     本機排行榜：${board.length?"<b>"+board.length+" 筆</b>（最高 "+board[0].score+" 分）":"無紀錄"}<br>
     大廳商店：${payload.lobby?"<b>"+payload.lobby.coins+" 大廳金幣</b>"+(unlockedSkinNamesFrom(payload.lobby.skins).length?" · "+unlockedSkinNamesFrom(payload.lobby.skins).join("、")+"已解鎖":" · 尚未解鎖外觀"):"舊版存檔碼，未包含（匯入後維持現狀）"}
@@ -5519,10 +5625,10 @@ function saveCodeSummaryHTML(payload){
 function showSaveCode(importText){
   const payload=buildSaveCodePayload();
   const code=saveCodeEncode(payload);
-  const empty=!payload.save&&!payload.endless&&!payload.leaderboard.length&&!payload.lobby.coins&&!unlockedSkinNames().length;
+  const empty=!payload.saves[1]&&!payload.saves[2]&&!payload.endless&&!payload.leaderboard.length&&!payload.lobby.coins&&!unlockedSkinNames().length;
   openModal(`<div class="save-code">
     <h2>${icon("save")} 存檔碼</h2>
-    <p class="modal-sub">把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀包成一串文字碼保存起來；換手機或換瀏覽器時，在設定貼上匯入，就能接著玩。</p>
+    <p class="modal-sub">把兩個存檔槽的進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀包成一串文字碼保存起來；換手機或換瀏覽器時，在設定貼上匯入，就能接著玩。舊版存檔碼匯入時，進度會放進存檔槽 1。</p>
     <h3>${icon("copy")} 匯出存檔碼</h3>
     <p class="sc-desc">下面這串碼包含：</p>
     ${saveCodeSummaryHTML(payload)}
@@ -5597,8 +5703,12 @@ function applySaveCode(payload){
     return;
   }
   try{
-    if(payload.save) localStorage.setItem(SAVE_KEY,JSON.stringify(payload.save));
-    else localStorage.removeItem(SAVE_KEY);
+    for(const slot of [1,2]){
+      const d=payload.saves&&payload.saves[slot];
+      if(d) localStorage.setItem(saveSlotKey(slot),JSON.stringify(d));
+      else localStorage.removeItem(saveSlotKey(slot));
+    }
+    setActiveSaveSlot(payload.activeSlot||1);
     if(payload.endless) localStorage.setItem(ENDLESS_KEY,"1");
     else localStorage.removeItem(ENDLESS_KEY);
     writeLeaderboard(payload.leaderboard);
@@ -5739,7 +5849,7 @@ function topbarHTML(){
 function toggleSound(){ soundOn=!soundOn; storeOn(SOUND_KEY,soundOn); if(soundOn)SFX.card(); render(); }
 function confirmAbandon(){
   if(G&&G.adminTest){ adminEndDummy(); return; }
-  openModal(`<h2>放棄這一局？</h2><p class="modal-sub">目前進度與存檔將會消失，回到主畫面。只是想休息一下的話，點頂欄的「儲存離開」就好。</p>
+  openModal(`<h2>放棄這一局？</h2><p class="modal-sub">目前進度與存檔槽 ${normalizeSaveSlot(G.saveSlot||activeSaveSlot())} 將會消失，回到主畫面；另一個槽位不受影響。只是想休息一下的話，點頂欄的「儲存離開」就好。</p>
     <div class="center-actions"><button class="btn btn-alert" onclick="closeModal();clearSave();G=null;homeStep='home';render()">放棄</button>
     <button class="btn" onclick="closeModal()">繼續爬塔</button></div>`);
 }
