@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.0.9">
-<!-- GAME_VERSION="2.0.9" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.0.10">
+<!-- GAME_VERSION="2.0.10" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -1483,8 +1483,13 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.0.9";
+const GAME_VERSION="2.0.10";
 const CHANGELOG=[
+  {version:"2.0.10",date:"2026-12-20",title:"狀態與詛咒卡有代價了：暈眩、黏液不再白佔位置",notes:[
+    "怪物塞的「暈眩」回合結束消失時，獲得 1 層虛弱；「黏液」留在手牌到回合結束，獲得 1 層脆弱，花 1 點能量打出清除可以避開",
+    "「傷口」與詛咒「寄生蟲」留在手牌到回合結束，各受到 1 點傷害（無視格擋）；灼傷、虛空、衰敗、羞恥、疑慮維持原效果，羞恥與疑慮的脆弱／虛弱會確實留到下一回合",
+    "全面檢查全部圖檔：地獄三頭犬等太暗的怪物、卡圖與立繪提亮，圖檔無缺失；存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.0.8",date:"2026-12-19",title:"雙存檔槽登場：兩局同時爬，互不干擾",notes:[
     "新增第二個存檔槽：主畫面有存檔槽 1 與存檔槽 2，各存一局、互不干擾，想開新局試別的職業，不用刪掉正在玩的那一局",
     "點存檔卡選擇目前槽位，開始冒險會存進所選槽位；空槽位可一鍵用該槽開始新局。開新局若目標槽有進度會先警告，另一槽是空的時可直接改用空槽開始，原進度原封不動",
@@ -1504,12 +1509,6 @@ const CHANGELOG=[
     "修正事件「瘟疫村莊」邏輯：出手救治需要真的有一瓶藥水才能換遺物，身上沒藥水時該選項不能選，不再白嫖遺物",
     "存檔相容，舊存檔照常接著玩",
   ]},
-  {version:"2.0.1",date:"2026-12-19",title:"修正新手教學沒有出現：實戰教學登場",notes:[
-    "修正新手教學沒有出現的問題：新手教學改為本局第一場實戰，第一次遊玩用所選職業邊打邊學看意圖、拖牌出牌、格擋、結束回合、選獎勵與看地圖，獎勵真的加入牌組，可跳過，玩過後不再出現",
-    "老玩家想重看教學：到設定點「🎓 新手教學」開啟，下一局一般模式第一場就會進入實戰教學",
-    "修正打完教學戰回到地圖時，發光節點圖標跑掉的問題",
-    "更新紀錄視窗做小一點：字體與間距縮小，一屏看得到更多條目；存檔相容，舊存檔照常接著玩",
-  ]}
 ];
 const UPDATE_DATE=CHANGELOG[0].date;
 const UPDATE_NOTES=CHANGELOG[0].notes;
@@ -1539,6 +1538,10 @@ function langSwitchHTML(){
   return `<div class="lang-switch" role="group" aria-label="語言 / Language">${btn("zh-TW","繁體中文")}${btn("en","English")}${btn("zh-CN","简体中文")}</div>`;
 }
 const EN={
+"狀態與詛咒卡有代價了：暈眩、黏液不再白佔位置":"Status and Curse Cards Now Bite: Dazed and Slimed Matter",
+"怪物塞的「暈眩」回合結束消失時，獲得 1 層虛弱；「黏液」留在手牌到回合結束，獲得 1 層脆弱，花 1 點能量打出清除可以避開":"When a Dazed added by a monster disappears at the end of your turn, gain 1 Weak. If Slimed is still in your hand at the end of your turn, gain 1 Frail — spend 1 Energy to play and clear it to avoid that.",
+"「傷口」與詛咒「寄生蟲」留在手牌到回合結束，各受到 1 點傷害（無視格擋）；灼傷、虛空、衰敗、羞恥、疑慮維持原效果，羞恥與疑慮的脆弱／虛弱會確實留到下一回合":"Wound and the Parasite Curse each deal 1 damage (ignoring Block) if still in your hand at the end of your turn. Burn, Void, Decay, Shame, and Doubt keep their effects, and the Frail/Weak from Shame and Doubt now properly lasts into your next turn.",
+"全面檢查全部圖檔：地獄三頭犬等太暗的怪物、卡圖與立繪提亮，圖檔無缺失；存檔相容，舊存檔照常接著玩":"Every image was checked: overly dark monsters (including the Hellhound), card art, and portraits were brightened, and no image files are missing. Saves stay compatible — old saves keep working.",
 
 "雙存檔槽登場：兩局同時爬，互不干擾":"Two Save Slots: Run Two Climbs Side by Side",
 "新增第二個存檔槽：主畫面有存檔槽 1 與存檔槽 2，各存一局、互不干擾，想開新局試別的職業，不用刪掉正在玩的那一局":"A second save slot is here: the main screen now has Save Slot 1 and Save Slot 2, each holding its own run. Start a new run to try another class without deleting the run you are playing.",
@@ -1821,6 +1824,10 @@ const EN={
 "將 {draw} 張你的職業隨機技能牌洗入抽牌堆，它們在本場戰鬥中費用為 0。":"Shuffle {draw} random Skills of your class into your draw pile. They cost 0 this combat.",
 "每回合開始時，將一張隨機無色牌加入手牌。":"At the start of your turn, add a random Colorless card into your hand.",
 "沒有其他效果，只是佔據手牌與抽牌位置。":"No other effect. It just takes up space in your hand and deck.",
+"回合結束時若在手牌中，受到 1 點傷害（無視格擋）。":"At the end of your turn, if this is in your hand, take 1 damage (ignoring Block).",
+"回合結束時若在手牌中，自動消失，並獲得 1 層虛弱（攻擊傷害 -25%）。":"At the end of your turn, if this is in your hand, it disappears and you gain 1 Weak (attack damage -25%).",
+"回合結束時若在手牌中，獲得 1 層脆弱（格擋 -25%）。花 1 點能量打出即可清除它，避開脆弱。":"At the end of your turn, if this is in your hand, gain 1 Frail (Block -25%). Play it for 1 Energy to clear it and avoid the Frail.",
+"詛咒。回合結束時若在手牌中，受到 1 點傷害（無視格擋）。":"Curse. At the end of your turn, if this is in your hand, take 1 damage (ignoring Block).",
 "回合結束時若在手牌中，自動消失。":"At the end of your turn, if this is in your hand, it disappears.",
 "回合結束時若在手牌中，受到 2 點傷害（無視格擋）。":"At the end of your turn, if this is in your hand, take 2 damage (ignores Block).",
 "抽到時失去 1 點能量。回合結束時若在手牌中，自動消失。":"When drawn, lose 1 Energy. At the end of your turn, if this is in your hand, it disappears.",
@@ -4379,15 +4386,15 @@ const CARD_LIST=[
 {id:"c_madness",cls:"colorless",name:"瘋狂",cost:1,type:"skill",rarity:"colorless",target:"none",icon:"eye",sp:"madness",desc:"使手牌中一張費用大於 0 的隨機牌在本場戰鬥中費用變為 0。",up:{cost:0}},
 {id:"c_chrysalis",cls:"colorless",name:"蛹化",cost:2,type:"skill",rarity:"colorless",target:"none",icon:"leaf",exh:1,sp:"chrysalis",draw:3,desc:"將 {draw} 張你的職業隨機技能牌洗入抽牌堆，它們在本場戰鬥中費用為 0。",up:{draw:5}},
 {id:"c_magnetism",cls:"colorless",name:"磁力",cost:2,type:"power",rarity:"colorless",target:"none",icon:"magnet",pow:"magnetism",powN:1,desc:"每回合開始時，將一張隨機無色牌加入手牌。",up:{cost:1}},
-{id:"s_wound",cls:"status",name:"傷口",cost:0,type:"status",rarity:"status",target:"none",icon:"drop",unp:1,desc:"沒有其他效果，只是佔據手牌與抽牌位置。"},
-{id:"s_dazed",cls:"status",name:"暈眩",cost:0,type:"status",rarity:"status",target:"none",icon:"star",unp:1,eth:1,desc:"回合結束時若在手牌中，自動消失。"},
+{id:"s_wound",cls:"status",name:"傷口",cost:0,type:"status",rarity:"status",target:"none",icon:"drop",unp:1,desc:"回合結束時若在手牌中，受到 1 點傷害（無視格擋）。"},
+{id:"s_dazed",cls:"status",name:"暈眩",cost:0,type:"status",rarity:"status",target:"none",icon:"star",unp:1,eth:1,desc:"回合結束時若在手牌中，自動消失，並獲得 1 層虛弱（攻擊傷害 -25%）。"},
 {id:"s_burn",cls:"status",name:"灼傷",cost:0,type:"status",rarity:"status",target:"none",icon:"flame",unp:1,desc:"回合結束時若在手牌中，受到 2 點傷害（無視格擋）。"},
 {id:"s_void",cls:"status",name:"虛空",cost:0,type:"status",rarity:"status",target:"none",icon:"moon",unp:1,eth:1,desc:"抽到時失去 1 點能量。回合結束時若在手牌中，自動消失。"},
-{id:"s_slime",cls:"status",name:"黏液",cost:1,type:"status",rarity:"status",target:"none",icon:"slime",exh:1,desc:"沒有任何效果，只是佔位置。花 1 點能量打出即可清除它。"},
+{id:"s_slime",cls:"status",name:"黏液",cost:1,type:"status",rarity:"status",target:"none",icon:"slime",exh:1,desc:"回合結束時若在手牌中，獲得 1 層脆弱（格擋 -25%）。花 1 點能量打出即可清除它，避開脆弱。"},
 {id:"x_decay",cls:"curse",name:"衰敗",cost:0,type:"status",rarity:"curse",target:"none",icon:"skull",unp:1,desc:"詛咒。回合結束時若在手牌中，受到 1 點傷害（無視格擋）。"},
 {id:"x_shame",cls:"curse",name:"羞恥",cost:0,type:"status",rarity:"curse",target:"none",icon:"eye",unp:1,desc:"詛咒。回合結束時若在手牌中，獲得 1 層脆弱（格擋 -25%）。"},
 {id:"x_doubt",cls:"curse",name:"疑慮",cost:0,type:"status",rarity:"curse",target:"none",icon:"question",unp:1,desc:"詛咒。回合結束時若在手牌中，獲得 1 層虛弱（攻擊傷害 -25%）。"},
-{id:"x_parasite",cls:"curse",name:"寄生蟲",cost:0,type:"status",rarity:"curse",target:"none",icon:"bug",unp:1,desc:"詛咒。沒有其他效果，只是留在牌組裡佔位置。"},
+{id:"x_parasite",cls:"curse",name:"寄生蟲",cost:0,type:"status",rarity:"curse",target:"none",icon:"bug",unp:1,desc:"詛咒。回合結束時若在手牌中，受到 1 點傷害（無視格擋）。"},
 {id:"m_magicBread",cls:"mage",name:"魔法麵包",cost:0,type:"skill",rarity:"common",target:"none",icon:"apple",heal:6,exh:1,noUp:1,desc:"回復 {heal} 點生命。"},
 {id:"m_magicWater",cls:"mage",name:"魔法水",cost:0,type:"skill",rarity:"common",target:"none",icon:"drop",energy:1,exh:1,noUp:1,desc:"獲得 {energy} 點能量。"},
 {id:"mf_magicBread",cls:"mageF",name:"魔法麵包",cost:0,type:"skill",rarity:"common",target:"none",icon:"apple",heal:6,exh:1,noUp:1,desc:"回復 {heal} 點生命。"},
@@ -9272,13 +9279,12 @@ async function endTurn(){
   if(C.flexStr){ C.st.str-=C.flexStr; C.flexStr=0; }
   C.hand.slice().forEach(c=>{
     if(c.id==="s_burn") applyHpLoss(2,{});
-    if(c.id==="x_decay") applyHpLoss(1,{});
-    if(c.id==="x_shame") applyStatus(C.st,"frail",1);
-    if(c.id==="x_doubt") applyStatus(C.st,"weak",1);
+    if(c.id==="x_decay"||c.id==="s_wound"||c.id==="x_parasite") applyHpLoss(1,{});
   });
   if(G.familiar){const alive=aliveEnemies();if(alive.length){const t=alive.reduce((a,b)=>b.hp<a.hp?b:a);damageEnemy(t,3,{});queueFloat("e"+t.uid,"使魔 -3","dmg");}}
   C.orbs.slice().forEach(o=>orbPassive(o));
   skeletonAttack();
+  const snapHandIds=C.hand.map(c=>c.id);
   const keep=[];
   C.hand.forEach(c=>{
     const d=cDef(c);
@@ -9289,6 +9295,11 @@ async function endTurn(){
   C.hand=keep;
   fxFlyRemovedHandCards(snap,null,40);
   ["weak","vuln","frail"].forEach(k=>{ if(C.st[k]>0) C.st[k]--; });
+  // 狀態/詛咒卡的虛弱/脆弱在遞減後套用，確實留到下一回合（暈眩/黏液/羞恥/疑慮）
+  snapHandIds.forEach(id=>{
+    if(id==="s_dazed"||id==="x_doubt") applyStatus(C.st,"weak",1);
+    if(id==="s_slime"||id==="x_shame") applyStatus(C.st,"frail",1);
+  });
   renderCombat();
   if(checkCombatEnd()||G.hp<=0){ C.busy=false; return; }
   await wait(550);
