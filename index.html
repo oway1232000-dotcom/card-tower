@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.0.10">
-<!-- GAME_VERSION="2.0.10" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.1.0">
+<!-- GAME_VERSION="2.1.0" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -213,6 +213,14 @@ svg.ic{width:18px;height:18px;flex:none}
 .map-node.boss{width:78px;height:78px;border-color:#b04a45;color:#ffb3ae;background:radial-gradient(circle at 35% 30%,#4d2426,#241114)}
 .map-node.boss svg{width:38px;height:38px}
 .map-node.boss .node-label{top:82px;font-size:12.5px;color:#ffb3ae}
+.map-node.ww-event{border-color:#bfdbfe;color:#dbeafe;background:radial-gradient(circle at 35% 30%,#5b83b8,#22365c);
+  box-shadow:0 0 0 2px rgba(191,219,254,.55),0 0 22px rgba(147,197,253,.8)}
+.map-node.ww-event .node-label{color:#bfdbfe}
+.map-node.ww-event.avail{border-color:#e0f2fe;color:#fff;animation:wwNodePulse 1.4s ease-in-out infinite}
+@keyframes wwNodePulse{0%,100%{box-shadow:0 0 0 2px rgba(191,219,254,.6),0 0 16px rgba(147,197,253,.7)}50%{box-shadow:0 0 0 6px rgba(147,197,253,.25),0 0 30px rgba(147,197,253,.95)}}
+.map-legend .ww-dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #bfdbfe;
+  background:radial-gradient(circle at 35% 30%,#5b83b8,#22365c);box-shadow:0 0 10px rgba(147,197,253,.9)}
+@media (prefers-reduced-motion:reduce){.map-node.ww-event.avail{animation:none}}
 @keyframes nodePulse{0%,100%{box-shadow:0 0 0 0 rgba(227,179,65,.45)}50%{box-shadow:0 0 0 10px rgba(227,179,65,0)}}
 
 .gcard{
@@ -636,6 +644,24 @@ body.aiming-card .enemy.drop-target{border-color:rgba(255,42,42,.65);background:
 }
 .choice-btn:hover:not(:disabled){border-color:var(--gold);transform:translateX(3px)}
 .choice-btn small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:3px;line-height:1.6}
+/* 救狼人特殊事件：月光銀藍主題 */
+.event-ww{max-width:680px;margin:14px auto 0;padding:20px 18px 24px;border-radius:20px;
+  border:2px solid #a8cdf5;background:radial-gradient(circle at 50% 0%,rgba(168,205,245,.28),rgba(23,32,54,.55) 55%,rgba(13,18,34,.35));
+  box-shadow:0 0 0 1px rgba(224,242,254,.35),0 0 34px rgba(147,197,253,.45),inset 0 0 42px rgba(147,197,253,.14)}
+.event-ww .event-art{margin-top:2px}
+.event-ww .event-ic{width:104px;height:104px;color:#12325e;
+  background:radial-gradient(circle at 38% 32%,#eaf4ff,#9fc6f2 55%,#4a6fa5);border:2px solid #e0f2fe;
+  box-shadow:0 0 26px rgba(191,219,254,.85),0 0 58px rgba(147,197,253,.5);animation:wwMoonPulse 2.2s ease-in-out infinite}
+@keyframes wwMoonPulse{0%,100%{box-shadow:0 0 22px rgba(191,219,254,.75),0 0 48px rgba(147,197,253,.42)}50%{box-shadow:0 0 32px rgba(219,234,254,.95),0 0 70px rgba(147,197,253,.65)}}
+.event-ww-badge{display:block;width:fit-content;margin:14px auto 0;padding:4px 16px;border-radius:999px;
+  border:1px solid #bfdbfe;background:rgba(59,90,140,.55);color:#dbeafe;font-size:13px;font-weight:900;letter-spacing:.35em;text-indent:.35em}
+.event-ww .screen-head h2{color:#e6f2ff;text-shadow:0 0 18px rgba(147,197,253,.9)}
+.event-ww .event-text{color:#e3edfb}
+.choice-btn.choice-ww-rescue{border:2px solid #e0f2fe;color:#0b1e3a;
+  background:linear-gradient(180deg,#eaf4ff,#a9cdf5);box-shadow:0 0 22px rgba(147,197,253,.65)}
+.choice-btn.choice-ww-rescue small{color:#274a75}
+.choice-btn.choice-ww-rescue:hover:not(:disabled){border-color:#fff;box-shadow:0 0 30px rgba(191,219,254,.9)}
+@media (prefers-reduced-motion:reduce){.event-ww .event-ic{animation:none}}
 .treasure-chest{width:170px;height:170px;margin:22px auto 0;display:grid;place-items:center;border-radius:24px;
   border:2px solid #6b551f;background:radial-gradient(circle at 50% 35%,#3a2f14,#1d1809);color:var(--gold2);
   animation:nodePulse 1.6s infinite}
@@ -1128,16 +1154,16 @@ body.lang-zh-cn .ed-count,body.lang-zh-cn .ed-section{font-family:"Noto Serif SC
   .topbar.in-combat .potion-ic svg{width:16px;height:16px}
   .battlefield{flex:1 1 auto;min-height:0;height:auto;display:flex;flex-direction:column;margin-top:6px;padding:8px 6px 6px;border-radius:14px}
   .battle-row{flex:1;min-height:0;height:auto;width:100%;gap:4px;align-items:center}
-  .player-side{width:78px;height:241px}
-  .player-portrait{width:68px;height:88px}
-  .enemies{gap:6px;height:calc(157px + clamp(70px,12dvh,92px))}
-  .enemy{width:92px;padding:2px;height:calc(157px + clamp(52px,9dvh,64px))}
+  .player-side{width:96px;height:272px}
+  .player-portrait{width:92px;height:118px}
+  .enemies{gap:6px;height:calc(157px + clamp(118px,17dvh,176px))}
+  .enemy{width:104px;padding:2px;height:calc(157px + clamp(96px,14.5dvh,140px))}
   .enemy.dead{margin-right:-6px}
-  .enemy.boss{width:132px;height:calc(157px + clamp(70px,12dvh,92px))}
-  .enemy.elite{width:104px;height:calc(157px + clamp(58px,10dvh,76px))}
-  .enemy-art{height:clamp(52px,9dvh,64px)}.enemy-art svg{height:60px}
-  .enemy.boss .enemy-art{height:clamp(70px,12dvh,92px)}.enemy.boss .enemy-art svg{height:88px}
-  .enemy.elite .enemy-art{height:clamp(58px,10dvh,76px)}.enemy.elite .enemy-art svg{height:72px}
+  .enemy.boss{width:150px;height:calc(157px + clamp(118px,17dvh,176px))}
+  .enemy.elite{width:120px;height:calc(157px + clamp(108px,15.5dvh,160px))}
+  .enemy-art{height:clamp(96px,14.5dvh,140px)}.enemy-art svg{height:92%}
+  .enemy.boss .enemy-art{height:clamp(118px,17dvh,176px)}.enemy.boss .enemy-art svg{height:92%}
+  .enemy.elite .enemy-art{height:clamp(108px,15.5dvh,160px)}.enemy.elite .enemy-art svg{height:92%}
   .enemy .intent{font-size:11.5px;padding:2px 8px;height:24px}
   .enemy .intent svg{width:13px;height:13px}
   .enemy .intent-label{font-size:10px;line-height:12px;height:24px}
@@ -1332,6 +1358,115 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
   body.lang-en .hand .gcard .card-desc{max-width:64px;margin-left:auto;margin-right:auto;font-size:8.4px}
   body.lang-en .combatant-name{font-size:11.5px}
 }
+
+/* ===== v2.1.0 全職業新卡框 ===== */
+.gcard{--cls:#8a93b8;border:2px solid #c9a227;border-radius:12px;
+  background:linear-gradient(180deg,#2e3350,#1b1e2e 52%,#131522);
+  box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.6),0 0 8px rgba(227,179,65,.14)}
+.gcard::before{content:"";position:absolute;inset:3px;border:1px solid rgba(245,214,123,.5);
+  border-radius:9px;pointer-events:none;z-index:5}
+.gcard::after{content:"";position:absolute;left:0;right:0;top:0;height:34px;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,var(--cls),transparent);opacity:.28}
+.gcard.cls-warrior{--cls:#d64541}.gcard.cls-warriorF{--cls:#f04e6e}
+.gcard.cls-mage{--cls:#6f7df0}.gcard.cls-mageF{--cls:#b07fe8}
+.gcard.cls-necro{--cls:#3fae6a}.gcard.cls-necroF{--cls:#45c9a8}
+.gcard.cls-plague{--cls:#a8b83a}.gcard.cls-plagueF{--cls:#e06aa0}
+.gcard.cls-werewolf{--cls:#9fb6d9}.gcard.cls-colorless{--cls:#9a8fc7}
+.gcard.cls-status,.gcard.cls-curse{--cls:#8a5a5a}
+.gcard.rarity-common{border-color:#a8894a}
+.gcard.rarity-uncommon{border-color:#5aa7e8;box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 10px rgba(90,167,232,.28)}
+.gcard.rarity-rare{border-color:var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 16px rgba(227,179,65,.4)}
+.gcard.rarity-starter{border-color:#8a93b8}
+.gcard .card-name{position:relative;z-index:2;padding-right:36px;font-size:13.5px;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.gcard .card-cls{position:absolute;top:6px;right:6px;z-index:6;font-size:8.5px;font-weight:900;
+  letter-spacing:.06em;color:#0d0f16;background:var(--cls);border:1px solid rgba(255,255,255,.55);
+  border-radius:999px;padding:1.5px 6px;max-width:62px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcard.zoom-card .card-cls{font-size:12px;top:10px;right:10px;padding:3px 10px;max-width:110px}
+.gcard .card-art{border:1.5px solid rgba(245,214,123,.65);border-radius:8px;z-index:1}
+.gcard .card-type{background:linear-gradient(180deg,#1d2136,#10121d);border:1.5px solid var(--cls);
+  color:#f2ead2;box-shadow:0 2px 7px rgba(0,0,0,.55)}
+.gcard.type-attack .card-type{color:#ffb3ae}.gcard.type-skill .card-type{color:#a8d4ff}
+.gcard.type-power .card-type{color:#d3b8ff}
+.gcard .card-desc{position:relative;z-index:1}
+.gcard.form-wolf{border-color:#cfe3ff;box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 14px rgba(159,182,217,.55)}
+.gcard.form-wolf::before{border-color:rgba(207,227,255,.75)}
+.gcard.form-wolf .card-art img{filter:saturate(.82) hue-rotate(8deg) brightness(1.04)}
+.gcard .ww-flip{position:absolute;right:4px;top:40%;z-index:8;width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;font-size:14px;line-height:1;cursor:pointer;
+  background:rgba(13,16,28,.88);border:1.5px solid #cfe3ff;box-shadow:0 2px 8px rgba(0,0,0,.65)}
+.gcard .ww-flip:active{transform:scale(.92)}
+.gcard .ww-flip::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+.gcard.zoom-card .ww-flip{display:grid;width:46px;height:46px;font-size:23px;right:7px;top:41%;pointer-events:auto;border-width:2px;background:rgba(13,16,28,.94)}
+.gcard.zoom-card .ww-flip::after{inset:-4px}
+.gcard.zoom-card.ww-flip-anim{animation:wwCardFlip .45s ease-out both}
+.gcard .ww-dual{display:none}
+.gcard.zoom-card.ww{aspect-ratio:auto;min-height:calc(var(--cw)*216/148)}
+.gcard.zoom-card .ww-dual{display:block;flex:none;margin:4px 12px 12px;padding:9px 11px;border-radius:10px;
+  border:1px solid rgba(207,227,255,.55);background:rgba(20,26,44,.85);
+  font-size:13.5px;line-height:1.6;color:#dbe7fa;text-align:left}
+.gcard.zoom-card .ww-dual b{color:#ffe9a8}
+.gcard.zoom-card .ww-dual .kw{color:#ffd76a}
+@keyframes wwCardFlip{0%{transform:rotateY(88deg) scale(.96)}100%{transform:rotateY(0) scale(1)}}
+.hand .gcard.ww-flip-anim{animation:wwCardFlip .5s ease-out both}
+.test-badge{display:inline-block;margin-left:7px;padding:1px 8px;border-radius:999px;font-size:11px;white-space:nowrap;
+  font-weight:900;color:#0d0f16;background:linear-gradient(180deg,#cfe3ff,#9fb6d9);vertical-align:1px}
+@media (max-width:680px){
+  .gcard .card-name{padding-left:34px;padding-right:7px;font-size:11.5px;letter-spacing:0;white-space:nowrap}
+  .hand .gcard .card-name{padding-left:30px;padding-right:5px;font-size:11px}
+  .gcard .card-cls{top:37px;font-size:7.5px;padding:1px 4px;max-width:44px}
+  .hand .gcard .card-cls{top:31px}
+  .gcard.zoom-card .card-name{padding-left:67px;padding-right:64px;font-size:23.4px;white-space:normal}
+  body.lang-en .gcard .card-name{white-space:normal}
+}
+/* ===== 月相小月亮（頭像框外右上角，不擋臉） ===== */
+.ww-moon-wrap{position:absolute;top:-12px;right:2px;width:34px;z-index:6;text-align:center;pointer-events:none}
+.ww-moon{position:relative;width:30px;height:30px;margin:0 auto;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 38% 34%,#fffbe8,#f5d67b 55%,#c9931a);
+  border:2px solid #ffe9a8;box-shadow:0 0 12px rgba(245,214,123,.65);transition:box-shadow .6s,transform .6s}
+.ww-moon .ww-shadow{position:absolute;inset:-2px;border-radius:50%;
+  background:radial-gradient(circle at 60% 40%,#232842,#10121d 75%);
+  transform:translateX(calc(var(--ww-phase,0)*-104%));transition:transform .65s ease}
+.ww-moon.full{box-shadow:0 0 26px rgba(207,227,255,.95),0 0 12px rgba(245,214,123,.8)}
+.ww-moon.wolf{animation:wwMoonBreath 2.4s ease-in-out infinite}
+.ww-moon.pulse{animation:wwMoonPulse .8s ease-out both}
+@keyframes wwMoonBreath{0%,100%{box-shadow:0 0 16px rgba(207,227,255,.7)}50%{box-shadow:0 0 30px rgba(207,227,255,1)}}
+@keyframes wwMoonPulse{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
+.ww-moon-n{display:inline-block;margin-top:2px;padding:0 5px;border-radius:999px;background:rgba(10,14,28,.78);border:1px solid rgba(255,233,168,.45);font-size:10.5px;line-height:15px;font-weight:900;color:#ffe9a8;text-shadow:0 1px 3px #000}
+@media (max-width:980px){
+  .ww-moon-wrap{top:-16px;right:-14px;width:30px}
+  .ww-moon{width:26px;height:26px}
+}
+@media (max-width:680px) and (min-height:760px){
+  .ww-moon-wrap{right:-24px}
+}
+@media (max-width:680px) and (max-height:640px){
+  .ww-moon-wrap{top:-14px;right:-20px;width:28px}
+  .ww-moon{width:24px;height:24px}
+  .ww-moon-n{font-size:10px;line-height:14px}
+}
+/* ===== 狼咬特效（抽自 enemy-attack-fx bite） ===== */
+.wwfx{position:absolute;pointer-events:none;z-index:60}
+.wwfx .wwfx-flash{position:absolute;inset:7%;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,70,50,.68),rgba(255,70,50,0) 70%);
+  animation:wwfxFlash .38s ease-out both}
+@keyframes wwfxFlash{0%{opacity:0;transform:scale(.55)}25%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+.wwfx-shake{animation:wwfxShake .34s ease-in-out both}
+@keyframes wwfxShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,2px)}45%{transform:translate(5px,-2px)}70%{transform:translate(-3px,-1px)}}
+.wwfx-jaw{position:absolute;left:3%;width:94%;height:54%;overflow:visible}
+.wwfx-jaw.top{top:12%;animation:wwfxJawTop .46s cubic-bezier(.3,1.6,.4,1) both}
+.wwfx-jaw.bot{bottom:12%;animation:wwfxJawBot .46s cubic-bezier(.3,1.6,.4,1) both}
+@keyframes wwfxJawTop{0%{transform:translateY(-52px) rotate(-4deg);opacity:0}28%{opacity:1}42%{transform:translateY(12px) rotate(1deg);opacity:1}68%{transform:translateY(9px);opacity:1}100%{transform:translateY(-20px);opacity:0}}
+@keyframes wwfxJawBot{0%{transform:translateY(52px) rotate(4deg);opacity:0}28%{opacity:1}42%{transform:translateY(-12px) rotate(-1deg);opacity:1}68%{transform:translateY(-9px);opacity:1}100%{transform:translateY(20px);opacity:0}}
+.wwfx-shield{position:absolute;inset:10%;animation:wwfxShield .5s ease-out both}
+.wwfx-shield path{fill:rgba(90,167,232,.32);stroke:#9fd2ff;stroke-width:4.6;
+  filter:drop-shadow(0 0 10px rgba(120,190,255,.95))}
+@keyframes wwfxShield{0%{opacity:0;transform:scale(.6)}30%{opacity:1;transform:scale(1.06)}100%{opacity:0;transform:scale(1.14)}}
+.ed-grid .gcard .card-name,.modal .deck-grid .gcard .card-name{padding-right:30px;font-size:12px;padding-left:34px}
+.ed-grid .gcard .card-cls,.modal .deck-grid .gcard .card-cls{font-size:7.5px;padding:1px 4px;max-width:44px}
+@media (prefers-reduced-motion:reduce){
+  .hand .gcard.ww-flip-anim,.ww-moon.wolf,.ww-moon.pulse{animation:none}
+  .ww-moon .ww-shadow{transition:none}
+}
 </style>
 <style>
 #v2-cutscene{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,#171233 0%,#070714 55%,#000 100%);z-index:9999;overflow:hidden;color:#e8dcbb;cursor:pointer;animation:v2fade 1s;font-family:serif}
@@ -1390,6 +1525,39 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
   color:#ffd76a;font-family:inherit;font-size:clamp(16px,4.4vw,19px);letter-spacing:.06em;
   padding:8px 18px;cursor:pointer;text-shadow:0 2px 14px #000;line-height:1.6}
 .v2-story-choice:hover{color:#fff0bb;border-bottom-color:#ffd76a}
+.v2-story-glow{position:absolute;left:50%;top:6%;width:min(120vw,640px);aspect-ratio:1;transform:translateX(-50%);
+  border-radius:50%;pointer-events:none;opacity:0}
+.v2-story.ent-boss .v2-story-glow{background:radial-gradient(ellipse at 50% 45%,rgba(255,180,90,.5),rgba(255,150,60,.16) 45%,transparent 70%)}
+.v2-story.ent-elite .v2-story-glow{background:radial-gradient(ellipse at 50% 45%,rgba(170,215,255,.45),rgba(120,180,255,.14) 45%,transparent 70%)}
+.v2-story.entering .v2-story-glow{animation:v2entGlow 2.6s ease both}
+.v2-story.entering .v2-story-art{animation:v2entArt 2.6s cubic-bezier(.16,.84,.3,1) both}
+.v2-story.entering .v2-story-dim{animation:v2entDim 2.6s ease both}
+.v2-story.entering .v2-story-title,.v2-story.entering .v2-story-lines{opacity:0}
+.v2-story.entering .v2-story-hint{opacity:0;animation:none}
+.v2-story-nameplate{position:absolute;left:50%;top:min(62%,560px);transform:translateX(-50%);z-index:2;
+  min-width:min(72vw,340px);padding:12px 26px 10px;text-align:center;pointer-events:none;
+  background:rgba(10,12,22,.85);border:2px solid rgba(255,215,106,.85);border-radius:18px;
+  box-shadow:0 0 26px rgba(255,180,90,.35);opacity:0}
+.v2-story.ent-elite .v2-story-nameplate{border-color:rgba(170,215,255,.85);box-shadow:0 0 26px rgba(140,200,255,.35)}
+.v2-story.entering .v2-story-nameplate{animation:v2entPlate 2.6s ease both}
+.v2-story-nameplate .np-name{font-size:clamp(24px,6.4vw,34px);letter-spacing:.12em;color:#f5eedc;text-shadow:0 2px 14px #000}
+.v2-story-nameplate .np-sub{font-size:14px;letter-spacing:.2em;color:#c8cddd;margin-top:2px}
+@keyframes v2entArt{
+  0%{transform:translateX(-50%) scale(.42);filter:brightness(.22) saturate(.6);opacity:.55}
+  61.5%{transform:translateX(-50%) scale(1.1);filter:brightness(1.1) saturate(1);opacity:1}
+  64%{transform:translateX(calc(-50% + 3px)) scale(1.1);filter:brightness(1.1) saturate(1);opacity:1}
+  67%{transform:translateX(calc(-50% - 3px)) scale(1.1);filter:brightness(1.1) saturate(1);opacity:1}
+  70%{transform:translateX(-50%) scale(1.1);filter:brightness(1.1) saturate(1);opacity:1}
+  92%{transform:translateX(-50%) scale(1.1);filter:brightness(1.1) saturate(1);opacity:1}
+  100%{transform:translateX(-50%) scale(1.02);filter:brightness(.5) saturate(.75);opacity:.9}}
+@keyframes v2entGlow{0%{opacity:0;transform:translateX(-50%) scale(.55)}
+  61.5%,92%{opacity:1;transform:translateX(-50%) scale(1)}
+  100%{opacity:.45;transform:translateX(-50%) scale(1)}}
+@keyframes v2entDim{0%,92%{background:rgba(0,0,0,0)}100%{background:rgba(0,0,0,.5)}}
+@keyframes v2entPlate{0%,46%{opacity:0;transform:translateX(-50%) translateY(16px)}
+  61.5%,92%{opacity:1;transform:translateX(-50%) translateY(0)}
+  100%{opacity:0;transform:translateX(-50%) translateY(-8px)}}
+@media (prefers-reduced-motion: reduce){.v2-story.entering .v2-story-art,.v2-story.entering .v2-story-glow,.v2-story.entering .v2-story-dim,.v2-story.entering .v2-story-nameplate{animation:none}.v2-story-nameplate{display:none}}
 @media (prefers-reduced-motion: reduce){.v2-story,.v2-story-line.cur,.v2-story-choices{animation:none}.v2-story-hint{animation:none;opacity:.8}}
 #v2-lowhp{position:fixed;inset:0;pointer-events:none;z-index:9000;opacity:0;transition:opacity .6s;box-shadow:inset 0 0 90px 30px rgba(220,40,50,.45)}
 #v2-lowhp.on{opacity:1;animation:v2lowhp 2.2s ease-in-out infinite}
@@ -1483,8 +1651,13 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.0.10";
+const GAME_VERSION="2.1.0";
 const CHANGELOG=[
+  {version:"2.1.0",date:"2026-12-21",title:"狼人登場：月相雙形態，全職業新卡框",notes:[
+    "新職業「狼人」登場：人形打出攻擊牌累積月相，滿 5 格立刻變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），變身時回復生命。全部狼人卡都有人形與狼形兩種效果與卡圖，卡牌右側點 ♻️ 可預覽另一形態，放大卡牌同時顯示兩種形態",
+    "全職業統一新卡框：金邊、職業色標籤與類型標籤，手牌、獎勵、商店、牌組與放大檢視一致",
+    "狼形攻擊與狼型敵人的咬擊有專屬狼咬特效；Boss 與精英開場新增登場演出，鏡頭拉近定格擺姿後再進垃圾話，可點按跳過；存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.0.10",date:"2026-12-20",title:"狀態與詛咒卡有代價了：暈眩、黏液不再白佔位置",notes:[
     "怪物塞的「暈眩」回合結束消失時，獲得 1 層虛弱；「黏液」留在手牌到回合結束，獲得 1 層脆弱，花 1 點能量打出清除可以避開",
     "「傷口」與詛咒「寄生蟲」留在手牌到回合結束，各受到 1 點傷害（無視格擋）；灼傷、虛空、衰敗、羞恥、疑慮維持原效果，羞恥與疑慮的脆弱／虛弱會確實留到下一回合",
@@ -2184,7 +2357,7 @@ const EN={
 "場上其他敵人少於 2 隻時才會出現":"Only when fewer than 2 other enemies are in play",
 "場上沒有其他敵人時才會出現":"Only when no other enemies are in play",
 "放大檢視：":"Enlarged view: ","點黃色關鍵字看效果 · 點其他地方關閉":"Tap a yellow keyword to see its effect · Tap elsewhere to close",
-"點任意處關閉":"Tap anywhere to close",
+"點任意處關閉":"Tap anywhere to close","點 ♻️ 看另一形態 · 點其他地方關閉":"Tap ♻️ to see the other form · Tap elsewhere to close",
 "ROGUELIKE 卡牌冒險":"ROGUELIKE CARD ADVENTURE",
 "選擇職業，沿著分岔的路線穿越五章：沉鐘地牢、腐心沼澤、倒懸尖塔、熔心深淵，直到無光王座。用能量打出卡牌、收集遺物與藥水，擊敗每一章的 Boss，最後打倒無光魔王巴爾——死亡，就是重新開始。":"Choose a class and follow branching routes through five acts: the Sunken Bell Dungeon, Rotheart Swamp, Inverted Spire, and Molten Abyss, all the way to the Lightless Throne. Spend Energy to play cards, collect relics and potions, defeat each act's Boss, and finally bring down Baal, the Lightless Demon King — death means starting over.",
 "五章 45 層":"5 Acts · 45 Floors",
@@ -3334,6 +3507,7 @@ const KW_EN={
   orbLightning:"Lightning Orb",orbFrost:"Frost Orb",orbFlame:"Flame Orb",orbPlasma:"Plasma Orb",
   bloodRage:"Blood Rage",deathDodge:"Death Dodge",arcaneEcho:"Arcane Echo",undead:"Undead",
   powerlessness:"Powerlessness",familiar:"Familiar",
+  moonPhase:"Moon Phase",transform:"Transform",mark:"Mark",
 };
 const KW_EN_FORMS=[
   ["Lightning Orb","orbLightning"],["Frost Orb","orbFrost"],["Flame Orb","orbFlame"],["Plasma Orb","orbPlasma"],
@@ -3346,6 +3520,7 @@ const KW_EN_FORMS=[
   ["Exhausted","exhaust"],["Channeled","channel"],["Evoked","evoke"],["Retained","retain"],
   ["Blood Rage","bloodRage"],["Death Dodge","deathDodge"],["Arcane Echo","arcaneEcho"],["Undead","undead"],
   ["Powerlessness","powerlessness"],["Familiar","familiar"],
+  ["Moon Phase","moonPhase"],["Transform","transform"],["Mark","mark"],["Marked","mark"],
 ];
 const KW_EN_MAP={};
 KW_EN_FORMS.forEach(f=>KW_EN_MAP[f[0]]=f[1]);
@@ -3376,6 +3551,9 @@ const ART_FILES={
 "hero-necro": "assets/hero-necro.webp",
 "hero-plague-f": "assets/hero-plague-f.webp",
 "hero-plague": "assets/hero-plague.webp",
+"hero-werewolf": "assets/hero-werewolf.webp",
+"hero-werewolf-wolf": "assets/hero-werewolf-wolf.webp",
+"mon-hunterElite": "assets/mon-hunterElite.webp",
 "card-colorless-attack": "assets/card-colorless-attack.webp",
 "card-colorless-skill": "assets/card-colorless-skill.webp",
 "card-curse": "assets/card-curse.webp",
@@ -3471,7 +3649,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const KEYWORD_KEYS={
   "力量":"str","敏捷":"dex","專注":"focus","虛弱":"weak","易傷":"vuln","脆弱":"frail",
   "中毒":"poison","寄生":"parasite","殘血狂怒":"bloodRage","迴避死亡":"deathDodge","奧術迴響":"arcaneEcho","亡靈":"undead","厄運":"doom","鎖定":"lockOn","再生":"regen","荊棘":"thorns",
-  "神器":"artifact","無形":"intangible","儀式":"ritual","無力感":"powerlessness","使魔":"familiar",
+  "神器":"artifact","無形":"intangible","儀式":"ritual","無力感":"powerlessness","使魔":"familiar","月相":"moonPhase","變身":"transform","標記":"mark",
   "消耗":"exhaust","虛無":"ethereal","固有":"innate","保留":"retain","無法打出":"unplayable",
   "引導":"channel","激發":"evoke","元素球":"orbs",
   "閃電球":"orbLightning","冰霜球":"orbFrost","烈焰球":"orbFlame","電漿球":"orbPlasma",
@@ -3499,8 +3677,20 @@ const KEYWORD_SUMMARY={
   ritual:"每回合結束獲得等同層數的力量。",
   powerlessness:"每通過一章，最大生命減少開局最大生命的 10%（戰士與女戰士免疫）。休息處可恢復 5% 最大生命。",
   familiar:"每個玩家回合結束時，對生命最低的敵人造成 3 點傷害。",
+  moonPhase:"狼人人形打出攻擊牌累積 1 格月相（多段只算 1 張），滿 5 格立刻變身成狼形，持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱。狼形不累積月相，變回人形後重新累積。",
+  transform:"月相滿 5 格時變身成狼形：全部狼人卡換成狼形效果與卡圖，持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱；變身時狼牙項鍊回復 4 點生命。",
+  mark:"被標記的敵人受到你的攻擊傷害時，每一下額外 +2（本場戰鬥）。",
 };
 const CARD_KEYWORD_INFO={
+  moonPhase:{icon:"moon",name:"月相",
+    now:"人形打出攻擊牌累積 1 格，滿 5 格立刻變身成狼形。",
+    desc:"狼人人形打出攻擊牌時累積 1 格月相（多段攻擊只算 1 張），滿 5 格立刻變身成狼形，持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱。狼形期間不累積月相，變回人形後從 0 重新累積。頭像右上角的小月亮與下方 n/5 顯示目前月相。"},
+  transform:{icon:"moon",name:"變身",
+    now:"月相滿 5 格變身成狼形，持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱。",
+    desc:"變身成狼形時，全部狼人卡換成狼形效果與卡圖，手牌會翻面；狼牙項鍊回復 4 點生命。變身持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱，月相重新累積。點卡牌右側 ♻️ 可以預覽另一形態，預覽不改變實際效果。"},
+  mark:{icon:"target",name:"標記",
+    now:"被標記的敵人受到你的攻擊傷害時，每一下額外 +2。",
+    desc:"被標記的敵人（名字旁有 🎯標記）受到你的攻擊傷害時，每一下額外 +2，本場戰鬥有效。標記不會消退，同一名敵人重複標記不會疊加。"},
   exhaust:{icon:"flame",name:"消耗",
     now:"打出後進入消耗堆，本場戰鬥通常不會再回來。",
     desc:"有「消耗」的牌打出後不會進棄牌堆，而是進消耗堆，本場戰鬥結束前通常無法再抽到（掘墓等效果可以取回）。被其他效果消耗的牌也一樣。戰鬥結束後牌組本身不會少這張牌，下一場照常抽得到。"},
@@ -3524,7 +3714,7 @@ function kwSpan(label,tab){
 }
 function kwWrap(text,tab){
   if(LANG==="en") return kwWrapEn(text,tab);  
-  return String(text).replace(/(能量保留|自動消耗|儀式匕首|寄生蟲|獻祭亡靈|亡靈大軍|亡靈共鳴|無力感|使魔|無法打出|閃電球|冰霜球|烈焰球|電漿球|元素球|殘血狂怒|迴避死亡|奧術迴響|亡靈|力量|敏捷|專注|虛弱|易傷|脆弱|中毒|寄生|厄運|鎖定|再生|荊棘|神器|無形|儀式|消耗|虛無|固有|保留|引導|激發)/g,
+  return String(text).replace(/(能量保留|自動消耗|儀式匕首|寄生蟲|獻祭亡靈|亡靈大軍|亡靈共鳴|無力感|使魔|無法打出|閃電球|冰霜球|烈焰球|電漿球|元素球|殘血狂怒|迴避死亡|奧術迴響|亡靈|月相|變身|標記|力量|敏捷|專注|虛弱|易傷|脆弱|中毒|寄生|厄運|鎖定|再生|荊棘|神器|無形|儀式|消耗|虛無|固有|保留|引導|激發)/g,
     m=>KEYWORD_SKIP.has(m)?m:kwSpan(m,tab));
 }
 function kwText(text,opts){
@@ -4029,6 +4219,10 @@ const CLASSES={
     mech:"<b>蠱蟲寄生</b>：給敵人疊寄生層數，寄生不消退，每回合啃食宿主並吸血回復你；疊高後<b>引爆</b>，把寄生一次換成爆發傷害與大量回血。",
     relic:"guJar",stars:"★★★",
     deck:[["pf_blade",4],["pf_cloak",4],["pf_seed",1],["pf_drain",1]]},
+  werewolf:{id:"werewolf",name:"狼人",en:"WEREWOLF",img:artSrc("hero-werewolf"),color:"#9fb6d9",hp:85,gold:80,
+    mech:"<b>月相變身</b>：人形打出攻擊牌累積 1 格月相，滿 5 格立刻變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），全部卡牌換成狼形效果（點卡牌右側 ♻️ 預覽另一形態）。人形防守抽牌、狼形多段吸血斬殺。未解鎖時需在事件中救下他，再到大廳商店免費領取。",
+    relic:"wolfFang",stars:"★★★",
+    deck:[["ww01",4],["ww02",3],["ww03",1],["ww04",1],["ww05",1]]},
 };
 const ACTS=[
   {name:"第一章 · 沉鐘地牢",sub:"地牢深處的巨鐘早已沉寂，每一聲鎖鏈響都像喪鐘。典獄長在鐘樓下等你。"},
@@ -4399,8 +4593,246 @@ const CARD_LIST=[
 {id:"m_magicWater",cls:"mage",name:"魔法水",cost:0,type:"skill",rarity:"common",target:"none",icon:"drop",energy:1,exh:1,noUp:1,desc:"獲得 {energy} 點能量。"},
 {id:"mf_magicBread",cls:"mageF",name:"魔法麵包",cost:0,type:"skill",rarity:"common",target:"none",icon:"apple",heal:6,exh:1,noUp:1,desc:"回復 {heal} 點生命。"},
 {id:"mf_magicWater",cls:"mageF",name:"魔法水",cost:0,type:"skill",rarity:"common",target:"none",icon:"drop",energy:1,exh:1,noUp:1,desc:"獲得 {energy} 點能量。"},
+/* ===== v2.1.0 狼人雙形態卡 ww01~ww24（human/wolf 各自效果，cost/rarity 共用） ===== */
+{id:"ww01",cls:"werewolf",ww:1,name:"揮拳",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"hand",desc:"造成 {dmg} 點傷害。",
+ human:{name:"揮拳",type:"attack",target:"enemy",dmg:6,desc:"造成 {dmg} 點傷害。",up:{dmg:8}},
+ wolf:{name:"利爪撕扯",type:"attack",target:"enemy",dmg:3,hits:2,desc:"造成 {dmg} 點傷害 {hits} 次。",up:{dmg:4}}},
+{id:"ww02",cls:"werewolf",ww:1,name:"架式",cost:1,type:"skill",rarity:"starter",target:"none",icon:"shield",desc:"獲得 {block} 點格擋。",
+ human:{name:"架式",type:"skill",target:"none",block:5,desc:"獲得 {block} 點格擋。",up:{block:8}},
+ wolf:{name:"厚皮",type:"skill",target:"none",block:4,thornsN:2,sp:"wwThornsTemp",desc:"獲得 {block} 點格擋與 {thornsN} 層荊棘（本回合）。",up:{block:6,thornsN:3}}},
+{id:"ww03",cls:"werewolf",ww:1,name:"獵人直覺",cost:1,type:"skill",rarity:"starter",target:"none",icon:"eye",desc:"抽 {draw} 張牌，月相 +1。",
+ human:{name:"獵人直覺",type:"skill",target:"none",draw:1,sp:"wwMoon1",desc:"抽 {draw} 張牌，月相 +1。",up:{draw:2}},
+ wolf:{name:"嗅血追獵",type:"attack",target:"enemy",dmg:8,sp:"wwVulnDraw",desc:"造成 {dmg} 點傷害；若目標有易傷，抽 1 張牌。",up:{dmg:11}}},
+{id:"ww04",cls:"werewolf",ww:1,name:"月下呼吸",cost:1,type:"skill",rarity:"starter",target:"none",icon:"moon",desc:"回復 {heal} 點生命。消耗。",
+ human:{name:"月下呼吸",type:"skill",target:"none",heal:3,exh:1,desc:"回復 {heal} 點生命。消耗。",up:{heal:5}},
+ wolf:{name:"狂野咆哮",type:"skill",target:"all",weak:1,exh:1,desc:"所有敵人獲得 {weak} 層虛弱。消耗。",up:{weak:2}}},
+{id:"ww05",cls:"werewolf",ww:1,name:"破綻看穿",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"target",desc:"造成 {dmg} 點傷害，給予 {vuln} 層易傷。",
+ human:{name:"破綻看穿",type:"attack",target:"enemy",dmg:5,vuln:1,desc:"造成 {dmg} 點傷害，給予 {vuln} 層易傷。",up:{dmg:7,vuln:2}},
+ wolf:{name:"鎖喉",type:"attack",target:"enemy",dmg:9,healN:3,sp:"wwKillHeal",desc:"造成 {dmg} 點傷害；若擊殺，回復 {healN} 點生命。",up:{dmg:12,healN:5}}},
+{id:"ww06",cls:"werewolf",ww:1,name:"短刀投擲",cost:0,type:"attack",rarity:"common",target:"enemy",icon:"sword",desc:"造成 {dmg} 點傷害。",
+ human:{name:"短刀投擲",type:"attack",target:"enemy",dmg:4,desc:"造成 {dmg} 點傷害。",up:{dmg:6}},
+ wolf:{name:"撲咬",type:"attack",target:"enemy",dmg:3,weak:1,desc:"造成 {dmg} 點傷害，給予 {weak} 層虛弱。",up:{dmg:5}}},
+{id:"ww07",cls:"werewolf",ww:1,name:"側身閃避",cost:1,type:"skill",rarity:"common",target:"none",icon:"wind",desc:"獲得 {block} 點格擋。",
+ human:{name:"側身閃避",type:"skill",target:"none",block:7,desc:"獲得 {block} 點格擋。",up:{block:10}},
+ wolf:{name:"四足疾奔",type:"skill",target:"none",draw:2,sp:"wwDiscardPick",desc:"抽 {draw} 張牌，棄 1 張牌。",up:{draw:3}}},
+{id:"ww08",cls:"werewolf",ww:1,name:"設陷阱",cost:1,type:"skill",rarity:"common",target:"enemy",icon:"target",desc:"給予 {vuln} 層易傷。",
+ human:{name:"設陷阱",type:"skill",target:"enemy",vuln:2,desc:"給予 {vuln} 層易傷。",up:{vuln:3}},
+ wolf:{name:"伏擊",type:"attack",target:"enemy",dmg:10,bonus:6,sp:"wwVulnBonus",desc:"造成 {dmg} 點傷害；若目標有易傷，額外造成 {bonus} 點傷害。",up:{dmg:14,bonus:8}}},
+{id:"ww09",cls:"werewolf",ww:1,name:"包紮",cost:1,type:"skill",rarity:"common",target:"none",icon:"heart",desc:"回復 {heal} 點生命。消耗。",
+ human:{name:"包紮",type:"skill",target:"none",heal:5,exh:1,desc:"回復 {heal} 點生命。消耗。",up:{heal:8}},
+ wolf:{name:"舔舐傷口",type:"skill",target:"none",heal:3,draw:1,exh:1,desc:"回復 {heal} 點生命，抽 {draw} 張牌。消耗。",up:{heal:5}}},
+{id:"ww10",cls:"werewolf",ww:1,name:"連環拳",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"hand",desc:"造成 {dmg} 點傷害 {hits} 次。",
+ human:{name:"連環拳",type:"attack",target:"enemy",dmg:4,hits:2,desc:"造成 {dmg} 點傷害 {hits} 次。",up:{dmg:5}},
+ wolf:{name:"亂爪",type:"attack",target:"enemy",dmg:3,hits:3,loseHp:2,desc:"造成 {dmg} 點傷害 {hits} 次，失去 {loseHp} 點生命。",up:{dmg:4}}},
+{id:"ww11",cls:"werewolf",ww:1,name:"怒吼",cost:1,type:"skill",rarity:"common",target:"all",icon:"wind",desc:"所有敵人獲得 {weak} 層虛弱。",
+ human:{name:"怒吼",type:"skill",target:"all",weak:1,desc:"所有敵人獲得 {weak} 層虛弱。",up:{weak:2}},
+ wolf:{name:"狼嚎",type:"skill",target:"all",vuln:1,desc:"所有敵人獲得 {vuln} 層易傷。",up:{vuln:2}}},
+{id:"ww12",cls:"werewolf",ww:1,name:"拾荒",cost:1,type:"skill",rarity:"common",target:"none",icon:"coin",desc:"獲得 {energy} 點能量，抽 {draw} 張牌。消耗。",
+ human:{name:"拾荒",type:"skill",target:"none",energy:1,draw:1,exh:1,desc:"獲得 {energy} 點能量，抽 {draw} 張牌。消耗。",up:{draw:2}},
+ wolf:{name:"啃食",type:"attack",target:"enemy",dmg:7,healN:4,sp:"wwKillHeal",desc:"造成 {dmg} 點傷害；若擊殺，回復 {healN} 點生命。消耗。",exh:1,up:{dmg:10,healN:6}}},
+{id:"ww13",cls:"werewolf",ww:1,name:"銀製短劍",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"sword",desc:"造成 {dmg} 點傷害，失去 {loseHp} 點生命。",
+ human:{name:"銀製短劍",type:"attack",target:"enemy",dmg:14,loseHp:2,desc:"造成 {dmg} 點傷害，失去 {loseHp} 點生命。",up:{dmg:18}},
+ wolf:{name:"銀毒反噬",type:"attack",target:"enemy",dmg:18,loseHp:5,desc:"造成 {dmg} 點傷害，失去 {loseHp} 點生命。",up:{dmg:24}}},
+{id:"ww14",cls:"werewolf",ww:1,name:"月光凝視",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"moon",desc:"每回合第一次打出攻擊牌時，額外月相 +1。",
+ human:{name:"月光凝視",type:"power",target:"none",pow:"wwMoonGaze",powN:1,desc:"每回合第一次打出攻擊牌時，額外月相 +1。",up:{cost:0}},
+ wolf:{name:"血月凝視",type:"power",target:"none",strN:2,sp:"wwTempStr",desc:"獲得 {strN} 點力量（變回人形時移除）。",up:{cost:0}}},
+{id:"ww15",cls:"werewolf",ww:1,name:"撕裂傷口",cost:2,type:"attack",rarity:"uncommon",target:"enemy",icon:"claw",desc:"造成 {dmg} 點傷害，給予 {vuln} 層易傷。",
+ human:{name:"撕裂傷口",type:"attack",target:"enemy",dmg:12,vuln:2,desc:"造成 {dmg} 點傷害，給予 {vuln} 層易傷。",up:{dmg:16}},
+ wolf:{name:"開膛",type:"attack",target:"enemy",dmg:16,bonusPer:2,sp:"wwVulnScale",desc:"造成 {dmg} 點傷害；目標每有 1 層易傷，額外造成 {bonusPer} 點傷害。",up:{dmg:20,bonusPer:3}}},
+{id:"ww16",cls:"werewolf",ww:1,name:"守夜",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"shield",desc:"獲得 {block} 點格擋，抽 {draw} 張牌。",
+ human:{name:"守夜",type:"skill",target:"none",block:12,draw:1,desc:"獲得 {block} 點格擋，抽 {draw} 張牌。",up:{block:16}},
+ wolf:{name:"夜獵",type:"attack",target:"all",dmg:8,desc:"對所有敵人造成 {dmg} 點傷害。",up:{dmg:11}}},
+{id:"ww17",cls:"werewolf",ww:1,name:"忍耐",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"shield",desc:"每有 1 格月相，獲得 {blockPer} 點格擋。",
+ human:{name:"忍耐",type:"skill",target:"none",blockPer:3,sp:"wwMoonBlock",desc:"每有 1 格月相，獲得 {blockPer} 點格擋。",up:{blockPer:4}},
+ wolf:{name:"狂怒釋放",type:"skill",target:"none",energy:2,loseHp:3,desc:"獲得 {energy} 點能量，失去 {loseHp} 點生命。",up:{energy:3}}},
+{id:"ww18",cls:"werewolf",ww:1,name:"追蹤獵物",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"target",desc:"標記一名敵人；你對其造成的攻擊傷害 +2（本場戰鬥）。",
+ human:{name:"追蹤獵物",type:"skill",target:"enemy",sp:"wwMark",desc:"標記一名敵人；你對其造成的攻擊傷害 +2（本場戰鬥）。",up:{sp:"wwMarkDraw",desc:"標記一名敵人；你對其造成的攻擊傷害 +2（本場戰鬥）。抽 1 張牌。"}},
+ wolf:{name:"獵殺本能",type:"attack",target:"enemy",dmg:12,sp:"wwHunt",desc:"對被標記敵人造成 {dmg} 點傷害並抽 1 張牌；若未標記，改為標記。",up:{dmg:16}}},
+{id:"ww19",cls:"werewolf",ww:1,name:"斷骨",cost:2,type:"attack",rarity:"uncommon",target:"enemy",icon:"hammer",desc:"造成 {dmg} 點傷害，給予 {weak} 層虛弱。",
+ human:{name:"斷骨",type:"attack",target:"enemy",dmg:10,weak:2,desc:"造成 {dmg} 點傷害，給予 {weak} 層虛弱。",up:{dmg:13}},
+ wolf:{name:"粉碎",type:"attack",target:"enemy",dmg:8,hits:2,weak:1,desc:"造成 {dmg} 點傷害 {hits} 次，給予 {weak} 層虛弱。",up:{dmg:10}}},
+{id:"ww20",cls:"werewolf",ww:1,name:"滿月召喚",cost:2,type:"skill",rarity:"rare",target:"none",icon:"moon",desc:"月相直接填滿並變身。消耗。",
+ human:{name:"滿月召喚",type:"skill",target:"none",exh:1,sp:"wwFullMoon",desc:"月相直接填滿並變身。消耗。",up:{draw:1,desc:"抽 {draw} 張牌。月相直接填滿並變身。消耗。"}},
+ wolf:{name:"血月降臨",type:"skill",target:"all",vuln:2,exh:1,sp:"wwExtend",desc:"變身延長 1 回合，所有敵人獲得 {vuln} 層易傷。消耗。",up:{vuln:3}}},
+{id:"ww21",cls:"werewolf",ww:1,name:"最後的獵人",cost:3,type:"power",rarity:"rare",target:"none",icon:"crown",desc:"每回合開始抽 1 張牌；打出攻擊牌時獲得 {blockN} 點格擋。",
+ human:{name:"最後的獵人",type:"power",target:"none",pow:"wwLastHunter",powN:1,blockN:2,desc:"每回合開始抽 1 張牌；打出攻擊牌時獲得 {blockN} 點格擋。",up:{blockN:3}},
+ wolf:{name:"月下君王",type:"power",target:"none",pow:"wwMoonKing",powN:3,healN:5,desc:"攻擊牌傷害 +{powN}；每回合第一次擊殺敵人時回復 {healN} 點生命。",up:{powN:4,healN:7}}},
+{id:"ww22",cls:"werewolf",ww:1,name:"心臟吞噬",cost:2,type:"attack",rarity:"rare",target:"enemy",icon:"heart",desc:"造成 {dmg} 點傷害；若擊殺，最大生命 +{maxHpGain}。",
+ human:{name:"心臟吞噬",type:"attack",target:"enemy",dmg:15,maxHpGain:2,sp:"wwHeart",desc:"造成 {dmg} 點傷害；若擊殺，最大生命 +{maxHpGain}。",up:{dmg:19,maxHpGain:3}},
+ wolf:{name:"心臟吞噬",type:"attack",target:"enemy",dmg:20,maxHpGain:3,healN:6,sp:"wwHeart",desc:"造成 {dmg} 點傷害；若擊殺，最大生命 +{maxHpGain} 並回復 {healN} 點生命。",up:{dmg:26,maxHpGain:4,healN:8}}},
+{id:"ww23",cls:"werewolf",ww:1,name:"雙重人格",cost:0,type:"skill",rarity:"rare",target:"none",icon:"eye",desc:"抽 {draw} 張牌，月相 +2。消耗。",
+ human:{name:"雙重人格",type:"skill",target:"none",draw:2,exh:1,sp:"wwMoon2",desc:"抽 {draw} 張牌，月相 +2。消耗。",up:{draw:3}},
+ wolf:{name:"獸性解放",type:"skill",target:"none",exh:1,sp:"wwCostDown",desc:"本回合攻擊牌費用 -1（最低 0）。消耗。",up:{draw:1,desc:"抽 {draw} 張牌。本回合攻擊牌費用 -1（最低 0）。消耗。"}}},
+{id:"ww24",cls:"werewolf",ww:1,name:"無名之怒",cost:2,type:"attack",rarity:"rare",target:"enemy",icon:"flame",desc:"造成 {dmg} 點傷害；每有 1 格月相，額外造成 {bonusPer} 點傷害。",
+ human:{name:"無名之怒",type:"attack",target:"enemy",dmg:10,bonusPer:2,sp:"wwMoonDmg",desc:"造成 {dmg} 點傷害；每有 1 格月相，額外造成 {bonusPer} 點傷害。",up:{dmg:12,bonusPer:3}},
+ wolf:{name:"名字呼喚",type:"attack",target:"enemy",dmg:7,hits:3,hitsLow:5,sp:"wwLowHits",desc:"造成 {dmg} 點傷害 {hits} 次；若目標生命低於 30%，改為 {hitsLow} 次。",up:{dmg:8,hitsLow:6}}},
+
 ];
 const CARD={}; CARD_LIST.forEach(c=>CARD[c.id]=c);
+
+/* ===== v2.1.0 狼人月相 / 雙形態核心 ===== */
+let adminWwUnlocked=false;
+const wwPreviewIds=new Set();
+let wwFlipUntil=0, wwMoonPulseUntil=0;
+function wwUnlockedPermanent(){ try{ return !!readLobby().werewolf; }catch(e){ return false; } }
+function wwUnlocked(){ return wwUnlockedPermanent()||adminWwUnlocked; }
+function wwFormOf(inst){
+  if(inst&&inst._dispForm) return inst._dispForm;
+  return (typeof G!=="undefined"&&G&&G.combat&&G.combat.wwForm==="wolf")?"wolf":"human";
+}
+function wwInitCombat(C){
+  if(!C) return C;
+  if(C.wwMoon===undefined)C.wwMoon=0;
+  if(!C.wwForm)C.wwForm="human";
+  if(C.wwWolfUntilTurn===undefined)C.wwWolfUntilTurn=0;
+  if(C.wwTempStr===undefined)C.wwTempStr=0;
+  if(C.wwThornsTemp===undefined)C.wwThornsTemp=0;
+  if(C.wwCostDown===undefined)C.wwCostDown=0;
+  if(C.wwAtkTurn===undefined)C.wwAtkTurn=0;
+  if(C.wwGazeUsed===undefined)C.wwGazeUsed=false;
+  if(C.wwKingKillUsed===undefined)C.wwKingKillUsed=false;
+  if(C.wwDiscardPick===undefined)C.wwDiscardPick=false;
+  return C;
+}
+function wwActiveCombat(){
+  if(typeof G==="undefined"||!G||!G.combat) return false;
+  if(G.cls==="werewolf") return true;
+  const has=a=>Array.isArray(a)&&a.some(c=>CARD[c.id]&&CARD[c.id].ww);
+  return has(G.deck)||has(G.combat.hand)||has(G.combat.draw)||has(G.combat.discard);
+}
+function wwTransform(){
+  const C=G&&G.combat; if(!C) return;
+  wwInitCombat(C);
+  if(C.wwForm==="wolf"){ C.wwWolfUntilTurn=Math.max(C.wwWolfUntilTurn,C.turn+2); return; }
+  C.wwForm="wolf"; C.wwMoon=5; C.wwWolfUntilTurn=C.turn+2;
+  wwFlipUntil=Date.now()+650; wwMoonPulseUntil=Date.now()+850;
+  C.log="滿月！變身成狼形！（持續之後 2 個完整回合，結束變回人形並獲得 1 層虛弱）";
+  queueFloat("player","滿月變身！","gold");
+  if(hasRelic("wolfFang")){
+    const healed=healPlayer(4);
+    if(healed>0) queueFloat("player","狼牙項鍊 +"+healed,"heal",160);
+  }
+  SFX.power();
+}
+function wwRevert(){
+  const C=G&&G.combat; if(!C||C.wwForm!=="wolf") return;
+  C.wwForm="human"; C.wwMoon=0; C.wwWolfUntilTurn=0;
+  if(C.wwTempStr){ C.st.str-=C.wwTempStr; C.wwTempStr=0; }
+  wwFlipUntil=Date.now()+650;
+  applyStatus(C.st,"weak",1);
+  C.log="月亮退去，變回人形，獲得 1 層虛弱。月相重新累積。";
+  queueFloat("player","變回人形 · 虛弱 +1","info");
+}
+function wwGainMoon(n){
+  const C=G&&G.combat; if(!C||!n) return;
+  wwInitCombat(C);
+  if(C.wwForm==="wolf") return;
+  C.wwMoon=Math.min(5,(C.wwMoon||0)+n);
+  if(C.wwMoon>=5&&aliveEnemies().length) wwTransform();
+  else queueFloat("player","月相 "+C.wwMoon+"/5","info");
+}
+function wwFindInst(uid){
+  if(typeof G==="undefined"||!G) return null;
+  const piles=[];
+  if(G.combat)piles.push(G.combat.hand,G.combat.draw,G.combat.discard,G.combat.exhaustPile);
+  piles.push(G.deck);
+  if(G.reward&&G.reward.choices)piles.push(G.reward.choices);
+  if(G.shop&&G.shop.cards)piles.push(G.shop.cards.map(c=>c.inst));
+  for(const pile of piles){ if(!pile)continue;
+    const f=pile.find(c=>c&&c.uid===uid); if(f)return f; }
+  return null;
+}
+function wwTogglePreview(ev,id,uid){
+  if(ev){ ev.stopPropagation(); ev.preventDefault(); }
+  const inst=wwFindInst(uid);
+  if(inst) inst._pv=!inst._pv;
+  else if(wwPreviewIds.has(id)) wwPreviewIds.delete(id);
+  else wwPreviewIds.add(id);
+  SFX.flip();
+  if(typeof G!=="undefined"&&G&&G.screen==="combat"&&G.combat) renderCombat();
+  else render();
+  refreshCardZoomAfterRender();
+}
+function wwFlipZoomCard(ev){
+  if(ev){ ev.stopPropagation(); ev.preventDefault(); }
+  const card=ev&&ev.target&&ev.target.closest?ev.target.closest(".gcard.zoom-card"):null;
+  if(!card) return;
+  const id=card.dataset.wwId, uid=+card.dataset.wwUid, up=card.classList.contains("upgraded");
+  if(!id||!CARD[id]||!CARD[id].ww) return;
+  const inst=wwFindInst(uid);
+  const curPreview=inst?!!(inst._pv||wwPreviewIds.has(id)):wwPreviewIds.has(id);
+  if(inst) inst._pv=!curPreview;
+  wwPreviewIds.delete(id);
+  if(!inst&&!curPreview) wwPreviewIds.add(id);
+  SFX.flip();
+  if(typeof G!=="undefined"&&G&&G.screen==="combat"&&G.combat) renderCombat();
+  else if(typeof G!=="undefined"&&G) render();
+  const isConfirm=card.classList.contains("confirm-card");
+  const temp=Object.assign({},inst||{id:id,uid:uid},{id:id,uid:uid,up:up,_pv:!curPreview});
+  const wrap=document.createElement("div");
+  wrap.innerHTML=trHTML(cardHTML(temp,{cls:"zoom-card"+(isConfirm?" confirm-card":""),attrs:'tabindex="-1"'}));
+  const fresh=wrap.firstElementChild;
+  if(!fresh) return;
+  fresh.classList.add("ww-flip-anim");
+  card.replaceWith(fresh);
+  const box=$("#card-zoom");
+  if(box&&box.contains(fresh)){
+    const meta=box.querySelector(".zoom-meta");
+    if(meta&&fresh.dataset.cardMeta) meta.textContent=fresh.dataset.cardMeta;
+    box.setAttribute("aria-label",trText("放大檢視：")+(fresh.dataset.cardName||trText("卡牌")));
+  }
+  if(box&&box.classList.contains("floating")){
+    const src=document.querySelector('.gcard:not(.zoom-card)[data-ww-uid="'+uid+'"]');
+    if(src){ zoomSource=src; positionFloatingZoom(src); }
+  }
+  if(isConfirm){
+    const meta=fresh.closest(".confirm-box")&&fresh.closest(".confirm-box").querySelector(".confirm-meta");
+    if(meta&&fresh.dataset.cardMeta) meta.textContent=fresh.dataset.cardMeta;
+  }
+}
+function wwMoonHTML(){
+  const C=G.combat; wwInitCombat(C);
+  const wolf=C.wwForm==="wolf", moon=wolf?5:(C.wwMoon||0);
+  const phase=moon/5;
+  return `<div class="ww-moon-wrap" aria-label="月相 ${moon}/5${wolf?"，狼形":""}">
+    <div class="ww-moon ${moon>=5?"full":""} ${wolf?"wolf":""} ${Date.now()<wwMoonPulseUntil?"pulse":""}" style="--ww-phase:${phase}">
+      <div class="ww-shadow"></div></div>
+    <div class="ww-moon-n">${moon}/5</div></div>`;
+}
+function wwTeeth(flip){
+  let pts=""; const n=7,w=150,x0=10;
+  for(let i=0;i<n;i++){
+    const x=x0+(w/n)*i, tw=w/n;
+    const len=(i===0||i===n-1)?48:34+((i*7)%11);
+    pts+=flip?`<polygon points="${x},78 ${x+tw},78 ${x+tw/2},${78-len}"/>`
+             :`<polygon points="${x},0 ${x+tw},0 ${x+tw/2},${len}"/>`;
+  }
+  return `<svg viewBox="0 0 170 78" style="width:100%;height:100%;overflow:visible"><g fill="#fff8e6" stroke="#6e5a38" stroke-width="2.2" style="filter:drop-shadow(0 3px 5px rgba(0,0,0,.75))">${pts}</g></svg>`;
+}
+function wwBiteAt(cx,cy,size,blocked,delay){
+  if(FX_REDUCED) return;
+  const layer=fxLayerEl(); if(!layer) return;
+  const spawn=()=>{
+    const box=document.createElement("div");
+    box.className="wwfx wwfx-shake";
+    box.style.cssText=`left:${cx-size/2}px;top:${cy-size/2}px;width:${size}px;height:${size}px`;
+    box.innerHTML=`<div class="wwfx-flash"></div>
+      <div class="wwfx-jaw top">${wwTeeth(false)}</div>
+      <div class="wwfx-jaw bot">${wwTeeth(true)}</div>`+
+      (blocked?`<div class="wwfx-shield"><svg viewBox="0 0 170 170" style="width:100%;height:100%"><path d="M85 12 L142 34 V88 Q142 132 85 158 Q28 132 28 88 V34 Z"/></svg></div>`:"");
+    layer.appendChild(box);
+    setTimeout(()=>box.remove(),1150);
+  };
+  if(delay) setTimeout(spawn,delay); else spawn();
+}
+function wwBiteFxPlayer(blocked){
+  const r=fxPlayerRect(fxLastSnap); if(!r) return;
+  wwBiteAt(r.cx,r.cy,Math.max(150,Math.min(215,r.width*1.58)),blocked,0);
+}
+function fxWwBite(f){
+  const r=fxTargetRect(f); if(!r) return;
+  wwBiteAt(r.cx,r.cy,Math.max(150,Math.min(215,Math.max(r.width,r.height)*1.35)),false,f.delay||0);
+}
 function cardPool(cls,rarity){
   return CARD_LIST.filter(c=>c.cls===cls && (!rarity || c.rarity===rarity) && c.rarity!=="starter" && !c.retired && !c.token);
 }
@@ -4411,6 +4843,7 @@ function mixedPool(rarity){
     if(skinUnlocked("mageF")||G.cls==="mageF") classes.push("mageF");
     if(skinUnlocked("necroF")||G.cls==="necroF") classes.push("necroF");
     if(skinUnlocked("plagueF")||G.cls==="plagueF") classes.push("plagueF");
+    if(wwUnlocked()||G.cls==="werewolf") classes.push("werewolf");
     return CARD_LIST.filter(c=>classes.includes(c.cls)&&(!rarity||c.rarity===rarity)&&c.rarity!=="starter"&&!c.retired&&!c.token);
   }
   return cardPool(G.cls,rarity);
@@ -4418,9 +4851,20 @@ function mixedPool(rarity){
 function makeCard(id,up){ return {uid:uid(),id:id,up:!!up,perm:0,ramp:0,costMod:0,tempCost:null}; }
 function cDef(inst){
   const base=CARD[inst.id];
-  let d=inst.up?Object.assign({},base,base.up||{}):Object.assign({},base);
-  if(inst.perm) d.dmg=(d.dmg||0)+inst.perm;
-  if(inst.ramp) d.dmg=(d.dmg||0)+inst.ramp;
+  let d;
+  if(base&&base.ww){
+    const form=wwFormOf(inst);
+    const formDef=form==="wolf"?base.wolf:base.human;
+    d=Object.assign({},base,formDef);
+    delete d.human; delete d.wolf;
+    if(inst.up) d=Object.assign(d,formDef.up||{});
+    delete d.up;
+    d.wwForm=form;
+  }else{
+    d=inst.up?Object.assign({},base,base.up||{}):Object.assign({},base);
+  }
+  if(inst.perm&&d.dmg!==undefined) d.dmg=(d.dmg||0)+inst.perm;
+  if(inst.ramp&&d.dmg!==undefined) d.dmg=(d.dmg||0)+inst.ramp;
   if(d.block&&inst.id==="m_genetic") d.block+=inst.perm||0;
   return d;
 }
@@ -4430,6 +4874,7 @@ function cardCost(inst){
   if(inst.tempCost!==null&&inst.tempCost!==undefined) return inst.tempCost;
   let c=d.cost+(inst.costMod||0);
   if(typeof G!=="undefined"&&G&&G.combat&&hasPower("corruption")&&d.type==="skill") c=0;
+  if(typeof G!=="undefined"&&G&&G.combat&&G.combat.wwCostDown>0&&d.type==="attack") c-=G.combat.wwCostDown;
   return Math.max(0,c);
 }
 function cardDesc(inst){
@@ -4450,6 +4895,7 @@ function cardDesc(inst){
       if(inst.id==="w_bodyslam") v=G.combat.block;
       const brp=bloodRagePct();
       if(brp>0) v=Math.floor(v*(1+brp/100));
+      if(powerStacks("wwMoonKing")) v+=powerStacks("wwMoonKing");
     }
     if(k==="block"&&typeof G!=="undefined"&&G&&G.combat&&!["secondWind","autoShield","boneArmor","soulShield","rage"].includes(d.sp)){
       const st=G.combat.st;
@@ -4470,8 +4916,9 @@ function cardDesc(inst){
 }
 const TYPE_NAME={attack:"攻擊",skill:"技能",power:"能力",status:"狀態"};
 const RARITY_NAME={starter:"初始",common:"普通",uncommon:"罕見",rare:"稀有",colorless:"無色",status:"狀態",curse:"詛咒",token:"戰利品"};
-function cardArt(d){ return "assets/cards/"+d.id+".webp"; }
+function cardArt(d){ return "assets/cards/"+d.id+(d.ww&&d.wwForm==="wolf"?"_w":"")+".webp"; }
 function cardArtFallback(d){
+  if(d.cls==="werewolf") return artSrc(d.wwForm==="wolf"?"hero-werewolf-wolf":"hero-werewolf");
   if(d.cls==="status") return artSrc("card-status");
   if(d.cls==="curse") return artSrc("card-curse");
   if(d.cls==="colorless") return artSrc(d.type==="attack"?"card-colorless-attack":"card-colorless-skill");
@@ -4482,24 +4929,49 @@ function preloadCardArt(){
 }
 function cardHTML(inst,opts){
   opts=opts||{};
+  const base=CARD[inst.id];
+  const isWW=!!(base&&base.ww);
+  const actualForm=isWW?wwFormOf(Object.assign({},inst,{_dispForm:null})):"human";
+  const preview=isWW&&!!(inst._pv||wwPreviewIds.has(inst.id));
+  const dispForm=preview?(actualForm==="wolf"?"human":"wolf"):actualForm;
+  if(isWW) inst._dispForm=dispForm;
   const d=cDef(inst), desc=cardDesc(inst);
   const cost=cardCost(inst);
+  let dualHTML="";
+  if(isWW){
+    const parts=["human","wolf"].map(f=>{
+      inst._dispForm=f;
+      const fd=cDef(inst), fdesc=cardDesc(inst);
+      const label=f==="wolf"?"狼形":"人形";
+      return `<div><b>${label}：${esc(fd.name+(inst.up?"+":""))}</b>（${TYPE_NAME[fd.type]||fd.type}）${fdesc.html}${fdesc.tags?"（"+fdesc.tags+"）":""}</div>`;
+    }).join("");
+    dualHTML=`<span class="ww-dual">${parts}</span>`;
+    inst._dispForm=dispForm;
+  }
+  delete inst._dispForm;
   const clsColor=(CLASSES[d.cls]||{}).color||(d.cls==="colorless"?"#9a8fc7":"#8a5a5a");
   const name=d.name+(inst.up?"+":"");
   const baseCost=typeof d.cost==="number"?d.cost:null;
   const costReduced=baseCost!==null&&typeof cost==="number"&&cost<baseCost;
   const costFlash=typeof G!=="undefined"&&G&&G.combat&&G.combat.costFlashUid===inst.uid;
-  const meta=[(CLASSES[d.cls]||{}).name||RARITY_NAME[d.rarity],RARITY_NAME[d.rarity],TYPE_NAME[d.type]||d.type]
-    .filter((v,i,a)=>v&&a.indexOf(v)===i).join(" · ")+(inst.up?" · 已升級":"");
-  return `<button type="button" class="gcard type-${d.type} rarity-${d.rarity} ${inst.up?"upgraded":""} ${costFlash?"cost-flash":""} ${opts.cls||""}"
-    data-card-name="${esc(name)}" data-card-meta="${esc(meta)}"
+  const clsLabel=(CLASSES[d.cls]||{}).name||RARITY_NAME[d.rarity];
+  const meta=[clsLabel,RARITY_NAME[d.rarity],TYPE_NAME[d.type]||d.type]
+    .filter((v,i,a)=>v&&a.indexOf(v)===i).join(" · ")+(inst.up?" · 已升級":"")+(isWW?" · "+(dispForm==="wolf"?"狼形":"人形"):"");
+  const flipFn=(opts.cls&&opts.cls.includes("zoom-card"))?"wwFlipZoomCard(event)":`wwTogglePreview(event,'${inst.id}',${inst.uid})`;
+  const flipHTML=isWW?`<span class="ww-flip" role="button" tabindex="0" aria-label="預覽${dispForm==="wolf"?"人形":"狼形"}形態" title="預覽另一形態"
+      onpointerdown="event.stopPropagation()" onclick="${flipFn}"
+      onkeydown="if(event.key==='Enter'||event.key===' '){${flipFn}}">♻️</span>`:"";
+  return `<button type="button" class="gcard cls-${d.cls} type-${d.type} rarity-${d.rarity} ${isWW?"ww form-"+dispForm:""} ${inst.up?"upgraded":""} ${costFlash?"cost-flash":""} ${opts.cls||""}"
+    data-card-name="${esc(name)}" data-card-meta="${esc(meta)}" data-ww-id="${inst.id}" data-ww-uid="${inst.uid}"
     ${opts.attrs||""} aria-label="${esc(name)}，費用 ${cost}，${esc(desc.html.replace(/<[^>]+>/g,""))}${desc.tagsText?"（"+desc.tagsText+"）":""}">
     <span class="cost-orb ${cost===0?"free":""} ${costReduced?"reduced":""}">${cost}</span>
+    <span class="card-cls" style="background:${clsColor}">${esc(clsLabel)}</span>
     <span class="card-name">${esc(name)}</span>
     <span class="card-art"><img src="${cardArt(d)}" alt="" loading="eager" decoding="async" draggable="false" onerror="this.onerror=null;this.src='${cardArtFallback(d)}'"><span class="art-icon" style="color:${clsColor}">${icon(d.icon||"star")}</span></span>
     <span class="card-type">${TYPE_NAME[d.type]||""}</span>
     <span class="card-desc">${desc.html}</span>
     ${desc.tags?`<span class="card-tags">${desc.tags}</span>`:""}
+    ${flipHTML}${dualHTML}
   </button>`;
 }
 const RELIC_LIST=[
@@ -4511,6 +4983,8 @@ const RELIC_LIST=[
 {id:"starClip",name:"星紋戒指",icon:"star",tier:"starter",desc:"奧術迴響機率 +5%（男法師合計 20%，能力牌可再提高）。奧術迴響成功降費時，獲得 2 點格擋。"},
 {id:"butterflyPin",name:"冥蝶髮簪",icon:"ghost",tier:"starter",desc:"每場戰鬥開始時召喚 1 隻骷髏。亡靈回復能量的機率 +5%（女死靈法師合計 15%，能力牌可再提高）。"},
 {id:"guJar",name:"母蠱甕",icon:"flask",tier:"starter",desc:"每場戰鬥開始時所有敵人獲得 3 層寄生。每當敵人因寄生受到傷害，你額外回復 1 點生命。"},
+{id:"wolfFang",name:"狼牙項鍊",icon:"moon",tier:"starter",desc:"變身成狼形時回復 4 點生命。項圈內側刻著名字—高龍爺。"},
+{id:"hunterHood",name:"獵人兜帽",icon:"mask",tier:"special",desc:"每回合能量 +1。狼人打敗獵人精英後，從他身上拿下的兜帽。",energy:1},
 {id:"roomKey",name:"???的房間鑰匙",icon:"key",tier:"starter",desc:"一把沒有刻名字的鑰匙。鑑定後，好像能打開某扇門。"},
 {id:"vajra",name:"金剛杵",icon:"zap",tier:"common",desc:"每場戰鬥開始時獲得 1 點力量。"},
 {id:"oddlySmooth",name:"光滑石",icon:"gem",tier:"common",desc:"每場戰鬥開始時獲得 1 點敏捷。"},
@@ -4692,6 +5166,7 @@ const ENEMY_LIST=[
   MV("annihilation",3,{dmg:46,cond:"hp<50"}),
   MV("drain",1,{dmg:18,healSelf:16,cond:"hp<50"})]},
 {id:"demonMinion",name:"惡魔僕從",icon:"demon",color:"#c2544a",art:"humanoid",hp:[62,76],moves:[MV("stab",3,{dmg:15}),MV("guard",1,{block:12})]},
+{id:"hunterElite",name:"獵人精英",icon:"target",color:"#c9a86a",art:"humanoid",elite:1,hp:[92,104],moves:[MV("silverSword",3,{dmg:13,vuln:1}),MV("silverNet",2,{dmg:6,weak:2,frail:1}),MV("crossbow",2,{dmg:8,hits:2}),MV("hunterStance",1,{block:14,str:2})]},
 {id:"dummy",name:"測試人偶",icon:"target",color:"#c9b8a8",art:"humanoid",hp:[999,999],moves:[MV("wait",1,{})]},
 {id:"trueBaal",name:"真・無光魔王巴爾",icon:"crown",color:"#ff5a6e",art:"big",boss:1,hp:[900,900],moves:[
  MV("trueSlash",3,{dmg:22,hits:2}),MV("trueHell",2,{dmg:30,weak:2}),MV("trueJudgment",2,{dmg:42}),
@@ -4758,6 +5233,7 @@ const MOVE_NAMES={
   trueBaal:{trueSlash:"真・魔王斬",trueHell:"真・地獄業火",trueJudgment:"真・終焉審判",trueGuard:"無光壁壘",trueDrain:"靈魂虹吸"},
   demonKing:{dominion:"魔王君臨",summon:"召喚惡魔僕從",slash:"魔王斬",hellfire:"地獄業火",judgment:"終焉審判",ascend:"魔王覺醒",annihilation:"滅世一擊",drain:"靈魂虹吸"},
   demonMinion:{stab:"惡魔刺擊",guard:"舉盾防禦"},
+  hunterElite:{silverSword:"銀劍斬",silverNet:"銀網陷阱",crossbow:"銀弩連射",hunterStance:"獵人架勢"},
   dummy:{wait:"待機"},
 };
 function moveName(e,mv){ return (MOVE_NAMES[e.id]&&MOVE_NAMES[e.id][mv.id])||mv.id; }
@@ -4847,6 +5323,13 @@ const EVENTS=[
   {label:"超渡亡魂",sub:"移除牌組中一張詛咒或牌",apply:()=>{openDeckPicker("remove","選擇要移除的牌",()=>showEventResult("低語漸漸平息，化作一聲嘆息消散。"));return "__screen__";}},
   {label:"摀住耳朵離開",sub:"",apply:()=>"你快步離開，低語聲被拋在身後。"},
  ]},
+{id:"wwRescue",title:"被困的狼人",icon:"moon",
+ text:"林間傳來鐵鏈與低吼聲。一名獵人精英正用銀網困住一個半人半狼的身影，銀劍已經舉起。那雙眼睛看向你——不是求饒，是警告：別靠近，獵人連你也會一起殺。",
+ choices:[
+  {label:"出手救他",sub:"與獵人精英戰鬥（強度隨章節提升）；打贏後回大廳商店可免費領取狼人",apply:()=>{startCombat("elite",["hunterElite"],{fromEvent:true,wwRescue:true});return "__screen__";}},
+  {label:"轉身離開",sub:"什麼也不做",apply:()=>"你退回霧裡。身後，鐵鏈聲漸漸聽不見了。"},
+ ]},
+
 ];
 let G=null;
 let selectedClass="warrior";
@@ -4868,10 +5351,11 @@ function selectMode(m){
 
 let endlessDraft=null;    
 let draftActive=false;
-const ED_CLASS_ORDER=["warrior","warriorF","mage","mageF","necro","necroF","plague","plagueF","colorless"];
+const ED_CLASS_ORDER=["warrior","warriorF","mage","mageF","necro","necroF","plague","plagueF","werewolf","colorless"];
 const ED_RARITY_ORDER={starter:0,common:1,uncommon:2,rare:3,colorless:4};
 function endlessCardLocked(c){
   const cls=CLASSES[c.cls];
+  if(c.cls==="werewolf") return !wwUnlocked()&&(!endlessDraft||endlessDraft.clsId!=="werewolf");
   return !!(cls&&cls.skinOf&&!skinUnlocked(c.cls)&&(!endlessDraft||endlessDraft.clsId!==c.cls));
 }
 function endlessDraftPool(){
@@ -4938,7 +5422,7 @@ function edSearch(v){ endlessDraft.query=v; renderDraft(); }
 function edPick(id){
   const D=endlessDraft, c=CARD[id];
   if(!D||!c) return;
-  if(endlessCardLocked(c)){ toast(CLASSES[c.cls].name+"的卡需先在大廳商店解鎖（2000 大廳金幣）才能選"); return; }
+  if(endlessCardLocked(c)){ toast(c.cls==="werewolf"?"狼人的卡需先在事件中救下他、到大廳商店免費領取解鎖後才能選":CLASSES[c.cls].name+"的卡需先在大廳商店解鎖（2000 大廳金幣）才能選"); return; }
   if(D.picked.filter(x=>x===id).length>=2){ toast("同一張卡最多選 2 張，「"+c.name+"」已經選滿了"); return; }
   if(D.picked.length>=10){ toast("已選滿 10 張，先在下方已選清單移除一張再換"); return; }
   D.picked.push(id); SFX.card(); renderDraft();
@@ -5072,7 +5556,7 @@ const SKIN_CATALOG=[
    desc:"亡靈：打出帶亡靈詞綴的卡時，額外造成 1 點傷害，同時 10% 機率回復 1 點能量，與骷髏召喚系統並存。自己的起始牌組、起始遺物「冥蝶髮簪」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版骷髏厄運完全不同。"},
 ];
 function readLobby(){
-  const dflt={coins:0,skins:{},variant:{warrior:"warrior",mage:"mage",necro:"necro",plague:"plague"}};
+  const dflt={coins:0,skins:{},variant:{warrior:"warrior",mage:"mage",necro:"necro",plague:"plague"},werewolf:false,wwClaimable:false};
   try{
     const raw=JSON.parse(localStorage.getItem(LOBBY_KEY));
     if(!raw||typeof raw!=="object") return dflt;
@@ -5080,6 +5564,7 @@ function readLobby(){
       coins:Math.max(0,Math.floor(Number(raw.coins)||0)),
       skins:(raw.skins&&typeof raw.skins==="object")?raw.skins:{},
       variant:(raw.variant&&typeof raw.variant==="object")?raw.variant:{warrior:"warrior",mage:"mage",necro:"necro",plague:"plague"},
+      werewolf:!!raw.werewolf, wwClaimable:!!raw.wwClaimable,
     };
   }catch(e){ return dflt; }
 }
@@ -5204,12 +5689,17 @@ function startRun(clsId,force,mode,customDeck){
   if(CLASSES[clsId]&&CLASSES[clsId].skinOf&&!skinUnlocked(clsId)&&!adminUnlocked){
     toast("這個外觀還沒解鎖，先到大廳商店購買"); showLobbyShop(); return;
   }
+  if(clsId==="werewolf"&&!wwUnlocked()){
+    toast("狼人尚未解鎖：在事件中救下他，再到大廳商店免費領取"); showLobbyShop(); return;
+  }
+  wwPreviewIds.clear();
   if(mode==="endless"&&!customDeck){ openEndlessDraft(clsId); return; }
   if(mode==="endless"&&customDeck){
     const deckOk=Array.isArray(customDeck)&&customDeck.length===10
       &&customDeck.every(id=>{ const c=CARD[id];
         return c&&!c.retired&&!c.token&&c.cls!=="status"&&c.cls!=="curse"
-          &&!(CLASSES[c.cls]&&CLASSES[c.cls].skinOf&&!skinUnlocked(c.cls)&&clsId!==c.cls); })
+          &&!(CLASSES[c.cls]&&CLASSES[c.cls].skinOf&&!skinUnlocked(c.cls)&&clsId!==c.cls)
+          &&!(c.cls==="werewolf"&&!wwUnlocked()&&clsId!=="werewolf"); })
       &&customDeck.every(id=>customDeck.filter(x=>x===id).length<=2);
     if(!deckOk){ openEndlessDraft(clsId); return; }
   }
@@ -5248,6 +5738,21 @@ function startRun(clsId,force,mode,customDeck){
   render();
   v2AfterStart(tutOldSave);
   toast("存檔槽 "+targetSlot+" · "+(mode==="endless"?"無盡模式第 1 輪 · ":"")+ACTS[0].name+" — 選擇你的路線");
+}
+function wwEventAvailable(){ try{ const l=readLobby(); return !l.werewolf&&!l.wwClaimable; }catch(e){ return false; } }
+function designateWwNode(map){
+  if(!map||!map.floors||map.floors.length<9) return null;
+  let node=Object.values(map.nodes).find(n=>n.wwEvent);
+  if(node) return node;
+  const curFloor=(typeof G!=="undefined"&&G&&G.pos!==null&&G.map===map&&map.nodes[G.pos])?map.nodes[G.pos].floor:-1;
+  const visited=(typeof G!=="undefined"&&G&&G.map===map&&Array.isArray(G.visited))?G.visited:[];
+  let cands=Object.values(map.nodes).filter(n=>n.floor>=2&&n.floor<=6&&n.floor>curFloor&&!visited.includes(n.id));
+  let pool=cands.filter(n=>n.type==="event");
+  if(!pool.length) pool=cands.filter(n=>n.type==="battle");
+  if(!pool.length){ cands=Object.values(map.nodes).filter(n=>n.floor>=1&&n.floor<=7&&n.floor>curFloor&&!visited.includes(n.id)); pool=cands.filter(n=>n.type==="event"); if(!pool.length) pool=cands; }
+  if(!pool.length) return null;
+  node=pick(pool); node.type="event"; node.wwEvent=1;
+  return node;
 }
 function genMap(act){
   if(act===6) return genExtraMap();
@@ -5299,7 +5804,9 @@ function genMap(act){
       if(cands.length) pick(cands).type=t;
     }
   });
-  return {floors:floors,nodes:nodes};
+  const map={floors:floors,nodes:nodes};
+  if(act>=1&&act<=5&&wwEventAvailable()) designateWwNode(map);
+  return map;
 }
 function availableNodes(){
   if(!G.map) return [];
@@ -5460,6 +5967,7 @@ function continueGame(slot){
   if(!g.loop) g.loop=1;
   if(g.combat&&Array.isArray(g.combat.enemies))
     g.combat.enemies.forEach(e=>{ if(!e.dead) fillIntentQueue(e); });
+  if(g.combat) wwInitCombat(g.combat);
   let maxUid=0;
   (function scan(o){
     if(!o||typeof o!=="object") return;
@@ -5594,6 +6102,7 @@ function parseSaveCode(text){
       SKIN_CATALOG.forEach(item=>{ if(L.skins[item.id]) skins[item.id]=true; });
     payload.lobby={
       coins:Math.max(0,Math.floor(L.coins)),
+      werewolf:!!L.werewolf, wwClaimable:!!L.wwClaimable,
       skins:skins,
       variant:{
         warrior:(L.variant&&L.variant.warrior==="warriorF"&&skins.warriorF)?"warriorF":"warrior",
@@ -5626,13 +6135,13 @@ function saveCodeSummaryHTML(payload){
     ${slotLine(2)}<br>
     無盡模式：${payload.endless?"<b>已解鎖</b>":"未解鎖"}<br>
     本機排行榜：${board.length?"<b>"+board.length+" 筆</b>（最高 "+board[0].score+" 分）":"無紀錄"}<br>
-    大廳商店：${payload.lobby?"<b>"+payload.lobby.coins+" 大廳金幣</b>"+(unlockedSkinNamesFrom(payload.lobby.skins).length?" · "+unlockedSkinNamesFrom(payload.lobby.skins).join("、")+"已解鎖":" · 尚未解鎖外觀"):"舊版存檔碼，未包含（匯入後維持現狀）"}
+    大廳商店：${payload.lobby?"<b>"+payload.lobby.coins+" 大廳金幣</b>"+(unlockedSkinNamesFrom(payload.lobby.skins).length?" · "+unlockedSkinNamesFrom(payload.lobby.skins).join("、")+"已解鎖":" · 尚未解鎖外觀")+(payload.lobby.werewolf?" · 狼人已解鎖":payload.lobby.wwClaimable?" · 狼人可免費領取":""):"舊版存檔碼，未包含（匯入後維持現狀）"}
   </div>`;
 }
 function showSaveCode(importText){
   const payload=buildSaveCodePayload();
   const code=saveCodeEncode(payload);
-  const empty=!payload.saves[1]&&!payload.saves[2]&&!payload.endless&&!payload.leaderboard.length&&!payload.lobby.coins&&!unlockedSkinNames().length;
+  const empty=!payload.saves[1]&&!payload.saves[2]&&!payload.endless&&!payload.leaderboard.length&&!payload.lobby.coins&&!unlockedSkinNames().length&&!payload.lobby.werewolf&&!payload.lobby.wwClaimable;
   openModal(`<div class="save-code">
     <h2>${icon("save")} 存檔碼</h2>
     <p class="modal-sub">把兩個存檔槽的進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀包成一串文字碼保存起來；換手機或換瀏覽器時，在設定貼上匯入，就能接著玩。舊版存檔碼匯入時，進度會放進存檔槽 1。</p>
@@ -5739,6 +6248,7 @@ function applySaveCode(payload){
   if(!payload.endless) selectedMode="normal";
   if(CLASSES[selectedClass]&&CLASSES[selectedClass].skinOf&&!skinUnlocked(selectedClass))
     selectedClass=CLASSES[selectedClass].skinOf;
+  if(selectedClass==="werewolf"&&!wwUnlocked()) selectedClass="warrior";
   pendingImportText="";
   render();
   SFX.coin();
@@ -5941,6 +6451,7 @@ function classSelectHTML(){
     const isSel=selectedClass===cls.id||(skinId&&selectedClass===skinId&&cls.id===base.id)||selectedClass===base.id&&cls.id===skinId;
     const skinLocked=!!skinId&&!skinUnlocked(skinId);
     const lockedPreview=skinLocked&&cls.id===skinId;
+    const wwLocked=base.id==="werewolf"&&!wwUnlocked();
     const labels=skinId?VARIANT_LABEL[base.id]:null;
     const variantHTML=!skinId?""
       :`<div class="variant-switch ${cls.id===skinId?"on-f":""}" data-base="${base.id}" role="switch" aria-checked="${cls.id===skinId}"
@@ -5953,8 +6464,9 @@ function classSelectHTML(){
           <span class="vs-label vs-right"><b>${skinLocked?icon("key"):""}性轉</b><small>${labels[1]}</small></span>
         </div>`;
     const portraitHTML=!skinId
-      ?`<div class="portrait"><img src="${cls.img}" alt="${cls.name}立繪">
+      ?`<div class="portrait ${wwLocked?"locked-preview":""}"><img src="${cls.img}" alt="${cls.name}立繪" onerror="this.onerror=null;this.src='assets/hero-warrior.webp'">
         <div class="cls-title"><div class="en">${cls.en}</div><h2 style="color:${cls.color}">${cls.name}</h2></div>
+        ${wwLocked?`<div class="lock-badge">${icon("key")} 未解鎖 · 事件解鎖</div>`:""}
       </div>`
       :`<div class="portrait variant-portrait ${cls.id===skinId?"show-f":""} ${lockedPreview?"locked-preview":""}">
         <img class="vp-a" src="${base.img}" alt="${base.name}立繪" aria-hidden="${cls.id===skinId}">
@@ -5979,7 +6491,9 @@ function classSelectHTML(){
         {label:"以"+base.name+"選起始卡",on:cls.id===base.id&&endlessActive,gold:isSel,act:"startRun('"+base.id+"')"},
         {label:"以"+skinCls.name+"選起始卡",on:cls.id===skinId&&!lockedPreview&&endlessActive,gold:isSel,act:"startRun('"+skinId+"')"},
       ]
-      :[
+      :wwLocked?[
+        {label:icon("key")+" 大廳商店領取",on:true,gold:true,act:"showLobbyShop()"},
+      ]:[
         {label:"以"+cls.name+"出發",on:!endlessActive,gold:isSel,act:"startRun('"+cls.id+"')"},
         {label:"以"+cls.name+"選起始卡",on:endlessActive,gold:isSel,act:"startRun('"+cls.id+"')"},
       ];
@@ -6005,13 +6519,15 @@ function classSelectHTML(){
     </div>`;
   }).join("");
   const endlessActive=selectedMode==="endless"&&endlessUnlocked();
-  const startLocked=!!(CLASSES[selectedClass]&&CLASSES[selectedClass].skinOf&&!skinUnlocked(selectedClass));
+  const startLocked=!!(CLASSES[selectedClass]&&CLASSES[selectedClass].skinOf&&!skinUnlocked(selectedClass))
+    ||(selectedClass==="werewolf"&&!wwUnlocked());
   const startLabels=[
     ...Object.values(CLASSES).map(c=>({label:"以"+c.name+"開始爬塔",on:!startLocked&&!endlessActive&&selectedClass===c.id})),
     ...Object.values(CLASSES).map(c=>({label:"以"+c.name+"選 10 張起始卡",on:!startLocked&&endlessActive&&selectedClass===c.id})),
     ...Object.values(CLASSES).filter(c=>c.skinOf).map(c=>({label:icon("key")+" "+c.name+"需大廳商店解鎖",on:startLocked&&selectedClass===c.id})),
+    {label:icon("key")+" 狼人需事件救下後大廳商店免費領取",on:startLocked&&selectedClass==="werewolf"},
   ];
-  const startAria=startLocked?CLASSES[selectedClass].name+"需大廳商店解鎖"
+  const startAria=startLocked?(selectedClass==="werewolf"?"狼人需事件救下後大廳商店免費領取":CLASSES[selectedClass].name+"需大廳商店解鎖")
     :endlessActive?"以"+CLASSES[selectedClass].name+"選 10 張起始卡"
     :"以"+CLASSES[selectedClass].name+"開始爬塔";
   const startBtnHTML=`<button type="button" class="btn btn-gold" aria-label="${startAria}" onclick="${startLocked?"showLobbyShop()":"startRun('"+selectedClass+"')"}"><span class="start-stack" aria-hidden="true">${startLabels.map(v=>`<span class="${v.on?"on":""}">${v.label}</span>`).join("")}</span></button>`;
@@ -6047,7 +6563,7 @@ function modeBarHTML(){
     </button>
     <button type="button" class="mode-btn ${selectedMode==="endless"?"sel":""} ${unlocked?"":"locked"}" onclick="pickMode('endless')" aria-pressed="${selectedMode==="endless"}">
       <span>${icon(unlocked?"refresh":"key")} 無盡模式${unlocked?"":"（未解鎖）"}</span>
-      <small>${unlocked?("開局自己選 10 張起始卡，"+["四","五","六","七","八"][unlockedSkinNames().length]+"職業＋無色自由混搭，五章一輪無限循環"+(unlockedSkinNames().length?"":"，怪物隨輪次變強")):"在一般模式破關一次後解鎖"}</small>
+      <small>${unlocked?("開局自己選 10 張起始卡，"+["四","五","六","七","八","九"][unlockedSkinNames().length+(wwUnlocked()?1:0)]+"職業＋無色自由混搭，五章一輪無限循環"+(unlockedSkinNames().length?"":"，怪物隨輪次變強")):"在一般模式破關一次後解鎖"}</small>
     </button>
   </div>`;
 }
@@ -6066,6 +6582,8 @@ const NODE_ICON={battle:"sword",elite:"demon",event:"question",rest:"camp",shop:
 const NODE_NAME={battle:"戰鬥",elite:"精英",event:"事件",rest:"休息",shop:"商店",treasure:"寶箱",boss:"Boss"};
 function mapHTML(){
   const act=ACTS[G.act-1];
+  const wwAvail=G.act>=1&&G.act<=5&&wwEventAvailable();
+  if(wwAvail) designateWwNode(G.map);
   const rowH=window.innerWidth<680?86:96;
   const H=rowH*9;
   const avail=availableNodes();
@@ -6081,7 +6599,8 @@ function mapHTML(){
   });
   const nodes=Object.values(G.map.nodes).map(n=>{
     const state=G.pos===n.id?"current":avail.includes(n.id)?"avail":G.visited.includes(n.id)?"done":"locked";
-    return `<button type="button" class="map-node ${n.type} ${state}" data-node="${n.id}"
+    const wwNode=wwAvail&&n.wwEvent&&state!=="done";
+    return `<button type="button" class="map-node ${n.type} ${state}${wwNode?" ww-event":""}" data-node="${n.id}"
       style="left:${n.x}%;top:${(8-n.floor)*rowH+rowH/2}px"
       ${state==="avail"?`onclick="enterNode(${n.id})"`:"disabled"}
       aria-label="${NODE_NAME[n.type]}${n.type==="boss"&&G.act!==6?"："+ENEMY[ENCOUNTERS[G.act-1].boss].name:""}">
@@ -6137,9 +6656,14 @@ function doEnterNode(id){
   }else if(node.type==="boss"){
     startCombat("boss",[ENCOUNTERS[G.act-1].boss]);
   }else if(node.type==="event"){
-    let pool=EVENTS.filter(e=>!G.usedEvents.includes(e.id));
-    if(!pool.length){ G.usedEvents=[]; pool=EVENTS; }
-    const ev=pick(pool); G.usedEvents.push(ev.id); if(v2Family(G.cls)!=="warrior") v2IdentifyKey("event");  
+    let ev=null;
+    if(node.wwEvent&&wwEventAvailable()) ev=EVENTS.find(e=>e.id==="wwRescue");
+    if(!ev){
+      let pool=EVENTS.filter(e=>e.id!=="wwRescue"&&!G.usedEvents.includes(e.id));
+      if(!pool.length){ G.usedEvents=[]; pool=EVENTS.filter(e=>e.id!=="wwRescue"); }
+      ev=pick(pool);
+    }
+    G.usedEvents.push(ev.id); if(v2Family(G.cls)!=="warrior") v2IdentifyKey("event");
     G.event={def:ev,result:null}; G.screen="event"; render();
   }else if(node.type==="rest"){
     if(hasRelic("eternalFeather")){
@@ -6184,6 +6708,8 @@ function rewardHTML(){
   if(R.gold>0) items.push(`<div class="reward-item">${icon("coin")}<div>${R.gold} 金幣</div></div>`);
   if(R.potion) items.push(`<div class="reward-item" style="color:${POTION[R.potion].color}">${icon(POTION[R.potion].icon)}<div style="color:var(--ink)">${esc(POTION[R.potion].name)}<small>${kwText(POTION[R.potion].desc,{tab:true})}${R.potionFull?"（藥水欄已滿，未能帶走）":""}</small></div></div>`);
   if(R.relic) items.push(`<div class="reward-item">${icon(R.relic.icon)}<div>遺物「${esc(R.relic.name)}」<small>${kwText(R.relic.desc,{tab:true})}</small></div></div>`);
+  if(R.hood) items.push(`<div class="reward-item">${icon(R.hood.icon)}<div>遺物「${esc(R.hood.name)}」<small>${kwText(R.hood.desc,{tab:true})}</small></div></div>`);
+  if(R.hoodGold>0) items.push(`<div class="reward-item">${icon("coin")}<div>獵人的金幣 +${R.hoodGold}（獵人兜帽已持有）</div></div>`);
   if(R.healed>0) items.push(`<div class="reward-item">${icon("heart")}<div>回復 ${R.healed} 點生命</div></div>`);
   const title=R.kind==="boss"?"Boss 擊敗！":R.kind==="elite"?"精英擊敗！":"戰鬥勝利";
   return `<div class="fade-in">
@@ -6427,17 +6953,20 @@ function confirmRestLeave(){
 }
 function eventHTML(){
   const E=G.event, ev=E.def;
+  const ww=ev.id==="wwRescue";
+  const art=ww?`<div class="event-art"><div class="event-ic">${icon("question")}</div></div><span class="event-ww-badge">特殊事件</span>`
+    :`<div class="event-art"><div class="event-ic">${icon(ev.icon)}</div></div>`;
   if(E.result!==null){
-    return `<div class="fade-in"><div class="event-art"><div class="event-ic">${icon(ev.icon)}</div></div>
+    return `<div class="fade-in${ww?" event-ww":""}">${art}
       <div class="screen-head"><h2>${esc(ev.title)}</h2></div>
       <p class="event-text">${kwText(E.result,{tab:true})}</p>
       <div class="center-actions"><button class="btn btn-gold" onclick="gotoMap()">繼續爬塔</button></div></div>`;
   }
-  return `<div class="fade-in"><div class="event-art"><div class="event-ic">${icon(ev.icon)}</div></div>
+  return `<div class="fade-in${ww?" event-ww":""}">${art}
     <div class="screen-head"><h2>${esc(ev.title)}</h2></div>
     <p class="event-text">${kwText(ev.text,{tab:true})}</p>
     <div class="choice-list">
-      ${ev.choices.map((c,i)=>`<button class="choice-btn" ${c.can&&!c.can()?"disabled":""} onclick="eventChoice(${i})">
+      ${ev.choices.map((c,i)=>`<button class="choice-btn${ww&&i===0?" choice-ww-rescue":""}" ${c.can&&!c.can()?"disabled":""} onclick="eventChoice(${i})">
         ${kwText(c.label)}${c.sub?`<small>${kwText(c.sub)}</small>`:""}</button>`).join("")}
     </div></div>`;
 }
@@ -6628,8 +7157,35 @@ function endHTML(){
     </div>
   </div>`;
 }
+function claimWerewolf(){
+  const lobby=readLobby();
+  if(lobby.werewolf||!lobby.wwClaimable) return;
+  lobby.werewolf=true; lobby.wwClaimable=false; writeLobby(lobby);
+  selectedClass="werewolf";
+  SFX.victory(); showLobbyShop(); if(!G) render();
+  toast("已解鎖「狼人」！選角畫面可以選他出發了");
+}
+function useWerewolfFromShop(){
+  closeModal();
+  if(G&&G.screen!=="end"){ toast("已解鎖，下一局在選角畫面選狼人"); return; }
+  G=null; homeStep="class"; selectedClass="werewolf"; render();
+}
 function showLobbyShop(){
   const coins=lobbyCoins();
+  const wwLobby=readLobby();
+  const wwOwned=!!wwLobby.werewolf, wwClaimable=!!wwLobby.wwClaimable;
+  const wwCard=`<div class="skin-card ${wwOwned?"owned":""}">
+      <div class="skin-portrait"><img src="${CLASSES.werewolf.img}" alt="狼人立繪" onerror="this.onerror=null;this.src='assets/hero-warrior.webp'">
+        <span class="skin-badge">${wwOwned?"已解鎖":wwClaimable?"可免費領取":"事件解鎖"}</span></div>
+      <div class="skin-body">
+        <h3 style="color:${CLASSES.werewolf.color}">狼人</h3>
+        <div class="skin-desc">${kwText("月相變身：人形打出攻擊牌累積月相，滿 5 格變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），全部卡牌換成狼形效果（點 ♻️ 預覽另一形態）。85 生命，起始遺物「狼牙項鍊」，24 種雙形態卡。",{tab:true})}</div>
+        <div class="skin-price">${wwOwned?"已永久解鎖":wwClaimable?"免費領取":"在事件中救下他後免費領取"}</div>
+        ${wwOwned?`<button type="button" class="btn btn-gold" onclick="useWerewolfFromShop()">以狼人出發</button>`
+          :wwClaimable?`<button type="button" class="btn btn-gold" onclick="claimWerewolf()">免費領取狼人</button>`
+          :`<button type="button" class="btn" disabled>尚未救下（事件中打贏獵人精英）</button>`}
+      </div>
+    </div>`;
   const cards=SKIN_CATALOG.map(item=>{
     const base=CLASSES[item.base], skin=CLASSES[item.id];
     const owned=skinUnlocked(item.id), coming=item.price===null;
@@ -6656,7 +7212,7 @@ function showLobbyShop(){
   openModal(`<h2>${icon("shop")} 大廳商店</h2>
     <p class="modal-sub">每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發大廳金幣（通關再加 100）。外觀買了永久解鎖，每個外觀都是獨立職業：自己的牌組、遺物、卡池與機制，在選角畫面切換。</p>
     <div class="lobby-balance">${icon("coin")} ${coins} 大廳金幣<small>與局內金幣分開，跨局保存，也會包進存檔碼</small></div>
-    <div class="skin-grid">${cards}</div>
+    <div class="skin-grid">${wwCard}${cards}</div>
     <div class="center-actions"><button type="button" class="btn btn-primary" onclick="closeModal()">關閉</button></div>`);
 }
 function buySkin(id){
@@ -6804,6 +7360,14 @@ function showAdminPanel(){
       <button type="button" class="btn btn-ghost" onclick="adminToggleSkin('mageF')">${skinUnlocked("mageF")?"鎖定男法師":"解鎖男法師"}</button>
       <button type="button" class="btn btn-ghost" onclick="adminToggleSkin('necroF')">${skinUnlocked("necroF")?"鎖定女死靈法師":"解鎖女死靈法師"}</button>
     </div>
+    <h3>狼人測試</h3>
+    <div class="admin-row">
+      <button type="button" class="btn btn-gold" onclick="adminToggleWerewolf()">${wwUnlockedPermanent()?"狼人已永久解鎖":adminWwUnlocked?"鎖定狼人（測試 session）":"解鎖狼人（測試 session）"}</button>
+      <button type="button" class="btn" onclick="adminWwDummy()">以狼人開人偶測試戰</button>
+      <button type="button" class="btn" onclick="adminWwMoon(1)">月相 +1</button>
+      <button type="button" class="btn btn-gold" onclick="adminWwMoon(5)">月相填滿／變身</button>
+      <span class="admin-note">${wwUnlockedPermanent()?"已永久解鎖（事件救下後大廳商店領取）":adminWwUnlocked?"Admin 測試解鎖中：僅本次 session，不寫正式存檔；重整後恢復未解鎖":"未解鎖：按「解鎖狼人」可在本次 session 選角／無盡選卡測試，不寫正式存檔"}${G&&G.combat?" · 目前月相 "+(G.combat.wwMoon||0)+"/5（"+(G.combat.wwForm==="wolf"?"狼形":"人形")+"）":""}</span>
+    </div>
     <h3>局內資源${G?"":"（需先開始一局或開人偶戰）"}</h3>
     <div class="admin-row">
       <button type="button" class="btn" onclick="adminAddGold(100)">局內金幣 +100</button>
@@ -6871,6 +7435,35 @@ function adminToggleSkin(id){
   setSkinUnlocked(id,!skinUnlocked(id));
   if(selectedClass===id&&!skinUnlocked(id)) selectedClass=base;
   showAdminPanel(); if(!G) render();
+}
+function adminToggleWerewolf(){
+  if(wwUnlockedPermanent()){ toast("狼人已永久解鎖，不需 Admin 解鎖"); return; }
+  adminWwUnlocked=!adminWwUnlocked;
+  if(!adminWwUnlocked&&selectedClass==="werewolf") selectedClass="warrior";
+  SFX.card(); showAdminPanel(); if(!G) render();
+  toast(adminWwUnlocked?"已解鎖狼人（僅測試 session，不寫正式存檔）":"已鎖定狼人（測試 session）");
+}
+function adminWwMoon(n){
+  if(!G||!G.combat||G.combat.over){ toast("不在戰鬥中：先以狼人開人偶測試戰或進戰鬥，再填月相"); return; }
+  wwInitCombat(G.combat);
+  if(G.combat.wwForm==="wolf"){ toast("已是狼形（持續之後 2 個完整回合，結束變回人形並獲得 1 層虛弱）"); return; }
+  if(n>=5){ G.combat.wwMoon=5; wwTransform(); }
+  else wwGainMoon(n);
+  closeModal(); renderCombat();
+  toast("月相 "+(G.combat.wwMoon||0)+"/5"+(G.combat.wwForm==="wolf"?"，已變身成狼形":""));
+}
+function adminWwDummy(){
+  adminBackup=G?JSON.parse(JSON.stringify(G)):null;
+  if(adminBackup){ adminBackup.pickerAfter=null; adminBackup.pickerMode=null; }
+  adminMakeTempRun("werewolf");
+  G.adminTest=true; G.hp=G.maxHp;
+  startCombat("battle",["dummy"]);
+  const C=G.combat, e=C.enemies[0];
+  e.hp=999; e.maxHp=999;
+  C.adminDummy=true;
+  C.adminStats={total:0,maxHit:0,turnDamage:0,cards:0,turns:1};
+  C.log="狼人人偶測試戰：打攻擊牌累積月相，滿 5 格變身；Admin 面板可直接填滿月相。";
+  closeModal(); renderCombat();
 }
 function adminAddGold(n){
   if(!G){ toast("目前沒有進行中的一局，先開始一局或開人偶戰"); return; }
@@ -7139,6 +7732,7 @@ function showHelp(){
       <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時他們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
       <div><b>存檔碼</b>：設定「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。</div>
       <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女戰士、男法師、女死靈法師、女瘟疫醫生各 2000 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽）。四位性轉職業已全部推出。</div>
+      <div><b>月相 / 變身（狼人）</b>：人形打出攻擊牌累積 1 格月相（多段攻擊只算 1 張），滿 5 格立刻變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），全部狼人卡換成狼形效果與卡圖，變身時狼牙項鍊回復 4 點生命。狼形不累積月相，變回人形後重新累積。頭像右上角小月亮顯示月相（下方 n/5）；卡牌右側點 ♻️ 可預覽另一形態，不會誤觸選卡或出牌，放大卡牌同時顯示兩種形態。狼人需在事件中救下他、打贏獵人精英後，回大廳商店免費領取解鎖。</div>
       <div><b>狀態牌 / 詛咒牌</b>：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。</div>
     </div>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
@@ -7152,11 +7746,12 @@ function endlessScale(){
 }
 function spawnEnemy(id){
   const t=ENEMY[id], sc=endlessScale();
-  const hp=Math.max(1,Math.round(ri(t.hp[0],t.hp[1])*sc.hp));
+  const actScale=id==="hunterElite"?[1,1.45,1.95,2.5,3.1,3.1][Math.min(6,Math.max(1,(typeof G!=="undefined"&&G&&G.act)||1))-1]:1;
+  const hp=Math.max(1,Math.round(ri(t.hp[0],t.hp[1])*sc.hp*actScale));
   const moves=t.moves.map(m=>{
     const c=Object.assign({},m);
-    if(c.dmg) c.dmg=Math.max(1,Math.round(c.dmg*sc.dmg));
-    ["block","heal","healSelf"].forEach(k=>{ if(c[k]) c[k]=Math.round(c[k]*sc.dmg); });
+    if(c.dmg) c.dmg=Math.max(1,Math.round(c.dmg*sc.dmg*actScale));
+    ["block","heal","healSelf"].forEach(k=>{ if(c[k]) c[k]=Math.round(c[k]*sc.dmg*actScale); });
     return c;
   });
   const e={uid:uid(),id:id,name:t.name,icon:t.icon,color:t.color,art:t.art,
@@ -7213,6 +7808,10 @@ function startCombat(kind,enemyIds,opts){
   };
   G.screen="combat";
   const C=G.combat;
+  wwInitCombat(C);
+  C.wwRescue=!!opts.wwRescue; C.fromEvent=!!opts.fromEvent;
+  wwPreviewIds.clear();
+  if(G.cls==="werewolf"&&v2Meta().story.werewolf) C.wwMoon=1;
   C.enemies=enemyIds.map(spawnEnemy);
   if(hasRelic("vajra")) C.st.str+=1;
   if(hasRelic("oddlySmooth")) C.st.dex+=1;
@@ -7242,7 +7841,7 @@ let fxSlashHitPending=false;
 let fxLastSlashSfxAt=0;       
 let pendingPlayRect=null;    
 function fxFamily(cls){ return {warrior:"warrior",warriorF:"warrior",mage:"mage",mageF:"mage",
-  necro:"necro",necroF:"necro",plague:"plague",plagueF:"plague"}[cls]||cls; }
+  necro:"necro",necroF:"necro",plague:"plague",plagueF:"plague",werewolf:"werewolf"}[cls]||cls; }
 function queueFx(type,opts){ if(FX_REDUCED) return; fxQueue.push(Object.assign({type:type},opts||{})); }
 function fxRectOf(el){ if(!el) return null; const r=el.getBoundingClientRect();
   if(!r.width&&!r.height) return null;
@@ -7403,7 +8002,11 @@ function fxClassEffect(d,uid,snap,hitIdx,ctx){
     queueFx("poison",{uid:uid,snap:snap,delay:300+delay,parasite:variant==="plagueF"||!!d.parasite});
     return 560+delay;
   }
-  queueFx("burst",{uid:uid,snap:snap,delay:300+delay});  
+  if(fam==="werewolf"&&d.type==="attack"&&d.wwForm==="wolf"){
+    queueFx("wwbite",{uid:uid,snap:snap,delay:300+delay});
+    return 390+delay;
+  }
+  queueFx("burst",{uid:uid,snap:snap,delay:300+delay});
   return 540+delay;
 }
 
@@ -7770,7 +8373,7 @@ function fxShieldBreak(f){
 function fxSelfGlow(f){
   const r=fxPlayerRect(f.snap); if(!r) return;
   const conf={warrior:"255,110,130",mage:"190,150,255",necro:"130,240,180",
-    plague:"170,240,110",colorless:"245,210,120"}[f.fam]||"245,210,120";
+    plague:"170,240,110",werewolf:"159,182,217",colorless:"245,210,120"}[f.fam]||"245,210,120";
   fxSigil(r,f.delay||0,{warrior:"crimson",mage:"arcane",necro:"ghost",plague:"venom"}[f.fam]||"gold",false);  
   const size=Math.max(r.width,r.height)*1.05;
   const glow=fxSpawn("fx-selfglow","",size,size);
@@ -8051,7 +8654,7 @@ function fxSupernova(f){
   setTimeout(()=>requestAnimationFrame(draw),delay);
 }
 const FX_SPAWNERS={card:fxFlyCard,slash:fxSlash,orb:fxOrbFly,plasma:fxPlasma,frost:fxFrost,
-  skeleton:fxSkeleton,ghost:fxGhost,poison:fxPoisonSkull,heal:fxHeal,burst:fxBurst,shield:fxShield,
+  skeleton:fxSkeleton,ghost:fxGhost,poison:fxPoisonSkull,heal:fxHeal,burst:fxBurst,shield:fxShield,wwbite:fxWwBite,
   shieldbreak:fxShieldBreak,selfglow:fxSelfGlow,loot:fxLoot,projectile:fxProjectile,supernova:fxSupernova};
 let fxSeq=0;
 function flushFxQueue(){
@@ -8222,6 +8825,8 @@ function calcAttack(base,atkSt,defSt){
     if(brp>0) dmg=Math.floor(dmg*(1+brp/100));
   }
   if(defSt&&defSt.vuln>0) dmg=Math.floor(dmg*1.5);
+  if(typeof G!=="undefined"&&G&&G.combat&&atkSt===G.combat.st&&powerStacks("wwMoonKing"))
+    dmg+=powerStacks("wwMoonKing");
   return Math.max(0,dmg);
 }
 function applyStatus(st,key,n){
@@ -8248,7 +8853,7 @@ function applyStatus(st,key,n){
 function damageEnemy(e,raw,opts){
   opts=opts||{};
   if(!e||e.dead||e.hp<=0||raw<=0) return 0;
-  let dmg=Math.floor(raw);
+  let dmg=Math.floor(raw)+(opts.isAttack&&e.wwMark?2:0);
   if(e.st.intangible>0) dmg=Math.min(dmg,1);
   const fxDelay=fxOnDamage(e,opts);  
   const slashHit=fxSlashHitPending; fxSlashHitPending=false;  
@@ -8275,6 +8880,11 @@ function damageEnemy(e,raw,opts){
     queueFloat("e"+e.uid,"擊殺！","gold",fxDelay);
     const sh=powerStacks("soulHarvest");
     if(sh>0){ G.combat.skeletons=Math.min(skeletonCap(),G.combat.skeletons+sh); healPlayer(2); }
+    if(G.combat&&powerStacks("wwMoonKing")&&!G.combat.wwKingKillUsed){
+      G.combat.wwKingKillUsed=true;
+      const kh=healPlayer(G.combat.wwKingHealN||5);
+      if(kh>0) queueFloat("player","月下君王 +"+kh,"heal",fxDelay);
+    }
   }
   return dmg;
 }
@@ -8398,7 +9008,7 @@ function addPower(id,stacks,def,up){
     plagueHeart:"瘟疫之心",oath:"醫者誓言",magnetism:"磁力",guNest:"蠱巢",guMother:"溫蠱爐",guHeart:"母蠱之心",guOath:"共生誓約",
     wfFury:"緋紅怒意",wfBloodArmor:"血鎧",wfUndying:"瀕死本能",wfForm:"緋紅形態",
     mfChain:"連鎖詠唱",mfEchoUp:"迴響增幅",mfForm:"星詠形態",mfEchoEnergy:"無限迴響",
-    nfResonance:"亡靈共鳴",nfQueen:"冥蝶女王",nfQueenEnergy:"冥蝶迴響"};
+    nfResonance:"亡靈共鳴",nfQueen:"冥蝶女王",nfQueenEnergy:"冥蝶迴響",wwMoonGaze:"月光凝視",wwLastHunter:"最後的獵人",wwMoonKing:"月下君王"};
   const icons={demon:"demon",metal:"shield",rupture:"drop",barricade:"shield",berserk:"flame",brutality:"drop",
     corruption:"skull",juggernaut:"shield",heatsinks:"flame",helloWorld:"book",loop:"refresh",static:"zap",
     storm:"wind",biased:"eye",creative:"book",echo:"refresh",electro:"zap",machine:"book",
@@ -8406,7 +9016,7 @@ function addPower(id,stacks,def,up){
     plagueHeart:"heart",oath:"heart",magnetism:"magnet",guNest:"bug",guMother:"flask",guHeart:"heart",guOath:"heart",
     wfFury:"flame",wfBloodArmor:"shield",wfUndying:"eye",wfForm:"flame",
     mfChain:"zap",mfEchoUp:"star",mfForm:"star",mfEchoEnergy:"refresh",
-    nfResonance:"ghost",nfQueen:"crown",nfQueenEnergy:"ghost"};
+    nfResonance:"ghost",nfQueen:"crown",nfQueenEnergy:"ghost",wwMoonGaze:"moon",wwLastHunter:"target",wwMoonKing:"crown"};
   const fallbackDesc={boneLord:"本場戰鬥你的骷髏傷害 +"+stacks+"。",
     miasma:"敵人中毒結算時，額外受到 "+stacks+" 點傷害。",
     guMother:"敵人寄生結算時，額外受到 "+stacks+" 點傷害，你額外回復 "+stacks+" 點生命。",
@@ -8479,6 +9089,10 @@ function startPlayerTurn(){
   C.turn++;
   if(C.adminDummy&&C.adminStats){ C.adminStats.turnDamage=0; C.adminStats.turns=C.turn; }
   C.cardsPlayedTurn=0; C.echoUsed=false; C.necroUsed=false; C.noDraw=false; C.retainHand=false;
+  wwInitCombat(C);
+  if(C.wwForm==="wolf"&&C.turn>C.wwWolfUntilTurn) wwRevert();
+  if(C.wwThornsTemp){ C.st.thorns=Math.max(0,C.st.thorns-C.wwThornsTemp); C.wwThornsTemp=0; }
+  C.wwCostDown=0; C.wwAtkTurn=0; C.wwGazeUsed=false; C.wwKingKillUsed=false;
   C.rageBlock=0; C.selectedUid=null; C.selectedPotion=null; C.costFlashUid=null;
   if(C.st.intangible>0) C.st.intangible--;
   if(hasPower("barricade")){   }
@@ -8509,7 +9123,7 @@ function startPlayerTurn(){
   if(hasPower("magnetism")) addToHand(makeCard(pick(cardPool("colorless")).id));
   if(hasPower("loop")&&C.orbs.length) for(let i=0;i<powerStacks("loop");i++) orbPassive(C.orbs[0]);
   checkRedSkull();
-  let drawN=5+powerStacks("machine")+powerStacks("mfForm");
+  let drawN=5+powerStacks("machine")+powerStacks("mfForm")+powerStacks("wwLastHunter");
   if(C.turn===1&&hasRelic("bagPrep")) drawN+=2;
   if(hasRelic("snecko")) drawN+=2;
   if(C.turn===1){
@@ -8551,6 +9165,10 @@ function combatVictory(){
     setTimeout(()=>toast("🏆 成就解鎖：要...這麼久（+250 大廳金幣）"),600);
   }
   const kind=C.kind;
+  if(C.wwRescue&&!wwUnlockedPermanent()){
+    const lobby=readLobby(); lobby.wwClaimable=true; writeLobby(lobby);
+    setTimeout(()=>toast("你救下了狼人！回主畫面大廳商店，免費領取解鎖「狼人」"),700);
+  }
   if(kind==="elite") G.stats.elites++;
   if(kind==="boss") G.stats.bosses++;
   let healed=0;
@@ -8569,7 +9187,14 @@ function combatVictory(){
   let relic=null;
   if(kind==="elite") relic=gainRandomRelic(["common","uncommon","rare"]);
   if(kind==="boss") relic=gainRandomRelic(["boss"]);
-  G.reward={kind:kind,gold:gold,potion:potion,potionFull:potionFull,relic:relic,healed:healed,
+  let hood=null,hoodGold=0;
+  if(G.cls==="werewolf"&&C.enemies.some(e=>e.id==="hunterElite")){
+    if(!G.relics.includes("hunterHood")){ hood=gainRelic("hunterHood",true);
+      setTimeout(()=>toast("獲得遺物「獵人兜帽」：每回合能量 +1"),900); }
+    else { hoodGold=gainGold(75);
+      setTimeout(()=>toast("獵人兜帽已經在你身上了，改拿走他的金幣 +"+hoodGold),900); }
+  }
+  G.reward={kind:kind,gold:gold,potion:potion,potionFull:potionFull,relic:relic,hood:hood,hoodGold:hoodGold,healed:healed,
     choices:rollCardChoices(kind),cardTaken:false};
   G.combat=null;
   G.screen="reward";
@@ -8593,6 +9218,13 @@ function canPlay(inst){
 function selectCard(cardUid){
   if(Date.now()<suppressCardClickUntil&&suppressCardClickUid===cardUid) return;
   const C=G.combat; if(!C||C.busy||C.over) return;
+  if(C.wwDiscardPick){
+    const inst=C.hand.find(c=>c.uid===cardUid);
+    if(inst){ C.hand=C.hand.filter(c=>c.uid!==cardUid); C.discard.push(inst);
+      C.wwDiscardPick=false; C.selectedUid=null; C.log="棄掉了「"+cDef(inst).name+"」。";
+      SFX.card(); renderCombat(); }
+    return;
+  }
   audio();
   if(C.selectedUid===cardUid){
     const inst=C.hand.find(c=>c.uid===cardUid);
@@ -8629,6 +9261,7 @@ function cardPointerDown(ev,cardUid){
   if(ev.isPrimary===false) return;
   if(ev.pointerType==="mouse"&&ev.button!==0) return;
   const C=G&&G.combat; if(!C||C.busy||C.over) return;
+  if(C.wwDiscardPick) return;
   if(document.querySelector(".modal-back")) return;
   const inst=C.hand.find(c=>c.uid===cardUid);
   if(!inst) return;
@@ -8818,8 +9451,8 @@ window.addEventListener("pointercancel",ev=>{
 window.addEventListener("blur",()=>{
   if(dragState&&dragState.active) endDrag({clientX:dragState.startX,clientY:dragState.startY},true);
 });
-const NO_GENERIC_DMG=new Set(["bodySlam","whirlwind","fiendFire","sacrifice","boneExplosion","blackBile","blackDeath","soulStorm","randomHits","blizzard","pfBloodBlade"]);
-const NO_GENERIC_BLOCK=new Set(["autoShield","stack","boneArmor","soulShield"]);
+const NO_GENERIC_DMG=new Set(["wwHunt","wwLowHits","bodySlam","whirlwind","fiendFire","sacrifice","boneExplosion","blackBile","blackDeath","soulStorm","randomHits","blizzard","pfBloodBlade"]);
+const NO_GENERIC_BLOCK=new Set(["autoShield","stack","boneArmor","soulShield","wwMoonBlock"]);
 function playCard(inst,target){
   const C=G.combat, d=cDef(inst);
   if(canPlay(inst)){ pendingPlayRect=null; return; }
@@ -8882,7 +9515,17 @@ function playCard(inst,target){
     SFX.power();
   }
   if(hasRelic("unceasing")&&C.hand.length===0) drawCards(1);
-  onCardPlayedTraits(inst,d,target);  
+  onCardPlayedTraits(inst,d,target);
+  if(wwActiveCombat()&&d.type==="attack"){
+    wwInitCombat(C);
+    if(powerStacks("wwLastHunter")) gainBlock(C.wwHunterBlockN||2);
+    if(C.wwForm==="human"){
+      let gain=1;
+      if(powerStacks("wwMoonGaze")&&!C.wwGazeUsed){ C.wwGazeUsed=true; gain+=1; }
+      C.wwAtkTurn++;
+      wwGainMoon(gain);
+    }else C.wwAtkTurn++;
+  }
   fxFlyRemovedHandCards(snap,inst.uid,90);  
   C.busy=false;
   if(!checkCombatEnd()) renderCombat();
@@ -8969,7 +9612,9 @@ function resolveCardInner(inst,target,x){
   }
   if(d.energy) C.energy+=d.energy;
   if(d.draw) drawCards(d.draw);
-  if(d.pow) addPower(d.pow,d.powN||1,d,inst.up);
+  if(d.pow){ addPower(d.pow,d.powN||1,d,inst.up);
+    if(d.pow==="wwMoonKing") C.wwKingHealN=d.healN||5;
+    if(d.pow==="wwLastHunter") C.wwHunterBlockN=d.blockN||2; }
   if(d.sp&&SPECIALS[d.sp]){
     SPECIALS[d.sp](inst,d,target,x,{targetsBefore:targetsBefore,
       killedTarget:targetWasAlive&&target.dead});
@@ -9204,6 +9849,49 @@ const SPECIALS={
   mfTime(){ G.combat.hand.forEach(c=>{ if(typeof cardCost(c)==="number"&&!cDef(c).unp) c.tempCost=0; }); },
   mfForm(){ addPower("mfEchoUp",15,null); },
   nfQueen(){ addPower("nfQueenEnergy",10,null); },
+  wwMoon1(){ wwGainMoon(1); },
+  wwMoon2(){ wwGainMoon(2); },
+  wwFullMoon(){ const C=G.combat; wwInitCombat(C); C.wwMoon=5; wwTransform(); },
+  wwExtend(){ const C=G.combat; wwInitCombat(C);
+    if(C.wwForm==="wolf"){ C.wwWolfUntilTurn++; queueFloat("player","變身延長 1 回合","info"); } },
+  wwThornsTemp(inst,d){ const C=G.combat; wwInitCombat(C);
+    C.st.thorns+=d.thornsN||2; C.wwThornsTemp+=d.thornsN||2; },
+  wwTempStr(inst,d){ const C=G.combat; wwInitCombat(C);
+    C.st.str+=d.strN||2; C.wwTempStr+=d.strN||2; },
+  wwVulnDraw(inst,d,target){ if(target&&target.st.vuln>0) drawCards(1); },
+  wwKillHeal(inst,d,target,x,ctx){ if(ctx.killedTarget){
+    const h=healPlayer(d.healN||3); if(h>0) queueFloat("player","+"+h,"heal"); } },
+  wwDiscardPick(){ const C=G.combat; wwInitCombat(C);
+    if(C.hand.length){ C.wwDiscardPick=true; C.log="四足疾奔：點一張手牌棄掉。"; } },
+  wwVulnBonus(inst,d,target){ if(target&&!target.dead&&target.st.vuln>0)
+    damageEnemy(target,calcAttack((d.bonus||6)-(G.combat.st.str||0),G.combat.st,target.st),{isAttack:true}); },
+  wwVulnScale(inst,d,target){ if(target&&!target.dead&&target.st.vuln>0)
+    damageEnemy(target,calcAttack((d.bonusPer||2)*target.st.vuln-(G.combat.st.str||0),G.combat.st,target.st),{isAttack:true}); },
+  wwMoonBlock(inst,d){ const C=G.combat; wwInitCombat(C);
+    const n=(d.blockPer||3)*(C.wwMoon||0);
+    if(n>0) gainBlock(Math.floor((n+(C.st.dex||0))*(C.st.frail>0?.75:1))); },
+  wwMoonDmg(inst,d,target){ const C=G.combat; wwInitCombat(C);
+    const n=(d.bonusPer||2)*(C.wwMoon||0);
+    if(target&&!target.dead&&n>0)
+      damageEnemy(target,calcAttack(n-(C.st.str||0),C.st,target.st),{isAttack:true}); },
+  wwMark(inst,d,target){ if(target){ target.wwMark=true;
+    queueFloat("e"+target.uid,"標記！","gold"); } },
+  wwMarkDraw(inst,d,target){ SPECIALS.wwMark(inst,d,target); drawCards(1); },
+  wwHunt(inst,d,target){ if(!target||target.dead) return;
+    if(target.wwMark){ damageEnemy(target,calcAttack(d.dmg,G.combat.st,target.st),{isAttack:true});
+      drawCards(1); }
+    else SPECIALS.wwMark(inst,d,target); },
+  wwHeart(inst,d,target,x,ctx){ if(ctx.killedTarget){
+    G.maxHp+=d.maxHpGain||2;
+    const h=healPlayer(d.healN||0);
+    queueFloat("player","最大生命 +"+(d.maxHpGain||2),"gold");
+    if(h>0) queueFloat("player","+"+h,"heal",160); } },
+  wwCostDown(){ const C=G.combat; wwInitCombat(C); C.wwCostDown++;
+    queueFloat("player","攻擊牌費用 -1","info"); },
+  wwLowHits(inst,d,target){ if(!target) return;
+    const hits=target.hp<target.maxHp*0.3?(d.hitsLow||5):(d.hits||3);
+    for(let i=0;i<hits;i++){ if(target.dead) break;
+      damageEnemy(target,calcAttack(d.dmg,G.combat.st,target.st),{isAttack:true}); } },
   pfKing(){ let total=0;
     aliveEnemies().slice().forEach(e=>{ const amt=e.st.parasite||0;
       if(amt>0) total+=damageEnemy(e,amt*2,{ignoreBlock:true,cls:"poison"}); });
@@ -9300,6 +9988,8 @@ async function endTurn(){
     if(id==="s_dazed"||id==="x_doubt") applyStatus(C.st,"weak",1);
     if(id==="s_slime"||id==="x_shame") applyStatus(C.st,"frail",1);
   });
+  // 狼形在第 2 個完整回合結束時變回人形；虛弱在遞減後套用，下一個玩家回合確實生效
+  if(C.wwForm==="wolf"&&C.turn>=C.wwWolfUntilTurn) wwRevert();
   renderCombat();
   if(checkCombatEnd()||G.hp<=0){ C.busy=false; return; }
   await wait(550);
@@ -9367,6 +10057,9 @@ async function executeEnemyMove(e){
     for(let h=0;h<hits;h++){
       if(G.hp<=0) break;
       const dmg=calcAttack(mv.dmg,e.st,C.st);
+      if((e.id==="wolf"||e.id==="magmaHound"||e.id==="hellHound")&&
+         (mv.id==="bite"||mv.id==="triplebite"||mv.id==="maul"))
+        wwBiteFxPlayer(dmg>0&&C.block>=dmg);
       dealt+=damagePlayer(dmg,{isAttack:true,seeThrough:e.id==="trueBaal"});
       if(C.st.thorns>0&&!e.dead) damageEnemy(e,C.st.thorns,{});
       renderCombat();
@@ -9842,7 +10535,7 @@ function showEnemyInfo(enemyUid){
     <div class="enemy-info-head">
       <div class="ei-art">${ART_FILES["mon-"+e.id]?`<img src="${artSrc("mon-"+e.id)}" alt="${esc(e.name)}" onerror="monsterImgError(this,'${e.id}')">`:monsterSVG(ENEMY[e.id]||e)}</div>
       <div>
-        <h2 style="color:${e.color}">${esc(e.name)}${e.elite?' <span style="color:#f0b8d4;font-size:14px">精英</span>':""}${e.boss?' <span style="color:#ffb3ae;font-size:14px">Boss</span>':""}</h2>
+        <h2 style="color:${e.color}">${esc(e.name)}${e.wwMark?' <span style="color:#ffd76a;font-size:12px">🎯標記</span>':""}${e.elite?' <span style="color:#f0b8d4;font-size:14px">精英</span>':""}${e.boss?' <span style="color:#ffb3ae;font-size:14px">Boss</span>':""}</h2>
         <div class="ei-sub">生命 ${Math.max(0,e.hp)} / ${e.maxHp}${e.block>0?" · 格擋 "+e.block:""}${G.mode==="endless"&&sc.loop>1?" · 無盡模式第 "+sc.loop+" 輪強化（生命 ×"+sc.hp.toFixed(2)+"、傷害 ×"+sc.dmg.toFixed(2)+"）":""}</div>
         <div class="status-row" style="justify-content:flex-start">${statusChips(e.st,false)}</div>
       </div>
@@ -9903,12 +10596,14 @@ function combatHTML(){
   const hand=C.hand.map((c,i)=>{
     const reason=canPlay(c);
     return cardHTML(c,{
-      cls:(C.selectedUid===c.uid?"selected":"")+(reason?" unplayable":""),
+      cls:(C.selectedUid===c.uid?"selected":"")+(reason?" unplayable":"")+(Date.now()<wwFlipUntil?" ww-flip-anim":""),
       attrs:`data-card-uid="${c.uid}" style="margin-left:${i===0?0:-overlap}px;z-index:${C.selectedUid===c.uid?30:i+1}" onclick="selectCard(${c.uid})" onpointerdown="cardPointerDown(event,${c.uid})"`,
     });
   }).join("");
   let selBar="";
-  if(selPotion){
+  if(C.wwDiscardPick){
+    selBar=`<span class="sel-desc"><b>四足疾奔</b>：點一張手牌棄掉。</span>`;
+  }else if(selPotion){
     selBar=`<span class="sel-desc">使用「<b>${esc(selPotion.name)}</b>」：點擊一個敵人作為目標；按「取消」就不會消耗。</span>
       <button class="btn btn-sm" onclick="cancelSelect()">取消</button>`;
   }else if(selected){
@@ -9933,7 +10628,8 @@ function combatHTML(){
       <div class="battle-row">
         <div class="player-side" data-float="player">
           <div style="position:relative">
-            <div class="player-portrait"><img src="${cls.img}" alt="${cls.name}"></div>
+            <div class="player-portrait"><img src="${G.cls==="werewolf"&&C.wwForm==="wolf"?artSrc("hero-werewolf-wolf"):cls.img}" alt="${cls.name}" onerror="this.onerror=null;this.src='${cls.img}'"></div>
+            ${wwActiveCombat()?wwMoonHTML():""}
             ${C.block>0?`<span class="block-badge">${C.block}</span>`:""}
           </div>
           <div class="combatant-name" style="color:${cls.color}">${cls.name}</div>
@@ -10015,6 +10711,11 @@ function zoomClone(el,overlay){
   clone.removeAttribute("disabled");
   clone.setAttribute("tabindex","-1");
   clone.querySelectorAll(".kw").forEach(kw=>kw.setAttribute("tabindex",overlay?"0":"-1"));
+  clone.querySelectorAll(".ww-flip").forEach(fl=>{
+    fl.setAttribute("onclick","wwFlipZoomCard(event)");
+    fl.setAttribute("onkeydown","if(event.key==='Enter'||event.key===' '){wwFlipZoomCard(event)}");
+    fl.setAttribute("tabindex",overlay?"0":"-1");
+  });
   if(overlay) clone.removeAttribute("aria-hidden");
   else clone.setAttribute("aria-hidden","true");
   return clone;
@@ -10083,7 +10784,7 @@ function showOverlayZoom(el){
     box.appendChild(meta);
   }
   const hint=document.createElement("div"); hint.className="zoom-hint";
-  hint.textContent=trText(clone.querySelector(".kw")?"點黃色關鍵字看效果 · 點其他地方關閉":"點任意處關閉");
+  hint.textContent=trText(clone.querySelector(".ww-flip")?"點 ♻️ 看另一形態 · 點其他地方關閉":clone.querySelector(".kw")?"點黃色關鍵字看效果 · 點其他地方關閉":"點任意處關閉");
   box.appendChild(hint);
   SFX.card();
 }
@@ -10417,6 +11118,12 @@ const TUT_CFG={
   flavor:{tw:"瘟疫醫生的毒刃會上中毒，中毒在敵人回合開始跳傷害，史萊姆身上已經有毒了。",
           en:"Poison ticks. Already on it.",
           cn:"瘟疫医生的毒刃会上中毒，中毒在敌人回合开始跳伤害，史莱姆身上已经有毒了。"}},
+ werewolf:{atk:"ww01",def:"ww02",ehp:18,
+  hand:["ww01","ww02","ww01","ww02","ww05"],
+  draw:["ww01","ww01","ww01","ww02","ww03"],
+  flavor:{tw:"狼人人形打出攻擊牌累積月相，滿 5 格變身成狼形，卡牌會換成狼形效果。",
+          en:"Attacks build Moon Phase. At 5, transform.",
+          cn:"狼人人形打出攻击牌累积月相，满 5 格变身成狼形，卡牌会换成狼形效果。"}},
  plagueF:{atk:"pf_blade",def:"pf_cloak",ehp:18,
   hand:["pf_blade","pf_cloak","pf_blade","pf_cloak","pf_seed"],
   draw:["pf_blade","pf_blade","pf_cloak","pf_cloak","pf_drain"],
@@ -10814,10 +11521,63 @@ plagueF:{1:["體內的蠱蟲同時安靜下來，母蠱甕裡傳來輕輕的敲�
 5:["蠱蟲們在你血肉裡排成一扇門的形狀。","Inside your flesh, the parasites arrange themselves into the shape of a door."],
 2:["蠱蟲搶著吸食紙上的毒，母蠱甕燙得像一顆心臟。","Parasites scramble to drink the page's poison; the mother jar burns like a heart."],
 end:["蠱蟲飲下巴爾的毒血，在你體內輕輕哼起歌來。","The parasites drink Baal's poison blood and begin to hum inside you."]}};
+V2_CLASS_FLAVOR.werewolf={
+1:["鑰匙的寒氣讓你頸後的毛豎了起來——像有獵人在暗處拉弓。","The key's chill raises the fur on your neck, like a hunter drawing a bow in the dark."],
+3:["王冠滾過時，你聞到舊王座上殘留的、和你一樣的野獸氣味。","As the crown rolls by, you catch a beast's scent on the old throne — just like yours."],
+4:["龍焰舔過銀製短劍，傷口自己癒合了一點。月亮不在這裡，你卻聽得見它。","Dragonfire licks your silver blade and the wound knits a little. The moon is not here, yet you hear it."],
+5:["巴爾的黑暗裡，你的眼睛自己亮了起來——狼的眼睛，不需要光。","In Baal's darkness your eyes light on their own. A wolf's eyes need no light."],
+2:["毒紙的味道讓你打了個噴嚏。獵人們也用過這種毒，塗在銀網上。","The poisoned page makes you sneeze. Hunters used this poison too, smeared on silver nets."],
+end:["項圈鬆開了。月光第一次照進無光王座，照在你的名字上。","The collar loosens. Moonlight reaches the Lightless Throne for the first time, falling on your name."]};
 function v2Flavor(act){const f=(V2_CLASS_FLAVOR[G.cls]||{})[act];return f?f[LANG==="en"?1:0]:"";}
 
 function v2KeyStoryData(act){
   const war=v2Family(G.cls)==="warrior", en=LANG==="en";
+  if(G.cls==="werewolf"){
+    const WW={
+    1:en?{t:"🗝️ A Key With No Scent",lines:[
+      "The Warden's ring of cell keys scatters. One key smells of nothing at all — no iron, no hand, no name.",
+      "You sniff it twice. Every lock in this tower has a scent. This one refuses to be tracked.",
+      "Deep in the cells, something knocks three times. Your ears turn toward it before you do.",
+      "You tuck the nameless key beside the collar. Two things with no name, travelling together.",
+      "🔑 Obtained the ??? Room Key (unidentified)"]}
+      :{t:"🗝️ 沒有氣味的鑰匙",lines:[
+      "典獄長的牢房鑰匙串散落一地，其中一把什麼味道都沒有——沒有鐵鏽，沒有人手，沒有名字。",
+      "你湊近聞了兩次。這座塔的每一把鎖都有氣味，唯獨它拒絕被追蹤。",
+      "牢房深處，有什麼東西輕輕敲了三下。你的耳朵比你先轉了過去。",
+      "你把無名鑰匙收進懷裡，貼著項圈。兩個沒有名字的東西，一起上路。",
+      "🔑 獲得 ???的房間鑰匙（未鑑定）"]},
+    3:en?{t:"🗼 The King's Crown",lines:[
+      "The Spire King falls. His crown rolls to your feet and stops, as if it recognises the collar.",
+      "\u201cAnother beast wearing a name it cannot read,\u201d the King whispers.",
+      "You bare your teeth. The key knocks three times against your ribs, impatient.",
+      "You leave the crown. Crowns are just collars that sit higher."]}
+      :{t:"🗼 君王的王冠",lines:[
+      "尖塔君王墜落，王冠滾到你腳邊停下，像認得你的項圈。",
+      "「又一隻戴著讀不懂的名字的野獸。」君王低語。",
+      "你露出獠牙。懷裡的鑰匙敲了三下肋骨，像在催促。",
+      "你沒有撿王冠。王冠不過是戴得比較高的項圈。"]},
+    4:en?{t:"🐉 The Dragon's Eye",lines:[
+      "The dragon's heart goes dark. In its pupil, a door that is not here is reflected — and a moon above it.",
+      "\u201cHunter's prey,\u201d the dragon breathes. \u201cThe one behind that door knows your name.\u201d",
+      "Your claws dig into cooling lava. The key grows hot, then heavier than before."]}
+      :{t:"🐉 龍瞳裡的門",lines:[
+      "炎龍的心臟熄滅了。龍的瞳孔裡倒映著一扇不在這裡的門，門上有一輪月亮。",
+      "「獵人的獵物，」炎龍吐出最後的氣息，「門後那位，知道你的名字。」",
+      "你的爪子扣進冷卻的熔岩。鑰匙燙了起來，比之前更沉。"]},
+    5:en?{t:"👑 The Door Behind the Throne",lines:[
+      "Baal has fallen. The key thrashes in your pocket like a trapped animal.",
+      "Behind the throne, a lock turns by itself. A door that never existed takes shape.",
+      "From its seam leaks a scent you almost recognise — yours, from before the collar.",
+      "🚪 Push open that door?"]}
+      :{t:"👑 王座之後的門",lines:[
+      "巴爾倒下了。鑰匙在你懷裡劇烈掙扎，像被困住的野獸。",
+      "王座之後，鎖芯自己轉動，一扇從未存在過的門緩緩浮現。",
+      "門縫裡漏出一股你幾乎認得的氣味——那是戴上項圈之前的、你自己的味道。",
+      "🚪 推開那扇門？"]}};
+    const d=WW[act],fl=v2Flavor(act);
+    if(d&&fl)d.lines.splice(Math.max(0,d.lines.length-1),0,fl);
+    return d;
+  }
   const D={
   1: war? (en?{t:"🗝️ The Warden's Last Words",lines:[
       "As the Warden falls, his eyes stay fixed on the nameless key at your waist.",
@@ -10925,9 +11685,21 @@ function v2KeyStoryData(act){
   return d;
 }
 const V2_BOSS_ART={1:"mon-warden",2:"mon-plagueMother",3:"mon-spireKing",4:"mon-abyssDragon",5:"mon-demonKing",6:"mon-trueBaal"};
-let __v2Scene=null;
+let __v2Scene=null,__v2EntTimer=null;
+function v2EntranceReduced(){ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } }
 function v2StoryScene(o){
-  __v2Scene=Object.assign({idx:0},o); v2StorySceneShow();
+  if(__v2EntTimer){clearTimeout(__v2EntTimer);__v2EntTimer=null;}
+  __v2Scene=Object.assign({idx:0},o);
+  __v2Scene.entering=!!(o.entrance&&!v2EntranceReduced());
+  v2StorySceneShow();
+  if(__v2Scene&&__v2Scene.entering){
+    __v2EntTimer=setTimeout(()=>{__v2EntTimer=null;
+      if(__v2Scene&&__v2Scene.entering){__v2Scene.entering=false;v2StorySceneShow();}},2600);
+  }
+}
+function v2EntranceDone(){
+  if(__v2EntTimer){clearTimeout(__v2EntTimer);__v2EntTimer=null;}
+  if(__v2Scene)__v2Scene.entering=false;
 }
 function v2StorySceneShow(){
   const o=__v2Scene; if(!o)return;
@@ -10942,12 +11714,15 @@ function v2StorySceneShow(){
   }).join("");
   const curL=o.lines[o.idx], artKey=(curL&&typeof curL==="object"&&curL.art)||o.art;
   const artPath=artKey?(ART_FILES[artKey]||artKey):"";
-  const art=artPath?`<img class="v2-story-art" src="${artPath}" alt="">`:"";
+  const art=artPath?`<img class="v2-story-art"${o.entrance&&!o.entering?' style="transform:translateX(-50%) scale(1.02)"':""} src="${artPath}" alt="">`:"";
   const choices=(last&&o.choices)?`<div class="v2-story-choices">${o.choices.map((c,i)=>
     `<button class="v2-story-choice" onclick="event.stopPropagation();v2StoryChoice(${i})">${c.label}</button>`).join("")}</div>`:"";
-  const hint=choices?"":`<div class="v2-story-hint">${o.hint||(last?(en?"Tap to continue ▾":"點擊繼續 ▾"):(en?"Tap ▾":"點擊 ▾"))}</div>`;
-  const html=`<div class="v2-story" role="dialog" aria-modal="true" onclick="v2StoryTap()">
-    ${art}<div class="v2-story-dim"></div><div class="v2-story-vig"></div>
+  const hint=choices?"":`<div class="v2-story-hint">${o.hint||(last?(en?"👣 Tap to continue":"👣 點按繼續"):(en?"👣 Tap to continue":"👣 點按繼續"))}</div>`;
+  const entCls=o.entrance?(" ent-"+o.entrance+(o.entering?" entering":"")):"";
+  const plate=(o.entrance&&o.entering)?`<div class="v2-story-nameplate"><div class="np-name">${o.plateName||o.title||""}</div>${o.plateSub?`<div class="np-sub">${o.plateSub}</div>`:""}</div>`:"";
+  const glow=o.entrance?`<div class="v2-story-glow"></div>`:"";
+  const html=`<div class="v2-story${entCls}" role="dialog" aria-modal="true" onclick="v2StoryTap()">
+    ${glow}${art}<div class="v2-story-dim"></div><div class="v2-story-vig"></div>${plate}
     ${o.title?`<div class="v2-story-title" ${o.idx>0?'style="animation:none"':""}>${o.title}</div>`:""}
     ${o.skip&&(!last||o.skipLast)?`<button class="v2-story-skip" onclick="event.stopPropagation();v2StorySkip()">${en?"Skip":"跳過"} ›</button>`:""}
     <div class="v2-story-lines" ${choices?'style="bottom:30%"':""}>${shown}</div>
@@ -10956,17 +11731,20 @@ function v2StorySceneShow(){
 }
 function v2StoryTap(){
   const o=__v2Scene; if(!o)return;
+  if(o.entering){v2EntranceDone();v2StorySceneShow();return;}
   if(o.idx<o.lines.length-1){o.idx++;v2StorySceneShow();return;}
-  if(o.choices)return;  
+  if(o.choices)return;
+  v2EntranceDone();
   __v2Scene=null; if(o.onDone)o.onDone();
 }
 function v2StorySkip(){
   const o=__v2Scene; if(!o)return;
+  v2EntranceDone();
   __v2Scene=null; if(o.onSkip)o.onSkip(); else if(o.onDone)o.onDone();
 }
 function v2StoryChoice(i){
   const o=__v2Scene; if(!o||!o.choices||!o.choices[i])return;
-  const fn=o.choices[i].fn; __v2Scene=null; fn();
+  const fn=o.choices[i].fn; v2EntranceDone(); __v2Scene=null; fn();
 }
 let v2StoryIdx=0, v2StoryAct=0;
 function v2MaybeBossStory(){
@@ -11075,10 +11853,45 @@ mageF:[["巴爾","星紋的繼承者。你的迴響，吵得我睡不著。"],["
 necro:[["巴爾","帶著一群骨頭來見我？"],["死靈法師","牠們生前，都想見你一面。"],["巴爾","打贏我，說不定……我也跟你走。"]],
 necroF:[["巴爾","冥蝶……亡者都在看你呢。"],["女死靈法師","牠們在等你加入。"],["巴爾","好大的口氣。來，證明給亡者看。"]],
 plague:[["巴爾","醫生。這裡沒有病人，只有死人。"],["瘟疫醫生","那正好，我專治絕症。"],["巴爾","你的毒，毒得死黑暗本身嗎？"]],
-plagueF:[["巴爾","蠱母……你身體裡的東西，在叫我呢。"],["女瘟疫醫生","牠們餓了。"],["巴爾","那就來吧，看誰先被吃掉。"]]};
+plagueF:[["巴爾","蠱母……你身體裡的東西，在叫我呢。"],["女瘟疫醫生","牠們餓了。"],["巴爾","那就來吧，看誰先被吃掉。"]],
+werewolf:[["巴爾","……獵人沒能留住你。"],["狼人","你認識那些獵人？"],["巴爾","我認識每個走進黑暗的人。包括……還沒想起自己名字的人。"],["狼人","你知道我是誰？"],["巴爾","知道。但答案，要用爪子來換。"],["狼人","好。咬到你開口為止。"]]};
 /* Boss/elite opening trash talk + class comeback (v2.0.6) */
 const BOSS_TAUNT={"warden": {"zh": ["又一個自己走進牢房的蠢貨。", "鐘聲響了九次，你是第九個想出去的。", "前八個的骨頭，還在牆角排隊呢。"], "en": ["Another fool who walked into his own cell.", "The bell rang nine times. You're the ninth who wants out.", "The first eight's bones are still queuing in the corner."], "r": {"warrior": ["前八個我翻過了，只剩你還沒翻。", "I looted the first eight. You're the only one left."], "warriorF": ["排隊太慢了，我直接插隊送你過去。", "Queuing's too slow. I'll cut in and send you over."], "mage": ["鐘響九次？第十次，是為你敲的。", "Nine rings? The tenth is for you."], "mageF": ["牢房？星光照得到的地方，關不住我。", "A cell? Where starlight reaches, nothing holds me."], "necro": ["前八個？叫他們起來，我缺人手。", "The first eight? Wake them up. I need hands."], "necroF": ["牆角那幾位，冥蝶說他們想跟你算帳。", "The corner crew — my ghost butterflies say they want a word."], "plague": ["牢房空氣真差，難怪你臉色不好——我來治。", "This cell's air is foul. No wonder you look ill — let me treat you."], "plagueF": ["骨頭排隊？我的蠱蟲最喜歡排隊鑽了。", "Bones queuing? My gu bugs love burrowing in line."]}}, "plagueMother": {"zh": ["聞到了嗎？這是家的味道。", "我的孩子們餓了很久，你來得正好。", "別怕，毒進去就不痛了……大概。"], "en": ["Smell that? That's the scent of home.", "My children have starved so long. You came just in time.", "Don't fear. Once the poison's in, it won't hurt... probably."], "r": {"warrior": ["你孩子餓了？我這把劍，管飽。", "Your kids are hungry? My sword will fill them up."], "warriorF": ["毒？越痛，我砍得越兇。", "Poison? The more it hurts, the harder I cut."], "mage": ["家的味道？抱歉，我帶了麵包，不吃你這套。", "Home cooking? Sorry, I brought bread. Not eating yours."], "mageF": ["毒進去不痛？那我讓你痛個明白。", "Poison won't hurt? Then I'll make sure you feel it."], "necro": ["你的孩子死後，記得來我這報到。", "When your children die, have them report to me."], "necroF": ["冥蝶不怕毒——牠們本來就住在墳裡。", "Ghost butterflies don't fear poison — they live in graves."], "plague": ["同行啊。你的毒方，過期了。", "A colleague, then. Your recipe's expired."], "plagueF": ["母蠱說，你的孩子……看起來很好吃。", "Mother Gu says your children look... delicious."]}}, "spireKing": {"zh": ["跪下。朕的塔，不收站著的死人。", "你爬了這麼高，就為了摔得更碎？", "敕令已下——你的名字，從活人名單劃掉了。"], "en": ["Kneel. My spire takes no standing dead.", "You climbed this high just to shatter harder?", "The decree is issued — your name is struck from the living."], "r": {"warrior": ["要跪你先跪，我看著。", "You kneel first. I'll watch."], "warriorF": ["敕令？撕了。我的名字，我自己寫。", "Decree? Torn. My name, I write it myself."], "mage": ["摔得更碎？不好意思，我會飛——法球先上。", "Shatter? Sorry, I fly — orbs first."], "mageF": ["君王？星辰之下，你也只是個凡人。", "A king? Under the stars, you're just a mortal."], "necro": ["活人名單劃掉？沒關係，我那邊有名單收。", "Struck from the living? Fine — my list takes names too."], "necroF": ["跪下的是你。冥蝶已經在量你的棺材了。", "You'll kneel. My butterflies are measuring your coffin."], "plague": ["陛下臉色發青，要不要先看醫生？", "Your Majesty looks pale. See a doctor first?"], "plagueF": ["王座借我坐坐？母蠱想在上面產卵。", "Mind if I take the throne? Mother Gu wants to lay eggs on it."]}}, "abyssDragon": {"zh": ["小蟲子，你的盔甲聞起來……快熟了。", "這片熔岩海，吞過比你大十倍的東西。", "來，讓我看看你能撐幾口火。"], "en": ["Little bug, your armor smells... nearly cooked.", "This lava sea has swallowed things ten times your size.", "Come. Show me how many breaths of fire you can take."], "r": {"warrior": ["熟不熟，打完你就知道——先翻你的屍。", "Cooked or not, you'll know soon — then I loot you."], "warriorF": ["火再大點，我還沒熱身呢。", "More fire. I'm not even warmed up."], "mage": ["幾口火？我的冰球說，它先來。", "Breaths of fire? My frost orb says it goes first."], "mageF": ["熔岩海吞過大的？星火，專燒大傢伙。", "Swallowed big things? Starfire burns big things best."], "necro": ["龍骨可是好材料，謝謝你送上門。", "Dragon bone is fine material. Thanks for delivering."], "necroF": ["冥蝶怕火？牠們是從灰燼裡飛出來的。", "Butterflies fear fire? Mine flew out of the ashes."], "plague": ["龍肉有毒嗎？切一塊回去研究研究。", "Is dragon meat poisonous? I'll take a cut to study."], "plagueF": ["蠱蟲耐熱的，我養了一整甕。", "Heat-proof gu bugs — I keep a whole jar."]}}, "demonKing": {"zh": ["你終於爬到我面前了。", "可惜，這裡沒有光，也沒有出口。", "坐下吧——王座旁邊，剛好缺一具骸骨。"], "en": ["You've finally crawled before me.", "Pity. Here there is no light, and no exit.", "Sit. Beside the throne, a skeleton is missing."], "r": {"warrior": ["王座旁缺骸骨？那位置，留給你自己。", "Missing a skeleton? That spot's yours."], "warriorF": ["沒有出口？那就把你打成出口。", "No exit? Then I'll beat you into one."], "mage": ["沒有光？我這裡有——法球，亮起來。", "No light? I brought some — orbs, shine."], "mageF": ["巴爾，星光照不到的地方，我來照。", "Baal, where starlight can't reach, I will."], "necro": ["骸骨我多得是，你要哪一具陪你？", "I have skeletons to spare. Which one keeps you company?"], "necroF": ["冥蝶飛到王座了——牠說，你該退位了。", "A butterfly reached the throne — it says: abdicate."], "plague": ["魔王也會生病吧？我來幫你看看。", "Even demon kings get sick. Let me take a look."], "plagueF": ["母蠱在甕裡跳了——她說你的血，很香。", "Mother Gu is stirring — she says your blood smells sweet."]}}};
 const ELITE_TAUNT={"minotaur": ["哞——！你的骨頭，聽起來很脆！", "Moo—! Your bones sound crunchy!"], "darkKnight": ["拔劍吧。影子裡，沒有投降這個詞。", "Draw your sword. In the shadows, there's no surrender."], "ogre": ["嘿嘿……今天的晚餐，自己送上門了。", "Heh heh... tonight's dinner delivered itself."], "plagueBeast": ["嘶——靠近一點，讓我把病傳給你。", "Hiss— come closer. Let me share my sickness."], "deathKnight": ["你的靈魂，我先預訂了。", "Your soul. I've reserved it."], "twoHead": ["左頭：「打他！」右頭：「吃他！」——好，就這麼辦。", "Left head: 'Hit him!' Right head: 'Eat him!' — settled."], "demonLord": ["吾主在上看著呢，你最好死得好看一點。", "My lord watches from above. Die beautifully."], "voidBeast": ["虛空餓了。你，只是開胃菜。", "The void hungers. You're just the appetizer."], "fallenAngel": ["天堂不要我，地獄不敢收——你呢，想去哪？", "Heaven refused me, hell dares not take me — where will you go?"], "pyroHydra": ["砍掉一顆頭，我還你兩顆。試試看啊。", "Cut one head, I return two. Try me."], "infernoKnight": ["我的劍燒了三百年，你是下一塊柴。", "My sword has burned three hundred years. You're the next log."], "magmaTitan": ["轟——站穩了，小東西。", "Boom— stand firm, little thing."], "abyssGeneral": ["全軍聽令——把他，碾碎。", "All troops, hear me — crush him."], "nightmareBeast": ["閉上眼吧，我在你的夢裡等你。", "Close your eyes. I wait in your dreams."], "fallenSeraph": ["六翼已折，審判照舊——你，有罪。", "Six wings broken, judgment stands — you are guilty."]};
+
+BOSS_TAUNT.warden.r.werewolf=["牢房關不住我，獵人的籠子也一樣。","A cell can't hold me. Neither could the hunters' cage."];
+BOSS_TAUNT.plagueMother.r.werewolf=["你的孩子聞起來……不如我的獵物新鮮。","Your children smell... less fresh than my prey."];
+BOSS_TAUNT.spireKing.r.werewolf=["敕令劃掉名字？好啊，反正我本來就不記得。","Strike my name from the decree? Fine. I never remembered it anyway."];
+BOSS_TAUNT.abyssDragon.r.werewolf=["火烤狼肉？你先追得上我的影子再說。","Roast wolf? Catch my shadow first."];
+BOSS_TAUNT.demonKing.r.werewolf=["沒有光的地方，月亮會自己找路。","Where there is no light, the moon finds its own way."];
+const ELITE_TAUNT_WW={
+minotaur:[["哞！狼皮做地毯，剛剛好！","Moo! Wolf hide makes a fine rug!"],["牛排做晚餐，也剛剛好。","Steak makes a fine dinner, too."]],
+darkKnight:[["野獸也配握劍？","A beast, worthy of a sword?"],["騎士也配怕月亮？","A knight, worthy of fearing the moon?"]],
+ogre:[["嘿嘿，狼肉……有嚼勁。","Heh heh. Wolf meat... chewy."],["食人魔肉，應該也很耐咬。","Ogre meat should be chewy too."]],
+plagueBeast:[["靠近一點，讓我看看狼會不會生病。","Come closer. Let me see if wolves get sick."],["我聞到你了——你比病還臭。","I can smell you — you stink worse than disease."]],
+deathKnight:[["你的靈魂，野性難馴。","Your soul is hard to tame."],["那你最好牽緊一點。","Then hold the leash tight."]],
+twoHead:[["左頭：「是狗！」右頭：「是狼！」","Left head: 'A dog!' Right head: 'A wolf!'"],["你們兩個，先統一意見再打。","You two, agree first, then fight."]],
+demonLord:[["吾主說，野狗不准進王座廳。","My lord says stray dogs may not enter the throne hall."],["那我咬完你，再自己進去。","Then I'll bite you, and let myself in."]],
+voidBeast:[["虛空連月亮都能吞。","The void can swallow even the moon."],["吞吧，我在你肚子裡變身。","Swallow it. I'll transform in your belly."]],
+fallenAngel:[["被月亮詛咒的靈魂，真可憐。","A soul cursed by the moon. Pitiful."],["被天堂丟掉的，也沒好到哪。","Cast out of heaven isn't much better."]],
+pyroHydra:[["九張嘴，夠分一隻狼了。","Nine mouths — enough to share one wolf."],["一張嘴，夠咬斷九個脖子。","One mouth — enough to bite through nine necks."]],
+infernoKnight:[["銀劍在此，野獸，退下。","Silver sword here. Beast, stand down."],["拿銀的都這麼說——墳裡那些也是。","Everyone with silver says that. So did the ones in graves."]],
+magmaTitan:[["轟！小狼，別踩到岩漿。","Boom! Little wolf, don't step in the lava."],["大石頭，別被我啃出洞。","Big rock, don't let me gnaw a hole in you."]],
+abyssGeneral:[["全軍聽令——獵狼！","All troops, hear me — hunt the wolf!"],["來啊，我一個人包圍你們。","Come on. I'll surround you all by myself."]],
+nightmareBeast:[["閉上眼，我讓你夢見自己的名字。","Close your eyes. I'll let you dream your name."],["不用，我醒著也能找到答案。","No need. I'll find the answer awake."]],
+fallenSeraph:[["六翼審判，野獸有罪。","Six-winged judgment. The beast is guilty."],["罪名呢？咬你之前先念完。","The charge? Read it out before I bite."]],
+};
+/* Hunter Elite opening trash talk + class comeback (werewolf line kept for Admin/other encounters) */
+const HUNTER_TAUNT={t:["讓開。那頭野獸是我的獵物，連你一起算，也只是多一張皮。","Step aside. That beast is my prey — count you in, and it's just one more hide."],
+r:{warrior:["皮？你先問過我的劍答不答應。","A hide? Ask my sword first."],
+warriorF:["想剝皮？來啊，看誰先流血。","Want to skin someone? Come on — let's see who bleeds first."],
+mage:["獵人先生，你的銀網……防火嗎？","Mr. Hunter, is your silver net... fireproof?"],
+mageF:["多一張皮？你的回響聽起來很短命。","One more hide? Your echo sounds short-lived."],
+necro:["死掉的獵人，會是很聽話的僕人。","A dead hunter makes a very obedient servant."],
+necroF:["冥蝶說，你的靈魂味道很普通。","My ghost butterflies say your soul tastes ordinary."],
+plague:["你的肺聽起來不太健康，要我幫你看看嗎？","Your lungs don't sound healthy. Shall I take a look?"],
+plagueF:["我的蠱蟲，好像很喜歡你的血。","My gu bugs seem to like your blood."],
+werewolf:["你追了我這麼久……今天換我追你。","You've hunted me this long... today, I hunt you."]}};
 function tauntScene(kind,enemyId){
   if(enemyId==="trueBaal")return false;
   const en=LANG==="en", def=ENEMY[enemyId]; if(!def)return false;
@@ -11090,11 +11903,26 @@ function tauntScene(kind,enemyId){
     const r=B.r[G.cls]||B.r.warrior, clsDef=CLASSES[G.cls]||CLASSES.warrior;
     lines.push(Object.assign(who(r),{who:en?(EN[clsDef.name]||clsDef.name):clsDef.name,cls:"hero",
       style:"color:"+clsDef.color,art:clsDef.img}));
+  }else if(kind==="elite"&&G.cls==="werewolf"&&ELITE_TAUNT_WW[enemyId]){
+    const pair=ELITE_TAUNT_WW[enemyId], clsDef=CLASSES.werewolf;
+    lines=[Object.assign(who(pair[0]),{who:en?(EN[def.name]||def.name):def.name,cls:"baal"}),
+      Object.assign(who(pair[1]),{who:en?"Werewolf":"狼人",cls:"hero",
+        style:"color:"+clsDef.color,art:clsDef.img})];
+  }else if(kind==="elite"&&enemyId==="hunterElite"&&HUNTER_TAUNT.r[G.cls]){
+    const clsDef=CLASSES[G.cls]||CLASSES.warrior;
+    lines=[Object.assign(who(HUNTER_TAUNT.t),{who:en?(EN[def.name]||def.name):def.name,cls:"baal"}),
+      Object.assign(who(HUNTER_TAUNT.r[G.cls]),{who:en?(EN[clsDef.name]||clsDef.name):clsDef.name,cls:"hero",
+        style:"color:"+clsDef.color,art:clsDef.img})];
   }else if(kind==="elite"&&ELITE_TAUNT[enemyId]){
     lines=[Object.assign(who(ELITE_TAUNT[enemyId]),{who:en?(EN[def.name]||def.name):def.name,cls:"baal"})];
   }
   if(!lines)return false;
+  const actNum={warden:1,plagueMother:2,spireKing:3,abyssDragon:4,demonKing:5}[enemyId]||((typeof G!=="undefined"&&G&&G.act)||1);
+  const actZh=["一","二","三","四","五"][actNum-1]||actNum;
   v2StoryScene({art:"mon-"+enemyId,title:en?(EN[def.name]||def.name):def.name,lines:lines,skip:true,skipLast:true,
+    entrance:kind==="boss"?"boss":"elite",
+    plateName:en?(EN[def.name]||def.name):def.name,
+    plateSub:kind==="boss"?(en?("Act "+actNum+" Boss"):("第"+actZh+"章 Boss")):(en?"Elite":"精英"),
     onDone:()=>{closeModal();},onSkip:()=>{closeModal();}});
   return true;
 }
@@ -11105,10 +11933,13 @@ function v2TrueBaalDialogue(){
 function v2DlgShow(){
   const lines=V2_DIALOGUE[G.cls]||V2_DIALOGUE.warrior;
   const en=LANG==="en";
+  const dlgLines=(G.cls==="werewolf"?[]:[{t:en?"\u201c\u2026Another one has made it here.\u201d":"「……又有人，走到這裡了。」",who:en?"Baal":"巴爾",cls:"baal"}])
+      .concat(lines.map(l=>({t:en?"\u201c"+(EN[l[1]]||l[1])+"\u201d":"「"+l[1]+"」",who:en?(EN[l[0]]||l[0]):l[0],cls:l[0]==="巴爾"?"baal":"hero"})));
   v2StoryScene({art:"mon-trueBaal",title:en?"True Baal, the Lightless Demon King":"真・無光魔王巴爾",
-    lines:[{t:en?"\u201c\u2026Another one has made it here.\u201d":"「……又有人，走到這裡了。」",who:en?"Baal":"巴爾",cls:"baal"}]
-      .concat(lines.map(l=>({t:"「"+l[1]+"」",who:l[0],cls:l[0]==="巴爾"?"baal":"hero"}))),
-    skip:true,hint:en?"Tap ▾":"點擊 ▾",
+    lines:dlgLines,entrance:"boss",
+    plateName:en?"True Baal, the Lightless Demon King":"真・無光魔王巴爾",
+    plateSub:en?"Final Boss":"最終決戰",
+    skip:true,hint:en?"👣 Tap to continue":"👣 點按繼續",
     onDone:()=>{closeModal();},onSkip:()=>{closeModal();}});
 }
 function v2DlgNext(){
@@ -11145,6 +11976,14 @@ function v2StoryEnding(){
     m.story.plague=true;v2SaveMeta(m);
     v2StoryScene(Object.assign({},base,{title:en?"The Plague's Gift":"瘟疫的饋贈",
       lines:[fl,en?"Baal's poison blood seeps into your mask. From now on, at the start of every battle, all monsters gain 4 Poison.":"巴爾的毒血滲入你的面具。往後每場戰鬥開始，所有怪物先獲得 4 層中毒。"].filter(Boolean),
+      choices:[{label:en?"Settlement":"結算",fn:()=>{closeModal();gameOver(true);}}]}));
+  }else if(fam==="werewolf"){
+    m.story.werewolf="named";v2SaveMeta(m);addLobbyCoins(2000);
+    v2StoryScene(Object.assign({},base,{title:en?"🌕 The Name on the Collar":"🌕 項圈上的名字",
+      lines:[en?"Baal falls silent at last. With your claws you pry open the collar you have worn for as long as you can remember.":"巴爾終於沉默了。你用爪子撬開那個戴了不知多少年的項圈。",
+        fl,
+        en?"Inside, three characters are engraved, worn smooth by years: \u201cGao Long Ye.\u201d":"內側刻著三個字，被歲月磨得發亮：「高龍爺」。",
+        en?"You say it aloud. The moon, somewhere above the tower, seems to answer. You are not prey. You are Gao Long Ye. (+2000 Lobby Coins; from now on, Werewolf starts every battle with 1 Moon Phase)":"你把名字唸出聲。塔頂之上的月亮，像是回應了你。你不是獵物，你是高龍爺。（+2000 大廳金幣；往後狼人每場戰鬥開始時月相 +1）"].filter(Boolean),
       choices:[{label:en?"Settlement":"結算",fn:()=>{closeModal();gameOver(true);}}]}));
   }else gameOver(true);
 }
@@ -11476,6 +12315,96 @@ ART_FILES["mon-trueBaal"]="assets/mon-trueBaal.webp";
     el.classList.toggle("on",!!on);
   },400);
 })();
+
+/* ===== v2.1.0 EN ===== */
+Object.assign(EN,{
+"狼人登場：月相雙形態，全職業新卡框":"The Werewolf Arrives: Moon-Phase Dual Forms, New Card Frames for Every Class",
+"新職業「狼人」登場：人形打出攻擊牌累積月相，滿 5 格立刻變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），變身時回復生命。全部狼人卡都有人形與狼形兩種效果與卡圖，卡牌右側點 ♻️ 可預覽另一形態，放大卡牌同時顯示兩種形態":"New class: the Werewolf. In human form, playing Attack cards builds Moon Phase; at 5, transform into wolf form for the rest of this turn plus the next 2 full turns (then revert and gain 1 Weak), healing as you transform. Every Werewolf card has human and wolf effects and art — tap ♻️ on a card's right side to preview the other form, and enlarged cards show both forms.",
+"全職業統一新卡框：金邊、職業色標籤與類型標籤，手牌、獎勵、商店、牌組與放大檢視一致":"Unified new card frames for every class: gold borders, class-color labels and type labels, consistent across hand, rewards, shop, deck and enlarged view.",
+"狼形攻擊與狼型敵人的咬擊有專屬狼咬特效；存檔相容，舊存檔照常接著玩":"Wolf-form attacks and wolf enemies' bites get a dedicated bite effect. Bosses and elites now make an entrance — the camera pushes in and holds the pose before the trash talk, skippable with a tap. Saves stay compatible — old saves keep working.",
+"測試版":"Test Build","狼人":"Werewolf","人形":"Human Form","狼形":"Wolf Form","標記":"Mark","月相":"Moon Phase","變身":"Transform",
+"<b>月相變身</b>：人形打出攻擊牌累積 1 格月相，滿 5 格立刻變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），全部卡牌換成狼形效果（點卡牌右側 ♻️ 預覽另一形態）。人形防守抽牌、狼形多段吸血斬殺。未解鎖時需在事件中救下他，再到大廳商店免費領取。":"<b>Moon-Phase Transform</b>: In human form, playing Attack cards builds 1 Moon Phase; at 5, transform into wolf form for the rest of this turn plus the next 2 full turns (then revert and gain 1 Weak) and every card switches to its wolf effect (tap ♻️ to preview the other form). Human form defends and draws; wolf form multi-hits, drains and executes. Locked until you rescue him in an event, then claim him free in the Lobby Shop.",
+"狼牙項鍊":"Wolf Fang Collar","變身成狼形時回復 4 點生命。項圈內側刻著名字—高龍爺。":"When you transform into wolf form, heal 4 HP. Inside the collar, a name is engraved — Gao Long Ye.","獵人兜帽":"Hunter's Hood","獲得遺物「獵人兜帽」：每回合能量 +1":"Relic gained: Hunter's Hood — Gain 1 Energy each turn","獵人兜帽已經在你身上了，改拿走他的金幣 +":"You already wear the Hunter's Hood — you take his gold instead +","獵人的金幣 +":"Hunter's gold +","（獵人兜帽已持有）":" (Hunter's Hood already owned)","每回合能量 +1。狼人打敗獵人精英後，從他身上拿下的兜帽。":"Gain 1 Energy each turn. The hood taken from the Hunter Elite after the Werewolf defeated him.",
+"未解鎖 · 事件救下後大廳商店免費領取":"Locked · Rescue him in an event, then claim free in the Lobby Shop",
+"狼人需事件救下後大廳商店免費領取":"Werewolf: rescue him in an event, then claim free in the Lobby Shop",
+"狼人尚未解鎖：在事件中救下他，再到大廳商店免費領取":"Werewolf not unlocked yet: rescue him in an event, then claim him free in the Lobby Shop",
+"狼人的卡需先在事件中救下他、到大廳商店免費領取解鎖後才能選":"Werewolf cards require rescuing him in an event and claiming him free in the Lobby Shop first",
+"滿月！變身成狼形！（持續之後 2 個完整回合，結束變回人形並獲得 1 層虛弱）":"Full moon! Transformed into wolf form! (next 2 full turns, then revert and gain 1 Weak)",
+"月亮退去，變回人形。月相重新累積。":"The moon fades. Back to human form; Moon Phase builds anew.",
+"滿月變身！":"Full-Moon Transform!","變回人形":"Back to Human","標記！":"Marked!",
+"變身延長 1 回合":"Transform extended by 1 turn","攻擊牌費用 -1":"Attack cards cost -1",
+"四足疾奔：點一張手牌棄掉。":"Four-Legged Sprint: tap a card in hand to discard it.",
+"🎯標記":"🎯Marked",
+"獵人精英":"Hunter Elite","銀劍斬":"Silver Sword","銀網陷阱":"Silver Net Trap","銀弩連射":"Silver Crossbow","獵人架勢":"Hunter's Stance",
+"被困的狼人":"The Trapped Werewolf",
+"特殊事件":"Special Event",
+"林間傳來鐵鏈與低吼聲。一名獵人精英正用銀網困住一個半人半狼的身影，銀劍已經舉起。那雙眼睛看向你——不是求饒，是警告：別靠近，獵人連你也會一起殺。":"Chains and a low growl echo through the trees. A Hunter Elite has trapped a half-man, half-wolf figure in a silver net, silver sword raised. Those eyes look at you — not begging, but warning: stay back, or the hunter will kill you too.",
+"出手救他":"Rescue him","與獵人精英戰鬥（強度隨章節提升）；打贏後回大廳商店可免費領取狼人":"Fight the Hunter Elite (scales with the act); win, then claim the Werewolf free in the Lobby Shop",
+"轉身離開":"Walk away","你退回霧裡。身後，鐵鏈聲漸漸聽不見了。":"You retreat into the fog. Behind you, the chains fade from hearing.",
+"你救下了狼人！回主畫面大廳商店，免費領取解鎖「狼人」":"You rescued the Werewolf! Claim and unlock him free in the Lobby Shop on the main screen",
+"可免費領取":"Free to Claim","事件解鎖":"Event Unlock","免費領取":"Claim Free","免費領取狼人":"Claim Werewolf Free",
+"在事件中救下他後免費領取":"Rescue him in an event to claim free","尚未救下（事件中打贏獵人精英）":"Not rescued yet (beat the Hunter Elite in an event)",
+"已解鎖「狼人」！選角畫面可以選他出發了":"Werewolf unlocked! You can pick him on the class select screen",
+"以狼人出發":"Start as Werewolf","已解鎖，下一局在選角畫面選狼人":"Unlocked — pick the Werewolf next run on the class select screen",
+"月相變身：人形打出攻擊牌累積月相，滿 5 格變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），全部卡牌換成狼形效果（點 ♻️ 預覽另一形態）。85 生命，起始遺物「狼牙項鍊」，24 種雙形態卡。":"Moon-Phase Transform: human-form Attacks build Moon Phase; at 5, transform into wolf form for the rest of this turn plus the next 2 full turns (then revert and gain 1 Weak) and every card switches to its wolf effect (tap ♻️ to preview). 85 HP, starting relic Wolf Fang Collar, 24 dual-form cards.",
+"狼人已解鎖":"Werewolf unlocked","狼人可免費領取":"Werewolf free to claim",
+"月光凝視":"Moonlight Gaze","最後的獵人":"The Last Hunter","月下君王":"Moonlit King",
+"人形打出攻擊牌累積 1 格，滿 5 格立刻變身成狼形。":"Human-form Attacks build 1 Moon Phase; at 5, transform into wolf form at once.",
+"狼人人形打出攻擊牌時累積 1 格月相（多段攻擊只算 1 張），滿 5 格立刻變身成狼形，持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱。狼形期間不累積月相，變回人形後從 0 重新累積。頭像右上角的小月亮與下方 n/5 顯示目前月相。":"In human form, playing an Attack card builds 1 Moon Phase (multi-hit counts once); at 5 you transform into wolf form for the rest of this turn plus the next 2 full turns, then revert and gain 1 Weak. Wolf form builds no Moon Phase; after reverting, it builds from 0 again. The small moon at your portrait's top-right and the n/5 below it show your Moon Phase.",
+"月相滿 5 格變身成狼形，持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱。":"At 5 Moon Phase, transform into wolf form for the rest of this turn plus the next 2 full turns, then revert and gain 1 Weak.",
+"變身成狼形時，全部狼人卡換成狼形效果與卡圖，手牌會翻面；狼牙項鍊回復 4 點生命。變身持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱，月相重新累積。點卡牌右側 ♻️ 可以預覽另一形態，預覽不改變實際效果。":"When you transform, every Werewolf card switches to its wolf effect and art and your hand flips over; the Wolf Fang Collar heals 4 HP. The form lasts for the rest of this turn plus the next 2 full turns, then you revert, gain 1 Weak, and Moon Phase builds anew. Tap ♻️ on a card to preview the other form; previewing never changes the real effect.",
+"被標記的敵人受到你的攻擊傷害時，每一下額外 +2。":"Marked enemies take +2 extra damage from each of your attack hits.",
+"被標記的敵人（名字旁有 🎯標記）受到你的攻擊傷害時，每一下額外 +2，本場戰鬥有效。標記不會消退，同一名敵人重複標記不會疊加。":"A marked enemy (🎯Marked by its name) takes +2 extra damage from each of your attack hits, for this battle. Marks do not fade and do not stack on the same enemy.",
+"月相 / 變身（狼人）":"Moon Phase / Transform (Werewolf)",
+"人形打出攻擊牌累積 1 格月相（多段攻擊只算 1 張），滿 5 格立刻變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），全部狼人卡換成狼形效果與卡圖，變身時狼牙項鍊回復 4 點生命。狼形不累積月相，變回人形後重新累積。頭像右上角小月亮顯示月相（下方 n/5）；卡牌右側點 ♻️ 可預覽另一形態，不會誤觸選卡或出牌，放大卡牌同時顯示兩種形態。狼人需在事件中救下他、打贏獵人精英後，回大廳商店免費領取解鎖。":"Human-form Attacks build 1 Moon Phase (multi-hit counts once); at 5, transform into wolf form for the rest of this turn plus the next 2 full turns (then revert and gain 1 Weak) — every Werewolf card switches to its wolf effect and art, and the Wolf Fang Collar heals 4 HP. Wolf form builds no Moon Phase; after reverting it builds anew. The small moon at your portrait's top-right shows Moon Phase (n/5 below); tap ♻️ on a card's right side to preview the other form without misclicking, and enlarged cards show both forms. Rescue the Werewolf in an event and beat the Hunter Elite, then claim him free in the Lobby Shop.",
+"……獵人沒能留住你。":"...The hunters could not keep you.","你認識那些獵人？":"You know those hunters?",
+"我認識每個走進黑暗的人。包括……還沒想起自己名字的人。":"I know everyone who walks into the dark. Including... those who have not remembered their name.",
+"你知道我是誰？":"You know who I am?","知道。但答案，要用爪子來換。":"I do. But the answer must be traded for with claws.",
+"好。咬到你開口為止。":"Fine. I'll bite until you talk.",
+"揮拳":"Punch","利爪撕扯":"Claw Rend","架式":"Stance","厚皮":"Thick Hide","獵人直覺":"Hunter's Instinct","嗅血追獵":"Bloodscent Hunt",
+"月下呼吸":"Moonlit Breath","狂野咆哮":"Wild Roar","破綻看穿":"Spot the Opening","鎖喉":"Throat Lock",
+"短刀投擲":"Knife Throw","撲咬":"Pounce Bite","側身閃避":"Sidestep","四足疾奔":"Four-Legged Sprint","設陷阱":"Set Trap","伏擊":"Ambush",
+"包紮":"Bandage","舔舐傷口":"Lick Wounds","連環拳":"Chain Punches","亂爪":"Wild Claws","怒吼":"Roar","狼嚎":"Wolf Howl",
+"拾荒":"Scavenge","啃食":"Gnaw","銀製短劍":"Silver Shortsword","銀毒反噬":"Silver Backlash","血月凝視":"Blood Moon Gaze",
+"撕裂傷口":"Tear Wound","開膛":"Gut","守夜":"Night Watch","夜獵":"Night Hunt","忍耐":"Endure","狂怒釋放":"Unleash Fury",
+"追蹤獵物":"Track Prey","獵殺本能":"Killing Instinct","斷骨":"Bone Break","粉碎":"Crush",
+"滿月召喚":"Full Moon Call","血月降臨":"Blood Moon Descends","心臟吞噬":"Devour Heart","雙重人格":"Dual Persona","獸性解放":"Beast Unleashed",
+"無名之怒":"Nameless Rage","名字呼喚":"Name Calling",
+"抽 {draw} 張牌，月相 +1。":"Draw {draw} card(s), Moon Phase +1.",
+"造成 {dmg} 點傷害；若目標有易傷，抽 1 張牌。":"Deal {dmg} damage. If the target is Vulnerable, draw 1 card.",
+"獲得 {block} 點格擋與 {thornsN} 層荊棘（本回合）。":"Gain {block} Block and {thornsN} Thorns (this turn).",
+"造成 {dmg} 點傷害；若擊殺，回復 {healN} 點生命。":"Deal {dmg} damage. If it kills, heal {healN} HP.",
+"抽 {draw} 張牌，棄 1 張牌。":"Draw {draw} cards, discard 1 card.",
+"造成 {dmg} 點傷害；若目標有易傷，額外造成 {bonus} 點傷害。":"Deal {dmg} damage. If the target is Vulnerable, deal {bonus} more damage.",
+"回復 {heal} 點生命，抽 {draw} 張牌。消耗。":"Heal {heal} HP, draw {draw} card(s). Exhaust.",
+"造成 {dmg} 點傷害 {hits} 次，失去 {loseHp} 點生命。":"Deal {dmg} damage {hits} times. Lose {loseHp} HP.",
+"獲得 {energy} 點能量，抽 {draw} 張牌。消耗。":"Gain {energy} Energy, draw {draw} card(s). Exhaust.",
+"造成 {dmg} 點傷害；若擊殺，回復 {healN} 點生命。消耗。":"Deal {dmg} damage. If it kills, heal {healN} HP. Exhaust.",
+"造成 {dmg} 點傷害，失去 {loseHp} 點生命。":"Deal {dmg} damage. Lose {loseHp} HP.",
+"每回合第一次打出攻擊牌時，額外月相 +1。":"The first Attack card you play each turn builds 1 extra Moon Phase.",
+"獲得 {strN} 點力量（變回人形時移除）。":"Gain {strN} Strength (removed when you revert to human form).",
+"造成 {dmg} 點傷害；目標每有 1 層易傷，額外造成 {bonusPer} 點傷害。":"Deal {dmg} damage. Deal {bonusPer} more damage for each Vulnerable on the target.",
+"獲得 {block} 點格擋，抽 {draw} 張牌。":"Gain {block} Block, draw {draw} card(s).",
+"對所有敵人造成 {dmg} 點傷害。":"Deal {dmg} damage to ALL enemies.",
+"每有 1 格月相，獲得 {blockPer} 點格擋。":"Gain {blockPer} Block for each Moon Phase.",
+"獲得 {energy} 點能量，失去 {loseHp} 點生命。":"Gain {energy} Energy. Lose {loseHp} HP.",
+"標記一名敵人；你對其造成的攻擊傷害 +2（本場戰鬥）。":"Mark an enemy; your attack damage to it is +2 (this battle).",
+"標記一名敵人；你對其造成的攻擊傷害 +2（本場戰鬥）。抽 1 張牌。":"Mark an enemy; your attack damage to it is +2 (this battle). Draw 1 card.",
+"對被標記敵人造成 {dmg} 點傷害並抽 1 張牌；若未標記，改為標記。":"Deal {dmg} damage to a marked enemy and draw 1 card; if it is not marked, mark it instead.",
+"造成 {dmg} 點傷害 {hits} 次，給予 {weak} 層虛弱。":"Deal {dmg} damage {hits} times. Apply {weak} Weak.",
+"月相直接填滿並變身。消耗。":"Fill Moon Phase and transform. Exhaust.",
+"抽 {draw} 張牌。月相直接填滿並變身。消耗。":"Draw {draw} card(s). Fill Moon Phase and transform. Exhaust.",
+"變身延長 1 回合，所有敵人獲得 {vuln} 層易傷。消耗。":"Extend your transform by 1 turn. ALL enemies gain {vuln} Vulnerable. Exhaust.",
+"每回合開始抽 1 張牌；打出攻擊牌時獲得 {blockN} 點格擋。":"At the start of your turn, draw 1 card. When you play an Attack card, gain {blockN} Block.",
+"攻擊牌傷害 +{powN}；每回合第一次擊殺敵人時回復 {healN} 點生命。":"Attack cards deal +{powN} damage. The first time you kill an enemy each turn, heal {healN} HP.",
+"造成 {dmg} 點傷害；若擊殺，最大生命 +{maxHpGain}。":"Deal {dmg} damage. If it kills, Max HP +{maxHpGain}.",
+"造成 {dmg} 點傷害；若擊殺，最大生命 +{maxHpGain} 並回復 {healN} 點生命。":"Deal {dmg} damage. If it kills, Max HP +{maxHpGain} and heal {healN} HP.",
+"抽 {draw} 張牌，月相 +2。消耗。":"Draw {draw} cards, Moon Phase +2. Exhaust.",
+"本回合攻擊牌費用 -1（最低 0）。消耗。":"Attack cards cost -1 this turn (min 0). Exhaust.",
+"抽 {draw} 張牌。本回合攻擊牌費用 -1（最低 0）。消耗。":"Draw {draw} card(s). Attack cards cost -1 this turn (min 0). Exhaust.",
+"造成 {dmg} 點傷害；每有 1 格月相，額外造成 {bonusPer} 點傷害。":"Deal {dmg} damage. Deal {bonusPer} more damage for each Moon Phase.",
+"造成 {dmg} 點傷害 {hits} 次；若目標生命低於 30%，改為 {hitsLow} 次。":"Deal {dmg} damage {hits} times; if the target is below 30% HP, {hitsLow} times instead.",
+});
 
 applyLangChrome();
 render();
