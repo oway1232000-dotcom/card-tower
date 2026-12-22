@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.1.1">
-<!-- GAME_VERSION="2.1.1" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.2.0">
+<!-- GAME_VERSION="2.2.0" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -668,6 +668,16 @@ body.aiming-card .enemy.drop-target{border-color:rgba(255,42,42,.65);background:
   animation:nodePulse 1.6s infinite}
 .treasure-chest svg{width:96px;height:96px}
 .treasure-chest:hover{border-color:var(--gold)}
+/* v2.2.0 遺物合成 */
+.synth-hint{color:#a8cdf5;font-weight:700}
+.recipe-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #3d4568;border-radius:13px;background:linear-gradient(180deg,#22273c,#1a1e2e);margin-bottom:9px;text-align:left;width:100%}
+.recipe-row .ric{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3a3320,#211d12);border:1px solid #6b551f;color:var(--gold2)}
+.recipe-row .ric svg{width:26px;height:26px}
+.recipe-row.locked{opacity:.55}
+.recipe-row.locked .ric{filter:grayscale(1) brightness(.6)}
+.recipe-row b{font-size:15px}
+.recipe-row small{display:block;color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:2px}
+.recipe-mats{color:#cfe3ff;font-size:12.5px;font-weight:700}
 
 
 .variant-switch{--vs-p:0;position:relative;display:flex;height:52px;border-radius:999px;cursor:pointer;
@@ -1414,8 +1424,6 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
 .gcard.zoom-card .ww-dual .kw{color:#ffd76a}
 @keyframes wwCardFlip{0%{transform:rotateY(88deg) scale(.96)}100%{transform:rotateY(0) scale(1)}}
 .hand .gcard.ww-flip-anim{animation:wwCardFlip .5s ease-out both}
-.test-badge{display:inline-block;margin-left:7px;padding:1px 8px;border-radius:999px;font-size:11px;white-space:nowrap;
-  font-weight:900;color:#0d0f16;background:linear-gradient(180deg,#cfe3ff,#9fb6d9);vertical-align:1px}
 @media (max-width:680px){
   .gcard .card-name{padding-left:34px;padding-right:7px;font-size:11.5px;letter-spacing:0;white-space:nowrap}
   .hand .gcard .card-name{padding-left:30px;padding-right:5px;font-size:11px}
@@ -1657,8 +1665,13 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.1.1";
+const GAME_VERSION="2.2.0";
 const CHANGELOG=[
+  {version:"2.2.0",date:"2026-12-22",title:"遺物合成登場：32 條配方，休息處開爐",notes:[
+    "新增遺物合成：全遊戲 32 條配方，湊齊相配的遺物後，在休息處選擇「合成遺物」即可合成更強的合成遺物（與休息／鍛造互斥，合成後直接出發；按配方先跳確認，取消不消耗材料）。合成遺物不會出現在隨機獎勵或商店裡，也不能再當材料",
+    "材料遺物的說明下方會出現合成提示，戰鬥獎勵與商店商品也看得到；設定新增「配方圖鑑」，未湊齊的成品以剪影呈現，湊齊或合成過就顯示完整效果",
+    "配方圖鑑分階段獎勵：合成過 8／16／24／32 種合成遺物，各獲得 500 大廳金幣（合計 2000，每階段一次性，跨局累積）；存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.1.0",date:"2026-12-21",title:"狼人登場：月相雙形態，全職業新卡框",notes:[
     "新職業「狼人」登場：人形打出攻擊牌累積月相，滿 5 格立刻變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），變身時回復生命。全部狼人卡都有人形與狼形兩種效果與卡圖，卡牌右側點 ♻️ 可預覽另一形態，放大卡牌同時顯示兩種形態",
     "全職業統一新卡框：金邊、職業色標籤與類型標籤，手牌、獎勵、商店、牌組與放大檢視一致",
@@ -3455,7 +3468,7 @@ const ZH_CN_PAIRS="軟软簽签禮礼兌兑週周僅仅麵面紙纸劇剧鑄铸�
 const ZH_CN_MAP={};
 for(let i=0;i<ZH_CN_PAIRS.length;i+=2) ZH_CN_MAP[ZH_CN_PAIRS[i]]=ZH_CN_PAIRS[i+1];
 const ZH_CN_PHRASES=[
-["滑鼠","鼠标"],["視窗","窗口"],["匯入","导入"],["匯出","导出"],["設定","设置"],
+["圖鑑","图鉴"],["滑鼠","鼠标"],["視窗","窗口"],["匯入","导入"],["匯出","导出"],["設定","设置"],
 ["預設","默认"],["檔案","文件"],["佇列","队列"],["機率","几率"],["裝置","设备"],
 ["支援","支持"],["檢視","查看"],["螢幕","屏幕"],["觸控","触摸"],["儲存","保存"],
 ["點選","点击"],["搜尋","搜索"],["迴圈","循环"],["資料","数据"],["品質","质量"],
@@ -5060,12 +5073,231 @@ const RELIC_LIST=[
 {id:"snecko",name:"蛇眼",icon:"eye",tier:"boss",desc:"每回合額外抽 2 張牌。抽到的牌費用隨機變為 0–3（無法打出的牌除外）。"},
 {id:"iceCream",name:"冰淇淋",icon:"snow",tier:"boss",desc:"未用完的能量保留到下一回合。"},
 {id:"runicPyramid",name:"符文金字塔",icon:"tower",tier:"boss",desc:"回合結束時不再棄掉手牌。"},
+{id:"synEverLantern",name:"永明燈籠",icon:"lantern",tier:"uncommon",synth:1,desc:"合成遺物。戰鬥第一回合開始時，獲得 1 點額外能量並抽 1 張牌；每逢第 3 的倍數回合開始時，獲得 1 點能量。花在燈下，永遠是春天。"},
+{id:"synThornAnchor",name:"荊棘船錨",icon:"anchor",tier:"uncommon",synth:1,desc:"合成遺物。戰鬥第一回合開始時，獲得 12 點格擋與 4 層荊棘。錨沉下去的地方，沒人敢靠近。"},
+{id:"synWall",name:"不滅城牆",icon:"shield",tier:"rare",synth:1,desc:"合成遺物。回合開始時格擋只減少 15 點；每次失去生命時，下回合開始獲得 5 點格擋。"},
+{id:"synNinja",name:"忍者雙刃",icon:"sword",tier:"rare",synth:1,desc:"合成遺物。本場戰鬥中每打出 3 張攻擊牌，獲得 1 點力量與 1 點敏捷。一明一暗，剛剛好。"},
+{id:"synOrchard",name:"果園籃",icon:"apple",tier:"uncommon",synth:1,desc:"合成遺物。合成時最大生命 +5 並回復 5 點生命；在休息處休息時額外回復 5 點生命。籃子底下還藏著一顆。"},
+{id:"synBloodHeart",name:"血肉之心",icon:"heart",tier:"rare",synth:1,desc:"合成遺物。每場戰鬥開始時回復 3 點生命；戰鬥結束時若生命不高於一半，回復 15 點生命。它還在跳。"},
+{id:"synVault",name:"巨口金庫",icon:"coin",tier:"rare",synth:1,desc:"合成遺物。每場戰鬥勝利後獲得 10 金幣；你獲得的金幣增加 35%。"},
+{id:"synHunterPouch",name:"獵人藥囊",icon:"potion",tier:"uncommon",synth:1,desc:"合成遺物。藥水欄位 +2。戰鬥勝利後必定掉落藥水，且有機會是稀有藥水。"},
+{id:"synBackpack",name:"博學背包",icon:"cards",tier:"uncommon",synth:1,desc:"合成遺物。戰鬥第一回合開始時，額外抽 3 張牌；累計每打出 10 張牌（跨戰鬥計算），抽 1 張牌。"},
+{id:"synAshTree",name:"灰燼世界樹",icon:"leaf",tier:"rare",synth:1,desc:"合成遺物。每當你消耗一張牌，將一張隨機職業牌加入手牌，並對所有敵人造成 4 點傷害。燒掉的，長回來了。"},
+{id:"synLucidDream",name:"清醒夢",icon:"moon",tier:"boss",synth:1,energy:1,desc:"合成遺物。每回合能量 +1。在休息處可以回復生命，但只回復一半。睡不著，就在夢裡醒著。"},
+{id:"synWholeCrown",name:"完整王冠",icon:"crown",tier:"boss",synth:1,energy:1,desc:"合成遺物。每回合能量 +1。卡牌獎勵選項恢復正常。"},
+{id:"synPerpetualGear",name:"永動齒輪",icon:"refresh",tier:"rare",synth:1,desc:"合成遺物。累計每打出 10 張攻擊牌（跨戰鬥計算），獲得 1 點能量；累計每將棄牌堆洗回抽牌堆 3 次（跨戰鬥計算），獲得 2 點能量並抽 1 張牌。"},
+{id:"synKongoTorii",name:"金剛鳥居",icon:"tower",tier:"rare",synth:1,desc:"合成遺物。每次失去生命時，少失去 1 點；受到 5 點或以下的攻擊傷害時，該傷害改為 1 點（格擋計算前）。"},
+{id:"synFatePuzzle",name:"命運拼圖",icon:"puzzle",tier:"rare",synth:1,desc:"合成遺物。每場戰鬥第一次失去生命時，防止該次生命損失，並抽 3 張牌。"},
+{id:"synIncense",name:"不滅香火",icon:"candle",tier:"rare",synth:1,desc:"合成遺物。每逢第 6 的倍數回合開始時，獲得 1 層無形（受到的傷害變為 1，撐過該回合敵人的攻擊）；每場戰鬥第一次失去生命時，防止該次生命損失。"},
+{id:"synFuma",name:"風魔三件套",icon:"wind",tier:"rare",synth:1,desc:"合成遺物。本場戰鬥中每打出 3 張攻擊牌，獲得 1 點力量、1 點敏捷與 6 點格擋。"},
+{id:"synBloodVajra",name:"血怒金剛杵",icon:"zap",tier:"uncommon",synth:1,desc:"合成遺物。每場戰鬥開始時獲得 1 點力量；戰鬥中生命不高於一半時，力量再 +4。"},
+{id:"synDecayHourglass",name:"衰敗沙漏",icon:"hourglass",tier:"uncommon",synth:1,desc:"合成遺物。每場戰鬥開始時，所有敵人獲得 1 層易傷；每回合開始時對所有敵人造成 4 點傷害。"},
+{id:"synScholarBlade",name:"學者之刃",icon:"sword",tier:"uncommon",synth:1,desc:"合成遺物。本場戰鬥中每打出 3 張技能牌，對所有敵人造成 6 點傷害；累計每打出 10 張牌（跨戰鬥計算），抽 1 張牌。"},
+{id:"synFeast",name:"豐收盛宴",icon:"apple",tier:"rare",synth:1,desc:"合成遺物。合成時最大生命 +8 並回復 8 點生命（材料已給的最大生命不扣回）；在休息處休息時額外回復 10 點生命。"},
+{id:"synSleepFeather",name:"安眠之羽",icon:"feather",tier:"uncommon",synth:1,desc:"合成遺物。在休息處休息時額外回復 12 點生命；進入休息處時，牌組每有 5 張牌回復 2 點生命。"},
+{id:"synDharmaWheel",name:"梵音法輪",icon:"wheel",tier:"uncommon",synth:1,desc:"合成遺物。卡牌獎勵多 1 個選項；跳過卡牌獎勵時回復 4 點生命。"},
+{id:"synGuildBadge",name:"商會徽章",icon:"shop",tier:"uncommon",synth:1,desc:"合成遺物。商店商品 8 折；商店移除卡牌固定 50 金幣，每間商店第一次移除再半價（25 金幣）。"},
+{id:"synBlackGoldCard",name:"黑金會員卡",icon:"cards",tier:"rare",synth:1,desc:"合成遺物。商店所有商品半價；每間商店可免費移除 1 張牌。"},
+{id:"synAlchemistPouch",name:"煉金大師腰包",icon:"potion",tier:"rare",synth:1,desc:"合成遺物。藥水欄位 +3。大多數藥水效果翻倍（複製藥水、液態記憶、賭徒藥水、煙霧彈與精靈瓶除外）。"},
+{id:"synVoodooCodex",name:"巫毒典籍",icon:"book",tier:"rare",synth:1,desc:"合成遺物。戰鬥開始時，牌組中每有一張詛咒牌，獲得 1 點力量；每回合第一張費用 2 以上的攻擊牌會打出兩次。"},
+{id:"synFateLibrary",name:"命運圖書館",icon:"book",tier:"boss",synth:1,desc:"合成遺物。每回合額外抽 2 張牌。抽到的牌費用隨機變為 0–3（無法打出的牌除外）。回合結束時不再棄掉手牌。"},
+{id:"synForgeHammer",name:"鍛造之錘",icon:"hammer",tier:"boss",synth:1,energy:1,desc:"合成遺物。每回合能量 +1。在休息處可以鍛造，但改為隨機升級牌組中 1 張攻擊牌。"},
+{id:"synGoldEctoplasm",name:"黃金靈質",icon:"ghost",tier:"boss",synth:1,energy:1,desc:"合成遺物。每回合能量 +1。可以獲得金幣，且你獲得的金幣增加 25%。"},
+{id:"synDionysusBelt",name:"酒神腰帶",icon:"potion",tier:"boss",synth:1,energy:1,desc:"合成遺物。每回合能量 +1。可以獲得藥水，藥水欄位 +2。"},
+{id:"synPureCore",name:"純淨核心",icon:"gem",tier:"boss",synth:1,energy:1,desc:"合成遺物。每回合能量 +1，沒有任何代價。由任意兩件 Boss 能量遺物合成。"},
 ];
 ICON_PATHS.puzzle='<path d="M10 4a2 2 0 1 1 4 0h6v6a2 2 0 1 0 0 4v6h-6a2 2 0 1 1-4 0H4v-6a2 2 0 1 0 0-4V4z"/>';
 const RELIC={}; RELIC_LIST.forEach(r=>RELIC[r.id]=r);
 function hasRelic(id){ return !!(typeof G!=="undefined"&&G&&G.relics.includes(id)); }
+/* ===== v2.2.0 遺物合成 ===== */
+const SYNTH_RECIPES=[
+ {out:"synEverLantern",mats:["lantern","happyFlower"]},
+ {out:"synThornAnchor",mats:["anchor","bronzeScales"]},
+ {out:"synWall",mats:["calipers","selfClay"]},
+ {out:"synNinja",mats:["kunai","shuriken"]},
+ {out:"synOrchard",mats:["strawberry","pear"]},
+ {out:"synBloodHeart",mats:["bloodVial","meatBone"]},
+ {out:"synVault",mats:["mawBank","goldenIdol"]},
+ {out:"synHunterPouch",mats:["potionBelt","whiteBeast"]},
+ {out:"synBackpack",mats:["bagPrep","inkBottle"]},
+ {out:"synAshTree",mats:["deadBranch","charonAshes"]},
+ {out:"synLucidDream",mats:["coffee","dreamCatcher"]},
+ {out:"synWholeCrown",mats:["brokenCrown","prayerWheel"]},
+ {out:"synPerpetualGear",mats:["nunchaku","sundial"]},
+ {out:"synKongoTorii",mats:["tungsten","torii"]},
+ {out:"synFatePuzzle",mats:["helix","centennial"]},
+ {out:"synIncense",mats:["incense","helix"]},
+ {out:"synFuma",mats:["kunai","shuriken","ornamentalFan"]},
+ {out:"synBloodVajra",mats:["vajra","redSkull"]},
+ {out:"synDecayHourglass",mats:["bagMarbles","mercury"]},
+ {out:"synScholarBlade",mats:["letterOpener","inkBottle"]},
+ {out:"synFeast",mats:["strawberry","pear","mango"]},
+ {out:"synSleepFeather",mats:["dreamCatcher","eternalFeather"]},
+ {out:"synDharmaWheel",mats:["singingBowl","prayerWheel"]},
+ {out:"synGuildBadge",mats:["courier","smilingMask"]},
+ {out:"synBlackGoldCard",mats:["membership","courier"]},
+ {out:"synAlchemistPouch",mats:["sacredBark","potionBelt"]},
+ {out:"synVoodooCodex",mats:["duvu","necronomicon"]},
+ {out:"synFateLibrary",mats:["snecko","runicPyramid"]},
+ {out:"synForgeHammer",mats:["fusionHammer","whetstone"]},
+ {out:"synGoldEctoplasm",mats:["ectoplasm","goldenIdol"]},
+ {out:"synDionysusBelt",mats:["sozu","potionBelt"]},
+ {out:"synPureCore",mats:["coffee","brokenCrown","fusionHammer","ectoplasm","sozu"],anyTwo:true},
+];
+const SYNTH_BOSS_ENERGY=["coffee","brokenCrown","fusionHammer","ectoplasm","sozu"];
+function synthMatsOwned(r){ return r.mats.filter(m=>G&&G.relics.includes(m)); }
+function synthRecipeReady(r){ return !!G&&!G.relics.includes(r.out)&&(r.anyTwo?synthMatsOwned(r).length>=2:r.mats.every(m=>G.relics.includes(m))); }
+function synthMatsLabel(r){
+  if(r.anyTwo) return "任意兩件 Boss 能量遺物（"+SYNTH_BOSS_ENERGY.map(id=>RELIC[id].name).join("／")+"）";
+  return r.mats.map(m=>RELIC[m].name).join(" ＋ ");
+}
+/* 合成圖鑑：跨局永久記錄（存 v2Meta，存檔碼一併帶走）；32 種分四階段等比獎勵，每階段 +500，合計 2000 大廳金幣 */
+const SYNTH_CODEX_STAGES=[8,16,24,32];
+const SYNTH_CODEX_STAGE_REWARD=500;
+const SYNTH_CODEX_REWARD=2000;
+function synthCodexNormalize(cx){
+  if(!cx||typeof cx!=="object") cx={};
+  if(!cx.done||typeof cx.done!=="object") cx.done={};
+  if(!Array.isArray(cx.stagesClaimed)) cx.stagesClaimed=[];
+  cx.stagesClaimed=SYNTH_CODEX_STAGES.filter(n=>cx.stagesClaimed.includes(n));
+  /* 舊制相容：已領過「湊滿 2000」的存檔，四階段視為全領，不可再領 */
+  if(cx.rewardClaimed) cx.stagesClaimed=SYNTH_CODEX_STAGES.slice();
+  cx.rewardClaimed=cx.stagesClaimed.length>=SYNTH_CODEX_STAGES.length;
+  return cx;
+}
+function synthCodexSync(newId){
+  const m=v2Meta();
+  m.synthCodex=synthCodexNormalize(m.synthCodex);
+  const cx=m.synthCodex;
+  const valid=new Set(SYNTH_RECIPES.map(r=>r.out));
+  Object.keys(cx.done).forEach(id=>{ if(!valid.has(id)||!cx.done[id]) delete cx.done[id]; });
+  /* 舊測試存檔補登：目前這局與兩個存檔槽裡已有的合成遺物都算已合成 */
+  const backfill=relics=>{ if(Array.isArray(relics)) relics.forEach(id=>{ if(valid.has(id)) cx.done[id]=true; }); };
+  if(typeof G!=="undefined"&&G) backfill(G.relics);
+  try{ [1,2].forEach(slot=>{ const d=readSave(slot); if(d&&d.game) backfill(d.game.relics); }); }catch(e){}
+  if(newId&&valid.has(newId)) cx.done[newId]=true;
+  const count=Object.keys(cx.done).length;
+  const justStages=SYNTH_CODEX_STAGES.filter(n=>count>=n&&!cx.stagesClaimed.includes(n));
+  justStages.forEach(n=>cx.stagesClaimed.push(n));
+  cx.stagesClaimed=SYNTH_CODEX_STAGES.filter(n=>cx.stagesClaimed.includes(n));
+  cx.rewardClaimed=cx.stagesClaimed.length>=SYNTH_CODEX_STAGES.length;
+  v2SaveMeta(m);
+  const justReward=justStages.length*SYNTH_CODEX_STAGE_REWARD;
+  if(justReward>0) addLobbyCoins(justReward);
+  return {done:cx.done,count:count,total:SYNTH_RECIPES.length,stagesClaimed:cx.stagesClaimed.slice(),
+    justStages:justStages,justReward:justReward,justClaimed:justStages.length>0,rewardClaimed:!!cx.rewardClaimed};
+}
+function synthCodexPeek(){
+  const cx=synthCodexNormalize(JSON.parse(JSON.stringify(v2Meta().synthCodex||{})));
+  const valid=new Set(SYNTH_RECIPES.map(r=>r.out));
+  const count=Object.keys(cx.done||{}).filter(id=>valid.has(id)&&cx.done[id]).length;
+  const nextStage=SYNTH_CODEX_STAGES.find(n=>count<n&&!cx.stagesClaimed.includes(n))||null;
+  return {count:count,total:SYNTH_RECIPES.length,stagesClaimed:cx.stagesClaimed,nextStage:nextStage,rewardClaimed:!!cx.rewardClaimed};
+}
+function synthRecipesFor(id){ return SYNTH_RECIPES.filter(r=>r.mats.includes(id)); }
+function synthHintText(id){
+  const rs=synthRecipesFor(id);
+  if(!rs.length) return "";
+  return rs.map(r=>{
+    if(r.anyTwo) return "似乎能與另一件 Boss 能量遺物合成「"+RELIC[r.out].name+"」";
+    const others=r.mats.filter(m=>m!==id);
+    return "似乎能與「"+others.map(m=>RELIC[m].name).join("」與「")+"」合成";
+  }).join("；");
+}
+function synthHintHTML(id){
+  const t=synthHintText(id);
+  return t?`<span class="synth-hint">⚗️ ${esc(t)}</span>`:"";
+}
+function synthAvailable(){
+  if(!G) return [];
+  return SYNTH_RECIPES.filter(synthRecipeReady);
+}
+function showSynthMenu(){
+  const avail=synthAvailable();
+  if(!avail.length){
+    openModal(`<h2>⚗️ 合成遺物</h2><p class="modal-sub">目前沒有材料齊全的配方。湊齊相配的遺物後，在休息處就能合成（與休息／鍛造互斥，合成後直接出發）。材料遺物的說明下方會有提示，設定裡也有配方圖鑑。</p>
+    <div class="center-actions"><button class="btn" onclick="showRecipeCodex()">查看配方圖鑑</button><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
+    return;
+  }
+  openModal(`<h2>⚗️ 合成遺物</h2><p class="modal-sub">選擇要合成的配方。合成會消耗材料，本次休息不能再休息或鍛造，合成後直接出發。按配方會先跳確認，取消不消耗。</p>
+  ${avail.map(r=>{const o=RELIC[r.out];return `<button type="button" class="recipe-row" onclick="confirmSynth('${r.out}')">
+    <span class="ric">${icon(o.icon)}</span><span><b>${esc(o.name)}</b>
+    <span class="recipe-mats">${esc(synthMatsLabel(r))} → ${esc(o.name)}</span>
+    <small>${kwText(o.desc)}</small></span></button>`;}).join("")}
+  <div class="center-actions"><button class="btn" onclick="closeModal()">取消，留在休息處</button></div>`);
+}
+function confirmSynth(outId,chosenCsv){
+  const r=SYNTH_RECIPES.find(x=>x.out===outId); if(!r) return;
+  const o=RELIC[outId];
+  if(!synthRecipeReady(r)){ toast("材料不齊全，無法合成"); return; }
+  let mats;
+  if(r.anyTwo){
+    const owned=synthMatsOwned(r);
+    if(chosenCsv) mats=chosenCsv.split(",").filter(id=>owned.includes(id));
+    else if(owned.length===2) mats=owned;
+    else{
+      const combos=[];
+      for(let i=0;i<owned.length;i++) for(let j=i+1;j<owned.length;j++) combos.push([owned[i],owned[j]]);
+      openModal(`<h2>⚗️ 合成「${esc(o.name)}」</h2><p class="modal-sub">你有 ${owned.length} 件 Boss 能量遺物，選擇要消耗的兩件（合成後每回合能量 +1、無代價，等於用 1 點能量換掉兩個代價）。按組合會先跳確認，取消不消耗。</p>
+      ${combos.map(c=>`<button type="button" class="recipe-row" onclick="confirmSynth('${r.out}','${c.join(",")}')">
+        <span class="ric">${icon(o.icon)}</span><span><b>${c.map(id=>esc(RELIC[id].name)).join(" ＋ ")}</b>
+        <span class="recipe-mats">消耗這兩件 → ${esc(o.name)}</span></span></button>`).join("")}
+      <div class="center-actions"><button class="btn" onclick="showSynthMenu()">取消，回到配方清單</button></div>`);
+      return;
+    }
+    if(!mats||mats.length!==2){ toast("材料不齊全，無法合成"); return; }
+  }else mats=r.mats.slice();
+  openConfirm({
+    title:"合成「"+o.name+"」？",
+    bodyHTML:confirmItemHTML(o.icon,null,o.desc)+
+      `<p class="confirm-desc">材料「${mats.map(m=>RELIC[m].name).join("」與「")}」會被消耗，換成「${o.name}」。本次休息不能再休息或鍛造，合成後直接出發。按確認才合成；按取消回到配方清單，不消耗材料。</p>`,
+    confirmLabel:"確認合成",
+    cancelLabel:"取消重選",
+    onConfirm:()=>{
+      if(!synthRecipeReady(r)||!mats.every(m=>G.relics.includes(m))) return;
+      mats.forEach(m=>{ G.relics=G.relics.filter(x=>x!==m); });
+      gainRelic(outId,true);
+      const codex=synthCodexSync(outId);
+      SFX.victory();
+      if(codex.justStages.length){
+        const complete=codex.count>=codex.total;
+        openModal(`<h2>${complete?"🎉 合成圖鑑完成！":"🎉 合成圖鑑階段獎勵！"}</h2><p class="modal-sub">「${esc(o.name)}」合成成功，圖鑑進度 <b>${codex.count}/${codex.total}</b>，達成階段 ${codex.justStages.map(n=>n+"/"+codex.total).join("、")}。<br>階段獎勵 <b>+${codex.justReward} 大廳金幣</b>已入帳，目前 ${lobbyCoins()} 大廳金幣。</p>
+        <div class="center-actions"><button class="btn btn-primary" onclick="closeModal();gotoMap()">繼續爬塔</button></div>`);
+      }else{
+        closeModal();
+        toast("合成成功：「"+o.name+"」（圖鑑 "+codex.count+"/"+codex.total+"）");
+        gotoMap();
+      }
+    },
+    onCancel:()=>showSynthMenu()
+  });
+}
+function showRecipeCodex(){
+  const owned=G?G.relics:[];
+  const codex=synthCodexSync();
+  if(codex.justStages.length){ SFX.victory(); toast("🎉 合成圖鑑階段獎勵！+"+codex.justReward+" 大廳金幣"); }
+  const stageLine=SYNTH_CODEX_STAGES.map(n=>{
+    const claimed=codex.stagesClaimed.includes(n);
+    return `<span class="synth-hint">${claimed?"✓":"○"} ${n}/${codex.total}：+${SYNTH_CODEX_STAGE_REWARD} 大廳金幣${claimed?"（已領取）":""}</span>`;
+  }).join("　");
+  openModal(`<h2>⚗️ 配方圖鑑</h2><p class="modal-sub">圖鑑進度 <b>${codex.count}/${codex.total}</b> · 分階段獎勵（每階段一次性，合計 2000 大廳金幣）：<br>${stageLine}<br>湊齊材料後，在休息處選擇「合成遺物」即可合成（與休息／鍛造互斥）。合成遺物不能再當材料，也不會出現在隨機獎勵或商店裡。</p>
+  ${SYNTH_RECIPES.map(r=>{
+    const o=RELIC[r.out];
+    const haveOut=owned.includes(r.out);
+    const haveMats=r.mats.filter(m=>owned.includes(m)).length;
+    const ready=r.anyTwo?haveMats>=2:haveMats===r.mats.length;
+    const known=!!codex.done[r.out]||haveOut||ready;
+    const matsLabel=r.anyTwo?synthMatsLabel(r):r.mats.map(m=>(owned.includes(m)?"✓ ":"")+esc(RELIC[m].name)).join(" ＋ ");
+    return `<div class="recipe-row ${known?"":"locked"}">
+      <span class="ric">${icon(known?o.icon:"question")}</span><span>
+      <b>${known?esc(o.name):"？？？"}${codex.done[r.out]?' <span class="synth-hint">✓ 已合成</span>':""}</b>
+      <span class="recipe-mats">${matsLabel} → ${known?esc(o.name):"？？？"}</span>
+      <small>${known?kwText(o.desc):"尚未湊齊材料，成品還是個謎。材料遺物的說明下方會有合成提示。"}</small></span></div>`;
+  }).join("")}
+  <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">關閉</button></div>`);
+}
 function randomRelic(tiers){
-  const pool=RELIC_LIST.filter(r=>tiers.includes(r.tier)&&!r.retired&&!G.relics.includes(r.id));
+  const pool=RELIC_LIST.filter(r=>tiers.includes(r.tier)&&!r.retired&&!r.synth&&!G.relics.includes(r.id));
   return pool.length?pick(pool):null;
 }
 
@@ -5822,8 +6054,8 @@ function availableNodes(){
 }
 
 function gainGold(n){
-  if(hasRelic("ectoplasm")) return 0;
-  if(hasRelic("goldenIdol")) n=Math.floor(n*1.25);
+  if(hasRelic("ectoplasm")&&!hasRelic("synGoldEctoplasm")) return 0;
+  if(hasRelic("synVault")) n=Math.floor(n*1.35); else if(hasRelic("goldenIdol")||hasRelic("synGoldEctoplasm")) n=Math.floor(n*1.25);
   G.gold+=n; G.stats.goldEarned+=n; return n;
 }
 function healPlayer(n){
@@ -5836,7 +6068,7 @@ function healPlayer(n){
   return healed;
 }
 function loseHpOutside(n){
-  if(hasRelic("tungsten")) n=Math.max(0,n-1);
+  if(hasRelic("tungsten")||hasRelic("synKongoTorii")) n=Math.max(0,n-1);
   G.hp-=n; G.stats.damageTaken+=n;
   if(G.hp<=0){ if(!tryRevive()) gameOver(false); }
   return n;
@@ -5847,7 +6079,7 @@ function addCardToDeck(id,up){
   const inst=makeCard(id,up); G.deck.push(inst); return inst;
 }
 function gainPotion(id){
-  if(hasRelic("sozu")) return false;
+  if(hasRelic("sozu")&&!hasRelic("synDionysusBelt")) return false;
   const i=G.potions.indexOf(null);
   if(i<0) return false;
   G.potions[i]=id; return true;
@@ -5862,6 +6094,12 @@ function transformInst(inst,upgrade){
   const pool=mixedPool();
   const c=pick(pool); inst.id=c.id; if(upgrade) inst.up=true; inst.perm=0;
 }
+function syncPotionSlots(){
+  const target=3+(hasRelic("potionBelt")?2:0)+(hasRelic("synHunterPouch")?2:0)+(hasRelic("synAlchemistPouch")?3:0)+(hasRelic("synDionysusBelt")?2:0);
+  while(G.potions.length<target) G.potions.push(null);
+  while(G.potions.length>target){ const i=G.potions.lastIndexOf(null); if(i<0) break; G.potions.splice(i,1); }
+  G.potionSlots=G.potions.length;
+}
 function gainRelic(id,quiet){
   if(!id||G.relics.includes(id)) return null;
   G.relics.push(id);
@@ -5870,6 +6108,9 @@ function gainRelic(id,quiet){
   if(id==="pear"){G.maxHp+=10;healPlayer(10);}
   if(id==="mango"){G.maxHp+=14;healPlayer(14);}
   if(id==="potionBelt"){G.potionSlots+=2;G.potions.push(null,null);}
+  if(id==="synHunterPouch"||id==="synAlchemistPouch"||id==="synDionysusBelt") syncPotionSlots();
+  if(id==="synOrchard"){G.maxHp+=5;healPlayer(5);}
+  if(id==="synFeast"){G.maxHp+=8;healPlayer(8);}
   if(id==="warPaint") upgradeRandomCards(2,"skill");
   if(id==="whetstone") upgradeRandomCards(2,"attack");
   if(id==="orrery"){ for(let i=0;i<3;i++) addCardToDeck(pick(mixedPool()).id); }
@@ -6378,7 +6619,7 @@ function confirmAbandon(){
 }
 function relicInfo(id){
   const r=RELIC[id];
-  openModal(`<h2>${icon(r.icon)} ${esc(r.name)}</h2><p class="modal-sub">${kwText(r.desc,{tab:true})}</p>
+  openModal(`<h2>${icon(r.icon)} ${esc(r.name)}</h2><p class="modal-sub">${kwText(r.desc,{tab:true})}${synthHintText(id)?"<br>"+synthHintHTML(id)+"（在休息處合成）":""}</p>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
 }
 function potionClick(i){
@@ -6389,7 +6630,7 @@ function potionClick(i){
     if(C.busy) return;  
     if(C.selectedPotion===i){ C.selectedPotion=null; renderCombat(); return; }  
     const smokeUseless=p==="smoke"&&C.kind!=="battle";
-    const barkDoubles=hasRelic("sacredBark")&&!["duplication","liquid","gambler","smoke","fairy"].includes(p);
+    const barkDoubles=(hasRelic("sacredBark")||hasRelic("synAlchemistPouch"))&&!["duplication","liquid","gambler","smoke","fairy"].includes(p);
     const note=smokeUseless
       ?"這場是"+(C.kind==="boss"?"Boss":"精英")+"戰，煙霧彈對精英與 Boss 無效，就算按使用也不會消耗。說明裡的黃色關鍵字可以點按看效果。"
       :pot.target==="enemy"
@@ -6397,7 +6638,7 @@ function potionClick(i){
         :"按「使用」才會生效；按取消不消耗。說明裡的黃色關鍵字可以點按看效果。";
     openConfirm({
       title:"使用藥水「"+pot.name+"」？",
-      bodyHTML:confirmItemHTML(pot.icon,pot.color,pot.desc+(barkDoubles?"（神聖樹皮：效果翻倍）":""))+
+      bodyHTML:confirmItemHTML(pot.icon,pot.color,pot.desc+(barkDoubles?(hasRelic("synAlchemistPouch")?"（煉金大師腰包：效果翻倍）":"（神聖樹皮：效果翻倍）"):""))+
         `<p class="confirm-desc">${note}</p>`,
       confirmLabel:"使用",
       onConfirm:()=>{ if(G.potions[i]===p) usePotion(i); }
@@ -6672,9 +6913,9 @@ function doEnterNode(id){
     G.usedEvents.push(ev.id); if(v2Family(G.cls)!=="warrior") v2IdentifyKey("event");
     G.event={def:ev,result:null}; G.screen="event"; render();
   }else if(node.type==="rest"){
-    if(hasRelic("eternalFeather")){
+    if(hasRelic("eternalFeather")||hasRelic("synSleepFeather")){
       const h=healPlayer(Math.floor(G.deck.length/5)*2);
-      if(h>0) toast("永恆羽毛回復了 "+h+" 點生命");
+      if(h>0) toast((hasRelic("synSleepFeather")?"安眠之羽":"永恆羽毛")+"回復了 "+h+" 點生命");
     }
     G.screen="rest"; render();
   }else if(node.type==="shop"){
@@ -6688,8 +6929,9 @@ function gotoMap(){ G.screen="map"; G.combat=null; render(); }
 function rollCardChoices(kind){
   let count=3;
   if(kind==="battle"&&hasRelic("prayerWheel")) count++;
-  if(hasRelic("brokenCrown")) count--;
-  count=clamp(count,2,4);
+  if(hasRelic("synDharmaWheel")) count++;
+  if(hasRelic("brokenCrown")&&!hasRelic("synWholeCrown")) count--;
+  count=clamp(count,2,5);
   const choices=[], used=new Set();
   for(let i=0;i<count;i++){
     let rarity;
@@ -6713,7 +6955,7 @@ function rewardHTML(){
   const items=[];
   if(R.gold>0) items.push(`<div class="reward-item">${icon("coin")}<div>${R.gold} 金幣</div></div>`);
   if(R.potion) items.push(`<div class="reward-item" style="color:${POTION[R.potion].color}">${icon(POTION[R.potion].icon)}<div style="color:var(--ink)">${esc(POTION[R.potion].name)}<small>${kwText(POTION[R.potion].desc,{tab:true})}${R.potionFull?"（藥水欄已滿，未能帶走）":""}</small></div></div>`);
-  if(R.relic) items.push(`<div class="reward-item">${icon(R.relic.icon)}<div>遺物「${esc(R.relic.name)}」<small>${kwText(R.relic.desc,{tab:true})}</small></div></div>`);
+  if(R.relic) items.push(`<div class="reward-item">${icon(R.relic.icon)}<div>遺物「${esc(R.relic.name)}」<small>${kwText(R.relic.desc,{tab:true})}${synthHintText(R.relic.id)?"<br>"+synthHintHTML(R.relic.id):""}</small></div></div>`);
   if(R.hood) items.push(`<div class="reward-item">${icon(R.hood.icon)}<div>遺物「${esc(R.hood.name)}」<small>${kwText(R.hood.desc,{tab:true})}</small></div></div>`);
   if(R.hoodGold>0) items.push(`<div class="reward-item">${icon("coin")}<div>獵人的金幣 +${R.hoodGold}（獵人兜帽已持有）</div></div>`);
   if(R.healed>0) items.push(`<div class="reward-item">${icon("heart")}<div>回復 ${R.healed} 點生命</div></div>`);
@@ -6726,7 +6968,7 @@ function rewardHTML(){
        <span style="color:var(--muted);font-size:12.5px">${(CLASSES[cDef(c).cls]||{}).name?'<b style="color:'+CLASSES[cDef(c).cls].color+'">'+CLASSES[cDef(c).cls].name+'</b> · ':""}${RARITY_NAME[cDef(c).rarity]}${c.up?" · 已升級":""}</span></div>`).join("")}
     </div>`}
     <div class="center-actions">
-      ${R.cardTaken?"":`<button class="btn" onclick="skipRewardCard()">跳過卡牌${hasRelic("singingBowl")?"（回復 2 生命）":""}</button>`}
+      ${R.cardTaken?"":`<button class="btn" onclick="skipRewardCard()">跳過卡牌${hasRelic("synDharmaWheel")?"（回復 4 生命）":hasRelic("singingBowl")?"（回復 2 生命）":""}</button>`}
       <button class="btn btn-gold" onclick="continueAfterReward()">${R.kind==="boss"?(G.act===6?"面對結局":G.act>=LAST_ACT?(isEndless()?"進入無盡第 "+(G.loop+1)+" 輪":G.keyState==="identified"?"推開那扇門":"完成征服"):"前往下一章"):"繼續爬塔"}</button>
     </div>
   </div>`;
@@ -6753,13 +6995,13 @@ function skipRewardCard(){
   const names=G.reward.choices.map(c=>cDef(c).name+(c.up?"+":"")).join("、");
   openConfirm({
     title:"確認跳過卡牌？",
-    bodyHTML:confirmItemHTML("cards",null,"放棄這次的卡牌獎勵（"+names+"），保持牌組精簡。"+(hasRelic("singingBowl")?"歌唱碗會在確認後回復 2 點生命。":""))+
+    bodyHTML:confirmItemHTML("cards",null,"放棄這次的卡牌獎勵（"+names+"），保持牌組精簡。"+(hasRelic("synDharmaWheel")?"梵音法輪會在確認後回復 4 點生命。":hasRelic("singingBowl")?"歌唱碗會在確認後回復 2 點生命。":""))+
       `<p class="confirm-desc">按確認才會放棄；按取消回到選卡畫面，可以重新選一張。</p>`,
     confirmLabel:"確認跳過卡牌",
     cancelLabel:"取消，回去選卡",
     onConfirm:()=>{
       if(!G.reward||G.reward.cardTaken) return;
-      if(hasRelic("singingBowl")) healPlayer(2);
+      if(hasRelic("synDharmaWheel")) healPlayer(4); else if(hasRelic("singingBowl")) healPlayer(2);
       G.reward.cardTaken=true; render();
     }
   });
@@ -6795,8 +7037,8 @@ function continueAfterRewardNow(){
 
 function shopDiscount(){
   let f=1;
-  if(hasRelic("membership")) f*=.5;
-  if(hasRelic("courier")) f*=.8;
+  if(hasRelic("membership")||hasRelic("synBlackGoldCard")) f*=.5;
+  if(hasRelic("courier")||hasRelic("synGuildBadge")) f*=.8;
   return f;
 }
 function genShop(){
@@ -6814,7 +7056,7 @@ function genShop(){
   }
   const relics=[];
   for(let i=0;i<3;i++){
-    const pool=RELIC_LIST.filter(r=>["common","uncommon","rare"].includes(r.tier)&&!r.retired&&!G.relics.includes(r.id)&&!relics.some(x=>x.id===r.id));
+    const pool=RELIC_LIST.filter(r=>["common","uncommon","rare"].includes(r.tier)&&!r.retired&&!r.synth&&!G.relics.includes(r.id)&&!relics.some(x=>x.id===r.id));
     if(!pool.length) break;
     const r=pick(pool);
     relics.push({id:r.id,price:price(r.tier==="rare"?260:r.tier==="uncommon"?200:150),sold:false});
@@ -6825,7 +7067,7 @@ function genShop(){
     potions.push({id:p.id,price:price(55),sold:false});
   }
   return {cards:cards,relics:relics,potions:potions,
-    removePrice:hasRelic("smilingMask")?50:Math.floor(G.removeCost*f),removed:false,
+    removePrice:hasRelic("synBlackGoldCard")?0:hasRelic("synGuildBadge")?25:hasRelic("smilingMask")?50:Math.floor(G.removeCost*f),removed:false,
     relicDeletePrice:150+75*(G.relicDeleteCount||0),relicDeleted:false};
 }
 function shopHTML(){
@@ -6840,7 +7082,7 @@ function shopHTML(){
     </div></div>
     <div class="shop-section"><h3>遺物</h3><div class="shop-items">
       ${S.relics.map((r,i)=>{const d=RELIC[r.id];return `<div class="shop-item ${r.sold?"sold":""}">
-        <div class="item-ic">${icon(d.icon)}</div><h4>${esc(d.name)}</h4><p>${kwText(d.desc,{tab:true})}</p>
+        <div class="item-ic">${icon(d.icon)}</div><h4>${esc(d.name)}</h4><p>${kwText(d.desc,{tab:true})}${synthHintText(d.id)?"<br>"+synthHintHTML(d.id):""}</p>
         <button class="btn btn-sm ${G.gold>=r.price?"btn-gold":""}" ${r.sold||G.gold<r.price?"disabled":""} onclick="buyRelic(${i})">${r.sold?"已售出":"購買 · "+r.price+" 金幣"}</button>
       </div>`;}).join("")}
     </div></div>
@@ -6898,7 +7140,7 @@ function buyRelic(i){
 function buyPotion(i){
   const p=G.shop.potions[i];
   if(p.sold||G.gold<p.price) return;
-  if(hasRelic("sozu")||G.potions.indexOf(null)<0){ toast("藥水欄已滿！先用掉或丟棄一瓶。"); return; }
+  if((hasRelic("sozu")&&!hasRelic("synDionysusBelt"))||G.potions.indexOf(null)<0){ toast("藥水欄已滿！先用掉或丟棄一瓶。"); return; }
   const d=POTION[p.id];
   openConfirm({
     title:"購買藥水「"+d.name+"」？",
@@ -6922,15 +7164,23 @@ function buyRemove(){
      sub:"點擊卡牌後會先跳出確認視窗，按「確認移除這張牌」才扣錢移除；按取消可以回來重選，不會扣錢。想先看清楚，滑鼠移到卡上、或長按卡牌可放大檢視。"});
 }
 
+function restHealAmt(){
+  let amt=G.act===6?G.maxHp-G.hp:Math.floor(G.maxHp*.3)+(hasRelic("dreamCatcher")?8:0)+(hasRelic("synOrchard")?5:0)+(hasRelic("synFeast")?10:0)+(hasRelic("synSleepFeather")?12:0);
+  if(hasRelic("synLucidDream")&&G.act!==6) amt=Math.floor(amt/2);
+  return amt;
+}
 function restHTML(){
-  const healAmt=G.act===6?G.maxHp-G.hp:Math.floor(G.maxHp*.3)+(hasRelic("dreamCatcher")?8:0);
+  const healAmt=restHealAmt();
+  const synthN=synthAvailable().length;
   return `<div class="fade-in">
     <div class="screen-head"><h2>休息處</h2><p>篝火劈啪作響，暫時的安全感讓你喘了口氣。生命 ${G.hp} / ${G.maxHp}。</p></div>
     <div class="choice-list">
       <button class="choice-btn" onclick="restHeal()" ${hasRelic("coffee")&&G.act!==6?"disabled":""}>
-        ${icon("camp")} 休息<small>${G.act===6?"回復全部生命（回滿血）":hasRelic("coffee")?"咖啡滴漏：不能在休息處回復生命":"回復 "+healAmt+" 點生命（30% 最大生命）"}</small></button>
-      <button class="choice-btn" onclick="restUpgrade()" ${hasRelic("fusionHammer")?"disabled":""}>
-        ${icon("hammer")} 鍛造<small>${hasRelic("fusionHammer")?"融合之錘：不能在休息處鍛造升級":"升級牌組中的一張牌（選好後先確認）"}</small></button>
+        ${icon("camp")} 休息<small>${G.act===6?"回復全部生命（回滿血）":hasRelic("coffee")?"咖啡滴漏：不能在休息處回復生命":hasRelic("synLucidDream")?"清醒夢：回復 "+healAmt+" 點生命（只回復一半）":"回復 "+healAmt+" 點生命（30% 最大生命）"}</small></button>
+      <button class="choice-btn" onclick="showSynthMenu()">
+        ⚗️ 合成遺物<small>${synthN?"有 "+synthN+" 條配方材料齊全；與休息／鍛造互斥，合成後直接出發":"目前沒有材料齊全的配方，點開看配方圖鑑"}</small></button>
+      <button class="choice-btn" onclick="restUpgrade()" ${hasRelic("fusionHammer")&&!hasRelic("synForgeHammer")?"disabled":""}>
+        ${icon("hammer")} 鍛造<small>${hasRelic("synForgeHammer")?"鍛造之錘：隨機升級牌組中 1 張攻擊牌（先確認）":hasRelic("fusionHammer")?"融合之錘：不能在休息處鍛造升級":"升級牌組中的一張牌（選好後先確認）"}</small></button>
       <button class="choice-btn" onclick="restRestoreMax()">
         ${icon("heart")} 恢復最大生命<small>最大生命 +5%（不超過開局上限），與鍛造互斥</small></button>
       <button class="choice-btn" onclick="confirmRestLeave()">${icon("tower")} 直接出發<small>不休息，繼續爬塔（會先確認）</small></button>
@@ -6939,10 +7189,23 @@ function restHTML(){
 }
 function restHeal(){
   if(hasRelic("coffee")&&G.act!==6){toast("咖啡滴漏：不能在休息處回復生命");return;}
-  const h=healPlayer(G.act===6?G.maxHp-G.hp:Math.floor(G.maxHp*.3)+(hasRelic("dreamCatcher")?8:0));
+  const h=healPlayer(restHealAmt());
   SFX.heal(); toast("回復了 "+h+" 點生命"); gotoMap();
 }
 function restUpgrade(){
+  if(hasRelic("synForgeHammer")){
+    const pool=G.deck.filter(c=>!c.up&&!CARD[c.id].noUp&&CARD[c.id].type==="attack");
+    if(!pool.length){ toast("牌組裡沒有可以升級的攻擊牌"); return; }
+    openConfirm({
+      title:"鍛造之錘：隨機升級？",
+      bodyHTML:confirmItemHTML("hammer",null,"鍛造之錘會隨機升級牌組中 1 張攻擊牌，本次休息不能再休息或合成，鍛造後直接出發。")+
+        `<p class="confirm-desc">按確認才鍛造；按取消留在休息處，不消耗這次休息。</p>`,
+      confirmLabel:"確認隨機升級",
+      cancelLabel:"取消，留在休息處",
+      onConfirm:()=>{ if(upgradeRandomCards(1,"attack")>0){ toast("鍛造之錘隨機升級了 1 張攻擊牌"); gotoMap(); } }
+    });
+    return;
+  }
   if(hasRelic("fusionHammer")){toast("融合之錘：不能在休息處鍛造升級");return;}
   openDeckPicker("upgrade","選擇要升級的牌",()=>{ toast("卡牌升級完成"); gotoMap(); });
 }
@@ -7677,10 +7940,10 @@ function pickerPick(mode,cardUid){
   const title=pickerTitle, opts=pickerOpts||{}, after=G.pickerAfter;
   const verb=mode==="upgrade"?"升級":mode==="remove"?"移除":"複製";
   const price=opts.confirmPrice!=null?opts.confirmPrice:null;
-  const hpLoss=opts.hpCost?Math.max(0,opts.hpCost-(hasRelic("tungsten")?1:0)):0;
+  const hpLoss=opts.hpCost?Math.max(0,opts.hpCost-((hasRelic("tungsten")||hasRelic("synKongoTorii"))?1:0)):0;
   const preview=mode==="upgrade"?Object.assign({},inst,{up:true}):inst;
   const costHTML=(price!=null?confirmPriceHTML(price):"")+
-    (opts.hpCost?`<div class="confirm-price" style="color:#ff9d99">${icon("heart")} 失去 ${hpLoss} 點生命<small>目前生命 ${G.hp} / ${G.maxHp} · 確認後剩 ${G.hp-hpLoss} 點${hasRelic("tungsten")?"（鎢鋼棒少失去 1 點）":""}</small></div>`:"");
+    (opts.hpCost?`<div class="confirm-price" style="color:#ff9d99">${icon("heart")} 失去 ${hpLoss} 點生命<small>目前生命 ${G.hp} / ${G.maxHp} · 確認後剩 ${G.hp-hpLoss} 點${(hasRelic("tungsten")||hasRelic("synKongoTorii"))?"（少失去 1 點）":""}</small></div>`:"");
   const desc=price!=null
     ?"按確認才會扣錢並把這張牌從牌組移除；按取消回到選牌畫面重選，不扣錢。卡面上的黃色關鍵字可以點按看效果。"
     :mode==="upgrade"
@@ -7819,12 +8082,14 @@ function startCombat(kind,enemyIds,opts){
   wwPreviewIds.clear();
   if(G.cls==="werewolf"&&v2Meta().story.werewolf) C.wwMoon=1;
   C.enemies=enemyIds.map(spawnEnemy);
-  if(hasRelic("vajra")) C.st.str+=1;
+  if(hasRelic("vajra")||hasRelic("synBloodVajra")) C.st.str+=1;
   if(hasRelic("oddlySmooth")) C.st.dex+=1;
   if(hasRelic("bronzeScales")) C.st.thorns+=3;
-  if(hasRelic("duvu")) C.st.str+=G.deck.filter(c=>CARD[c.id].rarity==="curse").length;
+  if(hasRelic("synThornAnchor")) C.st.thorns+=4;
+  if(hasRelic("duvu")||hasRelic("synVoodooCodex")) C.st.str+=G.deck.filter(c=>CARD[c.id].rarity==="curse").length;
   if(hasRelic("bloodVial")) healPlayer(2);
-  if(hasRelic("bagMarbles")) C.enemies.forEach(e=>e.st.vuln+=1);
+  if(hasRelic("synBloodHeart")) healPlayer(3);
+  if(hasRelic("bagMarbles")||hasRelic("synDecayHourglass")) C.enemies.forEach(e=>e.st.vuln+=1);
   if(hasRelic("philosopher")) C.enemies.forEach(e=>e.st.str+=1);
   if(hasRelic("plagueMask")){ C.st.artifact+=1; C.enemies.forEach(e=>e.st.poison+=2); }
   if(hasRelic("guJar")) C.enemies.forEach(e=>e.st.parasite=(e.st.parasite||0)+3);
@@ -8898,8 +9163,9 @@ function applyHpLoss(n,opts){
   opts=opts||{};
   const C=G.combat;
   if(n<=0) return 0;
-  if(C&&hasRelic("helix")&&!C.helixUsed){ C.helixUsed=true; queueFloat("player","防止傷害","info"); return 0; }
-  if(hasRelic("tungsten")) n=Math.max(0,n-1);
+  if(C&&hasRelic("synFatePuzzle")&&!C.fatePuzzleUsed){ C.fatePuzzleUsed=true; queueFloat("player","防止傷害","info"); drawCards(3,true); return 0; }
+  if(C&&(hasRelic("helix")||hasRelic("synIncense"))&&!C.helixUsed){ C.helixUsed=true; queueFloat("player","防止傷害","info"); return 0; }
+  if(hasRelic("tungsten")||hasRelic("synKongoTorii")) n=Math.max(0,n-1);
   if(n<=0) return 0;
   let dodged=false;
   if(C&&!C.adminDummy&&G.hp-n<=0){
@@ -8922,7 +9188,7 @@ function applyHpLoss(n,opts){
       C.firstHpLossDone=true;
       if(hasRelic("centennial")) drawCards(3,true);
     }
-    if(hasRelic("selfClay")) C.clayBlock+=3;
+    if(hasRelic("synWall")) C.clayBlock+=5; else if(hasRelic("selfClay")) C.clayBlock+=3;
     if(opts.isAttack&&powerStacks("static")>0){
       for(let i=0;i<powerStacks("static");i++) channelOrb("lightning");
     }
@@ -8942,7 +9208,7 @@ function damagePlayer(raw,opts){
   let dmg=Math.floor(raw);
   if(dmg<=0) return 0;
   if(C&&C.st.intangible>0&&!opts.seeThrough) dmg=Math.min(dmg,1);
-  if(opts.isAttack&&hasRelic("torii")&&dmg<=5) dmg=1;
+  if(opts.isAttack&&(hasRelic("torii")||hasRelic("synKongoTorii"))&&dmg<=5) dmg=1;
   if(C&&!opts.ignoreBlock&&C.block>0){
     if(dmg>=C.block) queueFx("shieldbreak",{uid:null,snap:fxLastSnap,delay:60});
     const absorbed=Math.min(C.block,dmg);
@@ -8967,30 +9233,37 @@ function gainBlock(n){
   if(j>0){ const t=pick(aliveEnemies()); if(t) damageEnemy(t,j,{}); }
 }
 function checkRedSkull(){
-  const C=G.combat; if(!C||!hasRelic("redSkull")) return;
+  const C=G.combat; if(!C) return;
   const on=G.hp<=G.maxHp/2;
-  if(on&&!C.redSkullOn){ C.redSkullOn=true; C.st.str+=3; }
-  if(!on&&C.redSkullOn){ C.redSkullOn=false; C.st.str-=3; }
+  if(hasRelic("redSkull")){
+    if(on&&!C.redSkullOn){ C.redSkullOn=true; C.st.str+=3; }
+    if(!on&&C.redSkullOn){ C.redSkullOn=false; C.st.str-=3; }
+  }
+  if(hasRelic("synBloodVajra")){
+    if(on&&!C.bloodVajraOn){ C.bloodVajraOn=true; C.st.str+=4; }
+    if(!on&&C.bloodVajraOn){ C.bloodVajraOn=false; C.st.str-=4; }
+  }
 }
 function drawCards(n,force){
   const C=G.combat; if(!C) return;
   if(C.noDraw&&!force) return;
-  let drewAny=false;
+  let drewAny=false, bonusDraw=0;
   for(let i=0;i<n;i++){
     if(!C.draw.length){
       if(!C.discard.length) break;
       C.draw=shuffle(C.discard); C.discard=[];
       SFX.shuffle();
       G.counters.sundial++;
-      if(hasRelic("sundial")&&G.counters.sundial%3===0) C.energy+=2;
+      if((hasRelic("sundial")||hasRelic("synPerpetualGear"))&&G.counters.sundial%3===0){ C.energy+=2; if(hasRelic("synPerpetualGear")) bonusDraw++; }
     }
     const card=C.draw.pop();
-    if(hasRelic("snecko")&&!CARD[card.id].unp) card.tempCost=ri(0,3);
+    if((hasRelic("snecko")||hasRelic("synFateLibrary"))&&!CARD[card.id].unp) card.tempCost=ri(0,3);
     if(C.hand.length>=10){ C.discard.push(card); continue; }
     C.hand.push(card); drewAny=true;
     if(card.id==="s_void") C.energy=Math.max(0,C.energy-1);
   }
   if(drewAny) SFX.draw();
+  if(bonusDraw>0) drawCards(bonusDraw,true);
 }
 function addToHand(inst){
   const C=G.combat;
@@ -8999,10 +9272,15 @@ function addToHand(inst){
 function exhaustCard(inst){
   const C=G.combat;
   C.exhaustPile.push(inst);
-  if(hasRelic("charonAshes")) aliveEnemies().forEach(e=>damageEnemy(e,3,{}));
-  if(hasRelic("deadBranch")){
-    const pool=mixedPool();
-    addToHand(makeCard(pick(pool).id));
+  if(hasRelic("synAshTree")){
+    aliveEnemies().forEach(e=>damageEnemy(e,4,{}));
+    addToHand(makeCard(pick(mixedPool()).id));
+  }else{
+    if(hasRelic("charonAshes")) aliveEnemies().forEach(e=>damageEnemy(e,3,{}));
+    if(hasRelic("deadBranch")){
+      const pool=mixedPool();
+      addToHand(makeCard(pick(pool).id));
+    }
   }
 }
 function addPower(id,stacks,def,up){
@@ -9102,16 +9380,17 @@ function startPlayerTurn(){
   C.rageBlock=0; C.selectedUid=null; C.selectedPotion=null; C.costFlashUid=null;
   if(C.st.intangible>0) C.st.intangible--;
   if(hasPower("barricade")){   }
-  else if(hasRelic("calipers")) C.block=Math.max(0,C.block-15);
+  else if(hasRelic("calipers")||hasRelic("synWall")) C.block=Math.max(0,C.block-15);
   else C.block=0;
   if(C.turn===1&&hasRelic("anchor")) C.block+=10;
+  if(C.turn===1&&hasRelic("synThornAnchor")) C.block+=12;
   const leftover=hasRelic("iceCream")?C.energy:0;
   C.energy=maxEnergy()+leftover+C.plasmaNext;
   C.plasmaNext=0;
-  if(C.turn===1&&hasRelic("lantern")) C.energy+=1;
+  if(C.turn===1&&(hasRelic("lantern")||hasRelic("synEverLantern"))) C.energy+=1;
   if(hasPower("berserk")) C.energy+=powerStacks("berserk");
-  if(hasRelic("happyFlower")&&C.turn%3===0) C.energy+=1;
-  if(hasRelic("incense")&&C.turn%6===0) C.st.intangible+=1;
+  if((hasRelic("happyFlower")||hasRelic("synEverLantern"))&&C.turn%3===0) C.energy+=1;
+  if((hasRelic("incense")||hasRelic("synIncense"))&&C.turn%6===0) C.st.intangible+=1;
   if(C.clayBlock>0){ gainBlock(C.clayBlock); C.clayBlock=0; }
   if(C.st.poison>0){ applyHpLoss(C.st.poison,{cls:"poison"}); C.st.poison--; }
   if(C.st.regen>0){ healPlayer(C.st.regen); C.st.regen--; }
@@ -9121,7 +9400,7 @@ function startPlayerTurn(){
   if(powerStacks("nfQueen")) C.skeletons=Math.min(skeletonCap(),C.skeletons+powerStacks("nfQueen"));
   if(powerStacks("noxious")) aliveEnemies().forEach(e=>applyStatus(e.st,"poison",powerStacks("noxious")));
   if(powerStacks("guNest")) aliveEnemies().forEach(e=>applyStatus(e.st,"parasite",powerStacks("guNest")));
-  if(hasRelic("mercury")) aliveEnemies().forEach(e=>damageEnemy(e,3,{}));
+  if(hasRelic("synDecayHourglass")) aliveEnemies().forEach(e=>damageEnemy(e,4,{})); else if(hasRelic("mercury")) aliveEnemies().forEach(e=>damageEnemy(e,3,{}));
   if(powerStacks("brutality")){ applyHpLoss(1,{}); drawCards(1,true); }
   if(hasPower("biased")) C.st.focus-=1;
   if(hasPower("helloWorld")) addToHand(makeCard(pick(mixedPool("common")).id));
@@ -9131,7 +9410,9 @@ function startPlayerTurn(){
   checkRedSkull();
   let drawN=5+powerStacks("machine")+powerStacks("mfForm")+powerStacks("wwLastHunter");
   if(C.turn===1&&hasRelic("bagPrep")) drawN+=2;
-  if(hasRelic("snecko")) drawN+=2;
+  if(C.turn===1&&hasRelic("synBackpack")) drawN+=3;
+  if(C.turn===1&&hasRelic("synEverLantern")) drawN+=1;
+  if(hasRelic("snecko")||hasRelic("synFateLibrary")) drawN+=2;
   if(C.turn===1){
     const innate=C.draw.filter(c=>cDef(c).inn);
     innate.forEach(c=>{
@@ -9180,14 +9461,18 @@ function combatVictory(){
   let healed=0;
   if(hasRelic("burningBlood")) healed+=healPlayer(8);
   if(hasRelic("meatBone")&&G.hp<=G.maxHp/2) healed+=healPlayer(12);
+  if(hasRelic("synBloodHeart")&&G.hp<=G.maxHp/2) healed+=healPlayer(15);
   let gold=(kind==="boss"?ri(80,110)+(G.act-1)*25:kind==="elite"?ri(35,55)+(G.act-1)*12:ri(18,32)+(G.act-1)*8);
   gold+=C.bonusGold;
   if(hasRelic("mawBank")) gold+=8;
+  if(hasRelic("synVault")) gold+=10;
   gold=gainGold(gold);
   let potion=null,potionFull=false;
-  const dropChance=hasRelic("whiteBeast")?1:.4;
-  if(Math.random()<dropChance&&!hasRelic("sozu")){
-    potion=pick(POTION_LIST).id;
+  const dropChance=(hasRelic("whiteBeast")||hasRelic("synHunterPouch"))?1:.4;
+  if(Math.random()<dropChance&&!(hasRelic("sozu")&&!hasRelic("synDionysusBelt"))){
+    potion=(hasRelic("synHunterPouch")&&Math.random()<.35)
+      ?pick(["ambrosia","fairy","duplication","liquid","intangiblePot","artifactPot"])
+      :pick(POTION_LIST).id;
     if(!gainPotion(potion)) potionFull=true;
   }
   let relic=null;
@@ -9482,13 +9767,13 @@ function playCard(inst,target){
   C.cardsPlayedTurn++; G.stats.cardsPlayed++;
   if(C.adminDummy&&C.adminStats) C.adminStats.cards++;
   G.counters.ink++;
-  if(hasRelic("inkBottle")&&G.counters.ink%10===0) drawCards(1);
+  if((hasRelic("inkBottle")||hasRelic("synBackpack")||hasRelic("synScholarBlade"))&&G.counters.ink%10===0) drawCards(1);
   let replay=false;
   if(C.duplication){ replay=true; C.duplication=false; }
   else if(C.doubleTap>0&&d.type==="attack"){ replay=true; C.doubleTap--; }
   else if(C.amplify>0&&d.type==="power"){ replay=true; C.amplify--; }
   else if(hasPower("echo")&&!C.echoUsed){ replay=true; }
-  else if(hasRelic("necronomicon")&&!C.necroUsed&&d.type==="attack"&&typeof cost==="number"&&cost>=2){ replay=true; C.necroUsed=true; }
+  else if((hasRelic("necronomicon")||hasRelic("synVoodooCodex"))&&!C.necroUsed&&d.type==="attack"&&typeof cost==="number"&&cost>=2){ replay=true; C.necroUsed=true; }
   C.echoUsed=true;
   SFX.card();
   resolveCard(inst,target,x);
@@ -9504,13 +9789,15 @@ function playCard(inst,target){
     C.attackCount++;
     if(hasRelic("kunai")&&C.attackCount%3===0) C.st.dex+=1;
     if(hasRelic("shuriken")&&C.attackCount%3===0) C.st.str+=1;
+    if(hasRelic("synNinja")&&C.attackCount%3===0){ C.st.str+=1; C.st.dex+=1; }
+    if(hasRelic("synFuma")&&C.attackCount%3===0){ C.st.str+=1; C.st.dex+=1; gainBlock(6); }
     if(hasRelic("ornamentalFan")&&C.attackCount%3===0) gainBlock(4);
-    if(hasRelic("nunchaku")){ G.counters.nunchaku++; if(G.counters.nunchaku%10===0) C.energy+=1; }
+    if(hasRelic("nunchaku")||hasRelic("synPerpetualGear")){ G.counters.nunchaku++; if(G.counters.nunchaku%10===0) C.energy+=1; }
     if(C.rageBlock>0) gainBlock(C.rageBlock);
   }
   if(d.type==="skill"){
     C.skillCount++;
-    if(hasRelic("letterOpener")&&C.skillCount%3===0) aliveEnemies().forEach(e=>damageEnemy(e,5,{}));
+    if(hasRelic("synScholarBlade")&&C.skillCount%3===0) aliveEnemies().forEach(e=>damageEnemy(e,6,{})); else if(hasRelic("letterOpener")&&C.skillCount%3===0) aliveEnemies().forEach(e=>damageEnemy(e,5,{}));
   }
   if(d.type==="power"){
     if(hasPower("storm")) channelOrb("lightning");
@@ -9923,7 +10210,7 @@ function applyPotion(i,target){
   const snap=fxSnapshot(); fxLastSnap=snap;
   G.potions[i]=null;
   C.selectedPotion=null;
-  const m=hasRelic("sacredBark")?2:1;
+  const m=(hasRelic("sacredBark")||hasRelic("synAlchemistPouch"))?2:1;
   SFX.cork();
   if(pot.sp==="smoke"){
     if(C.adminDummy){ adminEndDummy(); return; }
@@ -9983,7 +10270,7 @@ async function endTurn(){
   C.hand.forEach(c=>{
     const d=cDef(c);
     if(d.eth) exhaustCard(c);
-    else if(d.ret||C.retainHand||hasRelic("runicPyramid")) keep.push(c);
+    else if(d.ret||C.retainHand||hasRelic("runicPyramid")||hasRelic("synFateLibrary")) keep.push(c);
     else C.discard.push(c);
   });
   C.hand=keep;
@@ -11033,11 +11320,12 @@ function initUpdateNotice(){
 }
 const V2_META_KEY="spire-v2-meta-v1";
 function v2Meta(){
-  const d={signin:{day:0,last:"",popped:""},gift:false,story:{},career:{runs:0,wins:0,deaths:0,floors:0,kills:0,bosses:0,byClass:{}},tutorialSeen:false,tutorialForce:false,cutsceneOff:false,ach:{}};
+  const d={signin:{day:0,last:"",popped:""},gift:false,story:{},career:{runs:0,wins:0,deaths:0,floors:0,kills:0,bosses:0,byClass:{}},tutorialSeen:false,tutorialForce:false,cutsceneOff:false,ach:{},synthCodex:{done:{},rewardClaimed:false,stagesClaimed:[]}};
   try{const r=JSON.parse(localStorage.getItem(V2_META_KEY)); if(r&&typeof r==="object"){
     d.signin=Object.assign(d.signin,r.signin||{}); d.gift=!!r.gift; d.story=r.story||{};
     d.career=Object.assign(d.career,r.career||{}); d.tutorialSeen=!!r.tutorialSeen; d.tutorialForce=!!r.tutorialForce;
-    d.cutsceneOff=!!r.cutsceneOff; d.ach=r.ach||{};}}catch(e){}
+    d.cutsceneOff=!!r.cutsceneOff; d.ach=r.ach||{};
+    if(r.synthCodex&&typeof r.synthCodex==="object") d.synthCodex={done:(r.synthCodex.done&&typeof r.synthCodex.done==="object")?r.synthCodex.done:{},rewardClaimed:!!r.synthCodex.rewardClaimed,stagesClaimed:Array.isArray(r.synthCodex.stagesClaimed)?r.synthCodex.stagesClaimed:[]};}}catch(e){}
   return d;
 }
 function v2SaveMeta(m){try{localStorage.setItem(V2_META_KEY,JSON.stringify(m));}catch(e){}}
@@ -12100,7 +12388,7 @@ function showLobbyHub(){
   </div><div class="center-actions"><button class="btn" onclick="closeModal()">關閉</button></div>`);
 }
 function showSettingsHub(){
-  const m=v2Meta();
+  const m=v2Meta(); const codex=synthCodexPeek();
   openModal(`<h2>⚙️ 設定</h2>
   <div class="choice-list">
   <button class="choice-btn" onclick="showMusicSettings()">🎵 背景音樂<small>目前 ${musicOn?musicVolume+"%":"關"}，點開調整音量</small></button>
@@ -12110,6 +12398,7 @@ function showSettingsHub(){
   <button class="choice-btn" onclick="showCareerStats()">📊 戰績統計<small>一般模式生涯戰績</small></button>
   <button class="choice-btn" onclick="showLeaderboard()">👑 本機排行榜<small>無盡模式前 50 名</small></button>
   <button class="choice-btn" onclick="showSaveCode()">💾 存檔碼<small>匯出／匯入進度，換手機接著玩</small></button>
+  <button class="choice-btn" onclick="showRecipeCodex()">⚗️ 配方圖鑑<small>圖鑑進度 ${codex.count}/${codex.total}，${codex.rewardClaimed?"2000 大廳金幣獎勵已全領取":"分階段獎勵合計 2000 大廳金幣"}</small></button>
   <button class="choice-btn" onclick="showHelp()">❓ 玩法說明<small>規則與關鍵字說明</small></button>
   </div><p class="modal-sub">語言切換在主畫面標題下方。</p>
   <div class="center-actions"><button class="btn" onclick="closeModal()">關閉</button></div>`);
@@ -12290,6 +12579,22 @@ Object.assign(EN,{
 });
 
 EN_PATTERNS.unshift(
+[/^似乎能與另一件 Boss 能量遺物合成「(.+)」$/,(m,tr)=>"Seems to synthesize with another Boss Energy relic into “"+tr(m[1])+"”"],
+[/^似乎能與「(.+)」與「(.+)」合成$/,(m,tr)=>"Seems to synthesize with “"+tr(m[1])+"” and “"+tr(m[2])+"”"],
+[/^材料「(.+)」與「(.+)」與「(.+)」會被消耗，換成「(.+)」。本次休息不能再休息或鍛造，合成後直接出發。按確認才合成；按取消回到配方清單，不消耗材料。$/,(m,tr)=>"Materials “"+tr(m[1])+"”, “"+tr(m[2])+"” and “"+tr(m[3])+"” will be consumed for “"+tr(m[4])+"”. You cannot rest or smith this stop and head out right after. Confirm to synthesize; cancel returns to the recipe list and consumes nothing."],
+[/^你有 (\d+) 件 Boss 能量遺物，選擇要消耗的兩件（合成後每回合能量 \+1、無代價，等於用 1 點能量換掉兩個代價）。按組合會先跳確認，取消不消耗。$/,(m)=>"You have "+m[1]+" Boss Energy relics. Choose two to consume (the result gives +1 Energy each turn with no downside — trading 1 Energy to remove two downsides). A confirmation appears first; cancelling consumes nothing."],
+[/^消耗這兩件 → (.+)$/,(m,tr)=>"Consume these two → "+tr(m[1])],
+[/^任意兩件 Boss 能量遺物（(.+)） → (.+)$/,(m,tr)=>"Any two Boss Energy relics ("+m[1].split("／").map(x=>tr(x)).join(" / ")+") → "+tr(m[2])],
+[/^任意兩件 Boss 能量遺物（(.+)）$/,(m,tr)=>"Any two Boss Energy relics ("+m[1].split("／").map(x=>tr(x)).join(" / ")+")"],
+[/^「(.+)」合成成功，圖鑑進度 (\d+)\/(\d+)，達成階段 (.+)。$/,(m,tr)=>"“"+tr(m[1])+"” synthesized. Codex progress "+m[2]+"/"+m[3]+", stage(s) reached: "+m[4]+"."],
+[/^階段獎勵 \+(\d+) 大廳金幣已入帳，目前 (\d+) 大廳金幣。$/,(m)=>"Stage reward +"+m[1]+" Lobby Coins added. Balance: "+m[2]+" Lobby Coins."],
+[/^🎉 合成圖鑑階段獎勵！\+(\d+) 大廳金幣$/,(m)=>"🎉 Synthesis Codex stage reward! +"+m[1]+" Lobby Coins"],
+[/^([✓○]) (\d+)\/(\d+)：\+(\d+) 大廳金幣（已領取）$/,(m)=>m[1]+" "+m[2]+"/"+m[3]+": +"+m[4]+" Lobby Coins (claimed)"],
+[/^([✓○]) (\d+)\/(\d+)：\+(\d+) 大廳金幣$/,(m)=>m[1]+" "+m[2]+"/"+m[3]+": +"+m[4]+" Lobby Coins"],
+[/^圖鑑進度 (\d+)\/(\d+)，分階段獎勵合計 2000 大廳金幣$/,(m)=>"Codex "+m[1]+"/"+m[2]+" — stage rewards total 2000 Lobby Coins"],
+[/^圖鑑進度 (\d+)\/(\d+)，2000 大廳金幣獎勵已全領取$/,(m)=>"Codex "+m[1]+"/"+m[2]+" — all 2000 Lobby Coins claimed"],
+[/^安眠之羽回復了 (\d+) 點生命$/,(m)=>"Sleep Feather healed "+m[1]+" HP"],
+[/^(✓ )?(.+) ＋ (✓ )?(.+) ＋ (✓ )?(.+) → (.+)$/,(m,tr)=>(m[1]?"✓ ":"")+tr(m[2])+" + "+(m[3]?"✓ ":"")+tr(m[4])+" + "+(m[5]?"✓ ":"")+tr(m[6])+" → "+tr(m[7])],
 [/^目前 (\d+)%，點開調整音量$/,(m)=>"Currently "+m[1]+"% — tap to adjust volume"],
 [/^第(\d+)天$/,(m)=>"Day "+m[1]],
 [/^🎓 新手教學（(\d+) \/ (\d+)）$/,(m)=>"🎓 Beginner Tutorial ("+m[1]+" / "+m[2]+")"],
@@ -12325,10 +12630,14 @@ ART_FILES["mon-trueBaal"]="assets/mon-trueBaal.webp";
 /* ===== v2.1.0 EN ===== */
 Object.assign(EN,{
 "狼人登場：月相雙形態，全職業新卡框":"The Werewolf Arrives: Moon-Phase Dual Forms, New Card Frames for Every Class",
+"遺物合成登場：32 條配方，休息處開爐":"Relic Synthesis Arrives: 32 Recipes at Rest Sites",
+"新增遺物合成：全遊戲 32 條配方，湊齊相配的遺物後，在休息處選擇「合成遺物」即可合成更強的合成遺物（與休息／鍛造互斥，合成後直接出發；按配方先跳確認，取消不消耗材料）。合成遺物不會出現在隨機獎勵或商店裡，也不能再當材料":"New Relic Synthesis: 32 recipes across the game. Collect matching relics, then choose Synthesize Relic at a Rest Site to forge a stronger synthesized relic (instead of resting or smithing; you head out right after. A confirmation appears first and cancelling consumes nothing). Synthesized relics never appear in random rewards or shops and cannot be used as materials.",
+"材料遺物的說明下方會出現合成提示，戰鬥獎勵與商店商品也看得到；設定新增「配方圖鑑」，未湊齊的成品以剪影呈現，湊齊或合成過就顯示完整效果":"Material relics show a synthesis hint under their description, including in combat rewards and shop items. Settings gains a Recipe Codex: unfinished results appear as silhouettes, and completed or synthesized ones show their full effect.",
+"配方圖鑑分階段獎勵：合成過 8／16／24／32 種合成遺物，各獲得 500 大廳金幣（合計 2000，每階段一次性，跨局累積）；存檔相容，舊存檔照常接著玩":"Recipe Codex stage rewards: synthesize 8 / 16 / 24 / 32 kinds of synthesized relics to earn 500 Lobby Coins each (2000 total, one-time per stage, accumulating across runs). Saves stay compatible — old saves keep working.",
 "新職業「狼人」登場：人形打出攻擊牌累積月相，滿 5 格立刻變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），變身時回復生命。全部狼人卡都有人形與狼形兩種效果與卡圖，卡牌右側點 ♻️ 可預覽另一形態，放大卡牌同時顯示兩種形態":"New class: the Werewolf. In human form, playing Attack cards builds Moon Phase; at 5, transform into wolf form for the rest of this turn plus the next 2 full turns (then revert and gain 1 Weak), healing as you transform. Every Werewolf card has human and wolf effects and art — tap ♻️ on a card's right side to preview the other form, and enlarged cards show both forms.",
 "全職業統一新卡框：金邊、職業色標籤與類型標籤，手牌、獎勵、商店、牌組與放大檢視一致":"Unified new card frames for every class: gold borders, class-color labels and type labels, consistent across hand, rewards, shop, deck and enlarged view.",
 "狼形攻擊與狼型敵人的咬擊有專屬狼咬特效；存檔相容，舊存檔照常接著玩":"Wolf-form attacks and wolf enemies' bites get a dedicated bite effect. Bosses and elites now make an entrance — the camera pushes in and holds the pose before the trash talk, skippable with a tap. Saves stay compatible — old saves keep working.",
-"測試版":"Test Build","狼人":"Werewolf","人形":"Human Form","狼形":"Wolf Form","標記":"Mark","月相":"Moon Phase","變身":"Transform",
+"狼人":"Werewolf","人形":"Human Form","狼形":"Wolf Form","標記":"Mark","月相":"Moon Phase","變身":"Transform",
 "<b>月相變身</b>：人形打出攻擊牌累積 1 格月相，滿 5 格立刻變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），全部卡牌換成狼形效果（點卡牌右側 ♻️ 預覽另一形態）。人形防守抽牌、狼形多段吸血斬殺。未解鎖時需在事件中救下他，再到大廳商店免費領取。":"<b>Moon-Phase Transform</b>: In human form, playing Attack cards builds 1 Moon Phase; at 5, transform into wolf form for the rest of this turn plus the next 2 full turns (then revert and gain 1 Weak) and every card switches to its wolf effect (tap ♻️ to preview the other form). Human form defends and draws; wolf form multi-hits, drains and executes. Locked until you rescue him in an event, then claim him free in the Lobby Shop.",
 "狼牙項鍊":"Wolf Fang Collar","變身成狼形時回復 4 點生命。項圈內側刻著名字—高龍爺。":"When you transform into wolf form, heal 4 HP. Inside the collar, a name is engraved — Gao Long Ye.","獵人兜帽":"Hunter's Hood","獲得遺物「獵人兜帽」：每回合能量 +1":"Relic gained: Hunter's Hood — Gain 1 Energy each turn","獵人兜帽已經在你身上了，改拿走他的金幣 +":"You already wear the Hunter's Hood — you take his gold instead +","獵人的金幣 +":"Hunter's gold +","（獵人兜帽已持有）":" (Hunter's Hood already owned)","每回合能量 +1。狼人打敗獵人精英後，從他身上拿下的兜帽。":"Gain 1 Energy each turn. The hood taken from the Hunter Elite after the Werewolf defeated him.",
 "未解鎖 · 事件救下後大廳商店免費領取":"Locked · Rescue him in an event, then claim free in the Lobby Shop",
@@ -12411,6 +12720,101 @@ Object.assign(EN,{
 "造成 {dmg} 點傷害；每有 1 格月相，額外造成 {bonusPer} 點傷害。":"Deal {dmg} damage. Deal {bonusPer} more damage for each Moon Phase.",
 "造成 {dmg} 點傷害 {hits} 次；若目標生命低於 30%，改為 {hitsLow} 次。":"Deal {dmg} damage {hits} times; if the target is below 30% HP, {hitsLow} times instead.",
 });
+
+Object.assign(EN,{
+"永明燈籠":"Everbright Lantern","荊棘船錨":"Thorn Anchor","不滅城牆":"Undying Wall","忍者雙刃":"Ninja Twin Blades","果園籃":"Orchard Basket","血肉之心":"Heart of Flesh","巨口金庫":"Maw Vault","獵人藥囊":"Hunter's Pouch","博學背包":"Scholar's Backpack","灰燼世界樹":"Ashen World Tree","清醒夢":"Lucid Dream","完整王冠":"Whole Crown",
+"合成遺物。戰鬥第一回合開始時，獲得 1 點額外能量並抽 1 張牌；每逢第 3 的倍數回合開始時，獲得 1 點能量。花在燈下，永遠是春天。":"Synthesized relic. At the start of your first turn, gain 1 Energy and draw 1 card. Every 3rd turn, gain 1 Energy. Under this light, it is always spring.",
+"合成遺物。戰鬥第一回合開始時，獲得 12 點格擋與 4 層荊棘。錨沉下去的地方，沒人敢靠近。":"Synthesized relic. At the start of your first turn, gain 12 Block and 4 Thorns. Nothing dares approach where this anchor rests.",
+"合成遺物。回合開始時格擋只減少 15 點；每次失去生命時，下回合開始獲得 5 點格擋。":"Synthesized relic. Block only drops by 15 at the start of your turn. Whenever you lose HP, gain 5 Block next turn.",
+"合成遺物。本場戰鬥中每打出 3 張攻擊牌，獲得 1 點力量與 1 點敏捷。一明一暗，剛剛好。":"Synthesized relic. Every 3 Attack cards you play this combat, gain 1 Strength and 1 Dexterity. One in light, one in shadow.",
+"合成遺物。合成時最大生命 +5 並回復 5 點生命；在休息處休息時額外回復 5 點生命。籃子底下還藏著一顆。":"Synthesized relic. On synthesis, Max HP +5 and heal 5. Resting at Rest Sites heals 5 more. One more hides at the bottom.",
+"合成遺物。每場戰鬥開始時回復 3 點生命；戰鬥結束時若生命不高於一半，回復 15 點生命。它還在跳。":"Synthesized relic. Heal 3 HP at the start of combat. At the end of combat, if at or below half HP, heal 15. It still beats.",
+"合成遺物。每場戰鬥勝利後獲得 10 金幣；你獲得的金幣增加 35%。":"Synthesized relic. Gain 10 Gold after each combat victory. Gold you gain is increased by 35%.",
+"合成遺物。藥水欄位 +2。戰鬥勝利後必定掉落藥水，且有機會是稀有藥水。":"Synthesized relic. +2 Potion slots. Combat victories always drop a Potion, with a chance of a rare one.",
+"合成遺物。戰鬥第一回合開始時，額外抽 3 張牌；累計每打出 10 張牌（跨戰鬥計算），抽 1 張牌。":"Synthesized relic. Draw 3 extra cards on your first turn. Every 10 cards played (across combats), draw 1 card.",
+"合成遺物。每當你消耗一張牌，將一張隨機職業牌加入手牌，並對所有敵人造成 4 點傷害。燒掉的，長回來了。":"Synthesized relic. Whenever you Exhaust a card, add a random class card to your hand and deal 4 damage to ALL enemies. What burns, grows back.",
+"合成遺物。每回合能量 +1。在休息處可以回復生命，但只回復一半。睡不著，就在夢裡醒著。":"Synthesized relic. +1 Energy each turn. You may heal at Rest Sites, but only half as much. If you cannot sleep, stay awake in the dream.",
+"合成遺物。每回合能量 +1。卡牌獎勵選項恢復正常。":"Synthesized relic. +1 Energy each turn. Card reward choices return to normal.",
+"目前沒有材料齊全的配方。湊齊兩件相配的遺物後，在休息處就能合成（與休息／鍛造互斥，合成後直接出發）。材料遺物的說明下方會有提示，設定裡也有配方圖鑑。":"No recipe has both materials yet. Collect two matching relics, then synthesize at a Rest Site (instead of resting or smithing; you head out right after). Material relics show a hint, and Settings has the Recipe Codex.",
+"合成遺物":"Synthesize Relic","配方圖鑑":"Recipe Codex",
+"查看配方圖鑑":"View Recipe Codex","知道了":"Got it",
+"選擇要合成的配方。合成會消耗兩件材料，本次休息不能再休息或鍛造，合成後直接出發。按配方會先跳確認，取消不消耗。":"Choose a recipe. Synthesis consumes both materials; you cannot rest or smith this stop and head out right after. A confirmation appears first; cancelling consumes nothing.",
+"取消，留在休息處":"Cancel, stay at the Rest Site","材料不齊全，無法合成":"Missing materials; cannot synthesize",
+"確認合成":"Confirm Synthesis","取消重選":"Cancel and re-pick",
+"湊齊兩件材料後，在休息處選擇「合成遺物」即可合成（與休息／鍛造互斥）。合成遺物不能再當材料，也不會出現在隨機獎勵或商店裡。":"Collect both materials, then choose Synthesize Relic at a Rest Site (instead of resting or smithing). Synthesized relics cannot be materials and never appear in random rewards or shops.",
+"尚未湊齊材料，成品還是個謎。材料遺物的說明下方會有合成提示。":"Materials incomplete; the result is still a mystery. Material relics show a synthesis hint.",
+"關閉":"Close",
+"最大生命 +5 並回復 5 點生命。":"Max HP +5 and heal 5 HP.",
+"血滴在石面上，月光像被吸了進去。這個章節裡，月亮會更早站在你這邊。":"Blood drips onto the stone, and the moonlight seems drawn into it. For this act, the moon stands with you sooner.",
+"你在月光下坐了一會兒，呼吸慢下來，傷口也不那麼痛了。":"You sit in the moonlight a while. Your breathing slows, and the wounds hurt less.",
+"石塊崩落，底下埋著舊金幣。只是那股不安感，跟著你一起上路了。":"The stones crumble over buried old coins. Only the unease travels on with you.",
+"離開":"Leave","你對祭壇點了點頭，繼續爬塔。":"You nod to the altar and climb on.",
+"放下":"Let it go","回復 8 點生命":"Heal 8 HP","你鬆開手，讓那些畫面自己沉下去。睡了一覺，精神好多了。":"You let go and let the images sink. After a sleep, you feel better.",
+"母狼叼走食物，臨走前用頭蹭了蹭你的手。狼群認你了。":"The she-wolf takes the food and rubs her head against your hand before leaving. The pack accepts you.",
+"你的金幣不夠買食物，狼群看了你一眼，散開了。":"You cannot afford the food. The pack looks at you once, then disperses.",
+"你低吼一聲，狼群退開。牠們狩獵的方式，你看懂了。":"You growl low and the pack backs off. You have learned how they hunt.",
+"你把銀器拆下來賣掉，順手丟掉了一張累贅的牌。":"You strip the silver and sell it, discarding a dead-weight card along the way.",
+"清醒夢：回復":"Lucid Dream: heal",
+"遺物合成配方，湊齊材料在休息處合成":"Relic synthesis recipes; collect materials and synthesize at Rest Sites",
+"🎉 合成圖鑑完成！":"🎉 Synthesis Codex Complete!",
+"繼續爬塔":"Keep Climbing","✓ 已合成":"✓ Synthesized","圖鑑進度":"Codex progress","獎勵":"Reward",
+"苦無 ＋ 手裏劍":"Kunai + Shuriken","草莓 ＋ 梨子":"Strawberry + Pear",
+"永動齒輪":"Perpetual Gear","金剛鳥居":"Kongo Torii","命運拼圖":"Fate Puzzle","不滅香火":"Undying Incense","風魔三件套":"Fuma Trio","血怒金剛杵":"Bloodrage Vajra","衰敗沙漏":"Decay Hourglass","學者之刃":"Scholar's Blade","豐收盛宴":"Harvest Feast","安眠之羽":"Sleep Feather","梵音法輪":"Dharma Wheel","商會徽章":"Guild Badge","黑金會員卡":"Black Gold Card","煉金大師腰包":"Alchemist's Pouch","巫毒典籍":"Voodoo Codex","命運圖書館":"Library of Fate","鍛造之錘":"Forge Hammer","黃金靈質":"Golden Ectoplasm","酒神腰帶":"Dionysus Belt","純淨核心":"Pure Core",
+"合成遺物。累計每打出 10 張攻擊牌（跨戰鬥計算），獲得 1 點能量；累計每將棄牌堆洗回抽牌堆 3 次（跨戰鬥計算），獲得 2 點能量並抽 1 張牌。":"Synthesized relic. Every 10 Attack cards played (across combats), gain 1 Energy. Every 3 times you shuffle your discard pile into your draw pile (across combats), gain 2 Energy and draw 1 card.",
+"合成遺物。每次失去生命時，少失去 1 點；受到 5 點或以下的攻擊傷害時，該傷害改為 1 點（格擋計算前）。":"Synthesized relic. Whenever you lose HP, lose 1 less. Attack damage of 5 or less is reduced to 1 (before Block).",
+"合成遺物。每場戰鬥第一次失去生命時，防止該次生命損失，並抽 3 張牌。":"Synthesized relic. The first time you would lose HP each combat, prevent that loss and draw 3 cards.",
+"合成遺物。每逢第 6 的倍數回合開始時，獲得 1 層無形（受到的傷害變為 1，撐過該回合敵人的攻擊）；每場戰鬥第一次失去生命時，防止該次生命損失。":"Synthesized relic. Every 6th turn, gain 1 Intangible (damage taken becomes 1 for that enemy turn). The first time you would lose HP each combat, prevent that loss.",
+"合成遺物。本場戰鬥中每打出 3 張攻擊牌，獲得 1 點力量、1 點敏捷與 6 點格擋。":"Synthesized relic. Every 3 Attack cards you play this combat, gain 1 Strength, 1 Dexterity, and 6 Block.",
+"合成遺物。每場戰鬥開始時獲得 1 點力量；戰鬥中生命不高於一半時，力量再 +4。":"Synthesized relic. Gain 1 Strength at the start of combat. While at or below half HP in combat, gain 4 more Strength.",
+"合成遺物。每場戰鬥開始時，所有敵人獲得 1 層易傷；每回合開始時對所有敵人造成 4 點傷害。":"Synthesized relic. At the start of combat, ALL enemies gain 1 Vulnerable. At the start of your turn, deal 4 damage to ALL enemies.",
+"合成遺物。本場戰鬥中每打出 3 張技能牌，對所有敵人造成 6 點傷害；累計每打出 10 張牌（跨戰鬥計算），抽 1 張牌。":"Synthesized relic. Every 3 Skill cards you play this combat, deal 6 damage to ALL enemies. Every 10 cards played (across combats), draw 1 card.",
+"合成遺物。合成時最大生命 +8 並回復 8 點生命（材料已給的最大生命不扣回）；在休息處休息時額外回復 10 點生命。":"Synthesized relic. On synthesis, Max HP +8 and heal 8 (Max HP from materials is kept). Resting at Rest Sites heals 10 more.",
+"合成遺物。在休息處休息時額外回復 12 點生命；進入休息處時，牌組每有 5 張牌回復 2 點生命。":"Synthesized relic. Resting at Rest Sites heals 12 more. When you enter a Rest Site, heal 2 HP for every 5 cards in your deck.",
+"合成遺物。卡牌獎勵多 1 個選項；跳過卡牌獎勵時回復 4 點生命。":"Synthesized relic. Card rewards have 1 extra choice. Heal 4 HP when you skip a card reward.",
+"合成遺物。商店商品 8 折；商店移除卡牌固定 50 金幣，每間商店第一次移除再半價（25 金幣）。":"Synthesized relic. Shop items are 20% off. Card removal at shops costs a fixed 50 Gold, and the first removal at each shop is half price (25 Gold).",
+"合成遺物。商店所有商品半價；每間商店可免費移除 1 張牌。":"Synthesized relic. All shop items are half price. Remove 1 card for free at each shop.",
+"合成遺物。藥水欄位 +3。大多數藥水效果翻倍（複製藥水、液態記憶、賭徒藥水、煙霧彈與精靈瓶除外）。":"Synthesized relic. +3 Potion slots. Most Potions have double effect (except Duplication, Liquid Memories, Gambler's Brew, Smoke Bomb, and Fairy in a Bottle).",
+"合成遺物。戰鬥開始時，牌組中每有一張詛咒牌，獲得 1 點力量；每回合第一張費用 2 以上的攻擊牌會打出兩次。":"Synthesized relic. At the start of combat, gain 1 Strength for each Curse in your deck. The first Attack card costing 2 or more each turn is played twice.",
+"合成遺物。每回合額外抽 2 張牌。抽到的牌費用隨機變為 0–3（無法打出的牌除外）。回合結束時不再棄掉手牌。":"Synthesized relic. Draw 2 extra cards each turn. Drawn cards cost a random 0-3 (except unplayable cards). You no longer discard your hand at end of turn.",
+"合成遺物。每回合能量 +1。在休息處可以鍛造，但改為隨機升級牌組中 1 張攻擊牌。":"Synthesized relic. +1 Energy each turn. You may smith at Rest Sites, but it randomly Upgrades 1 Attack card in your deck instead.",
+"合成遺物。每回合能量 +1。可以獲得金幣，且你獲得的金幣增加 25%。":"Synthesized relic. +1 Energy each turn. You can gain Gold, and Gold you gain is increased by 25%.",
+"合成遺物。每回合能量 +1。可以獲得藥水，藥水欄位 +2。":"Synthesized relic. +1 Energy each turn. You can gain Potions. +2 Potion slots.",
+"合成遺物。每回合能量 +1，沒有任何代價。由任意兩件 Boss 能量遺物合成。":"Synthesized relic. +1 Energy each turn, with no downside. Synthesized from any two Boss Energy relics.",
+"目前沒有材料齊全的配方。湊齊相配的遺物後，在休息處就能合成（與休息／鍛造互斥，合成後直接出發）。材料遺物的說明下方會有提示，設定裡也有配方圖鑑。":"No recipe has all its materials yet. Collect matching relics, then synthesize at a Rest Site (instead of resting or smithing; you head out right after). Material relics show a hint, and Settings has the Recipe Codex.",
+"選擇要合成的配方。合成會消耗材料，本次休息不能再休息或鍛造，合成後直接出發。按配方會先跳確認，取消不消耗。":"Choose a recipe. Synthesis consumes the materials; you cannot rest or smith this stop and head out right after. A confirmation appears first; cancelling consumes nothing.",
+"湊齊材料後，在休息處選擇「合成遺物」即可合成（與休息／鍛造互斥）。合成遺物不能再當材料，也不會出現在隨機獎勵或商店裡。":"Collect the materials, then choose Synthesize Relic at a Rest Site (instead of resting or smithing). Synthesized relics cannot be materials and never appear in random rewards or shops.",
+"🎉 合成圖鑑階段獎勵！":"🎉 Synthesis Codex Stage Reward!",
+"分階段獎勵（每階段一次性，合計 2000 大廳金幣）：":"Stage rewards (one-time each, 2000 Lobby Coins total):",
+"取消，回到配方清單":"Cancel, back to the recipe list",
+"鍛造之錘：隨機升級牌組中 1 張攻擊牌（先確認）":"Forge Hammer: randomly Upgrade 1 Attack card in your deck (confirm first)",
+"鍛造之錘：隨機升級？":"Forge Hammer: random Upgrade?",
+"鍛造之錘會隨機升級牌組中 1 張攻擊牌，本次休息不能再休息或合成，鍛造後直接出發。":"The Forge Hammer randomly Upgrades 1 Attack card in your deck. You cannot rest or synthesize this stop and head out right after.",
+"按確認才鍛造；按取消留在休息處，不消耗這次休息。":"Confirm to smith; cancel stays at the Rest Site and does not use up this rest.",
+"確認隨機升級":"Confirm Random Upgrade",
+"牌組裡沒有可以升級的攻擊牌":"No Attack card in your deck can be Upgraded",
+"鍛造之錘隨機升級了 1 張攻擊牌":"The Forge Hammer randomly Upgraded 1 Attack card",
+"梵音法輪會在確認後回復 4 點生命。":"The Dharma Wheel heals 4 HP after you confirm.",
+"（回復 4 生命）":"(heal 4 HP)",
+"（煉金大師腰包：效果翻倍）":"(Alchemist's Pouch: double effect)",
+"（少失去 1 點）":"(lose 1 less)",
+});
+EN_PATTERNS.unshift(
+[/^⚗️ (.+)$/,(m,tr)=>"⚗️ "+tr(m[1])],
+[/^無盡第 (\d+) 輪 ·?$/,(m)=>"Endless Loop "+m[1]],
+[/^無盡模式第 (\d+) 輪$/,(m)=>"Endless Mode Loop "+m[1]],
+[/^(✓ )?(.+) ＋ (✓ )?(.+) → (.+)$/,(m,tr)=>(m[1]?"✓ ":"")+tr(m[2])+" + "+(m[3]?"✓ ":"")+tr(m[4])+" → "+tr(m[5])],
+[/^似乎能與「(.+)」合成$/,(m,tr)=>"Seems to synthesize with “"+tr(m[1])+"”"],
+[/^合成「(.+)」？$/,(m,tr)=>"Synthesize “"+tr(m[1])+"”?"],
+[/^材料「(.+)」與「(.+)」會被消耗，換成「(.+)」。本次休息不能再休息或鍛造，合成後直接出發。按確認才合成；按取消回到配方清單，不消耗材料。$/,(m,tr)=>"Materials “"+tr(m[1])+"” and “"+tr(m[2])+"” will be consumed for “"+tr(m[3])+"”. You cannot rest or smith this stop and head out right after. Confirm to synthesize; cancel returns to the recipe list and consumes nothing."],
+[/^合成成功：「(.+)」$/,(m,tr)=>"Synthesis complete: “"+tr(m[1])+"”"],
+[/^合成成功：「(.+)」（圖鑑 (\d+)\/(\d+)）$/,(m,tr)=>"Synthesis complete: “"+tr(m[1])+"” (Codex "+m[2]+"/"+m[3]+")"],
+[/^「(.+)」是最後一件——(\d+) 種合成遺物全部合成過了！$/,(m,tr)=>"“"+tr(m[1])+"” was the last one — all "+m[2]+" synthesized relics have been made!"],
+[/^\+(\d+) 大廳金幣已入帳，目前 (\d+) 大廳金幣。$/,(m)=>"+ "+m[1]+" Lobby Coins added. Balance: "+m[2]+" Lobby Coins."],
+[/^圖鑑進度 (\d+)\/(\d+)$/,(m)=>"Codex progress "+m[1]+"/"+m[2]],
+[/^有 (\d+) 條配方材料齊全；與休息／鍛造互斥，合成後直接出發$/,(m)=>m[1]+" recipe(s) ready; instead of resting/smithing, you head out right after"],
+[/^目前沒有材料齊全的配方，點開看配方圖鑑$/,(m)=>"No recipe is ready yet; tap to view the Recipe Codex"],
+[/^確認(.+)$/,(m,tr)=>"Confirm: "+tr(m[1])],
+);
 
 applyLangChrome();
 render();
