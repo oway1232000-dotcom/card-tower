@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.2.0">
-<!-- GAME_VERSION="2.2.0" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.2.1">
+<!-- GAME_VERSION="2.2.1" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -1665,7 +1665,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.2.0";
+const GAME_VERSION="2.2.1";
 const CHANGELOG=[
   {version:"2.2.0",date:"2026-12-22",title:"遺物合成登場：32 條配方，休息處開爐",notes:[
     "新增遺物合成：全遊戲 32 條配方，湊齊相配的遺物後，在休息處選擇「合成遺物」即可合成更強的合成遺物（與休息／鍛造互斥，合成後直接出發；按配方先跳確認，取消不消耗材料）。合成遺物不會出現在隨機獎勵或商店裡，也不能再當材料",
@@ -5256,6 +5256,8 @@ function confirmSynth(outId,chosenCsv){
     onConfirm:()=>{
       if(!synthRecipeReady(r)||!mats.every(m=>G.relics.includes(m))) return;
       mats.forEach(m=>{ G.relics=G.relics.filter(x=>x!==m); });
+      if(!G.synthSources||typeof G.synthSources!=="object") G.synthSources={};
+      G.synthSources[outId]=mats.slice();
       gainRelic(outId,true);
       const codex=synthCodexSync(outId);
       SFX.victory();
@@ -12130,12 +12132,40 @@ function v2Weakness(){
   return loss;
 }
 function v2CoreRelic(id){
-  return id==="roomKey"||(RELIC[id]&&(RELIC[id].tier==="starter"||RELIC[id].energy));
+  /* 合成遺物不算核心：真巴爾抽中時不摧毀，改為解除融合（不寫進更新紀錄的隱藏機制） */
+  return id==="roomKey"||(RELIC[id]&&!RELIC[id].synth&&(RELIC[id].tier==="starter"||RELIC[id].energy));
+}
+function synthDefuseMats(id){
+  const r=SYNTH_RECIPES.find(x=>x.out===id);
+  if(!r) return [];
+  const src=(G.synthSources&&Array.isArray(G.synthSources[id]))?G.synthSources[id].filter(m=>RELIC[m]&&m!==id):[];
+  const uniq=[...new Set(src)];
+  if(r.anyTwo){
+    if(uniq.length>=2) return uniq.slice(0,2);
+    /* 舊存檔沒有來源紀錄：優先還原成目前沒持有的兩件 Boss 能量遺物 */
+    const notOwned=shuffle(SYNTH_BOSS_ENERGY.filter(m=>!G.relics.includes(m)));
+    const rest=shuffle(SYNTH_BOSS_ENERGY.filter(m=>!notOwned.includes(m)));
+    return notOwned.concat(rest).slice(0,2);
+  }
+  return r.mats.slice();
 }
 function v2DestroyRelic(){
-  const pool=G.relics.filter(id=>!v2CoreRelic(id));
+  const pool=G.relics.filter(id=>RELIC[id]&&!v2CoreRelic(id));
   if(!pool.length){toast("沒有可銷毀的非核心遺物");return;}
   const id=pick(pool);G.relics=G.relics.filter(x=>x!==id);
+  if(RELIC[id].synth){
+    /* 解除融合：還原成原本材料。直接放回遺物列，不重觸發取得效果
+       （水果最大生命不重複給、磨刀石不重複升級、藥水欄位由 syncPotionSlots 校正） */
+    const mats=synthDefuseMats(id);
+    if(G.synthSources) delete G.synthSources[id];
+    const restored=[];
+    mats.forEach(m=>{ if(!G.relics.includes(m)){ G.relics.push(m); restored.push(m); } });
+    syncPotionSlots();
+    const matNames=restored.map(m=>RELIC[m].name).join("」與「");
+    if(G.combat){G.combat.log="真・無光魔王巴爾打散了「"+RELIC[id].name+"」的融合！還原成「"+matNames+"」。";queueFloat("player","融合打散！","dmg");}
+    toast("融合被打散了！「"+RELIC[id].name+"」還原成「"+matNames+"」");SFX.hurt();
+    return;
+  }
   if(G.combat){G.combat.log="真・無光魔王巴爾銷毀了遺物「"+RELIC[id].name+"」！";queueFloat("player","遺物被銷毀："+RELIC[id].name,"dmg");}
   toast("遺物「"+RELIC[id].name+"」被銷毀了！");SFX.hurt();
 }
@@ -12579,6 +12609,11 @@ Object.assign(EN,{
 });
 
 EN_PATTERNS.unshift(
+[/^真・無光魔王巴爾打散了「(.+)」的融合！還原成「(.+)」與「(.+)」。$/,(m,tr)=>"True Baal shattered the fusion of \u201c"+tr(m[1])+"\u201d! It split back into \u201c"+tr(m[2])+"\u201d and \u201c"+tr(m[3])+"\u201d."],
+[/^真・無光魔王巴爾打散了「(.+)」的融合！還原成「(.+)」與「(.+)」與「(.+)」。$/,(m,tr)=>"True Baal shattered the fusion of \u201c"+tr(m[1])+"\u201d! It split back into \u201c"+tr(m[2])+"\u201d, \u201c"+tr(m[3])+"\u201d and \u201c"+tr(m[4])+"\u201d."],
+[/^融合被打散了！「(.+)」還原成「(.+)」與「(.+)」$/,(m,tr)=>"Fusion shattered! \u201c"+tr(m[1])+"\u201d split back into \u201c"+tr(m[2])+"\u201d and \u201c"+tr(m[3])+"\u201d"],
+[/^融合被打散了！「(.+)」還原成「(.+)」與「(.+)」與「(.+)」$/,(m,tr)=>"Fusion shattered! \u201c"+tr(m[1])+"\u201d split back into \u201c"+tr(m[2])+"\u201d, \u201c"+tr(m[3])+"\u201d and \u201c"+tr(m[4])+"\u201d"],
+[/^融合打散！$/,"Fusion shattered!"],
 [/^似乎能與另一件 Boss 能量遺物合成「(.+)」$/,(m,tr)=>"Seems to synthesize with another Boss Energy relic into “"+tr(m[1])+"”"],
 [/^似乎能與「(.+)」與「(.+)」合成$/,(m,tr)=>"Seems to synthesize with “"+tr(m[1])+"” and “"+tr(m[2])+"”"],
 [/^材料「(.+)」與「(.+)」與「(.+)」會被消耗，換成「(.+)」。本次休息不能再休息或鍛造，合成後直接出發。按確認才合成；按取消回到配方清單，不消耗材料。$/,(m,tr)=>"Materials “"+tr(m[1])+"”, “"+tr(m[2])+"” and “"+tr(m[3])+"” will be consumed for “"+tr(m[4])+"”. You cannot rest or smith this stop and head out right after. Confirm to synthesize; cancel returns to the recipe list and consumes nothing."],
