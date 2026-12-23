@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.2.1">
-<!-- GAME_VERSION="2.2.1" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.3.0">
+<!-- GAME_VERSION="2.3.0" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -130,7 +130,7 @@ svg.ic{width:18px;height:18px;flex:none}
 .class-card:hover{transform:translateY(-4px)}
 .class-card.sel{border-color:var(--gold); box-shadow:0 12px 34px rgba(0,0,0,.55), 0 0 0 3px rgba(227,179,65,.25)}
 .class-card .portrait{position:relative; aspect-ratio:12/13; overflow:hidden}
-.class-card .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.class-card .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
 .class-card .portrait .cls-title{position:absolute;left:14px;bottom:10px;z-index:2}
 .class-card .cls-title h2{margin:0;font-size:27px;font-weight:900;letter-spacing:.1em;text-shadow:0 2px 10px #000}
 .class-card .cls-title .en{color:var(--gold2);font-size:11px;letter-spacing:.34em;font-weight:900}
@@ -257,12 +257,12 @@ svg.ic{width:18px;height:18px;flex:none}
 }
 .gcard.upgraded .card-name{color:#9fe870}
 .gcard .card-art{
-  margin:0 7px;aspect-ratio:27/14;border-radius:7px;position:relative;overflow:hidden;flex:none;
+  margin:0 7px;aspect-ratio:432/224;box-sizing:content-box;border-radius:7px;position:relative;overflow:hidden;flex:none;
   border:1px solid rgba(255,255,255,.22);background:#141624;
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.4);
 }
 .gcard .card-art img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:fill;
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;
   display:block;user-select:none;-webkit-user-drag:none;
 }
 .gcard .card-art .art-icon{
@@ -461,6 +461,9 @@ svg.ic{width:18px;height:18px;flex:none}
   -webkit-user-select:none;user-select:none}
 .enemy.elite .monster-img{filter:brightness(1.06) drop-shadow(0 0 7px rgba(190,200,255,.40)) drop-shadow(0 0 13px rgba(240,120,180,.28))}
 .enemy.boss .monster-img{filter:brightness(1.06) drop-shadow(0 0 7px rgba(190,200,255,.40)) drop-shadow(0 0 16px rgba(224,82,77,.38))}
+.throne-figure{position:relative}
+.throne-figure .monster-img{height:100%;max-width:96%;object-fit:cover;object-position:top center;border-radius:14px;filter:brightness(.82) sepia(.45) saturate(1.15) drop-shadow(0 0 16px rgba(227,179,65,.55))}
+.throne-crown{position:absolute;top:-4%;left:50%;transform:translateX(-50%) rotate(-6deg);font-size:34px;z-index:3;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8));pointer-events:none}
 @keyframes monsterIdle{from{transform:translateY(0) scale(1,1)}to{transform:translateY(-4px) scale(1.008,1.018)}}
 .enemy-art[data-art="fly"] .monster-figure{animation:monsterHover 2.6s ease-in-out infinite alternate}
 @keyframes monsterHover{from{transform:translateY(2px)}to{transform:translateY(-8px)}}
@@ -627,7 +630,7 @@ body.aiming-card .enemy.drop-target{border-color:rgba(255,42,42,.65);background:
   width:172px;border-radius:14px;border:1px solid #333a55;background:linear-gradient(180deg,var(--panel2),var(--panel));
   padding:14px;text-align:center;display:flex;flex-direction:column;gap:7px;align-items:center;
 }
-.shop-item .item-ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3a3320,#211d12);border:1px solid #4a4230;color:var(--gold2)}
+.shop-item .item-ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3a3320,#211d12);border:1px solid #4a4230;color:var(--gold2)}
 .shop-item .item-ic svg{width:28px;height:28px}
 .shop-item h4{margin:0;font-size:15.5px}
 .shop-item p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.6;flex:1}
@@ -668,16 +671,18 @@ body.aiming-card .enemy.drop-target{border-color:rgba(255,42,42,.65);background:
   animation:nodePulse 1.6s infinite}
 .treasure-chest svg{width:96px;height:96px}
 .treasure-chest:hover{border-color:var(--gold)}
-/* v2.2.0 遺物合成 */
+/* 測試版：狼人事件＋遺物合成＋新按鈕／章節背景＋真巴爾王座 */
 .synth-hint{color:#a8cdf5;font-weight:700}
 .recipe-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #3d4568;border-radius:13px;background:linear-gradient(180deg,#22273c,#1a1e2e);margin-bottom:9px;text-align:left;width:100%}
-.recipe-row .ric{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3a3320,#211d12);border:1px solid #6b551f;color:var(--gold2)}
+.recipe-row .ric{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3a3320,#211d12);border:1px solid #6b551f;color:var(--gold2)}
 .recipe-row .ric svg{width:26px;height:26px}
 .recipe-row.locked{opacity:.55}
 .recipe-row.locked .ric{filter:grayscale(1) brightness(.6)}
 .recipe-row b{font-size:15px}
 .recipe-row small{display:block;color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:2px}
 .recipe-mats{color:#cfe3ff;font-size:12.5px;font-weight:700}
+.ww-ability-btn{border-color:#7fb0e8!important;color:#dbeafe!important;background:rgba(59,90,140,.45)!important}
+.memory-box{border:1px solid #a8cdf5;border-radius:14px;padding:13px 15px;margin:12px 0;background:rgba(23,32,54,.65);color:#e3edfb;line-height:1.8;font-style:italic}
 
 
 .variant-switch{--vs-p:0;position:relative;display:flex;height:52px;border-radius:999px;cursor:pointer;
@@ -799,7 +804,7 @@ body.lang-en .vs-label small{font-size:9.5px;letter-spacing:0}
 .gcard.zoom-card.confirm-card{--cw:min(252px,74vw,max(168px,calc((100dvh - 320px)*148/216)))}
 .gcard.zoom-card.confirm-card .kw::after{inset:-10px -5px}
 .confirm-meta{display:inline-block;margin-top:10px;padding:5px 16px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2);background:rgba(20,18,10,.85);font-size:13.5px;font-weight:900;letter-spacing:.1em}
-.confirm-item-ic{width:84px;height:84px;margin:18px auto 4px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3a3320,#211d12);border:2px solid #6b551f;color:var(--gold2)}
+.confirm-item-ic{width:84px;height:84px;margin:18px auto 4px;border-radius:18px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3a3320,#211d12);border:2px solid #6b551f;color:var(--gold2)}
 .confirm-item-ic svg{width:44px;height:44px}
 .confirm-desc{color:#e6e2d2;line-height:1.85;font-size:15.5px;margin:12px auto 0;max-width:400px}
 .confirm-price{margin-top:14px;font-size:17px;font-weight:900;color:var(--gold2);display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap}
@@ -1424,6 +1429,8 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
 .gcard.zoom-card .ww-dual .kw{color:#ffd76a}
 @keyframes wwCardFlip{0%{transform:rotateY(88deg) scale(.96)}100%{transform:rotateY(0) scale(1)}}
 .hand .gcard.ww-flip-anim{animation:wwCardFlip .5s ease-out both}
+.test-badge{display:inline-block;margin-left:7px;padding:1px 8px;border-radius:999px;font-size:11px;white-space:normal;max-width:72vw;vertical-align:middle;line-height:1.5;
+  font-weight:900;color:#0d0f16;background:linear-gradient(180deg,#cfe3ff,#9fb6d9);vertical-align:1px}
 @media (max-width:680px){
   .gcard .card-name{padding-left:34px;padding-right:7px;font-size:11.5px;letter-spacing:0;white-space:nowrap}
   .hand .gcard .card-name{padding-left:30px;padding-right:5px;font-size:11px}
@@ -1480,6 +1487,131 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
 @media (prefers-reduced-motion:reduce){
   .hand .gcard.ww-flip-anim,.ww-moon.wolf,.ww-moon.pulse{animation:none}
   .ww-moon .ww-shadow{transition:none}
+}
+
+/* 遺物正式圖（assets/relic-*.webp，載入失敗 fallback 舊圖示） */
+.relic-ic,.recipe-row .ric,.shop-item .item-ic,.confirm-item-ic{position:relative;overflow:hidden}
+.relic-ic img.relic-art,.recipe-row .ric img.relic-art,.shop-item .item-ic img.relic-art,.confirm-item-ic img.relic-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.reward-item img.relic-art{width:52px;height:52px;flex:none;border-radius:10px;object-fit:cover;border:1px solid #6b551f}
+h2 img.relic-art{width:46px;height:46px;border-radius:10px;object-fit:cover;vertical-align:-12px;margin-right:8px;border:1px solid #6b551f}
+.choice-btn img.relic-art{width:40px;height:40px;border-radius:8px;object-fit:cover;vertical-align:-12px;margin-right:8px}
+
+/* ===== 按鈕大改版（暗底金邊 ◆，與新卡框同語彙）＋ Extra 五層背景 ===== */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-height:56px;padding:12px 34px;border-radius:10px;border:2px solid #7d93b8;
+ color:#d7e2f2;background:linear-gradient(180deg,#232c3f,#141a28 60%,#0e1220);
+ font-size:16px;font-weight:700;letter-spacing:.14em;text-shadow:0 1px 2px #000;
+ box-shadow:0 0 0 1px #0b0d14,inset 0 1px 0 rgba(200,220,255,.25),inset 0 -10px 18px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.6);
+ transition:transform .08s,filter .15s,box-shadow .15s}
+.btn::before,.btn::after{content:"◆";position:absolute;top:50%;transform:translateY(-50%);font-size:9px;color:#7d93b8;opacity:.9;pointer-events:none}
+.btn::before{left:10px}.btn::after{right:10px}
+.btn:hover:not(:disabled){filter:brightness(1.14)}
+.btn:active:not(:disabled){transform:translateY(2px);filter:brightness(1.25);box-shadow:0 0 0 1px #0b0d14,inset 0 3px 10px rgba(0,0,0,.7),0 0 22px rgba(201,162,39,.4)}
+.btn:disabled{color:#6f6a5c;background:linear-gradient(180deg,#22242a,#16181e);border-color:#3c3f47;box-shadow:none;opacity:.55}
+.btn:disabled::before,.btn:disabled::after{color:#3c3f47}
+.btn-primary,.btn-gold{color:#f3e3ae;background:linear-gradient(180deg,#3a2a10 0%,#241a08 55%,#171106 100%);
+ border-color:#c9a227;box-shadow:0 0 0 1px #0b0d14,inset 0 1px 0 rgba(255,225,150,.35),inset 0 -10px 18px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.6),0 0 18px rgba(201,162,39,.18)}
+.btn-primary::before,.btn-primary::after,.btn-gold::before,.btn-gold::after{color:#c9a227}
+.btn-alert{color:#ffd9d2;background:linear-gradient(180deg,#4a1710,#2c0d08 60%,#1c0705);
+ border-color:#c0452f;box-shadow:0 0 0 1px #0b0d14,inset 0 1px 0 rgba(255,180,150,.3),inset 0 -10px 18px rgba(0,0,0,.6),0 4px 14px rgba(0,0,0,.6),0 0 16px rgba(192,69,47,.25)}
+.btn-alert::before,.btn-alert::after{color:#e06a4f}
+.btn-ghost{background:linear-gradient(180deg,#1a2132,#10141f 60%,#0b0e16);border-color:#54678c}
+.btn.on,.btn.sel{color:#1d1403;background:linear-gradient(180deg,#ffe9a3,#e6c65c 55%,#b98f1e);
+ border-color:#ffe9a3;box-shadow:0 0 0 1px #0b0d14,0 0 26px rgba(230,198,92,.65),inset 0 1px 0 #fff8dd;text-shadow:none}
+.btn.on::before,.btn.on::after,.btn.sel::before,.btn.sel::after{color:#7a5c0d}
+.btn-sm{min-height:44px;padding:8px 24px;font-size:14px;letter-spacing:.08em}
+.btn-sm::before{left:7px}.btn-sm::after{right:7px}
+.end-turn{letter-spacing:.2em}
+.icon-btn{min-height:44px;border:1.5px solid #54678c;border-radius:10px;color:#d7e2f2;
+ background:linear-gradient(180deg,#232c3f,#141a28 60%,#0e1220);
+ box-shadow:0 0 0 1px #0b0d14,inset 0 1px 0 rgba(200,220,255,.22),0 3px 10px rgba(0,0,0,.55)}
+.icon-btn:hover{border-color:#c9a227;filter:brightness(1.14)}
+.icon-btn:active{transform:translateY(2px)}
+.pile-btn{border:1.5px solid #54678c;border-radius:10px;color:#d7e2f2;
+ background:linear-gradient(180deg,#232c3f,#141a28 60%,#0e1220);
+ box-shadow:0 0 0 1px #0b0d14,inset 0 1px 0 rgba(200,220,255,.22),0 3px 10px rgba(0,0,0,.55)}
+.pile-btn:hover{border-color:#c9a227;filter:brightness(1.14)}
+.pile-btn:active{transform:translateY(2px)}
+.choice-btn{position:relative;min-height:56px;padding:14px 22px 14px 30px;border:2px solid #54678c;border-radius:10px;
+ color:#e6edf8;background:linear-gradient(180deg,#232c3f,#141a28 60%,#0e1220);text-shadow:0 1px 2px #000;
+ box-shadow:0 0 0 1px #0b0d14,inset 0 1px 0 rgba(200,220,255,.22),inset 0 -10px 18px rgba(0,0,0,.5),0 4px 14px rgba(0,0,0,.55)}
+.choice-btn::before{content:"◆";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:9px;color:#7d93b8;pointer-events:none}
+.choice-btn:hover:not(:disabled){border-color:#c9a227;filter:brightness(1.12)}
+.choice-btn:active:not(:disabled){transform:translateY(2px);filter:brightness(1.22)}
+.choice-btn:disabled{color:#6f6a5c;background:linear-gradient(180deg,#22242a,#16181e);border-color:#3c3f47;box-shadow:none;opacity:.55}
+.choice-btn:disabled::before{color:#3c3f47}
+.choice-btn.choice-ww-rescue::before{color:#2c5a8a}
+.mode-btn{position:relative;min-height:56px;border:2px solid #54678c;border-radius:12px;color:#e6edf8;
+ background:linear-gradient(180deg,#232c3f,#141a28 60%,#0e1220);text-shadow:0 1px 2px #000;
+ box-shadow:0 0 0 1px #0b0d14,inset 0 1px 0 rgba(200,220,255,.22),inset 0 -10px 18px rgba(0,0,0,.5),0 4px 14px rgba(0,0,0,.55)}
+.mode-btn:hover{border-color:#c9a227;filter:brightness(1.12)}
+.mode-btn:active{transform:translateY(2px)}
+.mode-btn.sel{color:#1d1403;background:linear-gradient(180deg,#ffe9a3,#e6c65c 55%,#b98f1e);border-color:#ffe9a3;
+ box-shadow:0 0 0 1px #0b0d14,0 0 26px rgba(230,198,92,.6),inset 0 1px 0 #fff8dd;text-shadow:none}
+.mode-btn.sel small{color:#5a430c}
+.mode-btn.locked{opacity:.55}
+.lang-btn{min-height:44px;border:1.5px solid #54678c;color:#d7e2f2;
+ background:linear-gradient(180deg,#232c3f,#141a28 60%,#0e1220)}
+.lang-btn.sel{color:#1d1403;background:linear-gradient(180deg,#ffe9a3,#e6c65c 55%,#b98f1e);border-color:#ffe9a3;
+ box-shadow:0 0 18px rgba(230,198,92,.55);text-shadow:none}
+.class-card.sel{border-color:#ffe9a3;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 3px rgba(230,198,92,.55),0 0 30px rgba(230,198,92,.35)}
+.confirm-actions .btn{min-height:56px}
+.modal{border:2px solid #c9a227;background:linear-gradient(180deg,#1a1626,#100d18);
+ box-shadow:0 0 40px rgba(0,0,0,.8),inset 0 0 30px rgba(201,162,39,.06)}
+.dummy-bar .btn{min-height:44px}
+.class-actions .btn{padding:10px 16px;letter-spacing:.02em;white-space:nowrap;min-width:0;font-size:14px}
+.class-actions .btn::before{left:6px}.class-actions .btn::after{right:6px}
+.shop-item .btn{white-space:nowrap;padding:8px 22px}
+.admin-row .btn{min-height:44px;padding:8px 24px;font-size:14px}
+@media (max-width:680px){
+ .btn{padding:12px 28px;letter-spacing:.1em}
+ .btn-sm{padding:8px 22px}
+ .admin-row .btn{padding:8px 22px}
+}
+/* Extra 五層背景：場景底圖＋底部壓暗，內容浮在上層 */
+.extra-bg{position:relative;border-radius:18px;overflow:hidden;border:1px solid #4a3d1c;
+ padding:6px 14px 22px;margin-top:10px;isolation:isolate;
+ box-shadow:0 14px 40px rgba(0,0,0,.65),inset 0 0 60px rgba(0,0,0,.45)}
+.extra-bg::before{content:"";position:absolute;inset:0;z-index:-2;
+ background-image:var(--extra-bg-img);background-size:cover;background-position:center 30%}
+.extra-bg::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(8,9,14,.42) 0%,rgba(8,9,14,.30) 34%,rgba(8,9,14,.62) 72%,rgba(5,6,10,.92) 100%)}
+.extra-bg .screen-head h2{text-shadow:0 2px 14px #000,0 0 26px rgba(230,198,92,.35)}
+.extra-bg .screen-head p{text-shadow:0 1px 8px #000}
+.extra-bg .shop-item,.extra-bg .choice-btn{background:linear-gradient(180deg,rgba(28,24,14,.88),rgba(16,13,8,.92));border-color:#8a6d24}
+.extra-bg .choice-btn::before{color:#c9a227}
+.extra-bg-tag{display:block;width:fit-content;margin:12px auto 0;padding:4px 16px;border-radius:999px;
+ border:1px solid rgba(230,198,92,.65);background:rgba(12,10,5,.72);color:#f3e3ae;
+ font-size:12.5px;font-weight:900;letter-spacing:.3em;text-indent:.3em;text-shadow:0 1px 4px #000}
+.battlefield.extra-bg-battle{border-color:#8a6d24}
+.battlefield .extra-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;z-index:0;pointer-events:none}
+.battlefield .extra-bg-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(8,9,14,.38) 0%,rgba(8,9,14,.22) 36%,rgba(8,9,14,.55) 74%,rgba(5,6,10,.9) 100%)}
+.battlefield .combat-log{position:relative;z-index:2;text-shadow:0 1px 6px #000}
+.extra-preview{position:relative;border-radius:16px;overflow:hidden;border:2px solid #c9a227;max-width:420px;margin:14px auto 0;
+ box-shadow:0 16px 44px rgba(0,0,0,.75)}
+.extra-preview img{display:block;width:100%;aspect-ratio:9/13;object-fit:cover;object-position:center 30%}
+.extra-preview .ep-shade{position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(8,9,14,.25),transparent 34%,transparent 58%,rgba(5,6,10,.92) 100%)}
+.extra-preview .ep-cap{position:absolute;left:0;right:0;bottom:0;padding:18px;text-align:center}
+.extra-preview .ep-cap b{display:block;font-family:"Noto Serif TC",serif;font-size:22px;letter-spacing:.24em;color:#f3e3ae;text-shadow:0 2px 14px #000}
+.extra-preview .ep-cap small{display:block;margin-top:5px;color:#cfc4a3;font-size:13px;letter-spacing:.14em;text-shadow:0 1px 8px #000}
+/* 選角按鈕字級縮小（測試版）：高度維持好按，只縮字 */
+.class-actions .btn{font-size:12px;padding:8px 14px;min-height:44px;letter-spacing:.01em}
+.class-actions>.btn-ghost{flex:.8}.class-actions .va-stack{flex:1.45;min-width:0}
+.flow-back .btn{font-size:12.5px;padding:8px 20px;min-height:44px}
+.start-bar .btn{font-size:15.5px;padding:12px 36px;min-height:56px}
+.vs-label b{font-size:13px;letter-spacing:.08em}
+.vs-label small{font-size:10px}
+body.lang-en .start-bar .btn{font-size:14.5px;padding:12px 28px}
+body.lang-en .vs-label b{font-size:11.5px}
+@media (max-width:680px){
+ .class-actions{flex-direction:column}
+ .class-actions .btn{font-size:11.5px;padding:7px 14px;min-height:44px;width:100%}
+ .flow-back .btn{font-size:11.5px;padding:7px 16px;min-height:44px}
+ .start-bar .btn{font-size:14.5px;padding:11px 28px;min-height:52px}
+ .vs-label b{font-size:12px}
+ body.lang-en .start-bar .btn{font-size:13.5px;padding:11px 20px}
 }
 </style>
 <style>
@@ -1665,8 +1797,14 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.2.1";
+const GAME_VERSION="2.3.0";
 const CHANGELOG=[
+  {version:"2.3.0",date:"2026-12-23",title:"遺物全套美術登場：新按鈕、章節背景、狼人專屬事件",notes:[
+    "全部 111 件遺物換上專屬美術圖：頂欄、遺物詳情、戰鬥獎勵、寶箱、商店與合成畫面都看得到，邊框顏色依稀有度區分，合成遺物是放射金邊",
+    "介面大翻新：主按鈕改深底金邊、次要按鈕銀藍、危險操作深紅，確認視窗取消固定在左、確認在右；第 1～5 章戰鬥各有專屬背景圖，選角色按鈕文字縮小更好讀",
+    "狼人專屬事件登場：解鎖狼人後，用狼人爬塔時每章會出現一個銀藍色事件格，獵殺獵人殘黨可隨機獲得本局永久能力，還有月下祭壇、項圈記憶、野狼群與銀器陷阱等事件輪替出現",
+    "修正電腦版卡牌圖片消失、卡圖被拉長與整手牌顯示職業圖的問題，九個職業卡圖全面檢查；存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.2.0",date:"2026-12-22",title:"遺物合成登場：32 條配方，休息處開爐",notes:[
     "新增遺物合成：全遊戲 32 條配方，湊齊相配的遺物後，在休息處選擇「合成遺物」即可合成更強的合成遺物（與休息／鍛造互斥，合成後直接出發；按配方先跳確認，取消不消耗材料）。合成遺物不會出現在隨機獎勵或商店裡，也不能再當材料",
     "材料遺物的說明下方會出現合成提示，戰鬥獎勵與商店商品也看得到；設定新增「配方圖鑑」，未湊齊的成品以剪影呈現，湊齊或合成過就顯示完整效果",
@@ -3564,6 +3702,8 @@ const PLAYER_NAME_KEY="spire-player-name";
 const ART_FILES={
 "hero-warrior": "assets/hero-warrior.webp",
 "hero-warrior-f": "assets/hero-warrior-f.webp",
+"hero-warrior-throne": "assets/hero-warrior-throne.webp",
+"hero-warrior-f-throne": "assets/hero-warrior-f-throne.webp",
 "hero-mage": "assets/hero-mage.webp",
 "hero-mage-m": "assets/hero-mage-m.webp",
 "hero-necro-f": "assets/hero-necro-f.webp",
@@ -4200,6 +4340,7 @@ const ICON_PATHS={
   mirror:'<ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M12 16v5M8.5 21h7"/>',
   dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/>',
 };
+function relicArt(id){ return `<img class="relic-art" src="assets/relic-${id}.webp" alt="" loading="lazy" onerror="this.remove()">`; }
 function icon(name,cls){ return `<svg class="ic ${cls||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]||ICON_PATHS.star}</svg>`; }
 const CLASSES={
   warrior:{id:"warrior",name:"戰士",en:"WARRIOR",img:artSrc("hero-warrior"),color:"#d64541",hp:85,gold:80,
@@ -4723,13 +4864,14 @@ function wwTransform(){
   const C=G&&G.combat; if(!C) return;
   wwInitCombat(C);
   if(C.wwForm==="wolf"){ C.wwWolfUntilTurn=Math.max(C.wwWolfUntilTurn,C.turn+2); return; }
-  C.wwForm="wolf"; C.wwMoon=5; C.wwWolfUntilTurn=C.turn+2;
+  C.wwForm="wolf"; C.wwMoon=5; C.wwWolfUntilTurn=C.turn+2+wwAbility("wolfTurns");
   wwFlipUntil=Date.now()+650; wwMoonPulseUntil=Date.now()+850;
   C.log="滿月！變身成狼形！（持續之後 2 個完整回合，結束變回人形並獲得 1 層虛弱）";
   queueFloat("player","滿月變身！","gold");
-  if(hasRelic("wolfFang")){
-    const healed=healPlayer(4);
-    if(healed>0) queueFloat("player","狼牙項鍊 +"+healed,"heal",160);
+  const wwHealAmt=(hasRelic("wolfFang")?4:0)+wwAbility("transformHeal")*2+(typeof G!=="undefined"&&G?wwHuntState().packBond*2:0);
+  if(wwHealAmt>0){
+    const healed=healPlayer(wwHealAmt);
+    if(healed>0) queueFloat("player","變身回復 +"+healed,"heal",160);
   }
   SFX.power();
 }
@@ -4935,7 +5077,7 @@ function cardDesc(inst){
 }
 const TYPE_NAME={attack:"攻擊",skill:"技能",power:"能力",status:"狀態"};
 const RARITY_NAME={starter:"初始",common:"普通",uncommon:"罕見",rare:"稀有",colorless:"無色",status:"狀態",curse:"詛咒",token:"戰利品"};
-function cardArt(d){ return "assets/cards/"+d.id+(d.ww&&d.wwForm==="wolf"?"_w":"")+".webp"; }
+function cardArt(d){ return "assets/cardart-"+d.id+(d.ww&&d.wwForm==="wolf"?"_w":"")+".webp"; }
 function cardArtFallback(d){
   if(d.cls==="werewolf") return artSrc(d.wwForm==="wolf"?"hero-werewolf-wolf":"hero-werewolf");
   if(d.cls==="status") return artSrc("card-status");
@@ -4986,7 +5128,7 @@ function cardHTML(inst,opts){
     <span class="cost-orb ${cost===0?"free":""} ${costReduced?"reduced":""}">${cost}</span>
     <span class="card-cls" style="background:${clsColor}">${esc(clsLabel)}</span>
     <span class="card-name">${esc(name)}</span>
-    <span class="card-art"><img src="${cardArt(d)}" alt="" loading="eager" decoding="async" draggable="false" onerror="this.onerror=null;this.src='${cardArtFallback(d)}'"><span class="art-icon" style="color:${clsColor}">${icon(d.icon||"star")}</span></span>
+    <span class="card-art"><img src="${cardArt(d)}" alt="" loading="eager" decoding="async" draggable="false" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='${cardArt(d)}?r=1'}else{this.onerror=null;this.src='${cardArtFallback(d)}'}"><span class="art-icon" style="color:${clsColor}">${icon(d.icon||"star")}</span></span>
     <span class="card-type">${TYPE_NAME[d.type]||""}</span>
     <span class="card-desc">${desc.html}</span>
     ${desc.tags?`<span class="card-tags">${desc.tags}</span>`:""}
@@ -5109,7 +5251,7 @@ const RELIC_LIST=[
 ICON_PATHS.puzzle='<path d="M10 4a2 2 0 1 1 4 0h6v6a2 2 0 1 0 0 4v6h-6a2 2 0 1 1-4 0H4v-6a2 2 0 1 0 0-4V4z"/>';
 const RELIC={}; RELIC_LIST.forEach(r=>RELIC[r.id]=r);
 function hasRelic(id){ return !!(typeof G!=="undefined"&&G&&G.relics.includes(id)); }
-/* ===== v2.2.0 遺物合成 ===== */
+/* ===== 測試版：遺物合成＋狼人專屬事件 ===== */
 const SYNTH_RECIPES=[
  {out:"synEverLantern",mats:["lantern","happyFlower"]},
  {out:"synThornAnchor",mats:["anchor","bronzeScales"]},
@@ -5221,7 +5363,7 @@ function showSynthMenu(){
   }
   openModal(`<h2>⚗️ 合成遺物</h2><p class="modal-sub">選擇要合成的配方。合成會消耗材料，本次休息不能再休息或鍛造，合成後直接出發。按配方會先跳確認，取消不消耗。</p>
   ${avail.map(r=>{const o=RELIC[r.out];return `<button type="button" class="recipe-row" onclick="confirmSynth('${r.out}')">
-    <span class="ric">${icon(o.icon)}</span><span><b>${esc(o.name)}</b>
+    <span class="ric">${relicArt(o.id)}${icon(o.icon)}</span><span><b>${esc(o.name)}</b>
     <span class="recipe-mats">${esc(synthMatsLabel(r))} → ${esc(o.name)}</span>
     <small>${kwText(o.desc)}</small></span></button>`;}).join("")}
   <div class="center-actions"><button class="btn" onclick="closeModal()">取消，留在休息處</button></div>`);
@@ -5240,7 +5382,7 @@ function confirmSynth(outId,chosenCsv){
       for(let i=0;i<owned.length;i++) for(let j=i+1;j<owned.length;j++) combos.push([owned[i],owned[j]]);
       openModal(`<h2>⚗️ 合成「${esc(o.name)}」</h2><p class="modal-sub">你有 ${owned.length} 件 Boss 能量遺物，選擇要消耗的兩件（合成後每回合能量 +1、無代價，等於用 1 點能量換掉兩個代價）。按組合會先跳確認，取消不消耗。</p>
       ${combos.map(c=>`<button type="button" class="recipe-row" onclick="confirmSynth('${r.out}','${c.join(",")}')">
-        <span class="ric">${icon(o.icon)}</span><span><b>${c.map(id=>esc(RELIC[id].name)).join(" ＋ ")}</b>
+        <span class="ric">${relicArt(o.id)}${icon(o.icon)}</span><span><b>${c.map(id=>esc(RELIC[id].name)).join(" ＋ ")}</b>
         <span class="recipe-mats">消耗這兩件 → ${esc(o.name)}</span></span></button>`).join("")}
       <div class="center-actions"><button class="btn" onclick="showSynthMenu()">取消，回到配方清單</button></div>`);
       return;
@@ -5249,15 +5391,13 @@ function confirmSynth(outId,chosenCsv){
   }else mats=r.mats.slice();
   openConfirm({
     title:"合成「"+o.name+"」？",
-    bodyHTML:confirmItemHTML(o.icon,null,o.desc)+
+    bodyHTML:confirmItemHTML(o.icon,null,o.desc,o.id)+
       `<p class="confirm-desc">材料「${mats.map(m=>RELIC[m].name).join("」與「")}」會被消耗，換成「${o.name}」。本次休息不能再休息或鍛造，合成後直接出發。按確認才合成；按取消回到配方清單，不消耗材料。</p>`,
     confirmLabel:"確認合成",
     cancelLabel:"取消重選",
     onConfirm:()=>{
       if(!synthRecipeReady(r)||!mats.every(m=>G.relics.includes(m))) return;
       mats.forEach(m=>{ G.relics=G.relics.filter(x=>x!==m); });
-      if(!G.synthSources||typeof G.synthSources!=="object") G.synthSources={};
-      G.synthSources[outId]=mats.slice();
       gainRelic(outId,true);
       const codex=synthCodexSync(outId);
       SFX.victory();
@@ -5291,13 +5431,114 @@ function showRecipeCodex(){
     const known=!!codex.done[r.out]||haveOut||ready;
     const matsLabel=r.anyTwo?synthMatsLabel(r):r.mats.map(m=>(owned.includes(m)?"✓ ":"")+esc(RELIC[m].name)).join(" ＋ ");
     return `<div class="recipe-row ${known?"":"locked"}">
-      <span class="ric">${icon(known?o.icon:"question")}</span><span>
+      <span class="ric">${known?relicArt(o.id)+icon(o.icon):icon("question")}</span><span>
       <b>${known?esc(o.name):"？？？"}${codex.done[r.out]?' <span class="synth-hint">✓ 已合成</span>':""}</b>
       <span class="recipe-mats">${matsLabel} → ${known?esc(o.name):"？？？"}</span>
       <small>${known?kwText(o.desc):"尚未湊齊材料，成品還是個謎。材料遺物的說明下方會有合成提示。"}</small></span></div>`;
   }).join("")}
   <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">關閉</button></div>`);
 }
+/* 狼人獵殺能力與專屬事件狀態（存檔欄位，舊存檔讀檔給預設值） */
+function wwHuntState(){
+  if(!G) return {abilities:{},kills:0,memories:0,usedEvents:[],altarAct:0,altarMoon:0,nextMoon:0,nextWeak:0,packBond:0};
+  if(!G.wwHunt||typeof G.wwHunt!=="object") G.wwHunt={};
+  const h=G.wwHunt;
+  if(!h.abilities||typeof h.abilities!=="object") h.abilities={};
+  ["kills","memories","altarAct","altarMoon","nextMoon","nextWeak","packBond"].forEach(k=>{ if(typeof h[k]!=="number") h[k]=0; });
+  if(!Array.isArray(h.usedEvents)) h.usedEvents=[];
+  return h;
+}
+function wwAbility(id){ return (typeof G!=="undefined"&&G&&G.cls==="werewolf")?(wwHuntState().abilities[id]||0):0; }
+const WW_ABILITIES=[
+ {id:"moonStart",name:"月痕",w:3,desc:"每場戰鬥開始時月相 +1（可疊加）。"},
+ {id:"transformHeal",name:"野性再生",w:3,desc:"變身成狼形時額外回復 2 點生命（可疊加）。"},
+ {id:"strength",name:"獵手之力",w:3,desc:"每場戰鬥開始時力量 +1（可疊加）。"},
+ {id:"maxHp",name:"野獸體魄",w:3,desc:"最大生命 +5 並回復 5 點生命。"},
+ {id:"wolfDmg",name:"利齒",w:3,desc:"狼形攻擊傷害 +1（可疊加）。"},
+ {id:"wolfTurns",name:"長夜",w:1,desc:"變身持續回合 +1（稀有，可疊加）。"},
+ {id:"killHeal",name:"嗜血",w:1,desc:"擊殺敵人時回復 1 點生命（稀有，可疊加）。"},
+];
+const WW_MEMORIES=[
+ "有人替你繫上項圈，動作很輕，像怕弄疼你。",
+ "火光裡，有人喊了一個名字，你沒聽清。",
+ "銀網落下前，你回頭看了一眼那座塔。",
+ "一隻手揉了揉你的頭，笑聲很近，又很遠。",
+ "雨夜裡有人背著你走，哼著不成調的歌。",
+ "項圈內側的刻痕，是用小刀一筆一筆刻的。",
+ "你想起一片草原，月亮大得不像真的。",
+ "「回來。」那個聲音說。你不知道該回哪裡。",
+];
+function wwGainRandomAbility(){
+  const h=wwHuntState();
+  const ab=weightedPick(WW_ABILITIES.map(a=>[a,a.w]));
+  h.abilities[ab.id]=(h.abilities[ab.id]||0)+1;
+  if(ab.id==="maxHp"){ G.maxHp+=5; healPlayer(5); }
+  return ab;
+}
+function showWwAbilities(){
+  const h=wwHuntState();
+  const rows=WW_ABILITIES.filter(a=>h.abilities[a.id]).map(a=>
+    `<div class="recipe-row"><span class="ric">${icon("wolf")}</span><span><b>${esc(a.name)}${h.abilities[a.id]>1?" ×"+h.abilities[a.id]:""}</b><small>${esc(a.desc)}</small></span></div>`).join("");
+  openModal(`<h2>🐺 獵殺能力</h2><p class="modal-sub">已獵殺獵人殘黨 ${h.kills} 名。每獵殺一名，隨機獲得一種本局永久能力，並閃過一段項圈記憶碎片。${h.packBond?"狼群之證：每次變身額外回復 "+(h.packBond*2)+" 點生命。":""}</p>
+  ${rows||'<p class="modal-sub">還沒有獵殺能力。地圖上銀藍色的事件格，獵人殘黨在等你。</p>'}
+  <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
+}
+function wwExclusiveAvailable(){
+  return !!(typeof G!=="undefined"&&G&&G.cls==="werewolf"&&wwUnlocked());
+}
+function wwPickExclusiveEvent(){
+  const h=wwHuntState();
+  const others=WW_EVENTS.filter(e=>e.id!=="wwHunterRemnant"&&!h.usedEvents.includes(e.id));
+  const pool=[["wwHunterRemnant",3]].concat(others.map(e=>[e.id,1]));
+  const id=weightedPick(pool);
+  if(id!=="wwHunterRemnant") h.usedEvents.push(id);
+  return WW_EVENTS.find(e=>e.id===id);
+}
+const WW_EVENTS=[
+{id:"wwHunterRemnant",title:"獵人殘黨",icon:"target",ww:1,
+ text:"銀劍的味道。你不用看也知道——獵人精英的同夥還在追你，靴子踩碎枯枝的聲音，一步一步逼近。這一次，獵物和獵人的位置，該換了。",
+ choices:[
+  {label:"迎戰",sub:"與獵人精英戰鬥（強度隨章節提升）；獵殺成功後閃過記憶碎片，隨機獲得一種本局永久能力，另有金幣、藥水與一張狼人卡可選",apply:()=>{startCombat("elite",["hunterElite"],{fromEvent:true,wwHunt:true});return "__screen__";}},
+  {label:"先手偷襲",sub:"失去 6 點生命，敵人開戰帶 2 層易傷與 1 層虛弱；獵殺獎勵相同",confirm:"先手偷襲會先失去 6 點生命，換敵人開戰 2 層易傷與 1 層虛弱。",apply:()=>{loseHpOutside(6);if(G.screen==="end")return "__screen__";startCombat("elite",["hunterElite"],{fromEvent:true,wwHunt:true,wwHuntAmbush:true});return "__screen__";}},
+  {label:"繞開",sub:"什麼也不做",apply:()=>"你退進陰影裡。獵人的腳步聲，漸漸遠了。"},
+ ]},
+{id:"wwMoonAltar",title:"月下祭壇",icon:"moon",ww:1,
+ text:"一座無名祭壇立在月光下，石面刻著狼的圖騰。站在它面前，血液自己熱了起來，項圈微微發燙。",
+ choices:[
+  {label:"獻血",sub:"失去 8 點生命；本章接下來每場戰鬥開始時月相 +2",confirm:"獻血會失去 8 點生命，換本章每場戰鬥開始時月相 +2。",apply:()=>{loseHpOutside(8);if(G.screen==="end")return "__screen__";const h=wwHuntState();h.altarAct=G.act;h.altarMoon=2;return "血滴在石面上，月光像被吸了進去。這個章節裡，月亮會更早站在你這邊。";}},
+  {label:"靜坐",sub:"回復 12 點生命；下一場戰鬥開始時月相 +1",apply:()=>{healPlayer(12);wwHuntState().nextMoon+=1;return "你在月光下坐了一會兒，呼吸慢下來，傷口也不那麼痛了。";}},
+  {label:"砸毀祭壇",sub:"獲得 60 金幣，牌組加入一張詛咒「疑慮」",confirm:"砸毀祭壇獲得 60 金幣，但牌組會加入一張詛咒「疑慮」。",apply:()=>{gainGold(60);addCardToDeck("x_doubt");return "石塊崩落，底下埋著舊金幣。只是那股不安感，跟著你一起上路了。";}},
+  {label:"離開",sub:"什麼也不做",apply:()=>"你對祭壇點了點頭，繼續爬塔。"},
+ ]},
+{id:"wwCollarMemory",title:"項圈的刻痕",icon:"key",ww:1,
+ text:"休息時你摸到項圈內側的刻痕。指尖順著筆畫走，腦中忽然閃過一些畫面——模糊、溫暖，又抓不住。",
+ choices:[
+  {label:"強行回想",sub:"失去 5 點生命，升級牌組中一張狼人卡",apply:()=>{
+    const pool=G.deck.filter(c=>CARD[c.id].cls==="werewolf"&&!c.up&&!CARD[c.id].noUp);
+    if(!pool.length) return "你拼命想，腦中卻只有一片霧。牌組裡也沒有能升級的狼人卡了。";
+    openDeckPicker("upgrade","選擇要升級的狼人卡",()=>showEventResult("畫面碎成光點散開，但你的爪子，好像更利了。"),{clsOnly:"werewolf",hpCost:5});
+    return "__screen__";}},
+  {label:"放下",sub:"回復 8 點生命",apply:()=>{healPlayer(8);return "你鬆開手，讓那些畫面自己沉下去。睡了一覺，精神好多了。";}},
+  {label:"刻下記號",sub:"最大生命 +3",apply:()=>{G.maxHp+=3;healPlayer(3);return "你在項圈外側刻了一道屬於自己的記號。從今以後，這也是你的。";}},
+  {label:"離開",sub:"什麼也不做",apply:()=>"你把刻痕藏回毛髮底下，繼續前進。"},
+ ]},
+{id:"wwWolfPack",title:"野狼群",icon:"wolf",ww:1,
+ text:"一群野狼圍了上來，領頭的母狼盯著你，鼻子動了動——牠聞到了同類的味道。狼群沒有攻擊，只是等著你的回應。",
+ choices:[
+  {label:"加入狩獵",sub:"進行一場普通戰鬥；勝利後額外回復 15 點生命並獲得金幣",apply:()=>{startCombat("battle",pick(ENCOUNTERS[G.act-1].normal),{fromEvent:true,wwPack:true});return "__screen__";}},
+  {label:"分享食物",sub:"付 40 金幣，獲得「狼群之證」：本局每次變身額外回復 2 點生命",can:()=>G.gold>=40,confirm:"分享食物要付 40 金幣，換「狼群之證」：本局每次變身額外回復 2 點生命。",apply:()=>{if(G.gold<40)return "你的金幣不夠買食物，狼群看了你一眼，散開了。";G.gold-=40;wwHuntState().packBond+=1;return "母狼叼走食物，臨走前用頭蹭了蹭你的手。狼群認你了。";}},
+  {label:"驅趕狼群",sub:"獲得一張升級版「嗅血追獵」",apply:()=>{addCardToDeck("ww03",true);return "你低吼一聲，狼群退開。牠們狩獵的方式，你看懂了。";}},
+  {label:"離開",sub:"什麼也不做",apply:()=>"你和母狼對視片刻，各自轉身。"},
+ ]},
+{id:"wwSilverTrap",title:"銀器陷阱",icon:"target",ww:1,
+ text:"走廊地板上散落著銀製的捕獸夾與碎銀片，邊緣還塗了藥。獵人留下的禮物——銀，對你特別痛。",
+ choices:[
+  {label:"硬闖",sub:"失去 10 點生命，下一場戰鬥開始時獲得 1 層虛弱；獲得一件普通～罕見遺物",confirm:"硬闖會失去 10 點生命，下一場戰鬥開始時獲得 1 層虛弱，換一件普通～罕見遺物。",apply:()=>{loseHpOutside(10);if(G.screen==="end")return "__screen__";wwHuntState().nextWeak+=1;const r=gainRandomRelic(["common","uncommon"]);return "銀片劃開皮膚，痛得你齜牙。陷阱中央，壓著"+(r?("「"+r.name+"」"):"一件寶物")+"。";}},
+  {label:"拆解陷阱",sub:"獲得 80 金幣，並可移除牌組中一張牌",apply:()=>{gainGold(80);openDeckPicker("remove","選擇要移除的牌",()=>showEventResult("你把銀器拆下來賣掉，順手丟掉了一張累贅的牌。"));return "__screen__";}},
+  {label:"繞路",sub:"什麼也不做",apply:()=>"你繞開那片銀光。多走幾步路，總比流血好。"},
+ ]},
+];
+
 function randomRelic(tiers){
   const pool=RELIC_LIST.filter(r=>tiers.includes(r.tier)&&!r.retired&&!r.synth&&!G.relics.includes(r.id));
   return pool.length?pick(pool):null;
@@ -5476,7 +5717,7 @@ const MOVE_NAMES={
   hunterElite:{silverSword:"銀劍斬",silverNet:"銀網陷阱",crossbow:"銀弩連射",hunterStance:"獵人架勢"},
   dummy:{wait:"待機"},
 };
-function moveName(e,mv){ return (MOVE_NAMES[e.id]&&MOVE_NAMES[e.id][mv.id])||mv.id; }
+function moveName(e,mv){ if(mv.throneName) return mv.throneName; return (MOVE_NAMES[e.id]&&MOVE_NAMES[e.id][mv.id])||mv.id; }
 const ENCOUNTERS=[
  {normal:[["skel"],["goblin"],["slime","slime"],["wolf"],["cultist"],["spider"],["skelArcher","skel"],["slime","goblin"],["gargoyle"],["wolf","wolf"]],
   elite:["minotaur","darkKnight","ogre"],boss:"warden"},
@@ -5948,9 +6189,9 @@ function startRun(clsId,force,mode,customDeck){
     const otherSlot=targetSlot===1?2:1, otherEmpty=!readSave(otherSlot);
     window.__pendingStartDeck=customDeck||null;
     openModal(`<h2>開始新的一局？</h2><p class="modal-sub">存檔槽 ${targetSlot} 有儲存的爬塔進度，開始新局會覆蓋它。${otherEmpty?"存檔槽 "+otherSlot+" 是空的——用空槽位開始，槽位 "+targetSlot+" 的進度會原封不動留著。":"想接著玩的話，回主畫面點該槽位的「繼續遊戲」。"}</p>
-      <div class="center-actions">${otherEmpty?`<button class="btn btn-gold" onclick="closeModal();resumeStartRun('${clsId}','${mode}',${otherSlot})">用空的存檔槽 ${otherSlot} 開始</button>`:""}
-      <button class="btn btn-alert" onclick="closeModal();resumeStartRun('${clsId}','${mode}',${targetSlot})">覆蓋存檔槽 ${targetSlot}，開始新局</button>
-      <button class="btn btn-primary" onclick="closeModal()">取消</button></div>`);
+      <div class="center-actions"><button class="btn" onclick="closeModal()">取消</button>
+      ${otherEmpty?`<button class="btn btn-gold" onclick="closeModal();resumeStartRun('${clsId}','${mode}',${otherSlot})">用空的存檔槽 ${otherSlot} 開始</button>`:""}
+      <button class="btn btn-alert" onclick="closeModal();resumeStartRun('${clsId}','${mode}',${targetSlot})">覆蓋存檔槽 ${targetSlot}，開始新局</button></div>`);
     return;
   }
   setActiveSaveSlot(targetSlot);
@@ -6045,7 +6286,7 @@ function genMap(act){
     }
   });
   const map={floors:floors,nodes:nodes};
-  if(act>=1&&act<=5&&wwEventAvailable()) designateWwNode(map);
+  if(act>=1&&act<=5&&(wwEventAvailable()||wwExclusiveAvailable())) designateWwNode(map);
   return map;
 }
 function availableNodes(){
@@ -6217,6 +6458,7 @@ function continueGame(slot){
   if(g.combat&&Array.isArray(g.combat.enemies))
     g.combat.enemies.forEach(e=>{ if(!e.dead) fillIntentQueue(e); });
   if(g.combat) wwInitCombat(g.combat);
+  G=g; wwHuntState(); G=null;
   let maxUid=0;
   (function scan(o){
     if(!o||typeof o!=="object") return;
@@ -6242,8 +6484,8 @@ function confirmDeleteSave(slot){
   slot=normalizeSaveSlot(slot||activeSaveSlot());
   const other=slot===1?2:1;
   openModal(`<h2>刪除存檔槽 ${slot}？</h2><p class="modal-sub">存檔槽 ${slot} 的爬塔進度將會消失，無法復原。存檔槽 ${other} 不受影響。</p>
-    <div class="center-actions"><button class="btn btn-alert" onclick="clearSave(${slot});closeModal();render()">刪除存檔槽 ${slot}</button>
-    <button class="btn" onclick="closeModal()">取消</button></div>`);
+    <div class="center-actions"><button class="btn" onclick="closeModal()">取消</button>
+    <button class="btn btn-alert" onclick="clearSave(${slot});closeModal();render()">刪除存檔槽 ${slot}</button></div>`);
 }
 function saveSlotCardHTML(slot){
   const data=readSave(slot), sel=activeSaveSlot()===slot;
@@ -6592,7 +6834,7 @@ function topbarHTML(){
   }).join("");
   const relics=G.relics.map(id=>{
     const r=RELIC[id];
-    return `<button type="button" class="relic-ic" onclick="relicInfo('${id}')" aria-label="${esc(r.name)}：${esc(r.desc)}" title="${esc(r.name)}">${icon(r.icon)}</button>`;
+    return `<button type="button" class="relic-ic" onclick="relicInfo('${id}')" aria-label="${esc(r.name)}：${esc(r.desc)}" title="${esc(r.name)}">${relicArt(id)}${icon(r.icon)}</button>`;
   }).join("");
   return `<div class="topbar ${G.screen==="combat"?"in-combat":""}">
     <div class="topbar-row">
@@ -6609,19 +6851,19 @@ function topbarHTML(){
       <button type="button" class="icon-btn" onclick="showHelp()" aria-label="玩法說明">${icon("help")}</button>
       <button type="button" class="icon-btn" onclick="confirmAbandon()" aria-label="放棄本局">${icon("x")}</button>
     </div>
-    <div class="relic-row">${relics}<span style="flex:1"></span>${potions}</div>
+    <div class="relic-row">${relics}${G.cls==="werewolf"?`<button type="button" class="relic-ic ww-ability-btn" onclick="showWwAbilities()" aria-label="獵殺能力" title="獵殺能力">${icon("wolf")}</button>`:""}<span style="flex:1"></span>${potions}</div>
   </div>`;
 }
 function toggleSound(){ soundOn=!soundOn; storeOn(SOUND_KEY,soundOn); if(soundOn)SFX.card(); render(); }
 function confirmAbandon(){
   if(G&&G.adminTest){ adminEndDummy(); return; }
   openModal(`<h2>放棄這一局？</h2><p class="modal-sub">目前進度與存檔槽 ${normalizeSaveSlot(G.saveSlot||activeSaveSlot())} 將會消失，回到主畫面；另一個槽位不受影響。只是想休息一下的話，點頂欄的「儲存離開」就好。</p>
-    <div class="center-actions"><button class="btn btn-alert" onclick="closeModal();clearSave();G=null;homeStep='home';render()">放棄</button>
-    <button class="btn" onclick="closeModal()">繼續爬塔</button></div>`);
+    <div class="center-actions"><button class="btn" onclick="closeModal()">繼續爬塔</button>
+    <button class="btn btn-alert" onclick="closeModal();clearSave();G=null;homeStep='home';render()">放棄</button></div>`);
 }
 function relicInfo(id){
   const r=RELIC[id];
-  openModal(`<h2>${icon(r.icon)} ${esc(r.name)}</h2><p class="modal-sub">${kwText(r.desc,{tab:true})}${synthHintText(id)?"<br>"+synthHintHTML(id)+"（在休息處合成）":""}</p>
+  openModal(`<h2>${relicArt(id)}${esc(r.name)}</h2><p class="modal-sub">${kwText(r.desc,{tab:true})}${synthHintText(id)?"<br>"+synthHintHTML(id)+"（在休息處合成）":""}</p>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
 }
 function potionClick(i){
@@ -6650,8 +6892,8 @@ function potionClick(i){
   openModal(`<h2 style="color:${pot.color}">${icon(pot.icon)} ${esc(pot.name)}</h2>
     <p class="modal-sub">${kwText(pot.desc,{tab:true})}${p==="fairy"?"":"<br>在戰鬥中點擊藥水會先顯示說明，按「使用」才生效。"}</p>
     <div class="center-actions">
-      <button class="btn btn-alert" onclick="G.potions[${i}]=null;closeModal();render()">丟棄</button>
-      <button class="btn btn-primary" onclick="closeModal()">保留</button></div>`);
+      <button class="btn" onclick="closeModal()">保留</button>
+      <button class="btn btn-alert" onclick="G.potions[${i}]=null;closeModal();render()">丟棄</button></div>`);
 }
 
 function homeHTML(){
@@ -6831,7 +7073,7 @@ const NODE_ICON={battle:"sword",elite:"demon",event:"question",rest:"camp",shop:
 const NODE_NAME={battle:"戰鬥",elite:"精英",event:"事件",rest:"休息",shop:"商店",treasure:"寶箱",boss:"Boss"};
 function mapHTML(){
   const act=ACTS[G.act-1];
-  const wwAvail=G.act>=1&&G.act<=5&&wwEventAvailable();
+  const wwAvail=G.act>=1&&G.act<=5&&(wwEventAvailable()||wwExclusiveAvailable());
   if(wwAvail) designateWwNode(G.map);
   const rowH=window.innerWidth<680?86:96;
   const H=rowH*9;
@@ -6907,6 +7149,7 @@ function doEnterNode(id){
   }else if(node.type==="event"){
     let ev=null;
     if(node.wwEvent&&wwEventAvailable()) ev=EVENTS.find(e=>e.id==="wwRescue");
+    else if(node.wwEvent&&wwExclusiveAvailable()) ev=wwPickExclusiveEvent();
     if(!ev){
       let pool=EVENTS.filter(e=>e.id!=="wwRescue"&&!G.usedEvents.includes(e.id));
       if(!pool.length){ G.usedEvents=[]; pool=EVENTS.filter(e=>e.id!=="wwRescue"); }
@@ -6957,10 +7200,12 @@ function rewardHTML(){
   const items=[];
   if(R.gold>0) items.push(`<div class="reward-item">${icon("coin")}<div>${R.gold} 金幣</div></div>`);
   if(R.potion) items.push(`<div class="reward-item" style="color:${POTION[R.potion].color}">${icon(POTION[R.potion].icon)}<div style="color:var(--ink)">${esc(POTION[R.potion].name)}<small>${kwText(POTION[R.potion].desc,{tab:true})}${R.potionFull?"（藥水欄已滿，未能帶走）":""}</small></div></div>`);
-  if(R.relic) items.push(`<div class="reward-item">${icon(R.relic.icon)}<div>遺物「${esc(R.relic.name)}」<small>${kwText(R.relic.desc,{tab:true})}${synthHintText(R.relic.id)?"<br>"+synthHintHTML(R.relic.id):""}</small></div></div>`);
-  if(R.hood) items.push(`<div class="reward-item">${icon(R.hood.icon)}<div>遺物「${esc(R.hood.name)}」<small>${kwText(R.hood.desc,{tab:true})}</small></div></div>`);
+  if(R.relic) items.push(`<div class="reward-item">${relicArt(R.relic.id)}<div>遺物「${esc(R.relic.name)}」<small>${kwText(R.relic.desc,{tab:true})}${synthHintText(R.relic.id)?"<br>"+synthHintHTML(R.relic.id):""}</small></div></div>`);
+  if(R.hood) items.push(`<div class="reward-item">${relicArt(R.hood.id)}<div>遺物「${esc(R.hood.name)}」<small>${kwText(R.hood.desc,{tab:true})}</small></div></div>`);
   if(R.hoodGold>0) items.push(`<div class="reward-item">${icon("coin")}<div>獵人的金幣 +${R.hoodGold}（獵人兜帽已持有）</div></div>`);
   if(R.healed>0) items.push(`<div class="reward-item">${icon("heart")}<div>回復 ${R.healed} 點生命</div></div>`);
+  if(R.wwMemory) items.push(`<div class="memory-box">項圈記憶碎片：${esc(R.wwMemory)}</div>`);
+  if(R.wwAbility) items.push(`<div class="reward-item">${icon("wolf")}<div>獵殺能力「${esc(R.wwAbility.name)}」<small>${esc(R.wwAbility.desc)}本局永久生效，點頂欄狼頭圖示可查看全部能力。</small></div></div>`);
   const title=R.kind==="boss"?"Boss 擊敗！":R.kind==="elite"?"精英擊敗！":"戰鬥勝利";
   return `<div class="fade-in">
     <div class="screen-head"><h2>${title}</h2><p>${R.cardTaken?"已將卡牌加入牌組。":"選擇一張卡牌加入牌組，或跳過以保持牌組精簡。點卡牌或「跳過卡牌」都會先跳出確認，確認後才生效，不怕誤觸；滑鼠移到卡上、或長按卡牌可放大檢視。"}</p></div>
@@ -7028,7 +7273,7 @@ function continueAfterRewardNow(){
     const wrapped=G.act>=LAST_ACT;
     const weakLoss=v2Weakness();
     G.act=wrapped?1:G.act+1;
-    if(wrapped) G.loop=(G.loop||1)+1;
+    if(wrapped){ G.loop=(G.loop||1)+1; wwHuntState().usedEvents=[]; }
     const h=healPlayer(Math.floor(G.maxHp*.3));  
     if(weakLoss>0) setTimeout(()=>toast("無力感：最大生命 -"+weakLoss),400);
     G.map=genMap(G.act); G.pos=null; G.visited=[]; G.lastEncounter=-1;
@@ -7072,6 +7317,25 @@ function genShop(){
     removePrice:hasRelic("synBlackGoldCard")?0:hasRelic("synGuildBadge")?25:hasRelic("smilingMask")?50:Math.floor(G.removeCost*f),removed:false,
     relicDeletePrice:150+75*(G.relicDeleteCount||0),relicDeleted:false};
 }
+
+/* 章節背景：第 1~5 章戰鬥場景依序使用五張背景圖；Extra 用第 5 章背景 */
+const CHAPTER_BG=[
+ {n:1,name:"沉鐘地牢",sub:"第 1 章戰鬥背景",img:"assets/bg-extra1.webp"},
+ {n:2,name:"腐心沼澤",sub:"第 2 章戰鬥背景",img:"assets/bg-extra2.webp"},
+ {n:3,name:"倒懸尖塔",sub:"第 3 章戰鬥背景",img:"assets/bg-extra3.webp"},
+ {n:4,name:"熔心深淵",sub:"第 4 章戰鬥背景",img:"assets/bg-extra4.webp"},
+ {n:5,name:"無光王座",sub:"第 5 章戰鬥背景（Extra 亦用此圖）",img:"assets/bg-extra5.webp"}];
+function chapterBgN(){ if(!G) return 0; return G.act>=6?5:Math.min(5,Math.max(1,G.act||1)); }
+function adminChapterBgPreview(n){
+  const b=CHAPTER_BG[(n||1)-1]; if(!b) return;
+  openModal(`<div class="admin-panel"><h2>章節背景預覽</h2>
+    <p class="modal-sub">五張背景依序用於第 1~5 章戰鬥場景，Extra 商店／休息恢復原樣、真巴爾戰用第 5 章背景。</p>
+    <div class="admin-row">${CHAPTER_BG.map(x=>`<button type="button" class="btn ${x.n===b.n?"btn-gold":""}" onclick="adminChapterBgPreview(${x.n})">第 ${x.n} 章</button>`).join("")}</div>
+    <div class="extra-preview"><img src="${b.img}" alt="${b.name}"><div class="ep-shade"></div>
+      <div class="ep-cap"><b>第 ${b.n} 章 · ${b.name}</b><small>${b.sub}</small></div></div>
+    <div class="center-actions"><button type="button" class="btn" onclick="showAdminPanel()">回 Admin 面板</button>
+    <button type="button" class="btn btn-gold" onclick="closeModal()">關閉</button></div></div>`);
+}
 function shopHTML(){
   const S=G.shop;
   const priceTag=p=>`<span class="price-tag" style="color:${G.gold>=p?"var(--gold2)":"#ff9d99"}">${icon("coin")} ${p}</span>`;
@@ -7084,7 +7348,7 @@ function shopHTML(){
     </div></div>
     <div class="shop-section"><h3>遺物</h3><div class="shop-items">
       ${S.relics.map((r,i)=>{const d=RELIC[r.id];return `<div class="shop-item ${r.sold?"sold":""}">
-        <div class="item-ic">${icon(d.icon)}</div><h4>${esc(d.name)}</h4><p>${kwText(d.desc,{tab:true})}${synthHintText(d.id)?"<br>"+synthHintHTML(d.id):""}</p>
+        <div class="item-ic">${relicArt(d.id)}${icon(d.icon)}</div><h4>${esc(d.name)}</h4><p>${kwText(d.desc,{tab:true})}${synthHintText(d.id)?"<br>"+synthHintHTML(d.id):""}</p>
         <button class="btn btn-sm ${G.gold>=r.price?"btn-gold":""}" ${r.sold||G.gold<r.price?"disabled":""} onclick="buyRelic(${i})">${r.sold?"已售出":"購買 · "+r.price+" 金幣"}</button>
       </div>`;}).join("")}
     </div></div>
@@ -7129,7 +7393,7 @@ function buyRelic(i){
   const d=RELIC[r.id];
   openConfirm({
     title:"購買遺物「"+d.name+"」？",
-    bodyHTML:confirmItemHTML(d.icon,null,d.desc)+confirmPriceHTML(r.price)+
+    bodyHTML:confirmItemHTML(d.icon,null,d.desc,d.id)+confirmPriceHTML(r.price)+
       `<p class="confirm-desc">按確認才扣錢；按取消不扣錢。說明裡的黃色關鍵字可以點按看效果。</p>`,
     confirmLabel:"確認購買 · "+r.price+" 金幣",
     onConfirm:()=>{
@@ -7224,7 +7488,7 @@ function confirmRestLeave(){
 }
 function eventHTML(){
   const E=G.event, ev=E.def;
-  const ww=ev.id==="wwRescue";
+  const ww=ev.id==="wwRescue"||!!ev.ww;
   const art=ww?`<div class="event-art"><div class="event-ic">${icon("question")}</div></div><span class="event-ww-badge">特殊事件</span>`
     :`<div class="event-art"><div class="event-ic">${icon(ev.icon)}</div></div>`;
   if(E.result!==null){
@@ -7244,6 +7508,16 @@ function eventHTML(){
 function eventChoice(i){
   const c=G.event.def.choices[i];
   if(c.can&&!c.can()) return;
+  if(c.confirm&&!c._confirmed){
+    openConfirm({
+      title:"確認「"+c.label+"」？",
+      bodyHTML:`<p class="confirm-desc">${esc(c.confirm)}按確認才生效；按取消回到事件選項，不付代價。</p>`,
+      confirmLabel:"確認"+c.label,
+      cancelLabel:"取消，回去選",
+      onConfirm:()=>{ c._confirmed=true; eventChoice(i); c._confirmed=false; }
+    });
+    return;
+  }
   const r=c.apply();
   if(r==="__screen__") return;
   if(G.screen==="end") return;
@@ -7263,7 +7537,7 @@ function treasureHTML(){
   }
   return `<div class="fade-in"><div class="screen-head"><h2>寶箱開啟！</h2></div>
     <div class="reward-list">
-      ${T.relic?`<div class="reward-item">${icon(T.relic.icon)}<div>遺物「${esc(T.relic.name)}」<small>${kwText(T.relic.desc,{tab:true})}</small></div></div>`:""}
+      ${T.relic?`<div class="reward-item">${relicArt(T.relic.id)}<div>遺物「${esc(T.relic.name)}」<small>${kwText(T.relic.desc,{tab:true})}</small></div></div>`:""}
       ${T.gold>0?`<div class="reward-item">${icon("coin")}<div>${T.gold} 金幣</div></div>`:""}
       ${T.cursed?`<div class="reward-item">${icon("skull")}<div>詛咒鑰匙的代價<small>一張詛咒「疑慮」加入了牌組。</small></div></div>`:""}
     </div>
@@ -7661,6 +7935,17 @@ function showAdminPanel(){
       <button type="button" class="btn" onclick="adminGiveCard('deck')">加入牌組</button>
       <span class="admin-note" id="admin-status" role="status"></span>
     </div>
+    <h3>章節背景預覽（第 1~5 章戰鬥）</h3>
+    <div class="admin-row">
+      ${CHAPTER_BG.map(x=>`<button type="button" class="btn" onclick="adminChapterBgPreview(${x.n})">第 ${x.n} 章 · ${x.name}</button>`).join("")}
+    </div>
+    <h3>戰鬥測試</h3>
+    <div class="admin-row">
+      <button type="button" class="btn btn-alert" onclick="adminInstaKill()">⚔️ 秒殺本場戰鬥</button>
+      <button type="button" class="btn btn-gold" onclick="adminThroneTest()">👑 真巴爾王座測試（模擬記錄牌組）</button>
+      <button type="button" class="btn btn-ghost" onclick="adminClearThrone()">清除王座記錄</button>
+      <span class="admin-note">秒殺走正常勝利流程（獎勵／劇情／下一章照常）；真巴爾王座測試用模擬牌組（重擊／翻屍體／防禦），不寫正式存檔。${throneRecord()?"目前真巴爾為王座記錄（"+esc(CLASSES[throneRecord().cls].name)+"）。":"目前王座無人，真巴爾照常出場。"}</span>
+    </div>
     <h3>Boss 測試（不寫正式存檔）</h3>
     <div class="admin-row">
       <button type="button" class="btn" onclick="adminBossTest('warden')">第一章 Boss</button>
@@ -7876,8 +8161,8 @@ function openConfirm(opts){
     <h2>${esc(opts.title)}</h2>
     ${opts.bodyHTML||""}
     <div class="confirm-actions">
-      <button type="button" class="btn btn-gold" id="confirm-yes" onclick="confirmPending()">${esc(opts.confirmLabel||"確認")}</button>
       <button type="button" class="btn" id="confirm-no" onclick="cancelConfirm()">${esc(opts.cancelLabel||"取消")}</button>
+      <button type="button" class="btn ${opts.danger?"btn-alert":"btn-gold"}" id="confirm-yes" onclick="confirmPending()">${esc(opts.confirmLabel||"確認")}</button>
     </div></div>`,"confirm-modal"+(opts.cls?" "+opts.cls:""),cancelConfirm);
   document.querySelectorAll(".confirm-modal .kw").forEach(kw=>kw.setAttribute("tabindex","0"));
   const no=$("#confirm-no"); if(no) no.focus({preventScroll:true});
@@ -7902,8 +8187,8 @@ function confirmCardHTML(inst){
   return `<div class="confirm-card-wrap">${cardHTML(inst,{cls:"zoom-card confirm-card",attrs:'tabindex="-1"'})}</div>
     <span class="confirm-meta">${esc(meta)}</span>`;
 }
-function confirmItemHTML(iconName,color,desc){
-  return `<div class="confirm-item-ic"${color?` style="color:${color}"`:""}>${icon(iconName)}</div>
+function confirmItemHTML(iconName,color,desc,relicId){
+  return `<div class="confirm-item-ic"${color?` style="color:${color}"`:""}>${relicId?relicArt(relicId):""}${icon(iconName)}</div>
     <p class="confirm-desc">${kwText(desc,{tab:true})}</p>`;
 }
 function confirmPriceHTML(price){
@@ -7930,6 +8215,7 @@ function openDeckPicker(mode,title,after,opts){
   let pool=sortedDeck();
   if(mode==="upgrade") pool=pool.filter(c=>!c.up&&!CARD[c.id].noUp&&CARD[c.id].rarity!=="curse"&&CARD[c.id].rarity!=="status");
   if(mode==="duplicate") pool=pool.filter(c=>CARD[c.id].rarity!=="curse"&&CARD[c.id].rarity!=="status");
+  if(opts&&opts.clsOnly) pool=pool.filter(c=>CARD[c.id].cls===opts.clsOnly);
   if(!pool.length){ toast("沒有可以選擇的牌"); if(after) after(null); return; }
   openModal(`<h2>${esc(title)}</h2>
     <p class="modal-sub">${esc((opts&&opts.sub)||"點擊卡牌後會先跳出放大確認視窗，按確認才生效；按取消可以回來重選。想先看清楚，滑鼠移到卡上、或長按卡牌可放大檢視。")}</p>
@@ -8081,10 +8367,20 @@ function startCombat(kind,enemyIds,opts){
   const C=G.combat;
   wwInitCombat(C);
   C.wwRescue=!!opts.wwRescue; C.fromEvent=!!opts.fromEvent;
+  C.wwHunt=!!opts.wwHunt; C.wwHuntAmbush=!!opts.wwHuntAmbush; C.wwPack=!!opts.wwPack;
   wwPreviewIds.clear();
-  if(G.cls==="werewolf"&&v2Meta().story.werewolf) C.wwMoon=1;
+  if(G.cls==="werewolf"){
+    const h=wwHuntState();
+    let moon=(v2Meta().story.werewolf?1:0)+wwAbility("moonStart");
+    if(h.altarAct===G.act) moon+=h.altarMoon;
+    if(h.nextMoon>0){ moon+=h.nextMoon; h.nextMoon=0; }
+    C.wwMoon=Math.min(4,moon);
+    if(h.nextWeak>0){ C.st.weak+=h.nextWeak; h.nextWeak=0; }
+  }
   C.enemies=enemyIds.map(spawnEnemy);
   if(hasRelic("vajra")||hasRelic("synBloodVajra")) C.st.str+=1;
+  if(wwAbility("strength")) C.st.str+=wwAbility("strength");
+  if(C.wwHuntAmbush) C.enemies.forEach(e=>{ e.st.vuln+=2; e.st.weak+=1; });
   if(hasRelic("oddlySmooth")) C.st.dex+=1;
   if(hasRelic("bronzeScales")) C.st.thorns+=3;
   if(hasRelic("synThornAnchor")) C.st.thorns+=4;
@@ -8100,7 +8396,11 @@ function startCombat(kind,enemyIds,opts){
   if(hasRelic("boneWhisper")) C.skeletons=Math.min(skeletonCap(),C.skeletons+1);
   if(hasRelic("butterflyPin")) C.skeletons=Math.min(skeletonCap(),C.skeletons+1);
   C.log=kind==="boss"?"Boss 戰！看清意圖，活下去。":kind==="elite"?"精英敵人出現！擊敗它可獲得遺物。":"敵人出現了！";
-  if(enemyIds.includes("trueBaal")) C.log="真・無光魔王巴爾：每 2 回合隨機銷毀 1 個非核心遺物（起始遺物、鑰匙、+能量遺物免疫），並看穿無形。";
+  if(enemyIds.includes("trueBaal")){
+    const th=throneRecord();
+    if(th){ const be=C.enemies.find(e=>e.id==="trueBaal"); if(be) applyThroneWarrior(be,th); C.throneWarrior=true; }
+    C.log="真・無光魔王巴爾"+"：每 2 回合隨機銷毀 1 個非核心遺物（起始遺物、鑰匙、+能量遺物免疫），並看穿無形。";
+  }
   startPlayerTurn();
   renderCombat();
   if(enemyIds.includes("trueBaal")) setTimeout(v2TrueBaalDialogue,450);
@@ -9100,6 +9400,8 @@ function calcAttack(base,atkSt,defSt){
   if(defSt&&defSt.vuln>0) dmg=Math.floor(dmg*1.5);
   if(typeof G!=="undefined"&&G&&G.combat&&atkSt===G.combat.st&&powerStacks("wwMoonKing"))
     dmg+=powerStacks("wwMoonKing");
+  if(typeof G!=="undefined"&&G&&G.combat&&atkSt===G.combat.st&&G.combat.wwForm==="wolf")
+    dmg+=wwAbility("wolfDmg");
   return Math.max(0,dmg);
 }
 function applyStatus(st,key,n){
@@ -9151,6 +9453,7 @@ function damageEnemy(e,raw,opts){
     e.dead=true; G.stats.kills++;
     if(slashHit) setTimeout(()=>SFX.death(),fxDelay); else SFX.death();
     queueFloat("e"+e.uid,"擊殺！","gold",fxDelay);
+    if(wwAbility("killHeal")) healPlayer(wwAbility("killHeal"));
     const sh=powerStacks("soulHarvest");
     if(sh>0){ G.combat.skeletons=Math.min(skeletonCap(),G.combat.skeletons+sh); healPlayer(2); }
     if(G.combat&&powerStacks("wwMoonKing")&&!G.combat.wwKingKillUsed){
@@ -9427,11 +9730,14 @@ function startPlayerTurn(){
   C.log="第 "+C.turn+" 回合。敵人的意圖已顯示，選擇要打出的牌。";
   const baal=C.enemies.find(e=>e.id==="trueBaal"&&!e.dead);
   if(baal){
-    if(C.turn===47)C.log="巴爾：「……你還不死？」";
-    if(C.turn===48)C.log="巴爾：「我拆了你這麼多遺物，你還站著？」";
-    if(C.turn===49)C.log="巴爾：（打哈欠）「……無光王座，第一次這麼吵。」";
-    if(C.turn===50&&!baal.idleTurns){baal.idleTurns=999;C.log="巴爾：「我累了，你把我打死吧。」（閒置 999 回合）";toast("巴爾：「我累了，你把我打死吧。」");}
-    if(C.turn%2===0&&C.turn<50)C.log+=" ⚠️ 本回合結束巴爾將隨機銷毀 1 個非核心遺物！";
+    const who="巴爾";
+    if(C.turn===47)C.log=who+"：「……你還不死？」";
+    if(C.turn===48)C.log=who+"：「我拆了你這麼多遺物，你還站著？」";
+    if(C.turn===49)C.log=who+"：（打哈欠）「……無光王座，第一次這麼吵。」";
+    if(C.turn===50&&!baal.idleTurns){baal.idleTurns=999;
+      const line=baal.throne?"我累了……你把我打死吧。跟他當年說的一模一樣，哈。":"我累了，你把我打死吧。";
+      C.log=who+"：「"+line+"」（閒置 999 回合）";toast(who+"：「"+line+"」");}
+    if(C.turn%2===0&&C.turn<50)C.log+=" ⚠️ 本回合結束"+who+"將隨機銷毀 1 個非核心遺物！";
   }
   checkCombatEnd();
 }
@@ -9449,6 +9755,7 @@ function combatVictory(){
   const C=G.combat; if(!C) return;
   if(C.adminDummy){ adminEndDummy(true); return; }  
   if(G.adminBossTest){ adminEndDummy(true); return; }
+  if(C.throneWarrior) G.throneDefeated=true;
   if(C.enemies.some(e=>e.id==="trueBaal")&&C.turn>=50&&!v2Meta().ach.longFight){
     const m=v2Meta();m.ach.longFight=true;v2SaveMeta(m);addLobbyCoins(250);
     setTimeout(()=>toast("🏆 成就解鎖：要...這麼久（+250 大廳金幣）"),600);
@@ -9464,13 +9771,15 @@ function combatVictory(){
   if(hasRelic("burningBlood")) healed+=healPlayer(8);
   if(hasRelic("meatBone")&&G.hp<=G.maxHp/2) healed+=healPlayer(12);
   if(hasRelic("synBloodHeart")&&G.hp<=G.maxHp/2) healed+=healPlayer(15);
+  if(C.wwPack) healed+=healPlayer(15);
   let gold=(kind==="boss"?ri(80,110)+(G.act-1)*25:kind==="elite"?ri(35,55)+(G.act-1)*12:ri(18,32)+(G.act-1)*8);
   gold+=C.bonusGold;
   if(hasRelic("mawBank")) gold+=8;
   if(hasRelic("synVault")) gold+=10;
+  if(C.wwPack) gold+=40;
   gold=gainGold(gold);
   let potion=null,potionFull=false;
-  const dropChance=(hasRelic("whiteBeast")||hasRelic("synHunterPouch"))?1:.4;
+  const dropChance=(hasRelic("whiteBeast")||hasRelic("synHunterPouch")||C.wwHunt)?1:.4;
   if(Math.random()<dropChance&&!(hasRelic("sozu")&&!hasRelic("synDionysusBelt"))){
     potion=(hasRelic("synHunterPouch")&&Math.random()<.35)
       ?pick(["ambrosia","fairy","duplication","liquid","intangiblePot","artifactPot"])
@@ -9478,17 +9787,32 @@ function combatVictory(){
     if(!gainPotion(potion)) potionFull=true;
   }
   let relic=null;
-  if(kind==="elite") relic=gainRandomRelic(["common","uncommon","rare"]);
+  if(kind==="elite"&&!C.wwHunt) relic=gainRandomRelic(["common","uncommon","rare"]);
   if(kind==="boss") relic=gainRandomRelic(["boss"]);
   let hood=null,hoodGold=0;
-  if(G.cls==="werewolf"&&C.enemies.some(e=>e.id==="hunterElite")){
+  if(G.cls==="werewolf"&&!C.wwHunt&&C.enemies.some(e=>e.id==="hunterElite")){
     if(!G.relics.includes("hunterHood")){ hood=gainRelic("hunterHood",true);
       setTimeout(()=>toast("獲得遺物「獵人兜帽」：每回合能量 +1"),900); }
     else { hoodGold=gainGold(75);
       setTimeout(()=>toast("獵人兜帽已經在你身上了，改拿走他的金幣 +"+hoodGold),900); }
   }
+  let wwMemory=null,wwAbilityGained=null,rewardChoices=null;
+  if(C.wwHunt){
+    const h=wwHuntState(); h.kills++;
+    wwMemory=WW_MEMORIES[Math.min(h.memories,WW_MEMORIES.length-1)]; h.memories++;
+    wwAbilityGained=wwGainRandomAbility();
+    const pool=cardPool("werewolf").filter(c=>!c.retired);
+    const usedIds=new Set(); rewardChoices=[];
+    for(let i=0;i<3&&pool.length;i++){
+      const cand=pool.filter(c=>!usedIds.has(c.id));
+      if(!cand.length) break;
+      const c=pick(cand); usedIds.add(c.id);
+      rewardChoices.push(makeCard(c.id,hasRelic("toxicEgg")));
+    }
+  }
   G.reward={kind:kind,gold:gold,potion:potion,potionFull:potionFull,relic:relic,hood:hood,hoodGold:hoodGold,healed:healed,
-    choices:rollCardChoices(kind),cardTaken:false};
+    wwMemory:wwMemory,wwAbility:wwAbilityGained,
+    choices:rewardChoices||rollCardChoices(kind),cardTaken:false};
   G.combat=null;
   G.screen="reward";
   closeModal();  
@@ -10396,6 +10720,10 @@ async function executeEnemyMove(e){
   renderCombat();
 }
 function monsterArt(e){
+  if(e.throne){
+    return `<span class="monster-figure throne-figure" style="animation-delay:-${(e.uid%9)*0.41}s">`+
+      `<img class="monster-img" src="${throneArt(e.throneCls)}" alt="" draggable="false" decoding="async"></span>`;
+  }
   if(!ART_FILES["mon-"+e.id])
     return `<span class="monster-figure" style="animation-delay:-${(e.uid%9)*0.41}s">${monsterSVG(ENEMY[e.id]||e)}</span>`;
   return `<span class="monster-figure" style="animation-delay:-${(e.uid%9)*0.41}s">`+
@@ -10913,8 +11241,10 @@ function combatHTML(){
     selBar=`<span class="hint">${handScrollable?"手牌較多，左右滑動手牌找牌；":""}拖卡到敵人身上出牌，或點選卡牌再點敵人；<b>點怪物可查看全部招式與未來 3 回合預告</b>；長按卡牌可放大檢視。</span>`;
   }
   const kindName=C.kind==="boss"?"Boss 戰":C.kind==="elite"?"精英戰":"戰鬥";
+  const exBattle=chapterBgN();
   return `<div class="fade-in combat-screen">
-    <div class="battlefield${C.adminDummy?" admin-dummy":""}">
+    <div class="battlefield${C.adminDummy?" admin-dummy":""}${exBattle?" extra-bg-battle":""}">
+      ${exBattle?`<img class="extra-bg-img" src="${CHAPTER_BG[exBattle-1].img}" alt="" aria-hidden="true"><div class="extra-bg-shade"></div>`:""}
       <svg class="tower-bg" viewBox="0 0 200 400" aria-hidden="true">
         <path d="M70 400 V120 M130 400 V120 M55 120 H145 M65 120 V70 h25 v22 h20 V70 h25 v50
                  M92 400 v-55 a8 8 0 0 1 16 0 v55 M92 200 h16 M92 260 h16"
@@ -11169,9 +11499,10 @@ document.addEventListener("pointermove",ev=>{
 document.addEventListener("pointerdown",ev=>{
   const el=cardElFromEvent(ev);
   if(ev.pointerType==="mouse"){
-    if(ev.target.closest&&ev.target.closest("#card-zoom")) return;  
+    if(ev.target.closest&&ev.target.closest("#card-zoom")) return;
+    if(el) return; /* 點卡選牌保留放大圖，render 後 refreshCardZoomAfterRender 會對齊新卡面 */
     clearTimeout(zoomHoverTimer); zoomHoverTimer=null;
-    hideCardZoom(true);  
+    hideCardZoom(true);
     return;
   }
   if(!el||zoomMode==="overlay") return;
@@ -11322,11 +11653,11 @@ function initUpdateNotice(){
 }
 const V2_META_KEY="spire-v2-meta-v1";
 function v2Meta(){
-  const d={signin:{day:0,last:"",popped:""},gift:false,story:{},career:{runs:0,wins:0,deaths:0,floors:0,kills:0,bosses:0,byClass:{}},tutorialSeen:false,tutorialForce:false,cutsceneOff:false,ach:{},synthCodex:{done:{},rewardClaimed:false,stagesClaimed:[]}};
+  const d={signin:{day:0,last:"",popped:""},gift:false,story:{},career:{runs:0,wins:0,deaths:0,floors:0,kills:0,bosses:0,byClass:{}},tutorialSeen:false,tutorialForce:false,cutsceneOff:false,ach:{},throne:null,synthCodex:{done:{},rewardClaimed:false,stagesClaimed:[]}};
   try{const r=JSON.parse(localStorage.getItem(V2_META_KEY)); if(r&&typeof r==="object"){
     d.signin=Object.assign(d.signin,r.signin||{}); d.gift=!!r.gift; d.story=r.story||{};
     d.career=Object.assign(d.career,r.career||{}); d.tutorialSeen=!!r.tutorialSeen; d.tutorialForce=!!r.tutorialForce;
-    d.cutsceneOff=!!r.cutsceneOff; d.ach=r.ach||{};
+    d.cutsceneOff=!!r.cutsceneOff; d.ach=r.ach||{}; d.throne=(r.throne&&typeof r.throne==="object"&&CLASSES[r.throne.cls])?r.throne:null;
     if(r.synthCodex&&typeof r.synthCodex==="object") d.synthCodex={done:(r.synthCodex.done&&typeof r.synthCodex.done==="object")?r.synthCodex.done:{},rewardClaimed:!!r.synthCodex.rewardClaimed,stagesClaimed:Array.isArray(r.synthCodex.stagesClaimed)?r.synthCodex.stagesClaimed:[]};}}catch(e){}
   return d;
 }
@@ -12132,41 +12463,25 @@ function v2Weakness(){
   return loss;
 }
 function v2CoreRelic(id){
-  /* 合成遺物不算核心：真巴爾抽中時不摧毀，改為解除融合（不寫進更新紀錄的隱藏機制） */
-  return id==="roomKey"||(RELIC[id]&&!RELIC[id].synth&&(RELIC[id].tier==="starter"||RELIC[id].energy));
-}
-function synthDefuseMats(id){
-  const r=SYNTH_RECIPES.find(x=>x.out===id);
-  if(!r) return [];
-  const src=(G.synthSources&&Array.isArray(G.synthSources[id]))?G.synthSources[id].filter(m=>RELIC[m]&&m!==id):[];
-  const uniq=[...new Set(src)];
-  if(r.anyTwo){
-    if(uniq.length>=2) return uniq.slice(0,2);
-    /* 舊存檔沒有來源紀錄：優先還原成目前沒持有的兩件 Boss 能量遺物 */
-    const notOwned=shuffle(SYNTH_BOSS_ENERGY.filter(m=>!G.relics.includes(m)));
-    const rest=shuffle(SYNTH_BOSS_ENERGY.filter(m=>!notOwned.includes(m)));
-    return notOwned.concat(rest).slice(0,2);
-  }
-  return r.mats.slice();
+  return id==="roomKey"||(RELIC[id]&&(RELIC[id].tier==="starter"||RELIC[id].energy));
 }
 function v2DestroyRelic(){
-  const pool=G.relics.filter(id=>RELIC[id]&&!v2CoreRelic(id));
+  const who="真・無光魔王巴爾";
+  const pool=G.relics.filter(id=>RELIC[id]&&RELIC[id].synth?true:!v2CoreRelic(id));
   if(!pool.length){toast("沒有可銷毀的非核心遺物");return;}
   const id=pick(pool);G.relics=G.relics.filter(x=>x!==id);
   if(RELIC[id].synth){
-    /* 解除融合：還原成原本材料。直接放回遺物列，不重觸發取得效果
-       （水果最大生命不重複給、磨刀石不重複升級、藥水欄位由 syncPotionSlots 校正） */
-    const mats=synthDefuseMats(id);
-    if(G.synthSources) delete G.synthSources[id];
-    const restored=[];
-    mats.forEach(m=>{ if(!G.relics.includes(m)){ G.relics.push(m); restored.push(m); } });
-    syncPotionSlots();
-    const matNames=restored.map(m=>RELIC[m].name).join("」與「");
-    if(G.combat){G.combat.log="真・無光魔王巴爾打散了「"+RELIC[id].name+"」的融合！還原成「"+matNames+"」。";queueFloat("player","融合打散！","dmg");}
-    toast("融合被打散了！「"+RELIC[id].name+"」還原成「"+matNames+"」");SFX.hurt();
+    const r=SYNTH_RECIPES.find(x=>x.out===id);
+    let mats=r?(r.anyTwo?r.mats.filter(m=>!G.relics.includes(m)).slice(0,2):r.mats.slice()):[];
+    if(r&&r.anyTwo&&mats.length<2) mats=r.mats.slice(0,2);
+    mats.forEach(m=>{ if(!G.relics.includes(m)) G.relics.push(m); });
+    if(typeof syncPotionSlots==="function") syncPotionSlots();
+    const names=mats.map(m=>RELIC[m].name).join("」與「");
+    if(G.combat){G.combat.log="融合被打散了！「"+RELIC[id].name+"」還原成「"+names+"」";queueFloat("player","融合被打散："+RELIC[id].name,"gold");}
+    toast("融合被打散了！「"+RELIC[id].name+"」還原成「"+names+"」");SFX.hurt();
     return;
   }
-  if(G.combat){G.combat.log="真・無光魔王巴爾銷毀了遺物「"+RELIC[id].name+"」！";queueFloat("player","遺物被銷毀："+RELIC[id].name,"dmg");}
+  if(G.combat){G.combat.log=who+"銷毀了遺物「"+RELIC[id].name+"」！";queueFloat("player","遺物被銷毀："+RELIC[id].name,"dmg");}
   toast("遺物「"+RELIC[id].name+"」被銷毀了！");SFX.hurt();
 }
 const V2_DIALOGUE={
@@ -12255,6 +12570,7 @@ function v2TrueBaalDialogue(){
   v2DlgIdx=0;v2DlgShow();
 }
 function v2DlgShow(){
+  if(G.combat&&G.combat.throneWarrior){ throneDialogue(); return; }
   const lines=V2_DIALOGUE[G.cls]||V2_DIALOGUE.warrior;
   const en=LANG==="en";
   const dlgLines=(G.cls==="werewolf"?[]:[{t:en?"\u201c\u2026Another one has made it here.\u201d":"「……又有人，走到這裡了。」",who:en?"Baal":"巴爾",cls:"baal"}])
@@ -12272,12 +12588,13 @@ function v2DlgNext(){
 }
 function v2StoryEnding(){
   const fam=v2Family(G.cls),m=v2Meta();
-  if(m.story[fam]){gameOver(true);return;}
+  if(G.throneDefeated&&!G.throneLinesShown){ G.throneLinesShown=true; throneDefeatScene(); return; }
+  if(m.story[fam]&&!(G.throneDefeated&&fam==="warrior")){gameOver(true);return;}
   const en=LANG==="en", fl=v2Flavor("end");
   const base={art:"mon-trueBaal",skip:false};
   if(fam==="warrior"){
     v2StoryScene(Object.assign({},base,{title:en?"👑 The Empty Throne":"👑 空著的王座",
-      lines:[en?"Baal has fallen. The throne stands before you, the crown resting quietly on its armrest.":"巴爾倒下了。王座就在眼前，皇冠靜靜躺在扶手上。",
+      lines:[G.throneDefeated?(en?"The crown lies on the floor. The throne stands empty again, waiting.":"王冠躺在地上。王座又空了下來，靜靜等著。"):(en?"Baal has fallen. The throne stands before you, the crown resting quietly on its armrest.":"巴爾倒下了。王座就在眼前，皇冠靜靜躺在扶手上。"),
         fl,
         en?"Take it, and you become the new Boss, seated on the throne awaiting the next challenger (+5000 lobby coins). Leave it, and simply walk away.":"撿起它，你將成為新的 Boss，坐在王座上等待下一位挑戰者（+5000 大廳金幣）；不撿，就這樣離開。"].filter(Boolean),
       choices:[{label:en?"Take the crown 👑":"撿起皇冠 👑",fn:()=>v2StoryPick("warrior",true)},
@@ -12313,7 +12630,9 @@ function v2StoryEnding(){
 }
 function v2StoryPick(fam,yes){
   const m=v2Meta();
-  if(fam==="warrior"){m.story.warrior=yes?"crown":"declined";if(yes)addLobbyCoins(5000);}
+  if(fam==="warrior"){m.story.warrior=yes?"crown":"declined";
+    if(yes){addLobbyCoins(5000);m.throne={cls:G.cls,cards:throneTopCards(),at:Date.now()};}
+    else m.throne=null;}
   if(fam==="mage"){m.story.mage=yes?"orbs":"familiar";if(!yes)addLobbyCoins(1000);}
   v2SaveMeta(m);closeModal();
   toast(fam==="warrior"?(yes?"你坐上了王座，等待下一位挑戰者…… +5000 大廳金幣":"你轉身離開了王座")
@@ -12384,13 +12703,13 @@ function buyDeleteRelic(){
   const pool=G.relics.filter(id=>id!=="roomKey"&&RELIC[id].tier!=="starter");
   if(!pool.length){toast("沒有可刪除的遺物（起始遺物與鑰匙不可刪）");return;}
   openModal(`<h2>刪除遺物（${price} 金幣）</h2><p class="modal-sub">選擇要刪除的遺物，確認後才扣錢。每間商店限 1 次，之後每次刪除 +75 金幣。</p>
-  <div class="choice-list">${pool.map(id=>`<button class="choice-btn" onclick="confirmDeleteRelic('${id}')">${icon(RELIC[id].icon)} ${esc(RELIC[id].name)}<small>${kwText(RELIC[id].desc)}</small></button>`).join("")}</div>
+  <div class="choice-list">${pool.map(id=>`<button class="choice-btn" onclick="confirmDeleteRelic('${id}')">${relicArt(id)}${esc(RELIC[id].name)}<small>${kwText(RELIC[id].desc)}</small></button>`).join("")}</div>
   <div class="center-actions"><button class="btn" onclick="closeModal()">取消</button></div>`);
 }
 function confirmDeleteRelic(id){
   const S=G.shop,price=S.relicDeletePrice;
   openConfirm({title:"確認刪除「"+RELIC[id].name+"」？",
-    bodyHTML:confirmItemHTML(RELIC[id].icon,null,RELIC[id].desc)+confirmPriceHTML(price)+
+    bodyHTML:confirmItemHTML(RELIC[id].icon,null,RELIC[id].desc,id)+confirmPriceHTML(price)+
     `<p class="confirm-desc">按確認才扣錢並永久移除這件遺物；按取消不扣錢。</p>`,
     confirmLabel:"確認刪除 · "+price+" 金幣",
     onConfirm:()=>{
@@ -12458,6 +12777,110 @@ function v2RecordCareer(victory){
   b.runs++;if(victory)b.wins++;
   v2SaveMeta(m);
 }
+
+/* ===== 真巴爾王座（測試版）：戰士拿王冠後，之後的真巴爾戰由他坐鎮，名字仍是真・無光魔王巴爾 ===== */
+let __adminThrone=null;
+function throneRecord(){
+  if(__adminThrone) return __adminThrone;
+  const m=v2Meta(); return m.throne||null;
+}
+function throneArt(clsId){ return artSrc(clsId==="warriorF"?"hero-warrior-f-throne":"hero-warrior-throne"); }
+function throneTopCards(){
+  const counts={};
+  (G.deck||[]).forEach(c=>{ const d=CARD[c.id]; if(!d||d.unp||d.rarity==="curse"||d.rarity==="status")return;
+    counts[c.id]=counts[c.id]||{id:c.id,n:0,up:false}; counts[c.id].n++; if(c.up)counts[c.id].up=true; });
+  const score=x=>{ const d=CARD[x.id];
+    const rar={rare:30,uncommon:20,common:10,starter:-12}[d.rarity]||5;
+    return rar+x.n*3+(d.dmg?4:0)+(x.up?2:0); };
+  const top=Object.values(counts).sort((a,b)=>score(b)-score(a)).slice(0,3)
+    .map(x=>({id:x.id,up:x.up}));
+  const fallback=[{id:"w_bash",up:false},{id:"w_lootcorpse",up:false},{id:"w_defend",up:false}];
+  fallback.forEach(f=>{ if(top.length<3&&!top.some(t=>t.id===f.id)) top.push(f); });
+  return top.slice(0,3);
+}
+function throneCardMove(rec){
+  const d=CARD[rec.id]; if(!d) return null;
+  const up=rec.up&&d.up?d.up:{};
+  const mv={id:"throne_"+rec.id,w:2,throneName:d.name+(rec.up?"+":"")};
+  if(rec.id==="w_lootcorpse"){ mv.dmg=16; mv.block=10; return mv; }
+  const dmg=up.dmg!==undefined?up.dmg:d.dmg;
+  const block=up.block!==undefined?up.block:d.block;
+  if(dmg){ mv.dmg=Math.max(14,Math.min(34,Math.round(dmg*1.6)+6));
+    if(d.hits) mv.hits=Math.min(3,d.hits);
+    if(d.vuln) mv.vuln=1; if(d.weak) mv.weak=1;
+    if(block) mv.block=Math.min(20,block+6);
+  }else if(block){ mv.block=Math.max(16,Math.min(36,block*2+8)); mv.str=1; }
+  else if(d.str||d.pow){ mv.str=2; mv.block=14; }
+  else if(d.heal){ mv.healSelf=16; mv.block=12; }
+  else { mv.dmg=18; mv.weak=1; }
+  return mv;
+}
+function applyThroneWarrior(e,th){
+  e.throne=true; e.throneCls=th.cls||"warrior";
+  e.name="真・無光魔王巴爾"; e.color="#e3b341";
+  const cardMoves=(th.cards&&th.cards.length?th.cards:[{id:"w_bash"},{id:"w_lootcorpse"},{id:"w_defend"}])
+    .map(throneCardMove).filter(Boolean);
+  e.moves=ENEMY.trueBaal.moves.concat(cardMoves);
+  e.intentQueue=[]; e.lastMoves=[]; fillIntentQueue(e);
+  return e;
+}
+const THRONE_REPLY={
+  warrior:["那就下來。換我把你打醒。","Then come down. I'll beat you awake."],
+  mage:["你把自己困在咒語裡了。","You've trapped yourself inside a spell."],
+  necro:["你還沒死，怎麼先住進墳墓了？","You're not dead yet. Why move into a grave?"],
+  plague:["脈搏還在。還救得回來。","Your pulse remains. You can still be saved."],
+  werewolf:["我聞不到你的味道了。你變成他了。","I can't smell you anymore. You've become him."]};
+function throneDialogue(){
+  const en=LANG==="en", fam=v2Family(G.cls), clsDef=CLASSES[G.cls]||CLASSES.warrior;
+  const th=throneRecord(), thCls=CLASSES[(th&&th.cls)||"warrior"]||CLASSES.warrior;
+  const who=en?"True Baal, the Lightless Demon King":"真・無光魔王巴爾";
+  const reply=THRONE_REPLY[fam]||THRONE_REPLY.warrior;
+  const L=(zh,enTxt,cls)=>({t:"「"+(en?enTxt:zh)+"」",who:cls==="hero"?(en?(EN[clsDef.name]||clsDef.name):clsDef.name):who,
+    cls:cls,style:cls==="hero"?"color:"+clsDef.color:"",art:cls==="hero"?clsDef.img:throneArt(th&&th.cls)});
+  const lines=[
+    L("……腳步聲。好久沒聽到了。","...Footsteps. I haven't heard those in a long time.","baal"),
+    L("你也爬上來了。坐上來之後，我才知道他為什麼不肯下來。","You climbed up too. Only after sitting here did I learn why he would never come down.","baal"),
+    L("王冠很重。重到……我開始記不得自己的名字了。","The crown is heavy. So heavy... I've begun to forget my own name.","baal"),
+    L(reply[0],reply[1],"hero"),
+    L("來吧。打贏我，王冠就是你的。打輸……就留下來陪我。","Come. Beat me, and the crown is yours. Lose... and stay here with me.","baal")];
+  v2StoryScene({art:throneArt(th&&th.cls),title:who,lines:lines,entrance:"boss",
+    plateName:who,plateSub:en?"Final Boss":"最終決戰",
+    skip:true,hint:en?"👣 Tap to continue":"👣 點按繼續",
+    onDone:()=>{closeModal();},onSkip:()=>{closeModal();}});
+}
+function throneDefeatScene(){
+  const en=LANG==="en", th=throneRecord(), thCls=CLASSES[(th&&th.cls)||"warrior"]||CLASSES.warrior;
+  const m=v2Meta(); if(!__adminThrone){ m.throne=null; v2SaveMeta(m); }
+  v2StoryScene({art:throneArt(th&&th.cls),title:en?"👑 The Crown Falls":"👑 王冠落地",skip:false,
+    lines:[{t:"「"+(en?"...Thank you. At last, I can go down.":"……謝謝。終於，可以下去了。")+"」",
+      who:en?"True Baal, the Lightless Demon King":"真・無光魔王巴爾",cls:"baal"},
+      en?"The crown falls to the floor with a clear, ringing sound.":"王冠掉在地上，發出清脆的聲音。"],
+    choices:[{label:en?"Settlement":"結算",fn:()=>{closeModal();v2StoryEnding();}}]});
+}
+function adminThroneTest(){
+  if(!adminUnlocked)return;
+  __adminThrone={cls:"warrior",cards:[{id:"w_bash",up:false},{id:"w_lootcorpse",up:false},{id:"w_defend",up:true}],at:Date.now(),admin:true};
+  adminBossTest("trueBaal");
+  if(G&&G.combat) G.combat.log="真巴爾王座測試：模擬記錄牌組（重擊／翻屍體／防禦+），不寫正式存檔，結束後還原。";
+  renderCombat();
+}
+function adminClearThrone(){
+  __adminThrone=null;
+  const m=v2Meta(); m.throne=null; v2SaveMeta(m);
+  toast("王座記錄已清除，之後真巴爾照常出場"); showAdminPanel();
+}
+function adminInstaKill(){
+  if(!adminUnlocked)return;
+  if(!G||!G.combat||G.combat.over){ toast("不在戰鬥中，無法秒殺"); return; }
+  const C=G.combat;
+  closeModal();
+  C.busy=false; C.selectedUid=null; C.selectedPotion=null;
+  C.enemies.forEach(e=>{ if(!e.dead){ e.hp=0; e.block=0; e.dead=true; G.stats.kills++; } });
+  C.log="⚔️ Admin 秒殺：全部怪物倒下。";
+  SFX.victory(); renderCombat();
+  checkCombatEnd();
+}
+
 function adminBossTest(id){
   if(!adminUnlocked)return;
   adminBackup=G?JSON.parse(JSON.stringify(G)):null;
@@ -12609,11 +13032,6 @@ Object.assign(EN,{
 });
 
 EN_PATTERNS.unshift(
-[/^真・無光魔王巴爾打散了「(.+)」的融合！還原成「(.+)」與「(.+)」。$/,(m,tr)=>"True Baal shattered the fusion of \u201c"+tr(m[1])+"\u201d! It split back into \u201c"+tr(m[2])+"\u201d and \u201c"+tr(m[3])+"\u201d."],
-[/^真・無光魔王巴爾打散了「(.+)」的融合！還原成「(.+)」與「(.+)」與「(.+)」。$/,(m,tr)=>"True Baal shattered the fusion of \u201c"+tr(m[1])+"\u201d! It split back into \u201c"+tr(m[2])+"\u201d, \u201c"+tr(m[3])+"\u201d and \u201c"+tr(m[4])+"\u201d."],
-[/^融合被打散了！「(.+)」還原成「(.+)」與「(.+)」$/,(m,tr)=>"Fusion shattered! \u201c"+tr(m[1])+"\u201d split back into \u201c"+tr(m[2])+"\u201d and \u201c"+tr(m[3])+"\u201d"],
-[/^融合被打散了！「(.+)」還原成「(.+)」與「(.+)」與「(.+)」$/,(m,tr)=>"Fusion shattered! \u201c"+tr(m[1])+"\u201d split back into \u201c"+tr(m[2])+"\u201d, \u201c"+tr(m[3])+"\u201d and \u201c"+tr(m[4])+"\u201d"],
-[/^融合打散！$/,"Fusion shattered!"],
 [/^似乎能與另一件 Boss 能量遺物合成「(.+)」$/,(m,tr)=>"Seems to synthesize with another Boss Energy relic into “"+tr(m[1])+"”"],
 [/^似乎能與「(.+)」與「(.+)」合成$/,(m,tr)=>"Seems to synthesize with “"+tr(m[1])+"” and “"+tr(m[2])+"”"],
 [/^材料「(.+)」與「(.+)」與「(.+)」會被消耗，換成「(.+)」。本次休息不能再休息或鍛造，合成後直接出發。按確認才合成；按取消回到配方清單，不消耗材料。$/,(m,tr)=>"Materials “"+tr(m[1])+"”, “"+tr(m[2])+"” and “"+tr(m[3])+"” will be consumed for “"+tr(m[4])+"”. You cannot rest or smith this stop and head out right after. Confirm to synthesize; cancel returns to the recipe list and consumes nothing."],
@@ -12662,17 +13080,25 @@ ART_FILES["mon-trueBaal"]="assets/mon-trueBaal.webp";
   },400);
 })();
 
-/* ===== v2.1.0 EN ===== */
+/* ===== v2.3.0 / v2.2.0 changelog EN ===== */
 Object.assign(EN,{
-"狼人登場：月相雙形態，全職業新卡框":"The Werewolf Arrives: Moon-Phase Dual Forms, New Card Frames for Every Class",
+"遺物全套美術登場：新按鈕、章節背景、狼人專屬事件":"Full Relic Art Arrives: New Buttons, Chapter Backgrounds, Werewolf Events",
+"全部 111 件遺物換上專屬美術圖：頂欄、遺物詳情、戰鬥獎勵、寶箱、商店與合成畫面都看得到，邊框顏色依稀有度區分，合成遺物是放射金邊":"All 111 relics now have their own artwork — in the top bar, relic details, combat rewards, chests, shops and synthesis screens. Border colors show rarity, and synthesized relics get a radiant gold frame.",
+"介面大翻新：主按鈕改深底金邊、次要按鈕銀藍、危險操作深紅，確認視窗取消固定在左、確認在右；第 1～5 章戰鬥各有專屬背景圖，選角色按鈕文字縮小更好讀":"Interface overhaul: main buttons are dark with gold trim, secondary buttons silver-blue, dangerous actions deep red; in confirmation dialogs Cancel is always on the left and Confirm on the right. Chapters 1–5 each get their own battle background, and class-select button text is smaller and easier to read.",
+"狼人專屬事件登場：解鎖狼人後，用狼人爬塔時每章會出現一個銀藍色事件格，獵殺獵人殘黨可隨機獲得本局永久能力，還有月下祭壇、項圈記憶、野狼群與銀器陷阱等事件輪替出現":"Werewolf-exclusive events arrive: once the Werewolf is unlocked, climbing as him adds one silver-blue event node per chapter. Hunt down Hunter Remnants for a random permanent ability for the run, with rotating events like the Moonlit Altar, Collar Memory, Wolf Pack and Silver Trap.",
+"修正電腦版卡牌圖片消失、卡圖被拉長與整手牌顯示職業圖的問題，九個職業卡圖全面檢查；存檔相容，舊存檔照常接著玩":"Fixed desktop card images disappearing, stretched card art, and whole hands showing the class portrait; card art for all nine classes was fully checked. Saves stay compatible — old saves keep working.",
 "遺物合成登場：32 條配方，休息處開爐":"Relic Synthesis Arrives: 32 Recipes at Rest Sites",
 "新增遺物合成：全遊戲 32 條配方，湊齊相配的遺物後，在休息處選擇「合成遺物」即可合成更強的合成遺物（與休息／鍛造互斥，合成後直接出發；按配方先跳確認，取消不消耗材料）。合成遺物不會出現在隨機獎勵或商店裡，也不能再當材料":"New Relic Synthesis: 32 recipes across the game. Collect matching relics, then choose Synthesize Relic at a Rest Site to forge a stronger synthesized relic (instead of resting or smithing; you head out right after. A confirmation appears first and cancelling consumes nothing). Synthesized relics never appear in random rewards or shops and cannot be used as materials.",
 "材料遺物的說明下方會出現合成提示，戰鬥獎勵與商店商品也看得到；設定新增「配方圖鑑」，未湊齊的成品以剪影呈現，湊齊或合成過就顯示完整效果":"Material relics show a synthesis hint under their description, including in combat rewards and shop items. Settings gains a Recipe Codex: unfinished results appear as silhouettes, and completed or synthesized ones show their full effect.",
 "配方圖鑑分階段獎勵：合成過 8／16／24／32 種合成遺物，各獲得 500 大廳金幣（合計 2000，每階段一次性，跨局累積）；存檔相容，舊存檔照常接著玩":"Recipe Codex stage rewards: synthesize 8 / 16 / 24 / 32 kinds of synthesized relics to earn 500 Lobby Coins each (2000 total, one-time per stage, accumulating across runs). Saves stay compatible — old saves keep working.",
+});
+/* ===== v2.1.0 EN ===== */
+Object.assign(EN,{
+"狼人登場：月相雙形態，全職業新卡框":"The Werewolf Arrives: Moon-Phase Dual Forms, New Card Frames for Every Class",
 "新職業「狼人」登場：人形打出攻擊牌累積月相，滿 5 格立刻變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），變身時回復生命。全部狼人卡都有人形與狼形兩種效果與卡圖，卡牌右側點 ♻️ 可預覽另一形態，放大卡牌同時顯示兩種形態":"New class: the Werewolf. In human form, playing Attack cards builds Moon Phase; at 5, transform into wolf form for the rest of this turn plus the next 2 full turns (then revert and gain 1 Weak), healing as you transform. Every Werewolf card has human and wolf effects and art — tap ♻️ on a card's right side to preview the other form, and enlarged cards show both forms.",
 "全職業統一新卡框：金邊、職業色標籤與類型標籤，手牌、獎勵、商店、牌組與放大檢視一致":"Unified new card frames for every class: gold borders, class-color labels and type labels, consistent across hand, rewards, shop, deck and enlarged view.",
 "狼形攻擊與狼型敵人的咬擊有專屬狼咬特效；存檔相容，舊存檔照常接著玩":"Wolf-form attacks and wolf enemies' bites get a dedicated bite effect. Bosses and elites now make an entrance — the camera pushes in and holds the pose before the trash talk, skippable with a tap. Saves stay compatible — old saves keep working.",
-"狼人":"Werewolf","人形":"Human Form","狼形":"Wolf Form","標記":"Mark","月相":"Moon Phase","變身":"Transform",
+"測試版":"Test Build","狼人":"Werewolf","人形":"Human Form","狼形":"Wolf Form","標記":"Mark","月相":"Moon Phase","變身":"Transform",
 "<b>月相變身</b>：人形打出攻擊牌累積 1 格月相，滿 5 格立刻變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），全部卡牌換成狼形效果（點卡牌右側 ♻️ 預覽另一形態）。人形防守抽牌、狼形多段吸血斬殺。未解鎖時需在事件中救下他，再到大廳商店免費領取。":"<b>Moon-Phase Transform</b>: In human form, playing Attack cards builds 1 Moon Phase; at 5, transform into wolf form for the rest of this turn plus the next 2 full turns (then revert and gain 1 Weak) and every card switches to its wolf effect (tap ♻️ to preview the other form). Human form defends and draws; wolf form multi-hits, drains and executes. Locked until you rescue him in an event, then claim him free in the Lobby Shop.",
 "狼牙項鍊":"Wolf Fang Collar","變身成狼形時回復 4 點生命。項圈內側刻著名字—高龍爺。":"When you transform into wolf form, heal 4 HP. Inside the collar, a name is engraved — Gao Long Ye.","獵人兜帽":"Hunter's Hood","獲得遺物「獵人兜帽」：每回合能量 +1":"Relic gained: Hunter's Hood — Gain 1 Energy each turn","獵人兜帽已經在你身上了，改拿走他的金幣 +":"You already wear the Hunter's Hood — you take his gold instead +","獵人的金幣 +":"Hunter's gold +","（獵人兜帽已持有）":" (Hunter's Hood already owned)","每回合能量 +1。狼人打敗獵人精英後，從他身上拿下的兜帽。":"Gain 1 Energy each turn. The hood taken from the Hunter Elite after the Werewolf defeated him.",
 "未解鎖 · 事件救下後大廳商店免費領取":"Locked · Rescue him in an event, then claim free in the Lobby Shop",
@@ -12757,6 +13183,7 @@ Object.assign(EN,{
 });
 
 Object.assign(EN,{
+"測試版：狼人事件＋遺物合成＋新按鈕／章節背景＋真巴爾王座":"Test Build: Werewolf Events + Relic Synthesis + True Baal Throne",
 "永明燈籠":"Everbright Lantern","荊棘船錨":"Thorn Anchor","不滅城牆":"Undying Wall","忍者雙刃":"Ninja Twin Blades","果園籃":"Orchard Basket","血肉之心":"Heart of Flesh","巨口金庫":"Maw Vault","獵人藥囊":"Hunter's Pouch","博學背包":"Scholar's Backpack","灰燼世界樹":"Ashen World Tree","清醒夢":"Lucid Dream","完整王冠":"Whole Crown",
 "合成遺物。戰鬥第一回合開始時，獲得 1 點額外能量並抽 1 張牌；每逢第 3 的倍數回合開始時，獲得 1 點能量。花在燈下，永遠是春天。":"Synthesized relic. At the start of your first turn, gain 1 Energy and draw 1 card. Every 3rd turn, gain 1 Energy. Under this light, it is always spring.",
 "合成遺物。戰鬥第一回合開始時，獲得 12 點格擋與 4 層荊棘。錨沉下去的地方，沒人敢靠近。":"Synthesized relic. At the start of your first turn, gain 12 Block and 4 Thorns. Nothing dares approach where this anchor rests.",
@@ -12770,8 +13197,8 @@ Object.assign(EN,{
 "合成遺物。每當你消耗一張牌，將一張隨機職業牌加入手牌，並對所有敵人造成 4 點傷害。燒掉的，長回來了。":"Synthesized relic. Whenever you Exhaust a card, add a random class card to your hand and deal 4 damage to ALL enemies. What burns, grows back.",
 "合成遺物。每回合能量 +1。在休息處可以回復生命，但只回復一半。睡不著，就在夢裡醒著。":"Synthesized relic. +1 Energy each turn. You may heal at Rest Sites, but only half as much. If you cannot sleep, stay awake in the dream.",
 "合成遺物。每回合能量 +1。卡牌獎勵選項恢復正常。":"Synthesized relic. +1 Energy each turn. Card reward choices return to normal.",
+"合成遺物":"Synthesize Relic","配方圖鑑":"Recipe Codex","獵殺能力":"Hunt Abilities",
 "目前沒有材料齊全的配方。湊齊兩件相配的遺物後，在休息處就能合成（與休息／鍛造互斥，合成後直接出發）。材料遺物的說明下方會有提示，設定裡也有配方圖鑑。":"No recipe has both materials yet. Collect two matching relics, then synthesize at a Rest Site (instead of resting or smithing; you head out right after). Material relics show a hint, and Settings has the Recipe Codex.",
-"合成遺物":"Synthesize Relic","配方圖鑑":"Recipe Codex",
 "查看配方圖鑑":"View Recipe Codex","知道了":"Got it",
 "選擇要合成的配方。合成會消耗兩件材料，本次休息不能再休息或鍛造，合成後直接出發。按配方會先跳確認，取消不消耗。":"Choose a recipe. Synthesis consumes both materials; you cannot rest or smith this stop and head out right after. A confirmation appears first; cancelling consumes nothing.",
 "取消，留在休息處":"Cancel, stay at the Rest Site","材料不齊全，無法合成":"Missing materials; cannot synthesize",
@@ -12779,20 +13206,70 @@ Object.assign(EN,{
 "湊齊兩件材料後，在休息處選擇「合成遺物」即可合成（與休息／鍛造互斥）。合成遺物不能再當材料，也不會出現在隨機獎勵或商店裡。":"Collect both materials, then choose Synthesize Relic at a Rest Site (instead of resting or smithing). Synthesized relics cannot be materials and never appear in random rewards or shops.",
 "尚未湊齊材料，成品還是個謎。材料遺物的說明下方會有合成提示。":"Materials incomplete; the result is still a mystery. Material relics show a synthesis hint.",
 "關閉":"Close",
+"月痕":"Moon Scar","野性再生":"Feral Regeneration","獵手之力":"Hunter's Strength","野獸體魄":"Beast Physique","利齒":"Sharp Fangs","長夜":"Long Night","嗜血":"Bloodthirst",
+"每場戰鬥開始時月相 +1（可疊加）。":"Start each combat with +1 Moon Phase (stacks).",
+"變身成狼形時額外回復 2 點生命（可疊加）。":"Heal 2 more HP when you transform (stacks).",
+"每場戰鬥開始時力量 +1（可疊加）。":"Start each combat with +1 Strength (stacks).",
 "最大生命 +5 並回復 5 點生命。":"Max HP +5 and heal 5 HP.",
+"狼形攻擊傷害 +1（可疊加）。":"Wolf-form Attack damage +1 (stacks).",
+"變身持續回合 +1（稀有，可疊加）。":"Transform lasts 1 more turn (rare, stacks).",
+"擊殺敵人時回復 1 點生命（稀有，可疊加）。":"Heal 1 HP when you kill an enemy (rare, stacks).",
+"有人替你繫上項圈，動作很輕，像怕弄疼你。":"Someone fastened the collar for you, gently, as if afraid to hurt you.",
+"火光裡，有人喊了一個名字，你沒聽清。":"In the firelight, someone called a name. You did not catch it.",
+"銀網落下前，你回頭看了一眼那座塔。":"Before the silver net fell, you looked back at the tower.",
+"一隻手揉了揉你的頭，笑聲很近，又很遠。":"A hand ruffled your head. Laughter, so near, so far.",
+"雨夜裡有人背著你走，哼著不成調的歌。":"On a rainy night, someone carried you, humming off-key.",
+"項圈內側的刻痕，是用小刀一筆一筆刻的。":"The engraving inside the collar was carved stroke by stroke with a small knife.",
+"你想起一片草原，月亮大得不像真的。":"You remember a grassland, and a moon too large to be real.",
+"「回來。」那個聲音說。你不知道該回哪裡。":"“Come back,” the voice said. You do not know where back is.",
+"獵人殘黨":"Hunter Remnants","月下祭壇":"Moonlit Altar","項圈的刻痕":"Collar Engraving","野狼群":"Wolf Pack","銀器陷阱":"Silver Trap",
+"銀劍的味道。你不用看也知道——獵人精英的同夥還在追你，靴子踩碎枯枝的聲音，一步一步逼近。這一次，獵物和獵人的位置，該換了。":"The smell of silver swords. You do not need to look — the Hunter Elite's comrades are still tracking you, boots crunching twigs, closer and closer. This time, prey and hunter trade places.",
+"迎戰":"Face them","與獵人精英戰鬥（強度隨章節提升）；獵殺成功後閃過記憶碎片，隨機獲得一種本局永久能力，另有金幣、藥水與一張狼人卡可選":"Fight the Hunter Elite (scales with the act). On a successful hunt, a memory fragment flashes by and you gain a random permanent ability for this run, plus Gold, a Potion, and a choice of Werewolf cards.",
+"先手偷襲":"Ambush first","失去 6 點生命，敵人開戰帶 2 層易傷與 1 層虛弱；獵殺獎勵相同":"Lose 6 HP; the enemy starts with 2 Vulnerable and 1 Weak. Same hunt rewards.",
+"先手偷襲會先失去 6 點生命，換敵人開戰 2 層易傷與 1 層虛弱。":"Ambushing costs 6 HP first, in exchange for the enemy starting with 2 Vulnerable and 1 Weak.",
+"繞開":"Slip away","什麼也不做":"Do nothing","你退進陰影裡。獵人的腳步聲，漸漸遠了。":"You melt into the shadows. The hunters' footsteps fade.",
+"一座無名祭壇立在月光下，石面刻著狼的圖騰。站在它面前，血液自己熱了起來，項圈微微發燙。":"A nameless altar stands in the moonlight, a wolf totem carved into the stone. Before it, your blood warms on its own and the collar grows hot.",
+"獻血":"Offer blood","失去 8 點生命；本章接下來每場戰鬥開始時月相 +2":"Lose 8 HP; for the rest of this act, start each combat with +2 Moon Phase.",
+"獻血會失去 8 點生命，換本章每場戰鬥開始時月相 +2。":"Offering blood costs 8 HP, in exchange for +2 starting Moon Phase for the rest of this act.",
 "血滴在石面上，月光像被吸了進去。這個章節裡，月亮會更早站在你這邊。":"Blood drips onto the stone, and the moonlight seems drawn into it. For this act, the moon stands with you sooner.",
+"靜坐":"Sit quietly","回復 12 點生命；下一場戰鬥開始時月相 +1":"Heal 12 HP; start your next combat with +1 Moon Phase.",
 "你在月光下坐了一會兒，呼吸慢下來，傷口也不那麼痛了。":"You sit in the moonlight a while. Your breathing slows, and the wounds hurt less.",
+"砸毀祭壇":"Smash the altar","獲得 60 金幣，牌組加入一張詛咒「疑慮」":"Gain 60 Gold; add a Doubt curse to your deck.",
+"砸毀祭壇獲得 60 金幣，但牌組會加入一張詛咒「疑慮」。":"Smashing the altar gains 60 Gold, but adds a Doubt curse to your deck.",
 "石塊崩落，底下埋著舊金幣。只是那股不安感，跟著你一起上路了。":"The stones crumble over buried old coins. Only the unease travels on with you.",
 "離開":"Leave","你對祭壇點了點頭，繼續爬塔。":"You nod to the altar and climb on.",
+"休息時你摸到項圈內側的刻痕。指尖順著筆畫走，腦中忽然閃過一些畫面——模糊、溫暖，又抓不住。":"Resting, your fingers find the engraving inside the collar. Tracing the strokes, images flash through your mind — blurred, warm, ungraspable.",
+"強行回想":"Force the memory","失去 5 點生命，升級牌組中一張狼人卡":"Lose 5 HP; upgrade a Werewolf card in your deck.",
+"選擇要升級的狼人卡":"Choose a Werewolf card to upgrade",
+"畫面碎成光點散開，但你的爪子，好像更利了。":"The images scatter into light, but your claws feel sharper.",
+"你拼命想，腦中卻只有一片霧。牌組裡也沒有能升級的狼人卡了。":"You strain to remember, but there is only fog. No Werewolf card in your deck can be upgraded either.",
 "放下":"Let it go","回復 8 點生命":"Heal 8 HP","你鬆開手，讓那些畫面自己沉下去。睡了一覺，精神好多了。":"You let go and let the images sink. After a sleep, you feel better.",
+"刻下記號":"Carve your mark","最大生命 +3":"Max HP +3","你在項圈外側刻了一道屬於自己的記號。從今以後，這也是你的。":"You carve a mark of your own on the outside of the collar. From now on, it is yours too.",
+"你把刻痕藏回毛髮底下，繼續前進。":"You tuck the engraving back under your fur and move on.",
+"一群野狼圍了上來，領頭的母狼盯著你，鼻子動了動——牠聞到了同類的味道。狼群沒有攻擊，只是等著你的回應。":"A wolf pack circles in. The lead she-wolf watches you, nose twitching — she smells kin. The pack does not attack; it waits for your answer.",
+"加入狩獵":"Join the hunt","進行一場普通戰鬥；勝利後額外回復 15 點生命並獲得金幣":"Fight a normal combat; on victory, heal 15 more HP and gain Gold.",
+"分享食物":"Share food","付 40 金幣，獲得「狼群之證」：本局每次變身額外回復 2 點生命":"Pay 40 Gold for the Pack Bond: heal 2 more HP each time you transform this run.",
+"分享食物要付 40 金幣，換「狼群之證」：本局每次變身額外回復 2 點生命。":"Sharing food costs 40 Gold for the Pack Bond: heal 2 more HP on each transform this run.",
 "母狼叼走食物，臨走前用頭蹭了蹭你的手。狼群認你了。":"The she-wolf takes the food and rubs her head against your hand before leaving. The pack accepts you.",
 "你的金幣不夠買食物，狼群看了你一眼，散開了。":"You cannot afford the food. The pack looks at you once, then disperses.",
+"驅趕狼群":"Drive the pack off","獲得一張升級版「嗅血追獵」":"Gain an upgraded Bloodscent Hunt.",
 "你低吼一聲，狼群退開。牠們狩獵的方式，你看懂了。":"You growl low and the pack backs off. You have learned how they hunt.",
+"你和母狼對視片刻，各自轉身。":"You and the she-wolf hold each other's gaze a moment, then turn away.",
+"走廊地板上散落著銀製的捕獸夾與碎銀片，邊緣還塗了藥。獵人留下的禮物——銀，對你特別痛。":"Silver traps and shards litter the corridor floor, their edges coated in something. A gift from the hunters — silver hurts you most.",
+"硬闖":"Force through","失去 10 點生命，下一場戰鬥開始時獲得 1 層虛弱；獲得一件普通～罕見遺物":"Lose 10 HP and start your next combat with 1 Weak; gain a Common–Uncommon relic.",
+"硬闖會失去 10 點生命，下一場戰鬥開始時獲得 1 層虛弱，換一件普通～罕見遺物。":"Forcing through costs 10 HP and 1 Weak next combat, in exchange for a Common–Uncommon relic.",
+"拆解陷阱":"Dismantle the traps","獲得 80 金幣，並可移除牌組中一張牌":"Gain 80 Gold and remove a card from your deck.",
 "你把銀器拆下來賣掉，順手丟掉了一張累贅的牌。":"You strip the silver and sell it, discarding a dead-weight card along the way.",
+"繞路":"Go around","你繞開那片銀光。多走幾步路，總比流血好。":"You skirt the silver glint. A longer path beats bleeding.",
+"項圈記憶碎片":"Collar memory fragment","本局永久生效，點頂欄狼頭圖示可查看全部能力。":"Permanent for this run. Tap the wolf icon in the top bar to see all abilities.",
+"變身回復":"Transform heal",
 "清醒夢：回復":"Lucid Dream: heal",
 "遺物合成配方，湊齊材料在休息處合成":"Relic synthesis recipes; collect materials and synthesize at Rest Sites",
 "🎉 合成圖鑑完成！":"🎉 Synthesis Codex Complete!",
 "繼續爬塔":"Keep Climbing","✓ 已合成":"✓ Synthesized","圖鑑進度":"Codex progress","獎勵":"Reward",
+"圖鑑已完成，2000 大廳金幣獎勵已領取。":"Codex complete — the 2000 Lobby Coin reward has been claimed.",
+"湊滿 12 種合成遺物，可獲得 2000 大廳金幣（一次性）。":"Synthesize all 12 synthesized relics to earn 2000 Lobby Coins (one-time).",
+"🎉 合成圖鑑完成！+2000 大廳金幣":"🎉 Synthesis Codex complete! +2000 Lobby Coins",
 "苦無 ＋ 手裏劍":"Kunai + Shuriken","草莓 ＋ 梨子":"Strawberry + Pear",
 "永動齒輪":"Perpetual Gear","金剛鳥居":"Kongo Torii","命運拼圖":"Fate Puzzle","不滅香火":"Undying Incense","風魔三件套":"Fuma Trio","血怒金剛杵":"Bloodrage Vajra","衰敗沙漏":"Decay Hourglass","學者之刃":"Scholar's Blade","豐收盛宴":"Harvest Feast","安眠之羽":"Sleep Feather","梵音法輪":"Dharma Wheel","商會徽章":"Guild Badge","黑金會員卡":"Black Gold Card","煉金大師腰包":"Alchemist's Pouch","巫毒典籍":"Voodoo Codex","命運圖書館":"Library of Fate","鍛造之錘":"Forge Hammer","黃金靈質":"Golden Ectoplasm","酒神腰帶":"Dionysus Belt","純淨核心":"Pure Core",
 "合成遺物。累計每打出 10 張攻擊牌（跨戰鬥計算），獲得 1 點能量；累計每將棄牌堆洗回抽牌堆 3 次（跨戰鬥計算），獲得 2 點能量並抽 1 張牌。":"Synthesized relic. Every 10 Attack cards played (across combats), gain 1 Energy. Every 3 times you shuffle your discard pile into your draw pile (across combats), gain 2 Energy and draw 1 card.",
@@ -12846,9 +13323,17 @@ EN_PATTERNS.unshift(
 [/^「(.+)」是最後一件——(\d+) 種合成遺物全部合成過了！$/,(m,tr)=>"“"+tr(m[1])+"” was the last one — all "+m[2]+" synthesized relics have been made!"],
 [/^\+(\d+) 大廳金幣已入帳，目前 (\d+) 大廳金幣。$/,(m)=>"+ "+m[1]+" Lobby Coins added. Balance: "+m[2]+" Lobby Coins."],
 [/^圖鑑進度 (\d+)\/(\d+)$/,(m)=>"Codex progress "+m[1]+"/"+m[2]],
+[/^圖鑑進度 (\d+)\/(\d+)，湊滿得 2000 大廳金幣$/,(m)=>"Codex "+m[1]+"/"+m[2]+" — complete it for 2000 Lobby Coins"],
+[/^圖鑑進度 (\d+)\/(\d+)，2000 大廳金幣獎勵已領取$/,(m)=>"Codex "+m[1]+"/"+m[2]+" — 2000 Lobby Coin reward claimed"],
 [/^有 (\d+) 條配方材料齊全；與休息／鍛造互斥，合成後直接出發$/,(m)=>m[1]+" recipe(s) ready; instead of resting/smithing, you head out right after"],
 [/^目前沒有材料齊全的配方，點開看配方圖鑑$/,(m)=>"No recipe is ready yet; tap to view the Recipe Codex"],
+[/^確認「(.+)」？$/,(m,tr)=>"Confirm “"+tr(m[1])+"”?"],
 [/^確認(.+)$/,(m,tr)=>"Confirm: "+tr(m[1])],
+[/^(.+)按確認才生效；按取消回到事件選項，不付代價。$/,(m,tr)=>tr(m[1])+" Confirm to proceed; cancel returns to the event choices at no cost."],
+[/^已獵殺獵人殘黨 (\d+) 名。每獵殺一名，隨機獲得一種本局永久能力，並閃過一段項圈記憶碎片。$/,(m)=>"Hunter remnants hunted: "+m[1]+". Each hunt grants a random permanent ability for this run and a collar memory fragment."],
+[/^還沒有獵殺能力。地圖上銀藍色的事件格，獵人殘黨在等你。$/,(m)=>"No hunt abilities yet. On the silver-blue event node, hunter remnants await."],
+[/^銀片劃開皮膚，痛得你齜牙。陷阱中央，壓著「(.+)」。$/,(m,tr)=>"Silver shards slice your skin and you bare your teeth. At the trap's center lies “"+tr(m[1])+"”."],
+[/^銀片劃開皮膚，痛得你齜牙。陷阱中央，壓著一件寶物。$/,(m)=>"Silver shards slice your skin and you bare your teeth. At the trap's center lies a treasure."],
 );
 
 applyLangChrome();
