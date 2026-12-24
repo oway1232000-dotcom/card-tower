@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.3.0">
-<!-- GAME_VERSION="2.3.0" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.4.0">
+<!-- GAME_VERSION="2.4.0" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -1429,8 +1429,6 @@ body.lang-en .combatant-name{font-size:13px;letter-spacing:0}
 .gcard.zoom-card .ww-dual .kw{color:#ffd76a}
 @keyframes wwCardFlip{0%{transform:rotateY(88deg) scale(.96)}100%{transform:rotateY(0) scale(1)}}
 .hand .gcard.ww-flip-anim{animation:wwCardFlip .5s ease-out both}
-.test-badge{display:inline-block;margin-left:7px;padding:1px 8px;border-radius:999px;font-size:11px;white-space:normal;max-width:72vw;vertical-align:middle;line-height:1.5;
-  font-weight:900;color:#0d0f16;background:linear-gradient(180deg,#cfe3ff,#9fb6d9);vertical-align:1px}
 @media (max-width:680px){
   .gcard .card-name{padding-left:34px;padding-right:7px;font-size:11.5px;letter-spacing:0;white-space:nowrap}
   .hand .gcard .card-name{padding-left:30px;padding-right:5px;font-size:11px}
@@ -1613,6 +1611,493 @@ body.lang-en .vs-label b{font-size:11.5px}
  .vs-label b{font-size:12px}
  body.lang-en .start-bar .btn{font-size:13.5px;padding:11px 20px}
 }
+/* ===== 2.5頭身骨架模型 (SKEL_INTEGRATED) ===== */
+.skel-stage .char{position:absolute;inset:10% 8% 1%;z-index:2;transform-origin:50% 94%;animation:sk-idleSway 3.4s ease-in-out infinite}
+.skel-stage .layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.skel-stage .cape{transform-origin:50% 44%;animation:sk-capeSway 2.6s ease-in-out infinite}
+.skel-stage .headwrap{position:absolute;inset:0;transform-origin:50.5% 41.5%;animation:sk-headTilt 2.6s ease-in-out infinite}
+.skel-stage .face{opacity:0}
+.skel-stage .armRwrap{position:absolute;inset:0;transform-origin:38.5% 46.5%;transform:rotate(18deg);animation:sk-idleArmR 3.4s ease-in-out infinite}
+@keyframes sk-idleArmR{0%,100%{transform:rotate(17deg)}50%{transform:rotate(20deg)}}
+.skel-stage .foreRwrap{position:absolute;inset:0;transform-origin:34.5% 56.5%;transform:rotate(-22deg)}
+.skel-stage .swordwrap{position:absolute;inset:0;transform-origin:32.5% 66.5%}
+.skel-stage .armLwrap{position:absolute;inset:0;transform-origin:59.5% 45%}
+.skel-stage .foreLwrap{position:absolute;inset:0;transform-origin:62.5% 58.5%;transform:rotate(8deg)}
+.skel-stage .upperwrap{position:absolute;inset:0;transform-origin:49% 67%}
+.skel-stage .wristRwrap{position:absolute;inset:0;transform-origin:31.6% 64.1%;transform:rotate(26deg)}
+.skel-stage .wristLwrap{position:absolute;inset:0;transform-origin:64.2% 65.4%;transform:rotate(-6deg)}
+.skel-stage .legRwrap{position:absolute;inset:0;transform-origin:42% 67.7%;animation:sk-thighR 3.4s ease-in-out infinite}
+.skel-stage .shinRwrap{position:absolute;inset:0;transform-origin:41% 81.1%;animation:sk-kneeR 3.4s ease-in-out infinite}
+.skel-stage .legLwrap{position:absolute;inset:0;transform-origin:56.6% 67.7%;animation:sk-thighL 3.4s ease-in-out infinite}
+.skel-stage .shinLwrap{position:absolute;inset:0;transform-origin:57.6% 81.1%;animation:sk-kneeL 3.4s ease-in-out infinite}
+.skel-stage .footRwrap{position:absolute;inset:0;transform-origin:41% 91.1%;animation:sk-ankleR 3.4s ease-in-out infinite}
+.skel-stage .footLwrap{position:absolute;inset:0;transform-origin:59.4% 92.1%;animation:sk-ankleL 3.4s ease-in-out infinite}
+@keyframes sk-idleSway{0%,100%{transform:translate(-1.1%,.3%) rotate(-1.1deg)}
+ 25%{transform:translate(-.35%,-.5%) rotate(-.3deg)}
+ 50%{transform:translate(1.1%,.3%) rotate(1.1deg)}
+ 75%{transform:translate(.35%,-.5%) rotate(.3deg)}}
+@keyframes sk-thighR{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(3deg)}}
+@keyframes sk-kneeR{0%,100%{transform:rotate(1deg)}50%{transform:rotate(-5.5deg)}}
+@keyframes sk-thighL{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(.6deg)}}
+@keyframes sk-kneeL{0%,100%{transform:rotate(5.5deg)}50%{transform:rotate(-1deg)}}
+@keyframes sk-ankleR{0%,100%{transform:rotate(.7deg)}50%{transform:rotate(1.4deg)}}
+@keyframes sk-ankleL{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(-.7deg)}}
+@keyframes sk-headTilt{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.2deg)}}
+@keyframes sk-capeSway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg)}}
+.skel-stage.attack .armRwrap{animation:sk-armChop .95s ease-in-out}
+.skel-stage.attack .foreRwrap{animation:sk-elbowChop .95s ease-in-out}
+.skel-stage.attack .wristRwrap{animation:sk-wristChop .95s ease-in-out}
+.skel-stage.attack .swordwrap{animation:sk-swordLag .95s ease-in-out}
+.skel-stage.attack .armLwrap{animation:sk-armLChop .95s ease-in-out}
+.skel-stage.attack .foreLwrap{animation:sk-elbowLChop .95s ease-in-out}
+.skel-stage.attack .wristLwrap{animation:sk-wristLChop .95s ease-in-out}
+.skel-stage.attack .upperwrap{animation:sk-upperChop .95s ease-in-out}
+.skel-stage.attack .headwrap{animation:sk-headChop .95s ease-in-out}
+.skel-stage.attack .cape{animation:sk-capeChop .95s ease-in-out}
+.skel-stage.attack .legRwrap,.skel-stage.block .legRwrap,.skel-stage.shieldbreak .legRwrap,.skel-stage.hit .legRwrap{animation:sk-braceThighR .95s ease-in-out}
+.skel-stage.attack .shinRwrap,.skel-stage.block .shinRwrap,.skel-stage.shieldbreak .shinRwrap,.skel-stage.hit .shinRwrap{animation:sk-braceKneeR .95s ease-in-out}
+.skel-stage.attack .legLwrap,.skel-stage.block .legLwrap,.skel-stage.shieldbreak .legLwrap,.skel-stage.hit .legLwrap{animation:sk-braceThighL .95s ease-in-out}
+.skel-stage.attack .shinLwrap,.skel-stage.block .shinLwrap,.skel-stage.shieldbreak .shinLwrap,.skel-stage.hit .shinLwrap{animation:sk-braceKneeL .95s ease-in-out}
+.skel-stage.attack .footRwrap,.skel-stage.block .footRwrap,.skel-stage.shieldbreak .footRwrap,.skel-stage.hit .footRwrap{animation:sk-braceAnkleR .95s ease-in-out}
+.skel-stage.attack .footLwrap,.skel-stage.block .footLwrap,.skel-stage.shieldbreak .footLwrap,.skel-stage.hit .footLwrap{animation:sk-braceAnkleL .95s ease-in-out}
+.skel-stage.attack .char{animation:sk-lunge .95s ease-in-out}
+.skel-stage.attack .slash{animation:sk-slashArc .95s ease-out}
+.skel-stage.attack .face-shout{animation:sk-shoutMouth .95s ease-in-out}
+@keyframes sk-shoutMouth{0%,50%{opacity:0}58%,76%{opacity:1}88%,100%{opacity:0}}
+@keyframes sk-armChop{0%{transform:rotate(18deg)} 34%{transform:rotate(142deg)} 48%{transform:rotate(150deg)}
+ 60%{transform:rotate(52deg)} 72%{transform:rotate(40deg)} 84%{transform:rotate(28deg)} 100%{transform:rotate(18deg)}}
+@keyframes sk-elbowChop{0%{transform:rotate(-22deg)} 34%{transform:rotate(66deg)} 48%{transform:rotate(58deg)}
+ 60%{transform:rotate(6deg)} 72%{transform:rotate(-6deg)} 84%{transform:rotate(-14deg)} 100%{transform:rotate(-22deg)}}
+@keyframes sk-wristChop{0%{transform:rotate(26deg)} 34%{transform:rotate(-20deg)} 48%{transform:rotate(-28deg)}
+ 60%{transform:rotate(-38deg)} 72%{transform:rotate(-20deg)} 84%{transform:rotate(2deg)} 100%{transform:rotate(26deg)}}
+@keyframes sk-swordLag{0%{transform:rotate(0)} 48%{transform:rotate(6deg)} 60%{transform:rotate(-9deg)} 72%{transform:rotate(8deg)} 84%{transform:rotate(3deg)} 100%{transform:rotate(0)}}
+@keyframes sk-armLChop{0%,100%{transform:rotate(0)}48%{transform:rotate(-26deg)}60%{transform:rotate(20deg)}72%{transform:rotate(12deg)}}
+@keyframes sk-elbowLChop{0%,100%{transform:rotate(8deg)}48%{transform:rotate(26deg)}60%{transform:rotate(0)}72%{transform:rotate(4deg)}}
+@keyframes sk-wristLChop{0%,100%{transform:rotate(-6deg)}48%{transform:rotate(-20deg)}60%{transform:rotate(14deg)}72%{transform:rotate(6deg)}}
+@keyframes sk-upperChop{0%,100%{transform:rotate(0)}48%{transform:rotate(7deg)}60%{transform:rotate(-12deg)}72%{transform:rotate(-8deg)}}
+@keyframes sk-headChop{0%,100%{transform:rotate(0)}48%{transform:rotate(5deg)}60%{transform:rotate(-7deg)}72%{transform:rotate(-4deg)}}
+@keyframes sk-capeChop{0%,100%{transform:rotate(0)}48%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}72%{transform:rotate(3deg)}}
+@keyframes sk-braceThighR{0%,100%{transform:rotate(0)}30%,74%{transform:rotate(2deg)}}
+@keyframes sk-braceKneeR{0%,100%{transform:rotate(0)}30%,74%{transform:rotate(-4deg)}}
+@keyframes sk-braceThighL{0%,100%{transform:rotate(0)}30%,74%{transform:rotate(-2deg)}}
+@keyframes sk-braceKneeL{0%,100%{transform:rotate(0)}30%,74%{transform:rotate(4deg)}}
+@keyframes sk-braceAnkleR{0%,100%{transform:rotate(0)}30%,74%{transform:rotate(2deg)}}
+@keyframes sk-braceAnkleL{0%,100%{transform:rotate(0)}30%,74%{transform:rotate(-2deg)}}
+@keyframes sk-lunge{0%,100%{transform:translate(0,0) rotate(0)}48%{transform:translate(1.5%,-1.8%) rotate(1.2deg)}60%{transform:translate(-4.6%,2%) rotate(-2.2deg)}72%{transform:translate(-3.4%,1.3%) rotate(-1.4deg)}}
+.skel-stage .slash{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;z-index:3}
+@keyframes sk-slashArc{0%,51%{opacity:0}57%{opacity:1}70%{opacity:0}100%{opacity:0}}
+.skel-stage.hit .char{animation:sk-hitShake .5s ease-in-out}
+.skel-stage.hit .headwrap{animation:sk-hitHead .5s ease-in-out}
+.skel-stage.hit .upperwrap{animation:sk-hitUpper .5s ease-in-out}
+.skel-stage.hit .armLwrap{animation:sk-hitArmL .5s ease-in-out}
+.skel-stage.hit .foreLwrap{animation:sk-hitElbowL .5s ease-in-out}
+.skel-stage.hit .wristLwrap{animation:sk-hitWristL .5s ease-in-out}
+.skel-stage.hit .armRwrap{animation:sk-hitArmR .5s ease-in-out}
+.skel-stage.hit .foreRwrap{animation:sk-hitElbowR .5s ease-in-out}
+.skel-stage.hit .wristRwrap{animation:sk-hitWristR .5s ease-in-out}
+@keyframes sk-hitUpper{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg)}}
+@keyframes sk-hitArmL{0%,100%{transform:rotate(0)}30%{transform:rotate(-10deg)}}
+@keyframes sk-hitElbowL{0%,100%{transform:rotate(8deg)}30%{transform:rotate(20deg)}}
+@keyframes sk-hitWristL{0%,100%{transform:rotate(-6deg)}30%{transform:rotate(-14deg)}}
+@keyframes sk-hitArmR{0%,100%{transform:rotate(18deg)}30%{transform:rotate(30deg)}}
+@keyframes sk-hitElbowR{0%,100%{transform:rotate(-22deg)}30%{transform:rotate(-4deg)}}
+@keyframes sk-hitWristR{0%,100%{transform:rotate(26deg)}30%{transform:rotate(12deg)}}
+@keyframes sk-hitShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2.5%)}55%{transform:translateX(1.5%)}80%{transform:translateX(-.8%)}}
+@keyframes sk-hitHead{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}}
+.skel-stage.block .armRwrap{animation:sk-blockShoulder .95s ease-in-out}
+.skel-stage.block .foreRwrap{animation:sk-blockElbowR .95s ease-in-out}
+.skel-stage.block .wristRwrap{animation:sk-blockWrist .95s ease-in-out}
+.skel-stage.block .armLwrap{animation:sk-blockArmL .95s ease-in-out}
+.skel-stage.block .foreLwrap{animation:sk-blockElbowL .95s ease-in-out}
+.skel-stage.block .wristLwrap{animation:sk-blockWristL .95s ease-in-out}
+.skel-stage.block .upperwrap{animation:sk-blockUpper .95s ease-in-out}
+.skel-stage.block .cape{animation:sk-blockCape .95s ease-in-out}
+@keyframes sk-blockArmL{0%,100%{transform:rotate(0)}30%,72%{transform:rotate(-8deg)}}
+@keyframes sk-blockElbowL{0%,100%{transform:rotate(8deg)}30%,72%{transform:rotate(18deg)}}
+@keyframes sk-blockWristL{0%,100%{transform:rotate(-6deg)}30%,72%{transform:rotate(10deg)}}
+@keyframes sk-blockUpper{0%,100%{transform:rotate(0)}30%,72%{transform:rotate(2deg)}}
+@keyframes sk-blockCape{0%,100%{transform:rotate(0)}30%,72%{transform:rotate(1deg)}}
+.skel-stage.block .char{animation:sk-blockBrace .95s ease-in-out}
+.skel-stage.block .spark{animation:sk-sparkPop .95s ease-out}
+.skel-stage .shield{display:none;position:absolute;inset:15% 10% 12% 22%;border:4px solid rgba(140,190,255,0);border-radius:50%;pointer-events:none;z-index:3}
+.skel-stage.block .shield{animation:sk-shieldUp .95s ease-out}
+@keyframes sk-blockShoulder{0%,100%{transform:rotate(18deg)}30%,72%{transform:rotate(78deg)}}
+@keyframes sk-blockElbowR{0%,100%{transform:rotate(-22deg)}30%,72%{transform:rotate(128deg)}}
+@keyframes sk-blockWrist{0%,100%{transform:rotate(26deg)}30%,72%{transform:rotate(-20deg)}}
+@keyframes sk-blockBrace{0%,100%{transform:translate(0,0)}30%,72%{transform:translate(1.2%,.6%)}}
+@keyframes sk-shieldUp{0%{border-color:rgba(140,190,255,0);transform:scale(.85)}30%,72%{border-color:rgba(140,190,255,.85);background:rgba(150,200,255,.12);transform:scale(1)}100%{border-color:rgba(140,190,255,0)}}
+.skel-stage .spark{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;z-index:4;transform-origin:48% 35%}
+@keyframes sk-sparkPop{0%,34%{opacity:0;transform:scale(.4) rotate(0)}42%{opacity:1;transform:scale(1.15) rotate(18deg)}58%{opacity:0;transform:scale(1.5) rotate(34deg)}100%{opacity:0}}
+.skel-stage.shieldbreak .armRwrap{animation:sk-breakShoulder 1.15s ease-in-out}
+.skel-stage.shieldbreak .foreRwrap{animation:sk-breakElbow 1.15s ease-in-out}
+.skel-stage.shieldbreak .wristRwrap{animation:sk-breakWrist 1.15s ease-in-out}
+.skel-stage.shieldbreak .swordwrap{animation:sk-breakSwordLag 1.15s ease-in-out}
+.skel-stage.shieldbreak .armLwrap{animation:sk-breakArmL 1.15s ease-in-out}
+.skel-stage.shieldbreak .foreLwrap{animation:sk-breakElbowL 1.15s ease-in-out}
+.skel-stage.shieldbreak .wristLwrap{animation:sk-breakWristL 1.15s ease-in-out}
+.skel-stage.shieldbreak .upperwrap{animation:sk-breakUpper 1.15s ease-in-out}
+.skel-stage.shieldbreak .cape{animation:sk-breakCape 1.15s ease-in-out}
+.skel-stage.shieldbreak .legRwrap{animation:sk-breakThighR 1.15s ease-in-out}
+.skel-stage.shieldbreak .shinRwrap{animation:sk-breakKneeR 1.15s ease-in-out}
+.skel-stage.shieldbreak .footRwrap{animation:sk-breakAnkleR 1.15s ease-in-out}
+@keyframes sk-breakThighR{0%,20%{transform:rotate(2deg)}36%{transform:rotate(36deg)}56%{transform:rotate(24deg)}100%{transform:rotate(0)}}
+@keyframes sk-breakKneeR{0%,20%{transform:rotate(-4deg)}36%{transform:rotate(-68deg)}56%{transform:rotate(-46deg)}100%{transform:rotate(0)}}
+@keyframes sk-breakAnkleR{0%,20%{transform:rotate(2deg)}36%{transform:rotate(-22deg)}56%{transform:rotate(-15deg)}100%{transform:rotate(0)}}
+@keyframes sk-breakSwordLag{0%,20%{transform:rotate(0)}40%{transform:rotate(-5deg)}68%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+@keyframes sk-breakArmL{0%,20%{transform:rotate(-8deg)}36%{transform:rotate(-18deg)}100%{transform:rotate(0)}}
+@keyframes sk-breakElbowL{0%,20%{transform:rotate(18deg)}36%{transform:rotate(28deg)}100%{transform:rotate(8deg)}}
+@keyframes sk-breakWristL{0%,20%{transform:rotate(10deg)}36%{transform:rotate(-24deg)}100%{transform:rotate(-6deg)}}
+@keyframes sk-breakUpper{0%,20%{transform:rotate(2deg)}36%{transform:rotate(6deg)}56%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+@keyframes sk-breakCape{0%,20%{transform:rotate(1deg)}40%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
+.skel-stage.shieldbreak .char{animation:sk-breakRecoil 1.15s ease-in-out}
+.skel-stage.shieldbreak .headwrap{animation:sk-breakHead 1.15s ease-in-out}
+.skel-stage.shieldbreak .face-wink{animation:sk-winkEye 1.15s ease-in-out}
+@keyframes sk-breakHead{0%,20%{transform:rotate(0)}36%{transform:rotate(9deg) translate(1%,-.6%)}56%{transform:rotate(6deg)}100%{transform:rotate(0)}}
+@keyframes sk-winkEye{0%,22%{opacity:0}32%,62%{opacity:1}82%,100%{opacity:0}}
+.skel-stage.shieldbreak .spark{animation:sk-sparkBreak 1.15s ease-out}
+.skel-stage.shieldbreak .shield{animation:sk-shieldGone 1.15s ease-out}
+@keyframes sk-breakShoulder{0%,20%{transform:rotate(78deg)}32%{transform:rotate(80deg)}48%{transform:rotate(76deg)}66%{transform:rotate(79deg)}100%{transform:rotate(18deg)}}
+@keyframes sk-breakElbow{0%,20%{transform:rotate(128deg)}32%{transform:rotate(10deg)}48%{transform:rotate(24deg)}66%{transform:rotate(16deg)}100%{transform:rotate(-22deg)}}
+@keyframes sk-breakWrist{0%,20%{transform:rotate(-20deg)}29%{transform:rotate(-38deg)}40%{transform:rotate(-45deg)}54%{transform:rotate(-34deg)}68%{transform:rotate(-40deg)}84%{transform:rotate(6deg)}100%{transform:rotate(26deg)}}
+@keyframes sk-breakRecoil{0%,20%{transform:translate(1.2%,.6%) rotate(0)}34%{transform:translate(3.2%,.8%) rotate(5deg)}54%{transform:translate(2%,.5%) rotate(3deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes sk-shieldGone{0%,20%{border-color:rgba(140,190,255,.85);background:rgba(150,200,255,.12);transform:scale(1)}24%{border-color:rgba(190,225,255,.6);transform:scale(1.05)}28%,100%{border-color:rgba(140,190,255,0);background:transparent;transform:scale(1.12)}}
+@keyframes sk-sparkBreak{0%,22%{opacity:0;transform:scale(.4) rotate(0)}30%{opacity:1;transform:scale(1.05) rotate(24deg)}50%{opacity:0;transform:scale(1.35) rotate(48deg)}100%{opacity:0}}
+.skel-stage.death .char{animation:sk-deathFall 1.5s ease-in forwards}
+@keyframes sk-deathFall{0%{transform:translate(0,0) rotate(0)}18%{transform:translate(1%,-1%) rotate(7deg)}
+ 55%{transform:translate(-16%,-2%) rotate(56deg) scale(.88)}72%{transform:translate(-43%,-9%) rotate(88deg) scale(.8)}
+ 84%{transform:translate(-42%,-10.5%) rotate(84.5deg) scale(.8)}100%{transform:translate(-42.5%,-10%) rotate(86deg) scale(.8)}}
+.skel-stage.death .upperwrap{animation:sk-deathUpper 1.5s ease-out forwards}
+@keyframes sk-deathUpper{0%{transform:rotate(0)}100%{transform:rotate(-7deg)}}
+.skel-stage.death .headwrap{animation:sk-deathHead 1.5s ease-out forwards}
+@keyframes sk-deathHead{0%{transform:rotate(0)}100%{transform:rotate(14deg) translate(1.5%,1%)}}
+.skel-stage.death .face-closed{animation:sk-deathEyes 1.5s ease-out forwards}
+/* 死亡攤開放鬆手掌: 平躺地面掌心攤開, 取代握拳手 */
+.hand-open{opacity:0}
+.skel-stage.death .hand-open{animation:sk-deathHandOpen 1.5s ease-out forwards}
+@keyframes sk-deathHandOpen{0%,38%{opacity:0}58%,100%{opacity:1}}
+.skel-stage.death .hand-fist{animation:sk-deathHandFist 1.5s ease-out forwards}
+@keyframes sk-deathHandFist{0%,38%{opacity:1}58%,100%{opacity:0}}
+
+@keyframes sk-deathEyes{0%,38%{opacity:0}58%,100%{opacity:1}}
+.skel-stage.death .armRwrap{animation:sk-deathArmR 1.5s ease-out forwards}
+@keyframes sk-deathArmR{0%{transform:rotate(18deg)}100%{transform:rotate(10deg)}}
+.skel-stage.death .foreRwrap{animation:sk-deathForeR 1.5s ease-out forwards}
+@keyframes sk-deathForeR{0%{transform:rotate(-22deg)}100%{transform:rotate(14deg)}}
+.skel-stage.death .wristRwrap{animation:sk-deathWristR 1.5s ease-out forwards}
+@keyframes sk-deathWristR{0%{transform:rotate(26deg)}100%{transform:rotate(-14deg)}}
+.skel-stage .jointpatch{opacity:0}
+.skel-stage.death .jointpatch{animation:sk-deathJointPatch 1.5s ease-out forwards}
+@keyframes sk-deathJointPatch{0%,35%{opacity:0}65%,100%{opacity:1}}
+.skel-stage.death .swordwrap{animation:sk-deathSwordDrop 1.5s ease-in forwards}
+@keyframes sk-deathSwordDrop{0%,42%{opacity:1}52%,100%{opacity:0}}
+.skel-stage.death .armLwrap{animation:sk-deathArmL 1.5s ease-out forwards}
+@keyframes sk-deathArmL{0%{transform:rotate(0)}100%{transform:rotate(-16deg)}}
+.skel-stage.death .foreLwrap{animation:sk-deathForeL 1.5s ease-out forwards}
+@keyframes sk-deathForeL{0%{transform:rotate(8deg)}100%{transform:rotate(10deg)}}
+.skel-stage.death .wristLwrap{animation:sk-deathWristL 1.5s ease-out forwards}
+@keyframes sk-deathWristL{0%{transform:rotate(-6deg)}100%{transform:rotate(2deg)}}
+.skel-stage.death .legRwrap{animation:sk-deathLegR 1.5s ease-out forwards}
+@keyframes sk-deathLegR{0%{transform:rotate(0)}100%{transform:rotate(11deg)}}
+.skel-stage.death .shinRwrap{animation:sk-deathShinR 1.5s ease-out forwards}
+@keyframes sk-deathShinR{0%{transform:rotate(0)}100%{transform:rotate(-17deg)}}
+.skel-stage.death .footRwrap{animation:sk-deathFootR 1.5s ease-out forwards}
+@keyframes sk-deathFootR{0%{transform:rotate(0)}100%{transform:rotate(24deg)}}
+.skel-stage.death .legLwrap{animation:sk-deathLegL 1.5s ease-out forwards}
+@keyframes sk-deathLegL{0%{transform:rotate(0)}100%{transform:rotate(-9deg)}}
+.skel-stage.death .shinLwrap{animation:sk-deathShinL 1.5s ease-out forwards}
+@keyframes sk-deathShinL{0%{transform:rotate(0)}100%{transform:rotate(13deg)}}
+.skel-stage.death .footLwrap{animation:sk-deathFootL 1.5s ease-out forwards}
+@keyframes sk-deathFootL{0%{transform:rotate(0)}100%{transform:rotate(-20deg)}}
+.skel-stage.death .cape{animation:sk-deathCape 1.5s ease-out forwards}
+@keyframes sk-deathCape{0%{transform:rotate(0)}100%{transform:rotate(9deg)}}
+.skel-stage .deathsword{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;transform-origin:6% 97%}
+.skel-stage .deathsword img{position:absolute;inset:0;width:100%;height:100%}
+.skel-stage.death .deathsword{animation:sk-deathSwordStick 1.5s ease-in forwards}
+@keyframes sk-deathSwordStick{0%,44%{opacity:0;transform:translate(72%,-46%) rotate(-54deg) scale(.88)}
+ 58%{opacity:1;transform:translate(72%,-9%) rotate(-40deg) scale(.88)}
+ 66%{transform:translate(72%,-9%) rotate(-34deg) scale(.88)}
+ 76%{transform:translate(72%,-9%) rotate(-43deg) scale(.88)}
+ 86%{transform:translate(72%,-9%) rotate(-37.6deg) scale(.88)}
+ 94%{transform:translate(72%,-9%) rotate(-39.8deg) scale(.88)}
+ 100%{opacity:1;transform:translate(72%,-9%) rotate(-39deg) scale(.88)}}
+.skel-stage .groundcrack{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;z-index:3}
+.skel-stage.death .groundcrack{animation:sk-crackIn 1.5s ease-out forwards}
+@keyframes sk-crackIn{0%,56%{opacity:0}64%,100%{opacity:1}}
+.skel-stage .cyan{color:#5fd8e8}
+.skel-stage:where([data-skel="warrior-f"]) .headwrap{position:absolute;inset:0;transform-origin:50.0% 42.3%;animation:sk-headTilt 2.6s ease-in-out infinite}
+.skel-stage:where([data-skel="warrior-f"]) .armRwrap{position:absolute;inset:0;transform-origin:38.9% 46.2%;transform:rotate(18deg);animation:sk-idleArmR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="warrior-f"]) .foreRwrap{position:absolute;inset:0;transform-origin:34.7% 57.9%;transform:rotate(-22deg)}
+.skel-stage:where([data-skel="warrior-f"]) .swordwrap{position:absolute;inset:0;transform-origin:32.6% 67.1%}
+.skel-stage:where([data-skel="warrior-f"]) .armLwrap{position:absolute;inset:0;transform-origin:60.1% 45.2%}
+.skel-stage:where([data-skel="warrior-f"]) .foreLwrap{position:absolute;inset:0;transform-origin:63.5% 58.6%;transform:rotate(8deg)}
+.skel-stage:where([data-skel="warrior-f"]) .upperwrap{position:absolute;inset:0;transform-origin:49.3% 67.1%}
+.skel-stage:where([data-skel="warrior-f"]) .wristRwrap{position:absolute;inset:0;transform-origin:32.3% 65.1%;transform:rotate(26deg)}
+.skel-stage:where([data-skel="warrior-f"]) .wristLwrap{position:absolute;inset:0;transform-origin:63.9% 65.8%;transform:rotate(-6deg)}
+.skel-stage:where([data-skel="warrior-f"]) .legRwrap{position:absolute;inset:0;transform-origin:42.4% 68.0%;animation:sk-thighR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="warrior-f"]) .shinRwrap{position:absolute;inset:0;transform-origin:41.0% 81.1%;animation:sk-kneeR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="warrior-f"]) .legLwrap{position:absolute;inset:0;transform-origin:56.9% 68.0%;animation:sk-thighL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="warrior-f"]) .shinLwrap{position:absolute;inset:0;transform-origin:58.0% 81.1%;animation:sk-kneeL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="warrior-f"]) .footRwrap{position:absolute;inset:0;transform-origin:41.0% 91.1%;animation:sk-ankleR 3.4s ease-in-out infinite}
+@keyframes sk-warrior-f-deathWristR{0%{transform:rotate(26deg)}100%{transform:rotate(-8deg)}}
+.skel-stage:where([data-skel="warrior-f"]).death .wristRwrap{animation-name:sk-warrior-f-deathWristR}
+@keyframes sk-warrior-f-deathWristL{0%{transform:rotate(-6deg)}100%{transform:rotate(10deg)}}
+.skel-stage:where([data-skel="warrior-f"]).death .wristLwrap{animation-name:sk-warrior-f-deathWristL}
+.skel-stage:where([data-skel="mage"]) .headwrap{position:absolute;inset:0;transform-origin:50.0% 47.9%;animation:sk-headTilt 2.6s ease-in-out infinite}
+.skel-stage:where([data-skel="mage"]) .armRwrap{position:absolute;inset:0;transform-origin:39.9% 51.4%;transform:rotate(18deg);animation:sk-idleArmR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="mage"]) .foreRwrap{position:absolute;inset:0;transform-origin:36.1% 61.8%;transform:rotate(-22deg)}
+.skel-stage:where([data-skel="mage"]) .swordwrap{position:absolute;inset:0;transform-origin:31.2% 71.0%}
+.skel-stage:where([data-skel="mage"]) .armLwrap{position:absolute;inset:0;transform-origin:59.4% 51.1%}
+.skel-stage:where([data-skel="mage"]) .foreLwrap{position:absolute;inset:0;transform-origin:62.8% 61.8%;transform:rotate(8deg)}
+.skel-stage:where([data-skel="mage"]) .upperwrap{position:absolute;inset:0;transform-origin:49.3% 69.0%}
+.skel-stage:where([data-skel="mage"]) .wristRwrap{position:absolute;inset:0;transform-origin:31.9% 69.0%;transform:rotate(26deg)}
+.skel-stage:where([data-skel="mage"]) .wristLwrap{position:absolute;inset:0;transform-origin:62.5% 70.0%;transform:rotate(-6deg)}
+.skel-stage:where([data-skel="mage"]) .legRwrap{position:absolute;inset:0;transform-origin:42.0% 70.3%;animation:sk-thighR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="mage"]) .shinRwrap{position:absolute;inset:0;transform-origin:41.0% 82.0%;animation:sk-kneeR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="mage"]) .legLwrap{position:absolute;inset:0;transform-origin:56.6% 70.3%;animation:sk-thighL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="mage"]) .shinLwrap{position:absolute;inset:0;transform-origin:57.3% 82.0%;animation:sk-kneeL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="mage"]) .footRwrap{position:absolute;inset:0;transform-origin:41.0% 91.5%;animation:sk-ankleR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="mage"]) .footLwrap{position:absolute;inset:0;transform-origin:58.3% 92.1%;animation:sk-ankleL 3.4s ease-in-out infinite}
+@keyframes sk-mage-deathWristR{0%{transform:rotate(26deg)}100%{transform:rotate(-8deg)}}
+.skel-stage:where([data-skel="mage"]).death .wristRwrap{animation-name:sk-mage-deathWristR}
+@keyframes sk-mage-deathWristL{0%{transform:rotate(-6deg)}100%{transform:rotate(10deg)}}
+.skel-stage:where([data-skel="mage"]).death .wristLwrap{animation-name:sk-mage-deathWristL}
+.skel-stage:where([data-skel="mage-m"]) .headwrap{position:absolute;inset:0;transform-origin:50.0% 43.0%;animation:sk-headTilt 2.6s ease-in-out infinite}
+.skel-stage:where([data-skel="mage-m"]) .armRwrap{position:absolute;inset:0;transform-origin:39.6% 48.2%;transform:rotate(0deg);animation:sk-idleArmR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="mage-m"]) .foreRwrap{position:absolute;inset:0;transform-origin:31.3% 58.6%;transform:rotate(0deg)}
+.skel-stage:where([data-skel="mage-m"]) .swordwrap{position:absolute;inset:0;transform-origin:19.8% 61.8%}
+.skel-stage:where([data-skel="mage-m"]) .armLwrap{position:absolute;inset:0;transform-origin:62.5% 48.2%}
+.skel-stage:where([data-skel="mage-m"]) .foreLwrap{position:absolute;inset:0;transform-origin:65.3% 62.5%;transform:rotate(0deg)}
+.skel-stage:where([data-skel="mage-m"]) .upperwrap{position:absolute;inset:0;transform-origin:49.7% 67.7%}
+.skel-stage:where([data-skel="mage-m"]) .wristRwrap{position:absolute;inset:0;transform-origin:23.6% 61.2%;transform:rotate(0deg)}
+.skel-stage:where([data-skel="mage-m"]) .wristLwrap{position:absolute;inset:0;transform-origin:64.6% 67.7%;transform:rotate(0deg)}
+.skel-stage:where([data-skel="mage-m"]) .legRwrap{position:absolute;inset:0;transform-origin:43.1% 69%;animation:sk-thighR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="mage-m"]) .shinRwrap{position:absolute;inset:0;transform-origin:41.7% 84%;animation:sk-kneeR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="mage-m"]) .legLwrap{position:absolute;inset:0;transform-origin:56.9% 69%;animation:sk-thighL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="mage-m"]) .shinLwrap{position:absolute;inset:0;transform-origin:57.6% 84%;animation:sk-kneeL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="mage-m"]) .footRwrap{position:absolute;inset:0;transform-origin:41% 91.1%;animation:sk-ankleR 3.4s ease-in-out infinite}
+@keyframes sk-mage-m-deathWristR{0%{transform:rotate(26deg)}100%{transform:rotate(2deg)}}
+.skel-stage:where([data-skel="mage-m"]).death .wristRwrap{animation-name:sk-mage-m-deathWristR}
+.skel-stage:where([data-skel="mage-m"]) .deathsword{transform-origin:19.8% 93.8%}
+@keyframes sk-mage-m-deathSwordStick{0%,44%{opacity:0;transform:translate(52%,-42%) rotate(38deg) scale(.8)}
+58%{opacity:1;transform:translate(52%,-6%) rotate(24deg) scale(.8)}
+66%{transform:translate(52%,-6%) rotate(29deg) scale(.8)}
+76%{transform:translate(52%,-6%) rotate(21deg) scale(.8)}
+86%{transform:translate(52%,-6%) rotate(25.4deg) scale(.8)}
+94%{transform:translate(52%,-6%) rotate(23.2deg) scale(.8)}
+100%{opacity:1;transform:translate(52%,-6%) rotate(24deg) scale(.8)}}
+.skel-stage:where([data-skel="mage-m"]).death .deathsword{animation-name:sk-mage-m-deathSwordStick}
+@keyframes sk-mageM-swordLag{0%{transform:rotate(0)}34%{transform:rotate(150deg)}48%{transform:rotate(186deg)}60%{transform:rotate(351deg)}72%{transform:rotate(368deg)}84%{transform:rotate(363deg)}100%{transform:rotate(360deg)}}
+.skel-stage:where([data-skel="mage-m"]).attack .swordwrap{animation-name:sk-mageM-swordLag}
+@keyframes sk-mageM-blockSword{0%,100%{transform:rotate(0)}30%,72%{transform:rotate(140deg)}}
+.skel-stage:where([data-skel="mage-m"]).block .swordwrap{animation:sk-mageM-blockSword .95s ease-in-out}
+@keyframes sk-mageM-breakSword{0%,20%{transform:rotate(140deg)}40%{transform:rotate(355deg)}68%{transform:rotate(364deg)}100%{transform:rotate(360deg)}}
+.skel-stage:where([data-skel="mage-m"]).shieldbreak .swordwrap{animation-name:sk-mageM-breakSword}
+.skel-stage:where([data-skel="plague-f"]) .headwrap{position:absolute;inset:0;transform-origin:51.5% 45.0%;animation:sk-headTilt 2.6s ease-in-out infinite}
+.skel-stage:where([data-skel="plague-f"]) .armRwrap{position:absolute;inset:0;transform-origin:40.0% 49.0%;transform:rotate(18deg);animation:sk-idleArmR 3.4s ease-in-out infinite}
+@keyframes sk-plague-f-idleArmR{0%,100%{transform:rotate(9deg)}50%{transform:rotate(12deg)}}
+.skel-stage:where([data-skel="plague-f"]) .armRwrap{animation-name:sk-plague-f-idleArmR}
+.skel-stage:where([data-skel="plague-f"]) .foreRwrap{position:absolute;inset:0;transform-origin:32.5% 61.5%;transform:rotate(-22deg)}
+.skel-stage:where([data-skel="plague-f"]) .swordwrap{position:absolute;inset:0;transform-origin:30.5% 70.5%}
+.skel-stage:where([data-skel="plague-f"]) .armLwrap{position:absolute;inset:0;transform-origin:57.5% 48.5%}
+.skel-stage:where([data-skel="plague-f"]) .foreLwrap{position:absolute;inset:0;transform-origin:63.5% 61.0%;transform:rotate(8deg)}
+.skel-stage:where([data-skel="plague-f"]) .upperwrap{position:absolute;inset:0;transform-origin:49.5% 67.0%}
+.skel-stage:where([data-skel="plague-f"]) .wristRwrap{position:absolute;inset:0;transform-origin:30.0% 69.0%;transform:rotate(26deg)}
+.skel-stage:where([data-skel="plague-f"]) .wristLwrap{position:absolute;inset:0;transform-origin:64.0% 68.5%;transform:rotate(-6deg)}
+.skel-stage:where([data-skel="plague-f"]) .legRwrap{position:absolute;inset:0;transform-origin:43.5% 67.5%;animation:sk-thighR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="plague-f"]) .shinRwrap{position:absolute;inset:0;transform-origin:42.0% 82.5%;animation:sk-kneeR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="plague-f"]) .legLwrap{position:absolute;inset:0;transform-origin:55.5% 67.5%;animation:sk-thighL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="plague-f"]) .shinLwrap{position:absolute;inset:0;transform-origin:56.5% 82.5%;animation:sk-kneeL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="plague-f"]) .footRwrap{position:absolute;inset:0;transform-origin:41.0% 91.5%;animation:sk-ankleR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="plague-f"]) .footLwrap{position:absolute;inset:0;transform-origin:57.5% 92.0%;animation:sk-ankleL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="plague-f"]).attack .swordwrap{animation:sk-guRelease .95s ease-in-out}
+.skel-stage:where([data-skel="plague-f"]) .shield{display:none;position:absolute;inset:15% 10% 12% 22%;border:4px solid rgba(240,130,190,0);border-radius:50%;pointer-events:none;z-index:3}
+@keyframes sk-plague-f-shieldUp{0%{border-color:rgba(240,130,190,0);transform:scale(.85)}30%,72%{border-color:rgba(240,130,190,.85);background:rgba(240,130,190,.12);transform:scale(1)}100%{border-color:rgba(240,130,190,0)}}
+.skel-stage:where([data-skel="plague-f"]).block .shield{animation-name:sk-plague-f-shieldUp}
+@keyframes sk-plague-f-shieldGone{0%,20%{border-color:rgba(240,130,190,.85);background:rgba(240,130,190,.12);transform:scale(1)}24%{border-color:rgba(240,130,190,.6);transform:scale(1.05)}28%,100%{border-color:rgba(240,130,190,0);background:transparent;transform:scale(1.12)}}
+.skel-stage:where([data-skel="plague-f"]).shieldbreak .shield{animation-name:sk-plague-f-shieldGone}
+.skel-stage:where([data-skel="plague-f"]) .deathsword{transform-origin:30% 97%}
+.skel-stage:where([data-skel="plague-f"]).death .deathsword{animation:sk-guDrop 1.5s ease-in forwards}
+@keyframes sk-guRelease{0%,48%{transform:translate(0,0) rotate(0);opacity:1}
+ 60%{transform:translate(-9%,-5%) rotate(-14deg) scale(1.05);opacity:1}
+ 72%{transform:translate(-22%,-2%) rotate(-28deg) scale(1.08);opacity:0}
+ 84%{transform:translate(0,0) rotate(0);opacity:0}100%{transform:translate(0,0);opacity:1}}
+@keyframes sk-guDrop{0%,42%{opacity:0;transform:translate(8%,-8%) rotate(0)}
+ 58%{opacity:1;transform:translate(-1%,16%) rotate(-10deg)}
+ 74%{transform:translate(-3%,18.5%) rotate(-6deg)}100%{opacity:1;transform:translate(-4%,19%) rotate(-7deg)}}
+.skel-stage:where([data-skel="werewolf"]) .headwrap{position:absolute;inset:0;transform-origin:47.0% 44.5%;animation:sk-headTilt 2.6s ease-in-out infinite}
+.skel-stage:where([data-skel="werewolf"]) .armRwrap{position:absolute;inset:0;transform-origin:37.5% 51.5%;transform:rotate(18deg);animation:sk-idleArmR 3.4s ease-in-out infinite}
+@keyframes sk-werewolf-idleArmR{0%,100%{transform:rotate(9deg)}50%{transform:rotate(12deg)}}
+.skel-stage:where([data-skel="werewolf"]) .armRwrap{animation-name:sk-werewolf-idleArmR}
+.skel-stage:where([data-skel="werewolf"]) .foreRwrap{position:absolute;inset:0;transform-origin:31.5% 63.5%;transform:rotate(-22deg)}
+.skel-stage:where([data-skel="werewolf"]) .swordwrap{opacity:0}
+.skel-stage:where([data-skel="werewolf"]) .armLwrap{position:absolute;inset:0;transform-origin:60.0% 50.0%}
+.skel-stage:where([data-skel="werewolf"]) .foreLwrap{position:absolute;inset:0;transform-origin:64.5% 62.5%;transform:rotate(8deg)}
+.skel-stage:where([data-skel="werewolf"]) .upperwrap{position:absolute;inset:0;transform-origin:49.0% 67.0%}
+.skel-stage:where([data-skel="werewolf"]) .wristRwrap{position:absolute;inset:0;transform-origin:29.0% 68.5%;transform:rotate(26deg)}
+.skel-stage:where([data-skel="werewolf"]) .wristLwrap{position:absolute;inset:0;transform-origin:64.5% 68.5%;transform:rotate(-6deg)}
+.skel-stage:where([data-skel="werewolf"]) .legRwrap{position:absolute;inset:0;transform-origin:42.0% 67.0%;animation:sk-thighR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="werewolf"]) .shinRwrap{position:absolute;inset:0;transform-origin:41.0% 83.0%;animation:sk-kneeR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="werewolf"]) .legLwrap{position:absolute;inset:0;transform-origin:55.5% 67.0%;animation:sk-thighL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="werewolf"]) .shinLwrap{position:absolute;inset:0;transform-origin:56.5% 83.0%;animation:sk-kneeL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="werewolf"]) .footRwrap{position:absolute;inset:0;transform-origin:40.0% 91.5%;animation:sk-ankleR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="werewolf"]) .footLwrap{position:absolute;inset:0;transform-origin:57.0% 92.0%;animation:sk-ankleL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="werewolf"]).attack .swordwrap{animation:sk-clawShow .95s ease-out}
+@keyframes sk-werewolf-shieldUp{0%{border-color:rgba(140,190,255,0);transform:scale(.85)}30%,72%{border-color:rgba(140,190,255,.85);background:rgba(140,190,255,.12);transform:scale(1)}100%{border-color:rgba(140,190,255,0)}}
+.skel-stage:where([data-skel="werewolf"]).block .shield{animation-name:sk-werewolf-shieldUp}
+@keyframes sk-werewolf-shieldGone{0%,20%{border-color:rgba(140,190,255,.85);background:rgba(140,190,255,.12);transform:scale(1)}24%{border-color:rgba(140,190,255,.6);transform:scale(1.05)}28%,100%{border-color:rgba(140,190,255,0);background:transparent;transform:scale(1.12)}}
+.skel-stage:where([data-skel="werewolf"]).shieldbreak .shield{animation-name:sk-werewolf-shieldGone}
+.skel-stage:where([data-skel="werewolf"]) .deathsword{display:none}
+@keyframes sk-clawShow{0%,50%{opacity:0;transform:rotate(0)}57%{opacity:1}72%,100%{opacity:0;transform:rotate(-6deg)}}
+.skel-stage:where([data-skel="werewolf-wolf"]) .headwrap{position:absolute;inset:0;transform-origin:47.0% 43.0%;animation:sk-headTilt 2.6s ease-in-out infinite}
+.skel-stage:where([data-skel="werewolf-wolf"]) .armRwrap{position:absolute;inset:0;transform-origin:36.0% 50.0%;transform:rotate(18deg);animation:sk-idleArmR 3.4s ease-in-out infinite}
+@keyframes sk-werewolf-wolf-idleArmR{0%,100%{transform:rotate(9deg)}50%{transform:rotate(12deg)}}
+.skel-stage:where([data-skel="werewolf-wolf"]) .armRwrap{animation-name:sk-werewolf-wolf-idleArmR}
+.skel-stage:where([data-skel="werewolf-wolf"]) .foreRwrap{position:absolute;inset:0;transform-origin:30.0% 61.5%;transform:rotate(-22deg)}
+.skel-stage:where([data-skel="werewolf-wolf"]) .swordwrap{opacity:0}
+.skel-stage:where([data-skel="werewolf-wolf"]) .armLwrap{position:absolute;inset:0;transform-origin:61.5% 47.5%}
+.skel-stage:where([data-skel="werewolf-wolf"]) .foreLwrap{position:absolute;inset:0;transform-origin:65.5% 60.0%;transform:rotate(8deg)}
+.skel-stage:where([data-skel="werewolf-wolf"]) .upperwrap{position:absolute;inset:0;transform-origin:48.0% 69.0%}
+.skel-stage:where([data-skel="werewolf-wolf"]) .wristRwrap{position:absolute;inset:0;transform-origin:26.5% 68.5%;transform:rotate(26deg)}
+.skel-stage:where([data-skel="werewolf-wolf"]) .wristLwrap{position:absolute;inset:0;transform-origin:63.5% 68.5%;transform:rotate(-6deg)}
+.skel-stage:where([data-skel="werewolf-wolf"]) .legRwrap{position:absolute;inset:0;transform-origin:41.5% 69.5%;animation:sk-thighR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="werewolf-wolf"]) .shinRwrap{position:absolute;inset:0;transform-origin:40.0% 80.0%;animation:sk-kneeR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="werewolf-wolf"]) .legLwrap{position:absolute;inset:0;transform-origin:54.5% 69.5%;animation:sk-thighL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="werewolf-wolf"]) .shinLwrap{position:absolute;inset:0;transform-origin:55.5% 80.5%;animation:sk-kneeL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="werewolf-wolf"]) .footRwrap{position:absolute;inset:0;transform-origin:42.0% 89.5%;animation:sk-ankleR 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="werewolf-wolf"]) .footLwrap{position:absolute;inset:0;transform-origin:56.5% 90.5%;animation:sk-ankleL 3.4s ease-in-out infinite}
+.skel-stage:where([data-skel="werewolf-wolf"]).attack .swordwrap{animation:sk-clawShow .95s ease-out}
+@keyframes sk-werewolf-wolf-shieldUp{0%{border-color:rgba(140,190,255,0);transform:scale(.85)}30%,72%{border-color:rgba(140,190,255,.85);background:rgba(140,190,255,.12);transform:scale(1)}100%{border-color:rgba(140,190,255,0)}}
+.skel-stage:where([data-skel="werewolf-wolf"]).block .shield{animation-name:sk-werewolf-wolf-shieldUp}
+@keyframes sk-werewolf-wolf-shieldGone{0%,20%{border-color:rgba(140,190,255,.85);background:rgba(140,190,255,.12);transform:scale(1)}24%{border-color:rgba(140,190,255,.6);transform:scale(1.05)}28%,100%{border-color:rgba(140,190,255,0);background:transparent;transform:scale(1.12)}}
+.skel-stage:where([data-skel="werewolf-wolf"]).shieldbreak .shield{animation-name:sk-werewolf-wolf-shieldGone}
+.skel-stage:where([data-skel="werewolf-wolf"]) .deathsword{display:none}
+
+/* check3: plague-f/werewolf/werewolf-wolf windup+block hand visible, spark on forearm, crack under body */
+.skel-stage:where([data-skel="plague-f"],[data-skel="werewolf"],[data-skel="werewolf-wolf"]).attack .armRwrap{animation-name:sk-armChop2}
+.skel-stage:where([data-skel="plague-f"],[data-skel="werewolf"],[data-skel="werewolf-wolf"]).attack .foreRwrap{animation-name:sk-elbowChop2}
+.skel-stage:where([data-skel="plague-f"],[data-skel="werewolf"],[data-skel="werewolf-wolf"]).attack .wristRwrap{animation-name:sk-wristChop2}
+@keyframes sk-armChop2{0%{transform:rotate(18deg)}34%{transform:rotate(112deg)}48%{transform:rotate(118deg)}60%{transform:rotate(52deg)}72%{transform:rotate(40deg)}84%{transform:rotate(28deg)}100%{transform:rotate(18deg)}}
+@keyframes sk-elbowChop2{0%{transform:rotate(-22deg)}34%{transform:rotate(32deg)}48%{transform:rotate(24deg)}60%{transform:rotate(6deg)}72%{transform:rotate(-6deg)}84%{transform:rotate(-14deg)}100%{transform:rotate(-22deg)}}
+@keyframes sk-wristChop2{0%{transform:rotate(26deg)}34%{transform:rotate(-2deg)}48%{transform:rotate(-6deg)}60%{transform:rotate(-38deg)}72%{transform:rotate(-20deg)}84%{transform:rotate(2deg)}100%{transform:rotate(26deg)}}
+.skel-stage:where([data-skel="plague-f"],[data-skel="werewolf"],[data-skel="werewolf-wolf"]).block .armRwrap{animation-name:sk-blockShoulder2}
+.skel-stage:where([data-skel="plague-f"],[data-skel="werewolf"],[data-skel="werewolf-wolf"]).block .foreRwrap{animation-name:sk-blockElbowR2}
+.skel-stage:where([data-skel="plague-f"],[data-skel="werewolf"],[data-skel="werewolf-wolf"]).block .wristRwrap{animation-name:sk-blockWrist2}
+@keyframes sk-blockShoulder2{0%,100%{transform:rotate(18deg)}30%,72%{transform:rotate(66deg)}}
+@keyframes sk-blockElbowR2{0%,100%{transform:rotate(-22deg)}30%,72%{transform:rotate(108deg)}}
+@keyframes sk-blockWrist2{0%,100%{transform:rotate(26deg)}30%,72%{transform:rotate(-12deg)}}
+.skel-stage:where([data-skel="plague-f"],[data-skel="werewolf"],[data-skel="werewolf-wolf"]).shieldbreak .armRwrap{animation-name:sk-breakShoulder2}
+.skel-stage:where([data-skel="plague-f"],[data-skel="werewolf"],[data-skel="werewolf-wolf"]).shieldbreak .foreRwrap{animation-name:sk-breakElbow2}
+.skel-stage:where([data-skel="plague-f"],[data-skel="werewolf"],[data-skel="werewolf-wolf"]).shieldbreak .wristRwrap{animation-name:sk-breakWrist2}
+@keyframes sk-breakShoulder2{0%,20%{transform:rotate(66deg)}32%{transform:rotate(80deg)}48%{transform:rotate(76deg)}66%{transform:rotate(79deg)}100%{transform:rotate(18deg)}}
+@keyframes sk-breakElbow2{0%,20%{transform:rotate(108deg)}32%{transform:rotate(10deg)}48%{transform:rotate(24deg)}66%{transform:rotate(16deg)}100%{transform:rotate(-22deg)}}
+@keyframes sk-breakWrist2{0%,20%{transform:rotate(-12deg)}29%{transform:rotate(-38deg)}40%{transform:rotate(-45deg)}54%{transform:rotate(-34deg)}68%{transform:rotate(-40deg)}84%{transform:rotate(6deg)}100%{transform:rotate(26deg)}}
+.skel-stage:where([data-skel="plague-f"],[data-skel="werewolf"],[data-skel="werewolf-wolf"]) .spark{translate:-15% 4%;transform-origin:34% 39%}
+.skel-stage:where([data-skel="plague-f"],[data-skel="werewolf"],[data-skel="werewolf-wolf"]) .groundcrack{transform:translate(-24%,2%) scale(.82);transform-origin:50% 92%}
+.skel-stage:where([data-skel="plague-f"],[data-skel="werewolf"],[data-skel="werewolf-wolf"]).death .groundcrack{animation-name:sk-crackIn2}
+@keyframes sk-crackIn2{0%,56%{opacity:0}64%,100%{opacity:.55}}
+/* check-warrior-mage: block weapon 45deg face-side + spark on weapon, break spark on blade, death arms spread wrists relaxed, mage staff crystal up */
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).block .armRwrap{animation-name:sk-blockShoulderWM}
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).block .foreRwrap{animation-name:sk-blockElbowWM}
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).block .wristRwrap{animation-name:sk-blockWristWM}
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).block .swordwrap{animation:sk-blockSwordWM .95s ease-in-out}
+@keyframes sk-blockShoulderWM{0%,100%{transform:rotate(18deg)}30%,72%{transform:rotate(66deg)}}
+@keyframes sk-blockElbowWM{0%,100%{transform:rotate(-22deg)}30%,72%{transform:rotate(92deg)}}
+@keyframes sk-blockWristWM{0%,100%{transform:rotate(26deg)}30%,72%{transform:rotate(-34deg)}}
+@keyframes sk-blockSwordWM{0%,100%{transform:rotate(0)}30%,72%{transform:rotate(-38deg)}}
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).shieldbreak .armRwrap{animation-name:sk-breakShoulderWM}
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).shieldbreak .foreRwrap{animation-name:sk-breakElbowWM}
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).shieldbreak .wristRwrap{animation-name:sk-breakWristWM}
+@keyframes sk-breakShoulderWM{0%,20%{transform:rotate(66deg)}32%{transform:rotate(80deg)}48%{transform:rotate(76deg)}66%{transform:rotate(79deg)}100%{transform:rotate(18deg)}}
+@keyframes sk-breakElbowWM{0%,20%{transform:rotate(92deg)}32%{transform:rotate(10deg)}48%{transform:rotate(24deg)}66%{transform:rotate(16deg)}100%{transform:rotate(-22deg)}}
+@keyframes sk-breakWristWM{0%,20%{transform:rotate(-34deg)}29%{transform:rotate(-38deg)}40%{transform:rotate(-45deg)}54%{transform:rotate(-34deg)}68%{transform:rotate(-40deg)}84%{transform:rotate(6deg)}100%{transform:rotate(26deg)}}
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).block .spark{translate:-25% -7%}
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).shieldbreak .spark{translate:-30% 6%}
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).death .armRwrap{animation-name:sk-deathArmRWM}
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).death .foreRwrap{animation-name:sk-deathForeRWM}
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).death .wristRwrap{animation-name:sk-deathWristRWM}
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).death .armLwrap{animation-name:sk-deathArmLWM}
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).death .foreLwrap{animation-name:sk-deathForeLWM}
+.skel-stage:where([data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).death .wristLwrap{animation-name:sk-deathWristLWM}
+@keyframes sk-deathArmRWM{0%{transform:rotate(18deg)}100%{transform:rotate(-6deg)}}
+@keyframes sk-deathForeRWM{0%{transform:rotate(-22deg)}100%{transform:rotate(4deg)}}
+@keyframes sk-deathWristRWM{0%{transform:rotate(26deg)}100%{transform:rotate(-8deg)}}
+@keyframes sk-deathArmLWM{0%{transform:rotate(0)}100%{transform:rotate(-30deg)}}
+@keyframes sk-deathForeLWM{0%{transform:rotate(8deg)}100%{transform:rotate(16deg)}}
+@keyframes sk-deathWristLWM{0%{transform:rotate(-6deg)}100%{transform:rotate(-6deg)}}
+.skel-stage:where([data-skel="mage"]).death .deathsword{animation-name:sk-deathStaffMage}
+@keyframes sk-deathStaffMage{0%,44%{opacity:0;transform:translate(72%,-62%) rotate(126deg) scale(.88)}58%{opacity:1;transform:translate(72%,-30%) rotate(140deg) scale(.88)}66%{transform:translate(72%,-30%) rotate(141deg) scale(.88)}76%{transform:translate(72%,-30%) rotate(137deg) scale(.88)}86%,100%{opacity:1;transform:translate(72%,-30%) rotate(141deg) scale(.88)}}
+.skel-stage:where([data-skel="mage"]) .groundcrack{transform:translate(13%,1%)}
+/* check4: plague/plague-f/werewolf/werewolf-wolf block face-side 45deg, spark on weapon/claw, break no circle, death arm spread wrist relaxed; +warrior/mage death wrist */
+.skel-stage:where([data-skel="plague"]).attack .armRwrap{animation-name:sk-armChop2}
+.skel-stage:where([data-skel="plague"]).attack .foreRwrap{animation-name:sk-elbowChop2}
+.skel-stage:where([data-skel="plague"]).attack .wristRwrap{animation-name:sk-wristChop2}
+.skel-stage:where([data-skel="plague"]).block .armRwrap{animation-name:sk-blockShoulderP4}
+.skel-stage:where([data-skel="plague"]).block .foreRwrap{animation-name:sk-blockElbowP4}
+.skel-stage:where([data-skel="plague"]).block .wristRwrap{animation-name:sk-blockWristP4}
+@keyframes sk-blockShoulderP4{0%,100%{transform:rotate(18deg)}30%,72%{transform:rotate(50deg)}}
+@keyframes sk-blockElbowP4{0%,100%{transform:rotate(-22deg)}30%,72%{transform:rotate(70deg)}}
+@keyframes sk-blockWristP4{0%,100%{transform:rotate(26deg)}30%,72%{transform:rotate(-30deg)}}
+.skel-stage:where([data-skel="plague"]).shieldbreak .armRwrap{animation-name:sk-breakShoulderP4}
+.skel-stage:where([data-skel="plague"]).shieldbreak .foreRwrap{animation-name:sk-breakElbowP4}
+.skel-stage:where([data-skel="plague"]).shieldbreak .wristRwrap{animation-name:sk-breakWristP4}
+@keyframes sk-breakShoulderP4{0%,20%{transform:rotate(50deg)}32%{transform:rotate(80deg)}48%{transform:rotate(76deg)}66%{transform:rotate(79deg)}100%{transform:rotate(18deg)}}
+@keyframes sk-breakElbowP4{0%,20%{transform:rotate(70deg)}32%{transform:rotate(10deg)}48%{transform:rotate(24deg)}66%{transform:rotate(16deg)}100%{transform:rotate(-22deg)}}
+@keyframes sk-breakWristP4{0%,20%{transform:rotate(-30deg)}29%{transform:rotate(-38deg)}40%{transform:rotate(-45deg)}54%{transform:rotate(-34deg)}68%{transform:rotate(-40deg)}84%{transform:rotate(6deg)}100%{transform:rotate(26deg)}}
+.skel-stage:where([data-skel="werewolf"]).block .armRwrap{animation-name:sk-blockShoulderW4}
+.skel-stage:where([data-skel="werewolf"]).block .foreRwrap{animation-name:sk-blockElbowW4}
+.skel-stage:where([data-skel="werewolf"]).block .wristRwrap{animation-name:sk-blockWristW4}
+@keyframes sk-blockShoulderW4{0%,100%{transform:rotate(18deg)}30%,72%{transform:rotate(62deg)}}
+@keyframes sk-blockElbowW4{0%,100%{transform:rotate(-22deg)}30%,72%{transform:rotate(104deg)}}
+@keyframes sk-blockWristW4{0%,100%{transform:rotate(26deg)}30%,72%{transform:rotate(-10deg)}}
+.skel-stage:where([data-skel="werewolf"]).shieldbreak .armRwrap{animation-name:sk-breakShoulderW4}
+.skel-stage:where([data-skel="werewolf"]).shieldbreak .foreRwrap{animation-name:sk-breakElbowW4}
+.skel-stage:where([data-skel="werewolf"]).shieldbreak .wristRwrap{animation-name:sk-breakWristW4}
+@keyframes sk-breakShoulderW4{0%,20%{transform:rotate(62deg)}32%{transform:rotate(80deg)}48%{transform:rotate(76deg)}66%{transform:rotate(79deg)}100%{transform:rotate(18deg)}}
+@keyframes sk-breakElbowW4{0%,20%{transform:rotate(104deg)}32%{transform:rotate(10deg)}48%{transform:rotate(24deg)}66%{transform:rotate(16deg)}100%{transform:rotate(-22deg)}}
+@keyframes sk-breakWristW4{0%,20%{transform:rotate(-10deg)}29%{transform:rotate(-38deg)}40%{transform:rotate(-45deg)}54%{transform:rotate(-34deg)}68%{transform:rotate(-40deg)}84%{transform:rotate(6deg)}100%{transform:rotate(26deg)}}
+.skel-stage:where([data-skel="werewolf-wolf"]).block .armRwrap{animation-name:sk-blockShoulderWW4}
+.skel-stage:where([data-skel="werewolf-wolf"]).block .foreRwrap{animation-name:sk-blockElbowWW4}
+.skel-stage:where([data-skel="werewolf-wolf"]).block .wristRwrap{animation-name:sk-blockWristWW4}
+@keyframes sk-blockShoulderWW4{0%,100%{transform:rotate(18deg)}30%,72%{transform:rotate(58deg)}}
+@keyframes sk-blockElbowWW4{0%,100%{transform:rotate(-22deg)}30%,72%{transform:rotate(98deg)}}
+@keyframes sk-blockWristWW4{0%,100%{transform:rotate(26deg)}30%,72%{transform:rotate(-8deg)}}
+.skel-stage:where([data-skel="werewolf-wolf"]).shieldbreak .armRwrap{animation-name:sk-breakShoulderWW4}
+.skel-stage:where([data-skel="werewolf-wolf"]).shieldbreak .foreRwrap{animation-name:sk-breakElbowWW4}
+.skel-stage:where([data-skel="werewolf-wolf"]).shieldbreak .wristRwrap{animation-name:sk-breakWristWW4}
+@keyframes sk-breakShoulderWW4{0%,20%{transform:rotate(58deg)}32%{transform:rotate(80deg)}48%{transform:rotate(76deg)}66%{transform:rotate(79deg)}100%{transform:rotate(18deg)}}
+@keyframes sk-breakElbowWW4{0%,20%{transform:rotate(98deg)}32%{transform:rotate(10deg)}48%{transform:rotate(24deg)}66%{transform:rotate(16deg)}100%{transform:rotate(-22deg)}}
+@keyframes sk-breakWristWW4{0%,20%{transform:rotate(-8deg)}29%{transform:rotate(-38deg)}40%{transform:rotate(-45deg)}54%{transform:rotate(-34deg)}68%{transform:rotate(-40deg)}84%{transform:rotate(6deg)}100%{transform:rotate(26deg)}}
+.skel-stage:where([data-skel="plague"]).block .spark{translate:-30% -4%;transform-origin:7% 31%}
+.skel-stage:where([data-skel="plague"]).shieldbreak .spark{translate:-23% -4%;transform-origin:14% 31%}
+.skel-stage:where([data-skel="plague-f"]).block .spark{translate:-3% 3%;transform-origin:37% 38%}
+.skel-stage:where([data-skel="plague-f"]).shieldbreak .spark{translate:5% 7%;transform-origin:17% 42%}
+.skel-stage:where([data-skel="werewolf"]).block .spark{translate:-2% 7%;transform-origin:7% 42%}
+.skel-stage:where([data-skel="werewolf"]).shieldbreak .spark{translate:1% 9%;transform-origin:26% 44%}
+.skel-stage:where([data-skel="werewolf-wolf"]).block .spark{translate:-2% 8%;transform-origin:7% 43%}
+.skel-stage:where([data-skel="werewolf-wolf"]).shieldbreak .spark{translate:2% 12%;transform-origin:25% 47%}
+.skel-stage:where([data-skel="plague"],[data-skel="plague-f"],[data-skel="werewolf"],[data-skel="werewolf-wolf"],[data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).death .armRwrap{animation-name:sk-deathArmR4}
+.skel-stage:where([data-skel="plague"],[data-skel="plague-f"],[data-skel="werewolf"],[data-skel="werewolf-wolf"],[data-skel="warrior"],[data-skel="warrior-f"],[data-skel="mage"]).death .wristRwrap{animation-name:sk-deathWristR4}
+@keyframes sk-deathArmR4{0%{transform:rotate(18deg)}100%{transform:rotate(-85deg)}}
+@keyframes sk-deathWristR4{0%{transform:rotate(26deg)}100%{transform:rotate(-10deg)}}
+.player-portrait.skel-on{overflow:visible;border:none;background:none;box-shadow:none;width:158px;height:168px}
+.player-portrait.skel-on>img{position:absolute;inset:0;opacity:0}
+.player-portrait.skel-failed{overflow:hidden;border:2px solid var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.6)}
+.player-portrait.skel-failed>img{opacity:1}
+.player-portrait.skel-failed .skel-stage{display:none}
+.skel-stage{position:absolute;left:50%;bottom:-4px;width:112%;aspect-ratio:15/16;z-index:5;pointer-events:none;transform:translateX(-50%);transition:transform .9s ease-in}
+.skel-stage.death{transform:translateX(-30%)}
+/* 戰鬥玩家：水平反轉面朝怪物（右）＋放大；Demo 不受影響 */
+.player-portrait.skel-on .skel-stage{width:146%;bottom:-10px;transform:translateX(-50%) scaleX(-1)}
+.player-portrait.skel-on .skel-stage.death{transform:translateX(-42%) scaleX(-1)}
+.skel-stage .layer{object-fit:fill}
+.skel-stage.attack *,.skel-stage.block *,.skel-stage.shieldbreak *,.skel-stage.hit *,.skel-stage.death *{animation-delay:var(--skel-delay,0ms)}
+@media (max-width:680px){.player-portrait.skel-on{width:104px;height:124px}.skel-stage{width:116%}}
+@media (max-width:680px) and (min-height:760px){.player-portrait.skel-on{width:106px;height:128px}}
+@media (max-width:680px) and (max-height:640px){.player-portrait.skel-on{width:64px;height:80px}}
+@media (max-width:680px) and (max-height:580px){.player-portrait.skel-on{width:54px;height:68px}}
+@media (min-width:681px) and (max-height:500px){.player-portrait.skel-on{width:100px;height:120px}}
+body.tut-on .player-portrait.skel-on{width:96px;height:118px}
+
 </style>
 <style>
 #v2-cutscene{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,#171233 0%,#070714 55%,#000 100%);z-index:9999;overflow:hidden;color:#e8dcbb;cursor:pointer;animation:v2fade 1s;font-family:serif}
@@ -1785,6 +2270,170 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 }
 
 </style>
+<style>/* mage-m redo 2026-12-24: new model origins/keyframes */
+@keyframes skm-idleArmR{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2deg)}}
+@keyframes skm-armChop{           /* 肩骨: 待機外撐18deg, 蓄力把劍收到右上(150deg), 再斜掃到左下(52deg)收勢(40deg) */
+ 0%{transform:rotate(0deg)} 34%{transform:rotate(124deg)} 48%{transform:rotate(132deg)}
+ 60%{transform:rotate(34deg)} 72%{transform:rotate(22deg)} 84%{transform:rotate(10deg)} 100%{transform:rotate(0deg)}}
+@keyframes skm-elbowChop{         /* 肘骨: 蓄力彎肘把劍收在右上, 斜劈時伸直甩出, 收勢微彎 */
+ 0%{transform:rotate(0deg)} 34%{transform:rotate(88deg)} 48%{transform:rotate(80deg)}
+ 60%{transform:rotate(28deg)} 72%{transform:rotate(16deg)} 84%{transform:rotate(8deg)} 100%{transform:rotate(0deg)}}
+@keyframes skm-wristChop{         /* 右手腕: 蓄力扣腕收劍, 斜劈翻腕帶劍掃到左下 */
+ 0%{transform:rotate(0deg)} 34%{transform:rotate(-46deg)} 48%{transform:rotate(-54deg)}
+ 60%{transform:rotate(-64deg)} 72%{transform:rotate(-46deg)} 84%{transform:rotate(-24deg)} 100%{transform:rotate(0deg)}}
+@keyframes skm-elbowLChop{0%,100%{transform:rotate(0deg)}48%{transform:rotate(18deg)}60%{transform:rotate(0)}72%{transform:rotate(-4deg)}}
+@keyframes skm-wristLChop{0%,100%{transform:rotate(0deg)}48%{transform:rotate(-14deg)}60%{transform:rotate(20deg)}72%{transform:rotate(12deg)}}
+@keyframes skm-hitArmR{0%,100%{transform:rotate(0deg)}30%{transform:rotate(12deg)}}
+@keyframes skm-hitElbowR{0%,100%{transform:rotate(0deg)}30%{transform:rotate(18deg)}}
+@keyframes skm-hitWristR{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-14deg)}}
+@keyframes skm-hitElbowL{0%,100%{transform:rotate(0deg)}30%{transform:rotate(12deg)}}
+@keyframes skm-hitWristL{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-8deg)}}
+@keyframes skm-blockShoulder{0%,100%{transform:rotate(0deg)}30%,72%{transform:rotate(60deg)}}
+@keyframes skm-blockElbowR{0%,100%{transform:rotate(0deg)}30%,72%{transform:rotate(150deg)}}
+@keyframes skm-blockWristL{0%,100%{transform:rotate(-26deg)}30%,72%{transform:rotate(-10deg)}}
+@keyframes skm-blockElbowL{0%,100%{transform:rotate(0deg)}30%,72%{transform:rotate(10deg)}}
+@keyframes skm-blockWristL{0%,100%{transform:rotate(-26deg)}30%,72%{transform:rotate(-10deg)}}
+@keyframes skm-breakShoulder{0%,20%{transform:rotate(60deg)}32%{transform:rotate(62deg)}48%{transform:rotate(58deg)}66%{transform:rotate(61deg)}100%{transform:rotate(0deg)}}
+@keyframes skm-breakElbowL{0%,20%{transform:rotate(32deg)}36%{transform:rotate(42deg)}100%{transform:rotate(22deg)}}
+@keyframes skm-breakWristL{0%,20%{transform:rotate(-10deg)}36%{transform:rotate(-44deg)}100%{transform:rotate(-26deg)}}
+@keyframes skm-breakElbowL{0%,20%{transform:rotate(32deg)}36%{transform:rotate(42deg)}100%{transform:rotate(22deg)}}
+@keyframes skm-breakWristL{0%,20%{transform:rotate(-10deg)}36%{transform:rotate(-44deg)}100%{transform:rotate(-26deg)}}
+@keyframes skm-deathArmR{0%{transform:rotate(0deg)}100%{transform:rotate(-108deg)}}
+@keyframes skm-deathForeR{0%{transform:rotate(0deg)}100%{transform:rotate(14deg)}}
+@keyframes skm-deathWristR{0%{transform:rotate(0deg)}100%{transform:rotate(55deg)}} /* check3 死亡右手腕自然放鬆不折 */
+@keyframes skm-deathForeL{0%{transform:rotate(0deg)}100%{transform:rotate(2deg)}}
+@keyframes skm-deathWristL{0%{transform:rotate(0deg)}100%{transform:rotate(8deg)}}
+@keyframes skm-deathSwordStick{0%,44%{opacity:0;transform:translate(46%,-38%) rotate(30deg) scale(.78)}
+58%{opacity:1;transform:translate(46%,-3%) rotate(13deg) scale(.78)}
+66%{transform:translate(46%,-3%) rotate(17deg) scale(.78)}
+76%{transform:translate(46%,-3%) rotate(11deg) scale(.78)}
+86%{transform:translate(52%,-6%) rotate(25.4deg) scale(.8)}
+94%{transform:translate(52%,-6%) rotate(23.2deg) scale(.8)}
+100%{opacity:1;transform:translate(46%,-3%) rotate(13deg) scale(.78)}}
+.skel-stage:where([data-skel="mage-m"]) .armRwrap{animation-name:skm-idleArmR}
+.skel-stage:where([data-skel="mage-m"]).attack .armRwrap{animation-name:skm-armChop}
+.skel-stage:where([data-skel="mage-m"]).attack .foreRwrap{animation-name:skm-elbowChop}
+.skel-stage:where([data-skel="mage-m"]).attack .wristRwrap{animation-name:skm-wristChop}
+.skel-stage:where([data-skel="mage-m"]).attack .foreLwrap{animation-name:skm-elbowLChop}
+.skel-stage:where([data-skel="mage-m"]).attack .wristLwrap{animation-name:skm-wristLChop}
+.skel-stage:where([data-skel="mage-m"]).hit .armRwrap{animation-name:skm-hitArmR}
+.skel-stage:where([data-skel="mage-m"]).hit .foreRwrap{animation-name:skm-hitElbowR}
+.skel-stage:where([data-skel="mage-m"]).hit .wristRwrap{animation-name:skm-hitWristR}
+.skel-stage:where([data-skel="mage-m"]).hit .foreLwrap{animation-name:skm-hitElbowL}
+.skel-stage:where([data-skel="mage-m"]).hit .wristLwrap{animation-name:skm-hitWristL}
+.skel-stage:where([data-skel="mage-m"]).block .armRwrap{animation-name:skm-blockShoulder}
+.skel-stage:where([data-skel="mage-m"]).block .foreRwrap{animation-name:skm-blockElbowR}
+.skel-stage:where([data-skel="mage-m"]).block .wristRwrap{animation-name:skm-blockWrist}
+.skel-stage:where([data-skel="mage-m"]).block .foreLwrap{animation-name:skm-blockElbowL}
+.skel-stage:where([data-skel="mage-m"]).block .wristLwrap{animation-name:skm-blockWristL}
+.skel-stage:where([data-skel="mage-m"]).shieldbreak .armRwrap{animation-name:skm-breakShoulder}
+.skel-stage:where([data-skel="mage-m"]).shieldbreak .foreRwrap{animation-name:skm-breakElbow}
+.skel-stage:where([data-skel="mage-m"]).shieldbreak .wristRwrap{animation-name:skm-breakWrist}
+.skel-stage:where([data-skel="mage-m"]).shieldbreak .foreLwrap{animation-name:skm-breakElbowL}
+.skel-stage:where([data-skel="mage-m"]).shieldbreak .wristLwrap{animation-name:skm-breakWristL}
+.skel-stage:where([data-skel="mage-m"]).death .armRwrap{animation-name:skm-deathArmR}
+.skel-stage:where([data-skel="mage-m"]).death .foreRwrap{animation-name:skm-deathForeR}
+.skel-stage:where([data-skel="mage-m"]).death .wristRwrap{animation-name:skm-deathWristR}
+.skel-stage:where([data-skel="mage-m"]).death .foreLwrap{animation-name:skm-deathForeL}
+.skel-stage:where([data-skel="mage-m"]).death .wristLwrap{animation-name:skm-deathWristL}
+.skel-stage:where([data-skel="mage-m"]).death .deathsword{animation-name:skm-deathSwordStick}
+.skel-stage:where([data-skel="mage-m"]).block .spark{translate:-9% -4%}
+.skel-stage:where([data-skel="mage-m"]).shieldbreak .spark{translate:-6% -2%}
+/* check3 necro/necro-f: block weapon 45deg face-side, no blue ring, spark on weapon, death arm beside body, chop weapon in frame */
+.skel-stage:where([data-skel="necro"],[data-skel="necro-f"]) .shield{display:none}
+@keyframes skn-blockSword{0%,100%{transform:rotate(0)}30%,72%{transform:rotate(-90deg)}}
+.skel-stage:where([data-skel="necro"],[data-skel="necro-f"]).block .swordwrap{animation:skn-blockSword .95s ease-in-out}
+@keyframes skn-breakSword{0%,20%{transform:rotate(-90deg)}40%{transform:rotate(-8deg)}68%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+.skel-stage:where([data-skel="necro"],[data-skel="necro-f"]).shieldbreak .swordwrap{animation-name:skn-breakSword}
+.skel-stage:where([data-skel="necro"],[data-skel="necro-f"]).block .spark{translate:-11% -2%}
+.skel-stage:where([data-skel="necro"],[data-skel="necro-f"]).shieldbreak .spark{translate:-21% 5%}
+@keyframes skn-deathArmR{0%{transform:rotate(18deg)}100%{transform:rotate(-85deg)}}
+.skel-stage:where([data-skel="necro"],[data-skel="necro-f"]).death .armRwrap{animation-name:skn-deathArmR}
+@keyframes skn-lunge{0%,100%{transform:translate(0,0) rotate(0)}48%{transform:translate(1.5%,-1.8%) rotate(1.2deg)}60%{transform:translate(-2.4%,2%) rotate(-2.2deg)}72%{transform:translate(-3.4%,1.3%) rotate(-1.4deg)}}
+.skel-stage:where([data-skel="necro"],[data-skel="necro-f"]).attack .char{animation-name:skn-lunge}
+/* check5 necro-f 整隻重做: 骷髏長杖朝上, 右臂水平握杖基礎旋轉0, 六動作/關節對應 demo */
+.skel-stage:where([data-skel="necro-f"]) .headwrap{position:absolute;inset:0;transform-origin:47.2% 41.7%;animation:sk-headTilt 2.6s ease-in-out infinite;}
+.skel-stage:where([data-skel="necro-f"]) .armRwrap{position:absolute;inset:0;transform-origin:38.9% 52.1%;transform:rotate(0);animation:sknf-idleArmR 3.4s ease-in-out infinite;}
+.skel-stage:where([data-skel="necro-f"]) .foreRwrap{position:absolute;inset:0;transform-origin:30.6% 53.4%;transform:rotate(0);}
+.skel-stage:where([data-skel="necro-f"]) .swordwrap{position:absolute;inset:0;transform-origin:21.2% 54.7%;}
+.skel-stage:where([data-skel="necro-f"]) .armLwrap{position:absolute;inset:0;transform-origin:59.0% 47.5%;}
+.skel-stage:where([data-skel="necro-f"]) .foreLwrap{position:absolute;inset:0;transform-origin:61.1% 58.9%;transform:rotate(0);}
+.skel-stage:where([data-skel="necro-f"]) .upperwrap{position:absolute;inset:0;transform-origin:47.2% 67.1%;}
+.skel-stage:where([data-skel="necro-f"]) .wristRwrap{position:absolute;inset:0;transform-origin:25.0% 54.4%;transform:rotate(0);}
+.skel-stage:where([data-skel="necro-f"]) .wristLwrap{position:absolute;inset:0;transform-origin:62.2% 66.7%;transform:rotate(0);}
+.skel-stage:where([data-skel="necro-f"]) .legRwrap{position:absolute;inset:0;transform-origin:39.9% 71.0%;animation:sk-thighR 3.4s ease-in-out infinite;}
+.skel-stage:where([data-skel="necro-f"]) .shinRwrap{position:absolute;inset:0;transform-origin:41.0% 80.7%;animation:sk-kneeR 3.4s ease-in-out infinite;}
+.skel-stage:where([data-skel="necro-f"]) .legLwrap{position:absolute;inset:0;transform-origin:55.6% 71.0%;animation:sk-thighL 3.4s ease-in-out infinite;}
+.skel-stage:where([data-skel="necro-f"]) .shinLwrap{position:absolute;inset:0;transform-origin:55.9% 81.4%;animation:sk-kneeL 3.4s ease-in-out infinite;}
+.skel-stage:where([data-skel="necro-f"]) .footRwrap{position:absolute;inset:0;transform-origin:41.3% 89.5%;animation:sk-ankleR 3.4s ease-in-out infinite;}
+.skel-stage:where([data-skel="necro-f"]) .footLwrap{position:absolute;inset:0;transform-origin:58.3% 90.2%;animation:sk-ankleL 3.4s ease-in-out infinite;}
+.skel-stage:where([data-skel="necro-f"]) .deathsword{transform-origin:26.7% 96.7%}
+@keyframes sknf-idleArmR{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(1deg)}}
+@keyframes sknf-armChop{0%{transform:rotate(0)}34%{transform:rotate(32deg)}48%{transform:rotate(38deg)}60%{transform:rotate(-8deg)}72%{transform:rotate(-6deg)}84%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+.skel-stage:where([data-skel="necro-f"]).attack .armRwrap{animation:sknf-armChop .95s ease-in-out}
+@keyframes sknf-elbowChop{0%{transform:rotate(0)}34%{transform:rotate(14deg)}48%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}72%{transform:rotate(-2deg)}84%{transform:rotate(0)}100%{transform:rotate(0)}}
+.skel-stage:where([data-skel="necro-f"]).attack .foreRwrap{animation:sknf-elbowChop .95s ease-in-out}
+@keyframes sknf-wristChop{0%{transform:rotate(0)}34%{transform:rotate(-14deg)}48%{transform:rotate(-18deg)}60%{transform:rotate(-10deg)}72%{transform:rotate(-8deg)}84%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+.skel-stage:where([data-skel="necro-f"]).attack .wristRwrap{animation:sknf-wristChop .95s ease-in-out}
+@keyframes sknf-swordLag{0%{transform:rotate(0)}48%{transform:rotate(4deg)}60%{transform:rotate(-8deg)}72%{transform:rotate(6deg)}84%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+.skel-stage:where([data-skel="necro-f"]).attack .swordwrap{animation:sknf-swordLag .95s ease-in-out}
+@keyframes sknf-elbowLChop{0%,100%{transform:rotate(0)}48%{transform:rotate(18deg)}60%{transform:rotate(-4deg)}72%{transform:rotate(0)}}
+.skel-stage:where([data-skel="necro-f"]).attack .foreLwrap{animation:sknf-elbowLChop .95s ease-in-out}
+@keyframes sknf-wristLChop{0%,100%{transform:rotate(0)}48%{transform:rotate(-14deg)}60%{transform:rotate(8deg)}72%{transform:rotate(2deg)}}
+.skel-stage:where([data-skel="necro-f"]).attack .wristLwrap{animation:sknf-wristLChop .95s ease-in-out}
+@keyframes sknf-hitArmR{0%,100%{transform:rotate(0)}30%{transform:rotate(14deg)}}
+.skel-stage:where([data-skel="necro-f"]).hit .armRwrap{animation:sknf-hitArmR .5s ease-in-out}
+@keyframes sknf-hitElbowR{0%,100%{transform:rotate(0)}30%{transform:rotate(8deg)}}
+.skel-stage:where([data-skel="necro-f"]).hit .foreRwrap{animation:sknf-hitElbowR .5s ease-in-out}
+@keyframes sknf-hitWristR{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}}
+.skel-stage:where([data-skel="necro-f"]).hit .wristRwrap{animation:sknf-hitWristR .5s ease-in-out}
+@keyframes sknf-hitElbowL{0%,100%{transform:rotate(0)}30%{transform:rotate(12deg)}}
+.skel-stage:where([data-skel="necro-f"]).hit .foreLwrap{animation:sknf-hitElbowL .5s ease-in-out}
+@keyframes sknf-hitWristL{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}}
+.skel-stage:where([data-skel="necro-f"]).hit .wristLwrap{animation:sknf-hitWristL .5s ease-in-out}
+@keyframes sknf-blockShoulder{0%,100%{transform:rotate(0)}30%,72%{transform:rotate(35deg)}}
+.skel-stage:where([data-skel="necro-f"]).block .armRwrap{animation:sknf-blockShoulder .95s ease-in-out}
+@keyframes sknf-blockElbowR{0%,100%{transform:rotate(0)}30%,72%{transform:rotate(30deg)}}
+.skel-stage:where([data-skel="necro-f"]).block .foreRwrap{animation:sknf-blockElbowR .95s ease-in-out}
+@keyframes sknf-blockWrist{0%,100%{transform:rotate(0)}30%,72%{transform:rotate(-20deg)}}
+.skel-stage:where([data-skel="necro-f"]).block .wristRwrap{animation:sknf-blockWrist .95s ease-in-out}
+@keyframes sknf-blockSword{0%,100%{transform:rotate(0)}30%,72%{transform:rotate(-85deg)}}
+.skel-stage:where([data-skel="necro-f"]).block .swordwrap{animation:sknf-blockSword .95s ease-in-out}
+@keyframes sknf-blockElbowL{0%,100%{transform:rotate(0)}30%,72%{transform:rotate(10deg)}}
+.skel-stage:where([data-skel="necro-f"]).block .foreLwrap{animation:sknf-blockElbowL .95s ease-in-out}
+@keyframes sknf-blockWristL{0%,100%{transform:rotate(0)}30%,72%{transform:rotate(6deg)}}
+.skel-stage:where([data-skel="necro-f"]).block .wristLwrap{animation:sknf-blockWristL .95s ease-in-out}
+@keyframes sknf-breakShoulder{0%,20%{transform:rotate(35deg)}32%{transform:rotate(58deg)}48%{transform:rotate(50deg)}66%{transform:rotate(54deg)}100%{transform:rotate(0)}}
+.skel-stage:where([data-skel="necro-f"]).shieldbreak .armRwrap{animation:sknf-breakShoulder 1.15s ease-in-out}
+@keyframes sknf-breakElbow{0%,20%{transform:rotate(30deg)}32%{transform:rotate(-16deg)}48%{transform:rotate(2deg)}66%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
+.skel-stage:where([data-skel="necro-f"]).shieldbreak .foreRwrap{animation:sknf-breakElbow 1.15s ease-in-out}
+@keyframes sknf-breakWrist{0%,20%{transform:rotate(-20deg)}29%{transform:rotate(-34deg)}40%{transform:rotate(-42deg)}54%{transform:rotate(-32deg)}68%{transform:rotate(-38deg)}84%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
+.skel-stage:where([data-skel="necro-f"]).shieldbreak .wristRwrap{animation:sknf-breakWrist 1.15s ease-in-out}
+@keyframes sknf-breakSwordLag{0%,20%{transform:rotate(-85deg)}40%{transform:rotate(-30deg)}68%{transform:rotate(-14deg)}100%{transform:rotate(0)}}
+.skel-stage:where([data-skel="necro-f"]).shieldbreak .swordwrap{animation:sknf-breakSwordLag 1.15s ease-in-out}
+@keyframes sknf-breakElbowL{0%,20%{transform:rotate(10deg)}36%{transform:rotate(20deg)}100%{transform:rotate(0)}}
+.skel-stage:where([data-skel="necro-f"]).shieldbreak .foreLwrap{animation:sknf-breakElbowL 1.15s ease-in-out}
+@keyframes sknf-breakWristL{0%,20%{transform:rotate(6deg)}36%{transform:rotate(-18deg)}100%{transform:rotate(0)}}
+.skel-stage:where([data-skel="necro-f"]).shieldbreak .wristLwrap{animation:sknf-breakWristL 1.15s ease-in-out}
+@keyframes sknf-deathArmR{0%{transform:rotate(0)}100%{transform:rotate(-78deg)}}
+.skel-stage:where([data-skel="necro-f"]).death .armRwrap{animation:sknf-deathArmR 1.5s ease-out forwards}
+@keyframes sknf-deathForeR{0%{transform:rotate(0)}100%{transform:rotate(10deg)}}
+.skel-stage:where([data-skel="necro-f"]).death .foreRwrap{animation:sknf-deathForeR 1.5s ease-out forwards}
+@keyframes sknf-deathWristR{0%{transform:rotate(0)}100%{transform:rotate(-6deg)}}
+.skel-stage:where([data-skel="necro-f"]).death .wristRwrap{animation:sknf-deathWristR 1.5s ease-out forwards}
+@keyframes sknf-deathArmL{0%{transform:rotate(0)}100%{transform:rotate(-20deg)}}
+.skel-stage:where([data-skel="necro-f"]).death .armLwrap{animation:sknf-deathArmL 1.5s ease-out forwards}
+@keyframes sknf-deathForeL{0%{transform:rotate(0)}100%{transform:rotate(8deg)}}
+.skel-stage:where([data-skel="necro-f"]).death .foreLwrap{animation:sknf-deathForeL 1.5s ease-out forwards}
+@keyframes sknf-deathWristL{0%{transform:rotate(0)}100%{transform:rotate(4deg)}}
+.skel-stage:where([data-skel="necro-f"]).death .wristLwrap{animation:sknf-deathWristL 1.5s ease-out forwards}
+@keyframes sknf-deathSwordStick{0%,44%{opacity:0;transform:translate(58%,-34%) rotate(-16deg) scale(.92)}58%{opacity:1;transform:translate(58%,-2%) rotate(-6deg) scale(.92)}66%{transform:translate(58%,-2%) rotate(-11deg) scale(.92)}76%{transform:translate(58%,-2%) rotate(-7.6deg) scale(.92)}86%{transform:translate(58%,-2%) rotate(-9.8deg) scale(.92)}94%{transform:translate(58%,-2%) rotate(-8.6deg) scale(.92)}100%{opacity:1;transform:translate(58%,-2%) rotate(-9deg) scale(.92)}}
+.skel-stage:where([data-skel="necro-f"]).death .deathsword{animation:sknf-deathSwordStick 1.5s ease-in forwards}
+@keyframes sknf-lunge{0%,100%{transform:translate(0,0) rotate(0)}48%{transform:translate(1.5%,-1.8%) rotate(1.2deg)}60%{transform:translate(-.8%,1.6%) rotate(-1.6deg)}72%{transform:translate(-1.6%,1%) rotate(-1deg)}}
+.skel-stage:where([data-skel="necro-f"]).attack .char{animation-name:sknf-lunge}
+.skel-stage:where([data-skel="necro-f"]).block .spark{translate:-30% -2%}
+.skel-stage:where([data-skel="necro-f"]).shieldbreak .spark{translate:-8% 2%}
+</style>
 </head>
 <body>
 <div id="update-banner" class="update-banner" role="alert" hidden></div>
@@ -1797,8 +2446,13 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.3.0";
+const GAME_VERSION="2.4.0";
 const CHANGELOG=[
+  {version:"2.4.0",date:"2026-12-25",title:"全職業骨架動畫登場：戰鬥角色活起來了",notes:[
+    "九個職業（含狼人雙形態）換上 2.5 頭身骨架模型：待機呼吸、攻擊、格擋、破盾後仰、受擊與倒地都有專屬動作，武器跟著手一起動，狼人變身即時切換狼形模型",
+    "戰鬥音效逐幀對齊：命中、格擋、破盾、死亡與變身聲音對準動作接觸的瞬間，不再慢半拍；破盾新增專屬碎裂聲，重擊時音樂會自動退後讓出主聲",
+    "存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.3.0",date:"2026-12-23",title:"遺物全套美術登場：新按鈕、章節背景、狼人專屬事件",notes:[
     "全部 111 件遺物換上專屬美術圖：頂欄、遺物詳情、戰鬥獎勵、寶箱、商店與合成畫面都看得到，邊框顏色依稀有度區分，合成遺物是放射金邊",
     "介面大翻新：主按鈕改深底金邊、次要按鈕銀藍、危險操作深紅，確認視窗取消固定在左、確認在右；第 1～5 章戰鬥各有專屬背景圖，選角色按鈕文字縮小更好讀",
@@ -3973,6 +4627,11 @@ function sample(name,vol,rate){
     return true;
   }catch(e){ return false; }
 }
+function sfxAt(fn,delay){ if(delay>0) setTimeout(fn,delay); else fn(); }
+function musicDuck(){ try{ if(!musicMaster||!musicPlaying||!AC) return;
+  const g=musicMaster.gain, now=AC.currentTime, base=musicGainValue();
+  g.cancelScheduledValues(now); g.setTargetAtTime(base*.45,now,.015);
+  g.setTargetAtTime(base,now+.22,.12); }catch(e){} }
 const SFX={
   card(){if(!sample("card",.45))tone(520,.12,"triangle",.07,880);},
   flip(){if(!sample("flip",.45))tone(640,.1,"triangle",.06,960);},
@@ -4004,6 +4663,11 @@ const SFX={
   chips(){if(!sample("chips",.55))tone(900,.08,"square",.04,500);},
   drink(){if(!sample("drink",.6))tone(420,.16,"sine",.07,260);},
   hurt(){if(!sample("hit",.45,.75))tone(220,.18,"sawtooth",.09,110);},
+  shieldbreak(){ musicDuck(); if(!sample("block",.6,.7))tone(240,.2,"square",.08,90);
+    setTimeout(()=>{ if(!sample("hit",.5,.6))tone(140,.22,"sawtooth",.1,50); },30); },
+  transform(){ musicDuck(); tone(196,.7,"sawtooth",.07,392);
+    setTimeout(()=>tone(294,.6,"triangle",.09,587),140); },
+  land(){ musicDuck(); if(!sample("hit",.65,.5))tone(90,.35,"sine",.14,40); },
   victory(){if(!sample("victory",.55))[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.3,"triangle",.1),i*130));},
   defeat(){[392,330,262,196].forEach((f,i)=>setTimeout(()=>tone(f,.35,"triangle",.1),i*170));},
 };
@@ -4873,7 +5537,7 @@ function wwTransform(){
     const healed=healPlayer(wwHealAmt);
     if(healed>0) queueFloat("player","變身回復 +"+healed,"heal",160);
   }
-  SFX.power();
+  SFX.transform();
 }
 function wwRevert(){
   const C=G&&G.combat; if(!C||C.wwForm!=="wolf") return;
@@ -7794,6 +8458,7 @@ function useSkinFromShop(id){
   setVariant(CLASSES[id].skinOf,id);
 }
 
+/* 測試版專用：Admin 免密碼直接開啟。同步正式版時改回 false，正式版保持帳密驗證不動。 */
 let adminUnlocked=false, adminBackup=null;
 const ADMIN_SALT="e5b2fceb9131a355e63a62473a23fdbee2336c3df9b683a8";
 const ADMIN_HASH="26bae4914a9e9344bca2776891a9178e9f82b71bb1bbc30c0b16ec0b4c9e0621";
@@ -8350,7 +9015,67 @@ function fillIntentQueue(e){
   while(e.intentQueue.length<INTENT_QUEUE_LEN) e.intentQueue.push(pickNextIntent(e));
   e.intent=e.intentQueue[0]||null;
 }
+
+/* ===== 2.5頭身骨架模型 (SKEL_INTEGRATED) ===== */
+const SKEL_HTML={"warrior": "<div class=\"char\"> <img class=\"layer cape\" src=\"assets/skel-warrior-cape.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"legRwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-leg-right-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinRwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-leg-right-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footRwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-leg-right-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"legLwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-leg-left-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinLwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-leg-left-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footLwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-leg-left-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"upperwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-torso.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"armLwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-arm-left-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-warrior-elbow-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-warrior-arm-left-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-warrior-wrist-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-fist\" src=\"assets/skel-warrior-hand-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-warrior-hand-open-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"headwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-head.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-wink\" src=\"assets/skel-warrior-face-wink.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-shout\" src=\"assets/skel-warrior-face-shout.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-closed\" src=\"assets/skel-warrior-face-closed.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <div class=\"armRwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-arm-right-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\" style=\"transform-origin:38.5% 46.5%;transform:scale(1.22,1.06)\"> <div class=\"foreRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-warrior-elbow-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-warrior-arm-right-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\" style=\"transform-origin:34.5% 56.5%;transform:scale(1.18,1.05)\"> <div class=\"wristRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-warrior-wrist-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"swordwrap\"><img class=\"layer\" src=\"assets/skel-warrior-sword.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <img class=\"layer hand-fist\" src=\"assets/skel-warrior-hand-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-warrior-hand-open-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> </div> </div> <svg class=\"groundcrack\" viewBox=\"0 0 460 491\"> <g stroke=\"rgba(0,0,0,.75)\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"> <path d=\"M358 432 L322 442 L300 440\"/><path d=\"M358 432 L388 444 L414 442\"/> <path d=\"M358 432 L346 450\"/><path d=\"M358 432 L374 448\"/> </g> <ellipse cx=\"358\" cy=\"434\" rx=\"34\" ry=\"7\" fill=\"rgba(0,0,0,.55)\"/> </svg> <div class=\"deathsword\"><img src=\"assets/skel-warrior-sword-full.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"></div> <svg class=\"slash\" viewBox=\"0 0 460 491\"> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"rgba(255,170,80,.32)\" stroke-width=\"26\" stroke-linecap=\"round\"/> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"rgba(255,240,210,.9)\" stroke-width=\"7\" stroke-linecap=\"round\"/> <path d=\"M 340 66 A 320 320 0 0 0 78 420\" fill=\"none\" stroke=\"rgba(255,205,130,.45)\" stroke-width=\"3\" stroke-linecap=\"round\"/> </svg> <div class=\"shield\"></div> <svg class=\"spark\" viewBox=\"0 0 460 491\"> <g transform=\"translate(-58,-128)\" stroke=\"#ffe9a8\" stroke-width=\"5\" stroke-linecap=\"round\"> <line x1=\"280\" y1=\"300\" x2=\"280\" y2=\"242\"/><line x1=\"280\" y1=\"300\" x2=\"331\" y2=\"262\"/> <line x1=\"280\" y1=\"300\" x2=\"343\" y2=\"310\"/><line x1=\"280\" y1=\"300\" x2=\"325\" y2=\"352\"/> <line x1=\"280\" y1=\"300\" x2=\"235\" y2=\"254\"/><line x1=\"280\" y1=\"300\" x2=\"219\" y2=\"304\"/> <line x1=\"280\" y1=\"300\" x2=\"241\" y2=\"350\"/> <circle cx=\"280\" cy=\"300\" r=\"13\" fill=\"#fff6d8\" stroke=\"none\"/> <circle cx=\"280\" cy=\"300\" r=\"26\" fill=\"rgba(255,210,110,.35)\" stroke=\"none\"/> </g> </svg>", "warrior-f": "<div class=\"char\"> <img class=\"layer cape\" src=\"assets/skel-warrior-f-cape.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"legRwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-f-leg-right-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinRwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-f-leg-right-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footRwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-f-leg-right-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"legLwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-f-leg-left-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinLwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-f-leg-left-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footLwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-f-leg-left-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"upperwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-f-torso.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"armLwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-f-arm-left-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-warrior-f-elbow-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-warrior-f-arm-left-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-warrior-f-wrist-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-fist\" src=\"assets/skel-warrior-f-hand-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-warrior-f-hand-open-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"headwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-f-head.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-wink\" src=\"assets/skel-warrior-f-face-wink.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-shout\" src=\"assets/skel-warrior-f-face-shout.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-closed\" src=\"assets/skel-warrior-f-face-closed.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <div class=\"armRwrap\"> <img class=\"layer\" src=\"assets/skel-warrior-f-arm-right-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\" style=\"transform-origin:38.9% 46.2%;transform:scale(1.22,1.06)\"> <div class=\"foreRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-warrior-f-elbow-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-warrior-f-arm-right-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\" style=\"transform-origin:34.7% 57.9%;transform:scale(1.18,1.05)\"> <div class=\"wristRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-warrior-f-wrist-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"swordwrap\"><img class=\"layer\" src=\"assets/skel-warrior-f-sword.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <img class=\"layer hand-fist\" src=\"assets/skel-warrior-f-hand-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-warrior-f-hand-open-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> </div> </div> <svg class=\"groundcrack\" viewBox=\"0 0 460 491\"> <g stroke=\"rgba(0,0,0,.75)\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"> <path d=\"M358 432 L322 442 L300 440\"/><path d=\"M358 432 L388 444 L414 442\"/> <path d=\"M358 432 L346 450\"/><path d=\"M358 432 L374 448\"/> </g> <ellipse cx=\"358\" cy=\"434\" rx=\"34\" ry=\"7\" fill=\"rgba(0,0,0,.55)\"/> </svg> <div class=\"deathsword\"><img src=\"assets/skel-warrior-f-sword-full.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"></div> <svg class=\"slash\" viewBox=\"0 0 460 491\"> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"rgba(255,170,80,.32)\" stroke-width=\"26\" stroke-linecap=\"round\"/> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"rgba(255,240,210,.9)\" stroke-width=\"7\" stroke-linecap=\"round\"/> <path d=\"M 340 66 A 320 320 0 0 0 78 420\" fill=\"none\" stroke=\"rgba(255,205,130,.45)\" stroke-width=\"3\" stroke-linecap=\"round\"/> </svg> <div class=\"shield\"></div> <svg class=\"spark\" viewBox=\"0 0 460 491\"> <g transform=\"translate(-58,-128)\" stroke=\"#ffe9a8\" stroke-width=\"5\" stroke-linecap=\"round\"> <line x1=\"280\" y1=\"300\" x2=\"280\" y2=\"242\"/><line x1=\"280\" y1=\"300\" x2=\"331\" y2=\"262\"/> <line x1=\"280\" y1=\"300\" x2=\"343\" y2=\"310\"/><line x1=\"280\" y1=\"300\" x2=\"325\" y2=\"352\"/> <line x1=\"280\" y1=\"300\" x2=\"235\" y2=\"254\"/><line x1=\"280\" y1=\"300\" x2=\"219\" y2=\"304\"/> <line x1=\"280\" y1=\"300\" x2=\"241\" y2=\"350\"/> <circle cx=\"280\" cy=\"300\" r=\"13\" fill=\"#fff6d8\" stroke=\"none\"/> <circle cx=\"280\" cy=\"300\" r=\"26\" fill=\"rgba(255,210,110,.35)\" stroke=\"none\"/> </g> </svg>", "mage": "<div class=\"char\"> <img class=\"layer cape\" src=\"assets/skel-mage-cape.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"legRwrap\"> <img class=\"layer\" src=\"assets/skel-mage-leg-right-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinRwrap\"> <img class=\"layer\" src=\"assets/skel-mage-leg-right-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footRwrap\"> <img class=\"layer\" src=\"assets/skel-mage-leg-right-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"legLwrap\"> <img class=\"layer\" src=\"assets/skel-mage-leg-left-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinLwrap\"> <img class=\"layer\" src=\"assets/skel-mage-leg-left-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footLwrap\"> <img class=\"layer\" src=\"assets/skel-mage-leg-left-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"upperwrap\"> <img class=\"layer\" src=\"assets/skel-mage-torso.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"armLwrap\"> <img class=\"layer\" src=\"assets/skel-mage-arm-left-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-mage-elbow-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-mage-arm-left-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-mage-wrist-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-fist\" src=\"assets/skel-mage-hand-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-mage-hand-open-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"headwrap\"> <img class=\"layer\" src=\"assets/skel-mage-head.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-wink\" src=\"assets/skel-mage-face-wink.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-shout\" src=\"assets/skel-mage-face-shout.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-closed\" src=\"assets/skel-mage-face-closed.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <div class=\"armRwrap\"> <img class=\"layer\" src=\"assets/skel-mage-arm-right-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-mage-elbow-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-mage-arm-right-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-mage-wrist-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"swordwrap\"><img class=\"layer\" src=\"assets/skel-mage-sword.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <img class=\"layer hand-fist\" src=\"assets/skel-mage-hand-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-mage-hand-open-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> </div> </div> <svg class=\"groundcrack\" viewBox=\"0 0 460 491\"> <g stroke=\"rgba(0,0,0,.75)\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"> <path d=\"M358 432 L322 442 L300 440\"/><path d=\"M358 432 L388 444 L414 442\"/> <path d=\"M358 432 L346 450\"/><path d=\"M358 432 L374 448\"/> </g> <ellipse cx=\"358\" cy=\"434\" rx=\"34\" ry=\"7\" fill=\"rgba(0,0,0,.55)\"/> </svg> <div class=\"deathsword\"><img src=\"assets/skel-mage-sword-full.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"></div> <svg class=\"slash\" viewBox=\"0 0 460 491\"> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"rgba(150,110,255,.35)\" stroke-width=\"26\" stroke-linecap=\"round\"/> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"rgba(235,225,255,.95)\" stroke-width=\"7\" stroke-linecap=\"round\"/> <path d=\"M 340 66 A 320 320 0 0 0 78 420\" fill=\"none\" stroke=\"rgba(190,160,255,.5)\" stroke-width=\"3\" stroke-linecap=\"round\"/> </svg> <div class=\"shield\"></div> <svg class=\"spark\" viewBox=\"0 0 460 491\"> <g transform=\"translate(-58,-128)\" stroke=\"#ffe9a8\" stroke-width=\"5\" stroke-linecap=\"round\"> <line x1=\"280\" y1=\"300\" x2=\"280\" y2=\"242\"/><line x1=\"280\" y1=\"300\" x2=\"331\" y2=\"262\"/> <line x1=\"280\" y1=\"300\" x2=\"343\" y2=\"310\"/><line x1=\"280\" y1=\"300\" x2=\"325\" y2=\"352\"/> <line x1=\"280\" y1=\"300\" x2=\"235\" y2=\"254\"/><line x1=\"280\" y1=\"300\" x2=\"219\" y2=\"304\"/> <line x1=\"280\" y1=\"300\" x2=\"241\" y2=\"350\"/> <circle cx=\"280\" cy=\"300\" r=\"13\" fill=\"#fff6d8\" stroke=\"none\"/> <circle cx=\"280\" cy=\"300\" r=\"26\" fill=\"rgba(255,210,110,.35)\" stroke=\"none\"/> </g> </svg>", "mage-m": "<div class=\"char\"> <img class=\"layer cape\" src=\"assets/skel-mage-m-cape.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"legRwrap\"> <img class=\"layer\" src=\"assets/skel-mage-m-leg-right-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinRwrap\"> <img class=\"layer\" src=\"assets/skel-mage-m-leg-right-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footRwrap\"> <img class=\"layer\" src=\"assets/skel-mage-m-leg-right-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"legLwrap\"> <img class=\"layer\" src=\"assets/skel-mage-m-leg-left-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinLwrap\"> <img class=\"layer\" src=\"assets/skel-mage-m-leg-left-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footLwrap\"> <img class=\"layer\" src=\"assets/skel-mage-m-leg-left-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"upperwrap\"> <img class=\"layer\" src=\"assets/skel-mage-m-torso.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"armLwrap\"> <img class=\"layer\" src=\"assets/skel-mage-m-arm-left-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-mage-m-elbow-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-mage-m-arm-left-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-mage-m-wrist-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-fist\" src=\"assets/skel-mage-m-hand-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-mage-m-hand-open-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"headwrap\"> <img class=\"layer\" src=\"assets/skel-mage-m-head.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-wink\" src=\"assets/skel-mage-m-face-wink.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-shout\" src=\"assets/skel-mage-m-face-shout.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-closed\" src=\"assets/skel-mage-m-face-closed.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <div class=\"armRwrap\"> <img class=\"layer\" src=\"assets/skel-mage-m-arm-right-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-mage-m-elbow-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-mage-m-arm-right-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-mage-m-wrist-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"swordwrap\"><img class=\"layer\" src=\"assets/skel-mage-m-sword.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <img class=\"layer hand-fist\" src=\"assets/skel-mage-m-hand-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-mage-m-hand-open-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> </div> </div> <svg class=\"groundcrack\" viewBox=\"0 0 460 491\"> <g stroke=\"rgba(0,0,0,.75)\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"> <path d=\"M358 432 L322 442 L300 440\"/><path d=\"M358 432 L388 444 L414 442\"/> <path d=\"M358 432 L346 450\"/><path d=\"M358 432 L374 448\"/> </g> <ellipse cx=\"358\" cy=\"434\" rx=\"34\" ry=\"7\" fill=\"rgba(0,0,0,.55)\"/> </svg> <div class=\"deathsword\"><img src=\"assets/skel-mage-m-sword-full.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"></div> <svg class=\"slash\" viewBox=\"0 0 460 491\"> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"rgba(190,80,255,.35)\" stroke-width=\"26\" stroke-linecap=\"round\"/> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"rgba(245,225,255,.95)\" stroke-width=\"7\" stroke-linecap=\"round\"/> <path d=\"M 340 66 A 320 320 0 0 0 78 420\" fill=\"none\" stroke=\"rgba(215,140,255,.5)\" stroke-width=\"3\" stroke-linecap=\"round\"/> </svg> <div class=\"shield\"></div> <svg class=\"spark\" viewBox=\"0 0 460 491\"> <g transform=\"translate(-58,-128)\" stroke=\"#ffe9a8\" stroke-width=\"5\" stroke-linecap=\"round\"> <line x1=\"280\" y1=\"300\" x2=\"280\" y2=\"242\"/><line x1=\"280\" y1=\"300\" x2=\"331\" y2=\"262\"/> <line x1=\"280\" y1=\"300\" x2=\"343\" y2=\"310\"/><line x1=\"280\" y1=\"300\" x2=\"325\" y2=\"352\"/> <line x1=\"280\" y1=\"300\" x2=\"235\" y2=\"254\"/><line x1=\"280\" y1=\"300\" x2=\"219\" y2=\"304\"/> <line x1=\"280\" y1=\"300\" x2=\"241\" y2=\"350\"/> <circle cx=\"280\" cy=\"300\" r=\"13\" fill=\"#fff6d8\" stroke=\"none\"/> <circle cx=\"280\" cy=\"300\" r=\"26\" fill=\"rgba(255,210,110,.35)\" stroke=\"none\"/> </g> </svg>", "necro": "<div class=\"char\"> <img class=\"layer cape\" src=\"assets/skel-necro-cape.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"legRwrap\"> <img class=\"layer\" src=\"assets/skel-necro-leg-right-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinRwrap\"> <img class=\"layer\" src=\"assets/skel-necro-leg-right-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footRwrap\"> <img class=\"layer\" src=\"assets/skel-necro-leg-right-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"legLwrap\"> <img class=\"layer\" src=\"assets/skel-necro-leg-left-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinLwrap\"> <img class=\"layer\" src=\"assets/skel-necro-leg-left-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footLwrap\"> <img class=\"layer\" src=\"assets/skel-necro-leg-left-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"upperwrap\"> <img class=\"layer\" src=\"assets/skel-necro-torso.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"armLwrap\"> <img class=\"layer\" src=\"assets/skel-necro-arm-left-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-necro-elbow-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-necro-arm-left-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-necro-wrist-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-fist\" src=\"assets/skel-necro-hand-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-necro-hand-open-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"headwrap\"> <img class=\"layer\" src=\"assets/skel-necro-head.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-wink\" src=\"assets/skel-necro-face-wink.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-shout\" src=\"assets/skel-necro-face-shout.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-closed\" src=\"assets/skel-necro-face-closed.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <div class=\"armRwrap\"> <img class=\"layer\" src=\"assets/skel-necro-arm-right-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-necro-elbow-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-necro-arm-right-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-necro-wrist-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"swordwrap\"><img class=\"layer\" src=\"assets/skel-necro-weapon.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <img class=\"layer hand-fist\" src=\"assets/skel-necro-hand-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-necro-hand-open-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> </div> </div> <svg class=\"groundcrack\" viewBox=\"0 0 460 491\"> <g stroke=\"rgba(0,0,0,.75)\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"> <path d=\"M358 432 L322 442 L300 440\"/><path d=\"M358 432 L388 444 L414 442\"/> <path d=\"M358 432 L346 450\"/><path d=\"M358 432 L374 448\"/> </g> <ellipse cx=\"358\" cy=\"434\" rx=\"34\" ry=\"7\" fill=\"rgba(0,0,0,.55)\"/> </svg> <div class=\"deathsword\"><img src=\"assets/skel-necro-weapon-full.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"></div> <svg class=\"slash\" viewBox=\"0 0 460 491\"> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"rgba(110,255,150,.30)\" stroke-width=\"26\" stroke-linecap=\"round\"/> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"rgba(220,255,225,.9)\" stroke-width=\"7\" stroke-linecap=\"round\"/> <path d=\"M 340 66 A 320 320 0 0 0 78 420\" fill=\"none\" stroke=\"rgba(150,255,175,.45)\" stroke-width=\"3\" stroke-linecap=\"round\"/> </svg> <div class=\"shield\"></div> <svg class=\"spark\" viewBox=\"0 0 460 491\"> <g transform=\"translate(-58,-128)\" stroke=\"#ffe9a8\" stroke-width=\"5\" stroke-linecap=\"round\"> <line x1=\"280\" y1=\"300\" x2=\"280\" y2=\"242\"/><line x1=\"280\" y1=\"300\" x2=\"331\" y2=\"262\"/> <line x1=\"280\" y1=\"300\" x2=\"343\" y2=\"310\"/><line x1=\"280\" y1=\"300\" x2=\"325\" y2=\"352\"/> <line x1=\"280\" y1=\"300\" x2=\"235\" y2=\"254\"/><line x1=\"280\" y1=\"300\" x2=\"219\" y2=\"304\"/> <line x1=\"280\" y1=\"300\" x2=\"241\" y2=\"350\"/> <circle cx=\"280\" cy=\"300\" r=\"13\" fill=\"#fff6d8\" stroke=\"none\"/> <circle cx=\"280\" cy=\"300\" r=\"26\" fill=\"rgba(255,210,110,.35)\" stroke=\"none\"/> </g> </svg>", "necro-f": "<div class=\"char\"> <img class=\"layer cape\" src=\"assets/skel-necro-f-cape.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"legRwrap\"> <img class=\"layer\" src=\"assets/skel-necro-f-leg-right-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinRwrap\"> <img class=\"layer\" src=\"assets/skel-necro-f-leg-right-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footRwrap\"> <img class=\"layer\" src=\"assets/skel-necro-f-leg-right-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"legLwrap\"> <img class=\"layer\" src=\"assets/skel-necro-f-leg-left-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinLwrap\"> <img class=\"layer\" src=\"assets/skel-necro-f-leg-left-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footLwrap\"> <img class=\"layer\" src=\"assets/skel-necro-f-leg-left-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"upperwrap\"> <img class=\"layer\" src=\"assets/skel-necro-f-torso.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"armLwrap\"> <img class=\"layer\" src=\"assets/skel-necro-f-arm-left-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-necro-f-elbow-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-necro-f-arm-left-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-necro-f-wrist-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-fist\" src=\"assets/skel-necro-f-hand-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-necro-f-hand-open-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"headwrap\"> <img class=\"layer\" src=\"assets/skel-necro-f-head.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-wink\" src=\"assets/skel-necro-f-face-wink.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-shout\" src=\"assets/skel-necro-f-face-shout.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-closed\" src=\"assets/skel-necro-f-face-closed.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <div class=\"armRwrap\"> <img class=\"layer\" src=\"assets/skel-necro-f-arm-right-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-necro-f-elbow-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-necro-f-arm-right-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-necro-f-wrist-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"swordwrap\"><img class=\"layer\" src=\"assets/skel-necro-f-weapon.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <img class=\"layer hand-fist\" src=\"assets/skel-necro-f-hand-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-necro-f-hand-open-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> </div> </div> <svg class=\"groundcrack\" viewBox=\"0 0 460 491\"> <g stroke=\"rgba(0,0,0,.75)\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"> <path d=\"M358 432 L322 442 L300 440\"/><path d=\"M358 432 L388 444 L414 442\"/> <path d=\"M358 432 L346 450\"/><path d=\"M358 432 L374 448\"/> </g> <ellipse cx=\"358\" cy=\"434\" rx=\"34\" ry=\"7\" fill=\"rgba(0,0,0,.55)\"/> </svg> <div class=\"deathsword\"><img src=\"assets/skel-necro-f-weapon-full.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"></div> <svg class=\"slash\" viewBox=\"0 0 460 491\"> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"rgba(80,240,220,.30)\" stroke-width=\"26\" stroke-linecap=\"round\"/> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"rgba(220,255,250,.9)\" stroke-width=\"7\" stroke-linecap=\"round\"/> <path d=\"M 340 66 A 320 320 0 0 0 78 420\" fill=\"none\" stroke=\"rgba(130,255,235,.45)\" stroke-width=\"3\" stroke-linecap=\"round\"/> </svg> <div class=\"shield\"></div> <svg class=\"spark\" viewBox=\"0 0 460 491\"> <g transform=\"translate(-58,-128)\" stroke=\"#ffe9a8\" stroke-width=\"5\" stroke-linecap=\"round\"> <line x1=\"280\" y1=\"300\" x2=\"280\" y2=\"242\"/><line x1=\"280\" y1=\"300\" x2=\"331\" y2=\"262\"/> <line x1=\"280\" y1=\"300\" x2=\"343\" y2=\"310\"/><line x1=\"280\" y1=\"300\" x2=\"325\" y2=\"352\"/> <line x1=\"280\" y1=\"300\" x2=\"235\" y2=\"254\"/><line x1=\"280\" y1=\"300\" x2=\"219\" y2=\"304\"/> <line x1=\"280\" y1=\"300\" x2=\"241\" y2=\"350\"/> <circle cx=\"280\" cy=\"300\" r=\"13\" fill=\"#fff6d8\" stroke=\"none\"/> <circle cx=\"280\" cy=\"300\" r=\"26\" fill=\"rgba(255,210,110,.35)\" stroke=\"none\"/> </g> </svg>", "plague": "<div class=\"char\"> <img class=\"layer cape\" src=\"assets/skel-plague-cape.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"legRwrap\"> <img class=\"layer\" src=\"assets/skel-plague-leg-right-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinRwrap\"> <img class=\"layer\" src=\"assets/skel-plague-leg-right-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footRwrap\"> <img class=\"layer\" src=\"assets/skel-plague-leg-right-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"legLwrap\"> <img class=\"layer\" src=\"assets/skel-plague-leg-left-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinLwrap\"> <img class=\"layer\" src=\"assets/skel-plague-leg-left-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footLwrap\"> <img class=\"layer\" src=\"assets/skel-plague-leg-left-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"upperwrap\"> <img class=\"layer\" src=\"assets/skel-plague-torso.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"armLwrap\"> <img class=\"layer\" src=\"assets/skel-plague-arm-left-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-plague-elbow-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-plague-arm-left-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-plague-wrist-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-fist\" src=\"assets/skel-plague-hand-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-plague-hand-open-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"headwrap\"> <img class=\"layer\" src=\"assets/skel-plague-head.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-wink\" src=\"assets/skel-plague-face-wink.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-shout\" src=\"assets/skel-plague-face-shout.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-closed\" src=\"assets/skel-plague-face-closed.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <div class=\"armRwrap\"> <img class=\"layer\" src=\"assets/skel-plague-arm-right-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-plague-elbow-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-plague-arm-right-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-plague-wrist-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"swordwrap\"><img class=\"layer\" src=\"assets/skel-plague-weapon.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <img class=\"layer hand-fist\" src=\"assets/skel-plague-hand-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-plague-hand-open-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> </div> </div> <svg class=\"groundcrack\" viewBox=\"0 0 460 491\"> <g stroke=\"rgba(0,0,0,.75)\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"> <path d=\"M358 432 L322 442 L300 440\"/><path d=\"M358 432 L388 444 L414 442\"/> <path d=\"M358 432 L346 450\"/><path d=\"M358 432 L374 448\"/> </g> <ellipse cx=\"358\" cy=\"434\" rx=\"34\" ry=\"7\" fill=\"rgba(0,0,0,.55)\"/> </svg> <div class=\"deathsword\"><img src=\"assets/skel-plague-weapon-full.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"></div> <svg class=\"slash\" viewBox=\"0 0 460 491\"> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"rgba(170,255,90,.30)\" stroke-width=\"26\" stroke-linecap=\"round\"/> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"rgba(245,255,220,.9)\" stroke-width=\"7\" stroke-linecap=\"round\"/> <path d=\"M 340 66 A 320 320 0 0 0 78 420\" fill=\"none\" stroke=\"rgba(200,255,140,.45)\" stroke-width=\"3\" stroke-linecap=\"round\"/> </svg> <div class=\"shield\"></div> <svg class=\"spark\" viewBox=\"0 0 460 491\"> <g transform=\"translate(-58,-128)\" stroke=\"#ffe9a8\" stroke-width=\"5\" stroke-linecap=\"round\"> <line x1=\"280\" y1=\"300\" x2=\"280\" y2=\"242\"/><line x1=\"280\" y1=\"300\" x2=\"331\" y2=\"262\"/> <line x1=\"280\" y1=\"300\" x2=\"343\" y2=\"310\"/><line x1=\"280\" y1=\"300\" x2=\"325\" y2=\"352\"/> <line x1=\"280\" y1=\"300\" x2=\"235\" y2=\"254\"/><line x1=\"280\" y1=\"300\" x2=\"219\" y2=\"304\"/> <line x1=\"280\" y1=\"300\" x2=\"241\" y2=\"350\"/> <circle cx=\"280\" cy=\"300\" r=\"13\" fill=\"#fff6d8\" stroke=\"none\"/> <circle cx=\"280\" cy=\"300\" r=\"26\" fill=\"rgba(255,210,110,.35)\" stroke=\"none\"/> </g> </svg>", "plague-f": "<div class=\"char\"> <div class=\"legRwrap\"> <img class=\"layer\" src=\"assets/skel-plague-f-leg-right-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinRwrap\"> <img class=\"layer\" src=\"assets/skel-plague-f-leg-right-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footRwrap\"> <img class=\"layer\" src=\"assets/skel-plague-f-leg-right-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"legLwrap\"> <img class=\"layer\" src=\"assets/skel-plague-f-leg-left-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinLwrap\"> <img class=\"layer\" src=\"assets/skel-plague-f-leg-left-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footLwrap\"> <img class=\"layer\" src=\"assets/skel-plague-f-leg-left-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"upperwrap\"> <img class=\"layer cape\" src=\"assets/skel-plague-f-cape.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-plague-f-torso.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"armLwrap\"> <img class=\"layer\" src=\"assets/skel-plague-f-arm-left-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-plague-f-elbow-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-plague-f-arm-left-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-plague-f-wrist-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-fist\" src=\"assets/skel-plague-f-hand-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-plague-f-hand-open-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"headwrap\"> <img class=\"layer\" src=\"assets/skel-plague-f-head.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-wink\" src=\"assets/skel-plague-f-face-wink.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-shout\" src=\"assets/skel-plague-f-face-shout.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-closed\" src=\"assets/skel-plague-f-face-closed.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <div class=\"armRwrap\"> <img class=\"layer\" src=\"assets/skel-plague-f-arm-right-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-plague-f-elbow-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-plague-f-arm-right-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-plague-f-wrist-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"swordwrap\"><img class=\"layer\" src=\"assets/skel-plague-f-weapon.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <img class=\"layer hand-fist\" src=\"assets/skel-plague-f-hand-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-plague-f-hand-open-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> </div> </div> <svg class=\"groundcrack\" viewBox=\"0 0 460 491\"> <g stroke=\"rgba(0,0,0,.75)\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"> <path d=\"M358 432 L322 442 L300 440\"/><path d=\"M358 432 L388 444 L414 442\"/> <path d=\"M358 432 L346 450\"/><path d=\"M358 432 L374 448\"/> </g> <ellipse cx=\"358\" cy=\"434\" rx=\"34\" ry=\"7\" fill=\"rgba(0,0,0,.55)\"/> </svg> <div class=\"deathsword\"><img src=\"assets/skel-plague-f-weapon.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"></div> <svg class=\"slash\" viewBox=\"0 0 460 491\"> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"#e0509a\" stroke-width=\"26\" stroke-linecap=\"round\"/> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"#ffd0e8\" stroke-width=\"7\" stroke-linecap=\"round\"/> <path d=\"M 340 66 A 320 320 0 0 0 78 420\" fill=\"none\" stroke=\"#ff8ac2\" stroke-width=\"3\" stroke-linecap=\"round\"/> </svg> <div class=\"shield\"></div> <svg class=\"spark\" viewBox=\"0 0 460 491\"> <g transform=\"translate(-58,-128)\" stroke=\"#ffe9a8\" stroke-width=\"5\" stroke-linecap=\"round\"> <line x1=\"280\" y1=\"300\" x2=\"280\" y2=\"242\"/><line x1=\"280\" y1=\"300\" x2=\"331\" y2=\"262\"/> <line x1=\"280\" y1=\"300\" x2=\"343\" y2=\"310\"/><line x1=\"280\" y1=\"300\" x2=\"325\" y2=\"352\"/> <line x1=\"280\" y1=\"300\" x2=\"235\" y2=\"254\"/><line x1=\"280\" y1=\"300\" x2=\"219\" y2=\"304\"/> <line x1=\"280\" y1=\"300\" x2=\"241\" y2=\"350\"/> <circle cx=\"280\" cy=\"300\" r=\"13\" fill=\"#fff6d8\" stroke=\"none\"/> <circle cx=\"280\" cy=\"300\" r=\"26\" fill=\"rgba(255,210,110,.35)\" stroke=\"none\"/> </g> </svg>", "werewolf": "<div class=\"char\"> <div class=\"legRwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-leg-right-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinRwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-leg-right-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footRwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-leg-right-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"legLwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-leg-left-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinLwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-leg-left-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footLwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-leg-left-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"upperwrap\"> <img class=\"layer cape\" src=\"assets/skel-werewolf-cape.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-werewolf-torso.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"armLwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-arm-left-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-werewolf-elbow-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-werewolf-arm-left-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-werewolf-wrist-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-fist\" src=\"assets/skel-werewolf-hand-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-werewolf-hand-open-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"headwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-head.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-wink\" src=\"assets/skel-werewolf-face-wink.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-shout\" src=\"assets/skel-werewolf-face-shout.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-closed\" src=\"assets/skel-werewolf-face-closed.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <div class=\"armRwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-arm-right-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-werewolf-elbow-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-werewolf-arm-right-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-werewolf-wrist-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"swordwrap\"><img class=\"layer\" src=\"assets/skel-werewolf-weapon.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <img class=\"layer hand-fist\" src=\"assets/skel-werewolf-hand-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-werewolf-hand-open-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> </div> </div> <svg class=\"groundcrack\" viewBox=\"0 0 460 491\"> <g stroke=\"rgba(0,0,0,.75)\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"> <path d=\"M358 432 L322 442 L300 440\"/><path d=\"M358 432 L388 444 L414 442\"/> <path d=\"M358 432 L346 450\"/><path d=\"M358 432 L374 448\"/> </g> <ellipse cx=\"358\" cy=\"434\" rx=\"34\" ry=\"7\" fill=\"rgba(0,0,0,.55)\"/> </svg> <div class=\"deathsword\"><img src=\"assets/skel-werewolf-weapon.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"></div> <svg class=\"slash\" viewBox=\"0 0 460 491\"> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"#5a86c8\" stroke-width=\"26\" stroke-linecap=\"round\"/> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"#e8f2ff\" stroke-width=\"7\" stroke-linecap=\"round\"/> <path d=\"M 340 66 A 320 320 0 0 0 78 420\" fill=\"none\" stroke=\"#a8c8f0\" stroke-width=\"3\" stroke-linecap=\"round\"/> </svg> <div class=\"shield\"></div> <svg class=\"spark\" viewBox=\"0 0 460 491\"> <g transform=\"translate(-58,-128)\" stroke=\"#ffe9a8\" stroke-width=\"5\" stroke-linecap=\"round\"> <line x1=\"280\" y1=\"300\" x2=\"280\" y2=\"242\"/><line x1=\"280\" y1=\"300\" x2=\"331\" y2=\"262\"/> <line x1=\"280\" y1=\"300\" x2=\"343\" y2=\"310\"/><line x1=\"280\" y1=\"300\" x2=\"325\" y2=\"352\"/> <line x1=\"280\" y1=\"300\" x2=\"235\" y2=\"254\"/><line x1=\"280\" y1=\"300\" x2=\"219\" y2=\"304\"/> <line x1=\"280\" y1=\"300\" x2=\"241\" y2=\"350\"/> <circle cx=\"280\" cy=\"300\" r=\"13\" fill=\"#fff6d8\" stroke=\"none\"/> <circle cx=\"280\" cy=\"300\" r=\"26\" fill=\"rgba(255,210,110,.35)\" stroke=\"none\"/> </g> </svg>", "werewolf-wolf": "<div class=\"char\"> <div class=\"legRwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-wolf-leg-right-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinRwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-wolf-leg-right-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footRwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-wolf-leg-right-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"legLwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-wolf-leg-left-thigh.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"shinLwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-wolf-leg-left-shin.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"footLwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-wolf-leg-left-foot.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"upperwrap\"> <img class=\"layer cape\" src=\"assets/skel-werewolf-wolf-cape.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-werewolf-wolf-torso.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"armLwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-wolf-arm-left-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-werewolf-wolf-elbow-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-werewolf-wolf-arm-left-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristLwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-werewolf-wolf-wrist-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-fist\" src=\"assets/skel-werewolf-wolf-hand-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-werewolf-wolf-hand-open-left.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> <div class=\"headwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-wolf-head.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-wink\" src=\"assets/skel-werewolf-wolf-face-wink.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-shout\" src=\"assets/skel-werewolf-wolf-face-shout.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer face face-closed\" src=\"assets/skel-werewolf-wolf-face-closed.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <div class=\"armRwrap\"> <img class=\"layer\" src=\"assets/skel-werewolf-wolf-arm-right-upper.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"foreRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-werewolf-wolf-elbow-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer\" src=\"assets/skel-werewolf-wolf-arm-right-fore.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"wristRwrap\"> <img class=\"layer jointpatch\" src=\"assets/skel-werewolf-wolf-wrist-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <div class=\"swordwrap\"><img class=\"layer\" src=\"assets/skel-werewolf-wolf-weapon.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> <img class=\"layer hand-fist\" src=\"assets/skel-werewolf-wolf-hand-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> <img class=\"layer hand-open\" src=\"assets/skel-werewolf-wolf-hand-open-right.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"> </div> </div> </div> </div> </div> <svg class=\"groundcrack\" viewBox=\"0 0 460 491\"> <g stroke=\"rgba(0,0,0,.75)\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"> <path d=\"M358 432 L322 442 L300 440\"/><path d=\"M358 432 L388 444 L414 442\"/> <path d=\"M358 432 L346 450\"/><path d=\"M358 432 L374 448\"/> </g> <ellipse cx=\"358\" cy=\"434\" rx=\"34\" ry=\"7\" fill=\"rgba(0,0,0,.55)\"/> </svg> <div class=\"deathsword\"><img src=\"assets/skel-werewolf-wolf-weapon.webp\" alt=\"\" draggable=\"false\" onerror=\"skelFallback(this)\"></div> <svg class=\"slash\" viewBox=\"0 0 460 491\"> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"#4a76c0\" stroke-width=\"26\" stroke-linecap=\"round\"/> <path d=\"M 372 88 A 305 305 0 0 0 54 402\" fill=\"none\" stroke=\"#e8f2ff\" stroke-width=\"7\" stroke-linecap=\"round\"/> <path d=\"M 340 66 A 320 320 0 0 0 78 420\" fill=\"none\" stroke=\"#90b8f0\" stroke-width=\"3\" stroke-linecap=\"round\"/> </svg> <div class=\"shield\"></div> <svg class=\"spark\" viewBox=\"0 0 460 491\"> <g transform=\"translate(-58,-128)\" stroke=\"#ffe9a8\" stroke-width=\"5\" stroke-linecap=\"round\"> <line x1=\"280\" y1=\"300\" x2=\"280\" y2=\"242\"/><line x1=\"280\" y1=\"300\" x2=\"331\" y2=\"262\"/> <line x1=\"280\" y1=\"300\" x2=\"343\" y2=\"310\"/><line x1=\"280\" y1=\"300\" x2=\"325\" y2=\"352\"/> <line x1=\"280\" y1=\"300\" x2=\"235\" y2=\"254\"/><line x1=\"280\" y1=\"300\" x2=\"219\" y2=\"304\"/> <line x1=\"280\" y1=\"300\" x2=\"241\" y2=\"350\"/> <circle cx=\"280\" cy=\"300\" r=\"13\" fill=\"#fff6d8\" stroke=\"none\"/> <circle cx=\"280\" cy=\"300\" r=\"26\" fill=\"rgba(255,210,110,.35)\" stroke=\"none\"/> </g> </svg>"};
+const SKEL_CLS={warrior:"warrior",warriorF:"warrior-f",mage:"mage",mageF:"mage-m",necro:"necro",necroF:"necro-f",plague:"plague",plagueF:"plague-f",werewolf:"werewolf"};
+const SKEL_DUR={attack:950,block:950,hit:550,shieldbreak:1150,death:1600};
+const SKEL_PRI={block:1,attack:2,hit:3,shieldbreak:4,death:5};
+let skelAnim=null, skelTimer=null;
+const skelFailed=new Set();
+function skelKey(C){
+  if(!G||!SKEL_CLS[G.cls]) return null;
+  if(G.cls==="werewolf"&&C&&C.wwForm==="wolf") return "werewolf-wolf";
+  return SKEL_CLS[G.cls];
+}
+function skelReset(){ skelAnim=null; clearTimeout(skelTimer); }
+function skelFallback(img){
+  const st=img.closest(".skel-stage"); if(!st) return;
+  skelFailed.add(st.dataset.skel);
+  const pp=st.closest(".player-portrait"); if(pp) pp.classList.add("skel-failed");
+}
+function skelAct(name){
+  if(!G||!G.combat||G.screen!=="combat") return;
+  const now=performance.now();
+  if(skelAnim&&skelAnim.name==="death"&&name!=="death") return;
+  if(skelAnim&&now<skelAnim.until&&SKEL_PRI[name]<SKEL_PRI[skelAnim.name]) return;
+  skelAnim={name:name,t0:now,until:name==="death"?Infinity:now+SKEL_DUR[name]};
+  const st=document.querySelector(".skel-stage");
+  if(st){
+    st.classList.remove("attack","block","shieldbreak","hit","death");
+    void st.offsetWidth;
+    st.style.setProperty("--skel-delay","0ms");
+    st.classList.add(name);
+  }
+  clearTimeout(skelTimer);
+  if(name!=="death"){
+    const t0=now;
+    skelTimer=setTimeout(()=>{
+      if(skelAnim&&skelAnim.t0===t0){
+        skelAnim=null;
+        const s2=document.querySelector(".skel-stage");
+        if(s2) s2.classList.remove("attack","block","shieldbreak","hit");
+      }
+    },SKEL_DUR[name]+30);
+  }
+}
+function playerPortraitHTML(cls,C){
+  const key=skelKey(C);
+  const fallback=`<img data-hero="${G.cls}" src="${G.cls==="werewolf"&&C.wwForm==="wolf"?artSrc("hero-werewolf-wolf"):cls.img}" alt="${cls.name}" onerror="this.onerror=null;this.src='${cls.img}'">`;
+  if(!key||skelFailed.has(key)) return `<div class="player-portrait">${fallback}</div>`;
+  let animCls="",delay=0;
+  if(skelAnim){
+    if(skelAnim.name==="death"&&G.hp>0) skelReset();
+    else if(performance.now()<skelAnim.until){
+      animCls=" "+skelAnim.name;
+      delay=Math.max(0,Math.round(performance.now()-skelAnim.t0));
+    }
+  }
+  return `<div class="player-portrait skel-on">${fallback}<div class="skel-stage${animCls}" data-skel="${key}" style="--skel-delay:-${delay}ms">${SKEL_HTML[key]}</div></div>`;
+}
+
 function startCombat(kind,enemyIds,opts){
+  skelReset();
   opts=opts||{};
   const deckClones=G.deck.map(c=>Object.assign({},c,{deckUid:c.uid,tempCost:null,costMod:0,ramp:0}));
   G.combat={
@@ -9433,12 +10158,13 @@ function damageEnemy(e,raw,opts){
   const fxDelay=fxOnDamage(e,opts);  
   const slashHit=fxSlashHitPending; fxSlashHitPending=false;  
   if(!opts.ignoreBlock&&e.block>0){
-    if(dmg>=e.block) queueFx("shieldbreak",{uid:e.uid,snap:fxContext?fxContext.snap:fxLastSnap,delay:fxDelay});
+    if(dmg>=e.block){ queueFx("shieldbreak",{uid:e.uid,snap:fxContext?fxContext.snap:fxLastSnap,delay:fxDelay});
+      sfxAt(()=>SFX.shieldbreak(),fxDelay); }
     const absorbed=Math.min(e.block,dmg);
     e.block-=absorbed; dmg-=absorbed;
     if(absorbed>0) queueFloat("e"+e.uid,"格擋 "+absorbed,"block",fxDelay);
   }
-  if(dmg<=0){ SFX.block(); queueShake("e"+e.uid+":block",fxDelay); return 0; }
+  if(dmg<=0){ sfxAt(()=>SFX.block(),fxDelay); queueShake("e"+e.uid+":block",fxDelay); return 0; }
   e.hp-=dmg;
   G.stats.damageDealt+=dmg;
   if(G.combat&&G.combat.adminDummy&&G.combat.adminStats&&e.id==="dummy"){
@@ -9447,11 +10173,11 @@ function damageEnemy(e,raw,opts){
   }
   queueFloat("e"+e.uid,"-"+dmg,opts.cls||"dmg",fxDelay);
   queueShake("e"+e.uid,fxDelay);
-  if(!slashHit) SFX.hit();  
+  if(!slashHit) sfxAt(()=>SFX.hit(),fxDelay);
   if(opts.isAttack&&e.st.thorns>0&&G.hp>0) damagePlayer(e.st.thorns,{});
   if(e.hp<=0&&!e.dead){
     e.dead=true; G.stats.kills++;
-    if(slashHit) setTimeout(()=>SFX.death(),fxDelay); else SFX.death();
+    sfxAt(()=>SFX.death(),slashHit?fxDelay+90:fxDelay);
     queueFloat("e"+e.uid,"擊殺！","gold",fxDelay);
     if(wwAbility("killHeal")) healPlayer(wwAbility("killHeal"));
     const sh=powerStacks("soulHarvest");
@@ -9485,7 +10211,7 @@ function applyHpLoss(n,opts){
     SFX.power();
     if(hasRelic("crimsonRibbon")) gainBlock(12);
   }
-  if(n>0) queueFloat("player","-"+n,opts.cls||"dmg");
+  if(n>0){ queueFloat("player","-"+n,opts.cls||"dmg"); skelAct("hit"); }
   if(C) C.shakeQueue.push("player");
   SFX.hurt();
   if(C){
@@ -9502,7 +10228,8 @@ function applyHpLoss(n,opts){
   if(C&&C.adminDummy&&G.hp<1) G.hp=1;  
   if(G.hp<=0){
     if(tryRevive()){ queueFloat("player","復活！","heal"); }
-    else if(C&&!C.over){ C.over=true; clearSave(); setTimeout(()=>gameOver(false),750); }
+    else if(C&&!C.over){ C.over=true; clearSave(); skelAct("death"); render();
+      setTimeout(()=>SFX.land(),750); setTimeout(()=>gameOver(false),1650); }
     else if(!C) gameOver(false);
   }
   return n;
@@ -9515,7 +10242,8 @@ function damagePlayer(raw,opts){
   if(C&&C.st.intangible>0&&!opts.seeThrough) dmg=Math.min(dmg,1);
   if(opts.isAttack&&(hasRelic("torii")||hasRelic("synKongoTorii"))&&dmg<=5) dmg=1;
   if(C&&!opts.ignoreBlock&&C.block>0){
-    if(dmg>=C.block) queueFx("shieldbreak",{uid:null,snap:fxLastSnap,delay:60});
+    if(dmg>=C.block){ queueFx("shieldbreak",{uid:null,snap:fxLastSnap,delay:60}); skelAct("shieldbreak"); SFX.shieldbreak(); }
+    else skelAct("block");
     const absorbed=Math.min(C.block,dmg);
     C.block-=absorbed; dmg-=absorbed;
     if(absorbed>0) queueFloat("player","格擋 "+absorbed,"block");
@@ -9531,6 +10259,7 @@ function loseHpCombat(n,fromCard){
 function gainBlock(n){
   const C=G.combat; if(!C||n<=0) return;
   C.block+=Math.floor(n);
+  skelAct("block");
   queueFloat("player","格擋 +"+Math.floor(n),"block");
   if(!fxQueue.some(f=>f.type==="shield"||f.type==="frost"))
     queueFx("shield",{snap:fxLastSnap,delay:60});
@@ -10145,6 +10874,7 @@ function playCard(inst,target){
       wwGainMoon(gain);
     }else C.wwAtkTurn++;
   }
+  if(d.type==="attack") skelAct("attack");
   fxFlyRemovedHandCards(snap,inst.uid,90);  
   C.busy=false;
   if(!checkCombatEnd()) renderCombat();
@@ -11253,7 +11983,7 @@ function combatHTML(){
       <div class="battle-row">
         <div class="player-side" data-float="player">
           <div style="position:relative">
-            <div class="player-portrait"><img data-hero="${G.cls}" src="${G.cls==="werewolf"&&C.wwForm==="wolf"?artSrc("hero-werewolf-wolf"):cls.img}" alt="${cls.name}" onerror="this.onerror=null;this.src='${cls.img}'"></div>
+            ${playerPortraitHTML(cls,C)}
             ${wwActiveCombat()?wwMoonHTML():""}
             ${C.block>0?`<span class="block-badge">${C.block}</span>`:""}
           </div>
@@ -11653,9 +12383,9 @@ function initUpdateNotice(){
 }
 const V2_META_KEY="spire-v2-meta-v1";
 function v2Meta(){
-  const d={signin:{day:0,last:"",popped:""},gift:false,story:{},career:{runs:0,wins:0,deaths:0,floors:0,kills:0,bosses:0,byClass:{}},tutorialSeen:false,tutorialForce:false,cutsceneOff:false,ach:{},throne:null,synthCodex:{done:{},rewardClaimed:false,stagesClaimed:[]}};
+  const d={signin:{day:0,last:"",popped:""},gift:false,giftCodes:{},story:{},career:{runs:0,wins:0,deaths:0,floors:0,kills:0,bosses:0,byClass:{}},tutorialSeen:false,tutorialForce:false,cutsceneOff:false,ach:{},throne:null,synthCodex:{done:{},rewardClaimed:false,stagesClaimed:[]}};
   try{const r=JSON.parse(localStorage.getItem(V2_META_KEY)); if(r&&typeof r==="object"){
-    d.signin=Object.assign(d.signin,r.signin||{}); d.gift=!!r.gift; d.story=r.story||{};
+    d.signin=Object.assign(d.signin,r.signin||{}); d.gift=!!r.gift; d.giftCodes=(r.giftCodes&&typeof r.giftCodes==="object")?r.giftCodes:{}; d.story=r.story||{};
     d.career=Object.assign(d.career,r.career||{}); d.tutorialSeen=!!r.tutorialSeen; d.tutorialForce=!!r.tutorialForce;
     d.cutsceneOff=!!r.cutsceneOff; d.ach=r.ach||{}; d.throne=(r.throne&&typeof r.throne==="object"&&CLASSES[r.throne.cls])?r.throne:null;
     if(r.synthCodex&&typeof r.synthCodex==="object") d.synthCodex={done:(r.synthCodex.done&&typeof r.synthCodex.done==="object")?r.synthCodex.done:{},rewardClaimed:!!r.synthCodex.rewardClaimed,stagesClaimed:Array.isArray(r.synthCodex.stagesClaimed)?r.synthCodex.stagesClaimed:[]};}}catch(e){}
@@ -12682,19 +13412,22 @@ function maybeAutoSignin(){
   m.signin.popped=st.today;v2SaveMeta(m);
   showSignin();
 }
+const GIFT_CODES={YJLT666:6000,XMAS:1000};
+function giftRedeemed(m,code){return !!(m.giftCodes&&m.giftCodes[code])||(code==="YJLT666"&&m.gift);}
 function showGiftCode(){
-  const m=v2Meta();
-  openModal(`<h2>🎁 禮包碼</h2><p class="modal-sub">${m.gift?"這台裝置已兌換過禮包碼。":"輸入禮包碼兌換獎勵，每個存檔限一次。"}</p>
-  <div class="upload-row"><input id="gift-input" type="text" placeholder="輸入禮包碼" aria-label="禮包碼" ${m.gift?"disabled":""}>
-  <button class="btn btn-gold" onclick="redeemGift()" ${m.gift?"disabled":""}>兌換</button></div>
+  openModal(`<h2>🎁 禮包碼</h2><p class="modal-sub">輸入禮包碼兌換獎勵，每組禮包碼每個存檔限一次。</p>
+  <div class="upload-row"><input id="gift-input" type="text" placeholder="輸入禮包碼" aria-label="禮包碼">
+  <button class="btn btn-gold" onclick="redeemGift()">兌換</button></div>
   <div class="center-actions"><button class="btn" onclick="closeModal()">關閉</button></div>`);
 }
 function redeemGift(){
   const inp=$("#gift-input"),code=(inp?inp.value:"").trim().toUpperCase();
-  const m=v2Meta();if(m.gift){toast("已兌換過了");return;}
-  if(code!=="YJLT666"){toast("禮包碼不正確");return;}
-  m.gift=true;v2SaveMeta(m);addLobbyCoins(6000);SFX.victory();
-  toast("兌換成功：+6000 大廳金幣");closeModal();if(!G)render();
+  const m=v2Meta();const amount=GIFT_CODES[code];
+  if(!amount){toast("禮包碼不正確");return;}
+  if(giftRedeemed(m,code)){toast("這組禮包碼已兌換過了");return;}
+  m.giftCodes=m.giftCodes||{};m.giftCodes[code]=true;if(code==="YJLT666")m.gift=true;
+  v2SaveMeta(m);addLobbyCoins(amount);SFX.victory();
+  toast("兌換成功：+"+amount+" 大廳金幣");closeModal();if(!G)render();
 }
 function buyDeleteRelic(){
   const S=G.shop;if(!S||S.relicDeleted)return;
@@ -12961,7 +13694,7 @@ Object.assign(EN,{
 "輸入禮包碼兌換獎勵，每個存檔限一次。":"Enter a gift code to redeem rewards. Once per save.",
 "這台裝置已兌換過禮包碼。":"A gift code has already been redeemed on this device.",
 "輸入禮包碼":"Enter gift code","兌換":"Redeem","已兌換過了":"Already redeemed",
-"禮包碼不正確":"Incorrect gift code",
+"禮包碼不正確":"Incorrect gift code","輸入禮包碼兌換獎勵，每組禮包碼每個存檔限一次。":"Enter a gift code to redeem rewards. Each code once per save.","這組禮包碼已兌換過了":"This gift code has already been redeemed",
 "通關":"Clears",
 "付費永久刪除一件遺物（起始遺物與鑰匙不可刪）。每間商店限 1 次，之後每次 +75 金幣。":"Pay to permanently delete a relic (starting relics and the key cannot be deleted). Once per shop; +75 Gold each time after.",
 "付費永久刪除一件遺物（起始遺物與鑰匙不可刪）":"Pay to permanently delete a relic (starting relics and the key cannot be deleted)",
@@ -13080,18 +13813,6 @@ ART_FILES["mon-trueBaal"]="assets/mon-trueBaal.webp";
   },400);
 })();
 
-/* ===== v2.3.0 / v2.2.0 changelog EN ===== */
-Object.assign(EN,{
-"遺物全套美術登場：新按鈕、章節背景、狼人專屬事件":"Full Relic Art Arrives: New Buttons, Chapter Backgrounds, Werewolf Events",
-"全部 111 件遺物換上專屬美術圖：頂欄、遺物詳情、戰鬥獎勵、寶箱、商店與合成畫面都看得到，邊框顏色依稀有度區分，合成遺物是放射金邊":"All 111 relics now have their own artwork — in the top bar, relic details, combat rewards, chests, shops and synthesis screens. Border colors show rarity, and synthesized relics get a radiant gold frame.",
-"介面大翻新：主按鈕改深底金邊、次要按鈕銀藍、危險操作深紅，確認視窗取消固定在左、確認在右；第 1～5 章戰鬥各有專屬背景圖，選角色按鈕文字縮小更好讀":"Interface overhaul: main buttons are dark with gold trim, secondary buttons silver-blue, dangerous actions deep red; in confirmation dialogs Cancel is always on the left and Confirm on the right. Chapters 1–5 each get their own battle background, and class-select button text is smaller and easier to read.",
-"狼人專屬事件登場：解鎖狼人後，用狼人爬塔時每章會出現一個銀藍色事件格，獵殺獵人殘黨可隨機獲得本局永久能力，還有月下祭壇、項圈記憶、野狼群與銀器陷阱等事件輪替出現":"Werewolf-exclusive events arrive: once the Werewolf is unlocked, climbing as him adds one silver-blue event node per chapter. Hunt down Hunter Remnants for a random permanent ability for the run, with rotating events like the Moonlit Altar, Collar Memory, Wolf Pack and Silver Trap.",
-"修正電腦版卡牌圖片消失、卡圖被拉長與整手牌顯示職業圖的問題，九個職業卡圖全面檢查；存檔相容，舊存檔照常接著玩":"Fixed desktop card images disappearing, stretched card art, and whole hands showing the class portrait; card art for all nine classes was fully checked. Saves stay compatible — old saves keep working.",
-"遺物合成登場：32 條配方，休息處開爐":"Relic Synthesis Arrives: 32 Recipes at Rest Sites",
-"新增遺物合成：全遊戲 32 條配方，湊齊相配的遺物後，在休息處選擇「合成遺物」即可合成更強的合成遺物（與休息／鍛造互斥，合成後直接出發；按配方先跳確認，取消不消耗材料）。合成遺物不會出現在隨機獎勵或商店裡，也不能再當材料":"New Relic Synthesis: 32 recipes across the game. Collect matching relics, then choose Synthesize Relic at a Rest Site to forge a stronger synthesized relic (instead of resting or smithing; you head out right after. A confirmation appears first and cancelling consumes nothing). Synthesized relics never appear in random rewards or shops and cannot be used as materials.",
-"材料遺物的說明下方會出現合成提示，戰鬥獎勵與商店商品也看得到；設定新增「配方圖鑑」，未湊齊的成品以剪影呈現，湊齊或合成過就顯示完整效果":"Material relics show a synthesis hint under their description, including in combat rewards and shop items. Settings gains a Recipe Codex: unfinished results appear as silhouettes, and completed or synthesized ones show their full effect.",
-"配方圖鑑分階段獎勵：合成過 8／16／24／32 種合成遺物，各獲得 500 大廳金幣（合計 2000，每階段一次性，跨局累積）；存檔相容，舊存檔照常接著玩":"Recipe Codex stage rewards: synthesize 8 / 16 / 24 / 32 kinds of synthesized relics to earn 500 Lobby Coins each (2000 total, one-time per stage, accumulating across runs). Saves stay compatible — old saves keep working.",
-});
 /* ===== v2.1.0 EN ===== */
 Object.assign(EN,{
 "狼人登場：月相雙形態，全職業新卡框":"The Werewolf Arrives: Moon-Phase Dual Forms, New Card Frames for Every Class",
@@ -13336,6 +14057,25 @@ EN_PATTERNS.unshift(
 [/^銀片劃開皮膚，痛得你齜牙。陷阱中央，壓著一件寶物。$/,(m)=>"Silver shards slice your skin and you bare your teeth. At the trap's center lies a treasure."],
 );
 
+/* ===== v2.3.0 / v2.2.0 changelog EN ===== */
+Object.assign(EN,{
+"遺物全套美術登場：新按鈕、章節背景、狼人專屬事件":"Full Relic Art Arrives: New Buttons, Chapter Backgrounds, Werewolf Events",
+"全部 111 件遺物換上專屬美術圖：頂欄、遺物詳情、戰鬥獎勵、寶箱、商店與合成畫面都看得到，邊框顏色依稀有度區分，合成遺物是放射金邊":"All 111 relics now have their own artwork — in the top bar, relic details, combat rewards, chests, shops and synthesis screens. Border colors show rarity, and synthesized relics get a radiant gold frame.",
+"介面大翻新：主按鈕改深底金邊、次要按鈕銀藍、危險操作深紅，確認視窗取消固定在左、確認在右；第 1～5 章戰鬥各有專屬背景圖，選角色按鈕文字縮小更好讀":"Interface overhaul: main buttons are dark with gold trim, secondary buttons silver-blue, dangerous actions deep red; in confirmation dialogs Cancel is always on the left and Confirm on the right. Chapters 1–5 each get their own battle background, and class-select button text is smaller and easier to read.",
+"狼人專屬事件登場：解鎖狼人後，用狼人爬塔時每章會出現一個銀藍色事件格，獵殺獵人殘黨可隨機獲得本局永久能力，還有月下祭壇、項圈記憶、野狼群與銀器陷阱等事件輪替出現":"Werewolf-exclusive events arrive: once the Werewolf is unlocked, climbing as him adds one silver-blue event node per chapter. Hunt down Hunter Remnants for a random permanent ability for the run, with rotating events like the Moonlit Altar, Collar Memory, Wolf Pack and Silver Trap.",
+"修正電腦版卡牌圖片消失、卡圖被拉長與整手牌顯示職業圖的問題，九個職業卡圖全面檢查；存檔相容，舊存檔照常接著玩":"Fixed desktop card images disappearing, stretched card art, and whole hands showing the class portrait; card art for all nine classes was fully checked. Saves stay compatible — old saves keep working.",
+"遺物合成登場：32 條配方，休息處開爐":"Relic Synthesis Arrives: 32 Recipes at Rest Sites",
+"新增遺物合成：全遊戲 32 條配方，湊齊相配的遺物後，在休息處選擇「合成遺物」即可合成更強的合成遺物（與休息／鍛造互斥，合成後直接出發；按配方先跳確認，取消不消耗材料）。合成遺物不會出現在隨機獎勵或商店裡，也不能再當材料":"New Relic Synthesis: 32 recipes across the game. Collect matching relics, then choose Synthesize Relic at a Rest Site to forge a stronger synthesized relic (instead of resting or smithing; you head out right after. A confirmation appears first and cancelling consumes nothing). Synthesized relics never appear in random rewards or shops and cannot be used as materials.",
+"材料遺物的說明下方會出現合成提示，戰鬥獎勵與商店商品也看得到；設定新增「配方圖鑑」，未湊齊的成品以剪影呈現，湊齊或合成過就顯示完整效果":"Material relics show a synthesis hint under their description, including in combat rewards and shop items. Settings gains a Recipe Codex: unfinished results appear as silhouettes, and completed or synthesized ones show their full effect.",
+"配方圖鑑分階段獎勵：合成過 8／16／24／32 種合成遺物，各獲得 500 大廳金幣（合計 2000，每階段一次性，跨局累積）；存檔相容，舊存檔照常接著玩":"Recipe Codex stage rewards: synthesize 8 / 16 / 24 / 32 kinds of synthesized relics to earn 500 Lobby Coins each (2000 total, one-time per stage, accumulating across runs). Saves stay compatible — old saves keep working.",
+});
+/* ===== v2.4.0 changelog EN ===== */
+Object.assign(EN,{
+"全職業骨架動畫登場：戰鬥角色活起來了":"Skeletal Animation for Every Class: Your Fighter Comes Alive",
+"九個職業（含狼人雙形態）換上 2.5 頭身骨架模型：待機呼吸、攻擊、格擋、破盾後仰、受擊與倒地都有專屬動作，武器跟著手一起動，狼人變身即時切換狼形模型":"All nine classes (including both Werewolf forms) now use 2.5-head skeletal models: idle breathing, attacks, blocking, shield-break stagger, hit reactions and death each have their own animation, weapons move with the hand, and the Werewolf switches to his wolf model the moment he transforms.",
+"戰鬥音效逐幀對齊：命中、格擋、破盾、死亡與變身聲音對準動作接觸的瞬間，不再慢半拍；破盾新增專屬碎裂聲，重擊時音樂會自動退後讓出主聲":"Combat sound effects are now frame-aligned: hits, blocks, shield breaks, deaths and transformations sound exactly on the contact frame instead of half a beat late. Shield breaks get their own shattering sound, and the music ducks briefly under heavy impacts.",
+"存檔相容，舊存檔照常接著玩":"Saves stay compatible — old saves keep working.",
+});
 applyLangChrome();
 render();
 initUpdateNotice();
