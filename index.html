@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.5.0">
-<!-- GAME_VERSION="2.5.0" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.5.1">
+<!-- GAME_VERSION="2.5.1" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2450,7 +2450,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.5.0";
+const GAME_VERSION="2.5.1";
 const CHANGELOG=[
   {version:"2.5.0",date:"2026-12-25",title:"平衡大調整：九職業機制翻新",notes:[
     "狼人月相改版：變身後月相就是增傷（每層攻擊 +1、最高 +8），打出攻擊牌月相 +1、打出防禦牌月相 -1，月相歸零才變回人形並獲得 1 層虛弱，不再固定持續回合；「滿月召喚」退役，不再出現在獎勵、商店與無盡選卡（牌組裡已有的仍可打出）",
@@ -3297,6 +3297,8 @@ const EN={
 "「歡迎光臨，爬塔者。看看有什麼需要的——命只有一條，錢留著也沒用。」點任何商品都會先跳出確認，確認後才扣錢，誤觸不怕。":"“Welcome, climber. See anything you need? You only have one life — no use saving money.” Tapping any item asks for confirmation first; you are only charged after confirming, so no misclicks.",
 "移除卡牌":"Remove a Card","從牌組中移除一張牌，讓關鍵牌更快上手。":"Remove a card from your deck so your key cards come up sooner.",
 "離開商店，繼續爬塔":"Leave Shop and Continue Climbing",
+"確認離開商店？":"Leave the shop?","離開後就不能回來這間商店了，還沒買的商品會一起消失。":"Once you leave, you cannot come back to this shop; anything you have not bought is gone.","按確認才離開；按取消留在商店繼續看。":"Confirm to leave; cancel to stay and keep browsing.","確認離開商店":"Confirm Leave","取消，留在商店":"Cancel, stay in shop",
+"確認不開寶箱？":"Leave the chest unopened?","不開這個寶箱直接離開，裡面的遺物與金幣就拿不到了，離開後不能回來。":"Leave without opening this chest and its relic and gold are lost; you cannot come back.","按確認才離開；按取消留在寶箱前，可以改開寶箱。":"Confirm to leave; cancel to stay and open the chest instead.","確認不開，離開":"Confirm, leave it","取消，回去開寶箱":"Cancel, open the chest",
 "按確認才扣錢並加入牌組；按取消不扣錢。卡面上的黃色關鍵字可以點按看效果。":"Confirm to pay and add it to your deck; cancel to pay nothing. Yellow keywords on the card can be tapped to see their effects.",
 "點擊卡牌後會先跳出確認視窗，按「確認移除這張牌」才扣錢移除；按取消可以回來重選，不會扣錢。想先看清楚，滑鼠移到卡上、或長按卡牌可放大檢視。":"Tap a card to open a confirmation window; only “Confirm remove” charges you and removes it. Cancel to choose again for free. To look closely, hover with the mouse or long-press to enlarge.",
 "升級牌組中的一張牌（選好後先確認）":"Upgrade a card in your deck (confirm after choosing)",
@@ -4070,6 +4072,7 @@ const EN_PATTERNS=[
 [/^([\s\S]+)（神聖樹皮：效果翻倍）$/,(m,tr)=>tr(m[1])+" (Sacred Bark: double effect)"],
 [/^放棄這次的卡牌獎勵（(.+)），保持牌組精簡。(歌唱碗會在確認後回復 2 點生命。)?$/,(m,tr)=>"Give up this card reward ("+m[1].split("、").map(x=>tr(x)).join(", ")+") and keep your deck lean."+(m[2]?" Singing Bowl will heal 2 HP after you confirm.":"")],
 [/^目前生命 (\d+) \/ (\d+)。按確認才離開；按取消留在休息處。$/,(m)=>"Current HP "+m[1]+" / "+m[2]+". Confirm to leave; cancel to stay at the Rest Site."],
+[/^目前金幣 (\d+)。按確認才離開；按取消留在商店繼續看。$/,(m)=>"Current Gold "+m[1]+". Confirm to leave; cancel to stay and keep browsing."],
 [/^篝火劈啪作響，暫時的安全感讓你喘了口氣。生命 (\d+) \/ (\d+)。$/,(m)=>"The campfire crackles, and a moment of safety lets you catch your breath. HP "+m[1]+" / "+m[2]+"."],
 [/^回復 (\d+) 點生命（30% 最大生命）$/,(m)=>"Heal "+m[1]+" HP (30% of Max HP)"],
 [/^遺物「(.+)」$/,(m,tr)=>"Relic “"+tr(m[1])+"”"],
@@ -7953,7 +7956,7 @@ function rewardHTML(){
     </div>`}
     <div class="center-actions">
       ${R.cardTaken?"":`<button class="btn" onclick="skipRewardCard()">跳過卡牌${hasRelic("synDharmaWheel")?"（回復 4 生命）":hasRelic("singingBowl")?"（回復 2 生命）":""}</button>`}
-      <button class="btn btn-gold" onclick="continueAfterReward()">${R.kind==="boss"?(G.act===6?"面對結局":G.act>=LAST_ACT?(isEndless()?"進入無盡第 "+(G.loop+1)+" 輪":G.keyState==="identified"?"推開那扇門":"完成征服"):"前往下一章"):"繼續爬塔"}</button>
+      ${R.cardTaken?`<button class="btn btn-gold" onclick="continueAfterReward()">${R.kind==="boss"?(G.act===6?"面對結局":G.act>=LAST_ACT?(isEndless()?"進入無盡第 "+(G.loop+1)+" 輪":G.keyState==="identified"?"推開那扇門":"完成征服"):"前往下一章"):"繼續爬塔"}</button>`:""}
     </div>
   </div>`;
 }
@@ -7991,6 +7994,7 @@ function skipRewardCard(){
   });
 }
 function continueAfterReward(){
+  if(G.reward&&!G.reward.cardTaken){ skipRewardCard(); return; }
   if(v2MaybeBossStory()) return;
   continueAfterRewardNow();
 }
@@ -8103,8 +8107,19 @@ function shopHTML(){
         <button class="btn btn-sm ${G.gold>=S.removePrice?"btn-gold":""}" ${S.removed||G.gold<S.removePrice?"disabled":""} onclick="buyRemove()">${S.removed?"已使用":"移除 · "+S.removePrice+" 金幣"}</button>
       </div>
     </div></div>
-    <div class="center-actions"><button class="btn btn-gold" onclick="gotoMap()">離開商店，繼續爬塔</button></div>
+    <div class="center-actions"><button class="btn btn-gold" onclick="confirmShopLeave()">離開商店，繼續爬塔</button></div>
   </div>`;
+}
+function confirmShopLeave(){
+  if(!G||G.screen!=="shop") return;
+  openConfirm({
+    title:"確認離開商店？",
+    bodyHTML:confirmItemHTML("coin",null,"離開後就不能回來這間商店了，還沒買的商品會一起消失。")+
+      `<p class="confirm-desc">目前金幣 ${G.gold}。按確認才離開；按取消留在商店繼續看。</p>`,
+    confirmLabel:"確認離開商店",
+    cancelLabel:"取消，留在商店",
+    onConfirm:()=>{ if(G&&G.screen==="shop") gotoMap(); }
+  });
 }
 function buyCard(i){
   const c=G.shop.cards[i];
@@ -8270,7 +8285,7 @@ function treasureHTML(){
     return `<div class="fade-in"><div class="screen-head"><h2>寶箱</h2><p>一個落滿灰塵的寶箱靜靜躺在角落，鎖頭已經鏽壞了。</p></div>
       <button type="button" class="treasure-chest" onclick="openTreasure()" aria-label="開啟寶箱">${icon("chest")}</button>
       <div class="center-actions"><button class="btn btn-gold" onclick="openTreasure()">開啟寶箱</button>
-      <button class="btn btn-ghost" onclick="gotoMap()">不開，離開</button></div></div>`;
+      <button class="btn btn-ghost" onclick="confirmTreasureLeave()">不開，離開</button></div></div>`;
   }
   return `<div class="fade-in"><div class="screen-head"><h2>寶箱開啟！</h2></div>
     <div class="reward-list">
@@ -8279,6 +8294,17 @@ function treasureHTML(){
       ${T.cursed?`<div class="reward-item">${icon("skull")}<div>詛咒鑰匙的代價<small>一張詛咒「疑慮」加入了牌組。</small></div></div>`:""}
     </div>
     <div class="center-actions"><button class="btn btn-gold" onclick="gotoMap()">繼續爬塔</button></div></div>`;
+}
+function confirmTreasureLeave(){
+  if(!G||G.screen!=="treasure"||!G.treasure||G.treasure.opened) return;
+  openConfirm({
+    title:"確認不開寶箱？",
+    bodyHTML:confirmItemHTML("chest",null,"不開這個寶箱直接離開，裡面的遺物與金幣就拿不到了，離開後不能回來。")+
+      `<p class="confirm-desc">按確認才離開；按取消留在寶箱前，可以改開寶箱。</p>`,
+    confirmLabel:"確認不開，離開",
+    cancelLabel:"取消，回去開寶箱",
+    onConfirm:()=>{ if(G&&G.screen==="treasure"&&G.treasure&&!G.treasure.opened) gotoMap(); }
+  });
 }
 function openTreasure(){
   const T=G.treasure;
@@ -12074,8 +12100,9 @@ function combatHTML(){
   if(G.cls==="necro"||G.cls==="necroF"||C.skeletons>0){
     if(G.cls==="necro"){
       const types=syncSkelTypes();
-      const chips=types.map(ty=>`<span class="skel-chip" title="${SKEL_INFO[ty].name}：${SKEL_INFO[ty].desc}">${icon(SKEL_INFO[ty].icon)}${SKEL_INFO[ty].name.replace("骷髏","")||"犬"}</span>`).join("");
-      skelHTML=`<div class="skeletons-row" aria-label="骷髏 ${C.skeletons} 隻">${chips}<span>骷髏 × ${C.skeletons}</span></div>`;
+      const counts={}; types.forEach(ty=>counts[ty]=(counts[ty]||0)+1);
+      const chips=SKEL_TYPES.filter(ty=>counts[ty]).map(ty=>`<span class="skel-chip" title="${SKEL_INFO[ty].name}：${SKEL_INFO[ty].desc}">${icon(SKEL_INFO[ty].icon)}${SKEL_INFO[ty].name.replace("骷髏","")||"犬"}×${counts[ty]}</span>`).join("");
+      skelHTML=`<div class="skeletons-row" aria-label="骷髏 ${C.skeletons} 隻">${chips}</div>`;
     }else{
       let icons="";
       for(let i=0;i<Math.min(C.skeletons,3);i++) icons+=`<span class="skel-ic">${icon("skull")}</span>`;
