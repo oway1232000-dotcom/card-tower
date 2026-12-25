@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.4.0">
-<!-- GAME_VERSION="2.4.0" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.5.0">
+<!-- GAME_VERSION="2.5.0" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -432,6 +432,8 @@ svg.ic{width:18px;height:18px;flex:none}
 .skeletons-row{display:flex;gap:4px;justify-content:flex-start;margin-top:4px;height:26px;flex-wrap:nowrap;align-items:center;color:#cfe8c9;font-size:12px;font-weight:700;white-space:nowrap}
 .skel-ic{flex:none;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3d5a40,#1d2c20);border:1px solid #5a8a62;display:grid;place-items:center;color:#dcf5d8}
 .skel-ic svg{width:16px;height:16px}
+.skel-chip{flex:none;display:inline-flex;align-items:center;gap:2px;padding:1px 6px 1px 2px;border-radius:999px;background:rgba(20,36,24,.85);border:1px solid #5a8a62;color:#dcf5d8;font-size:11px}
+.skel-chip svg{width:14px;height:14px}
 .enemies{flex:1;min-width:0;height:360px;display:flex;flex-wrap:nowrap;gap:16px;justify-content:center;align-items:flex-start}
 .enemy{width:168px;height:320px;flex:0 1 auto;min-width:0;text-align:center;position:relative;padding:4px 4px 2px;border-radius:16px;border:2px solid transparent;background:none;transition:border-color .12s, background .12s, transform .12s, box-shadow .12s}
 .enemy .intent{
@@ -2448,8 +2450,15 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.4.0";
+const GAME_VERSION="2.5.0";
 const CHANGELOG=[
+  {version:"2.5.0",date:"2026-12-25",title:"平衡大調整：九職業機制翻新",notes:[
+    "狼人月相改版：變身後月相就是增傷（每層攻擊 +1、最高 +8），打出攻擊牌月相 +1、打出防禦牌月相 -1，月相歸零才變回人形並獲得 1 層虛弱，不再固定持續回合；「滿月召喚」退役，不再出現在獎勵、商店與無盡選卡（牌組裡已有的仍可打出）",
+    "女瘟疫醫生調整：開局全體寄生改為 1 層（母蠱甕 3→1），寄生每 2 回合結算後減半（向下取整）；戰士「翻屍體」改為 0 費，戰利品改為武器卡／生命藥水／疑惑的能量藥水（0 費消耗，+1 能量，50% 機率中毒 1 層，賭一把），「重刃」14→16、「堅毅」7→9 格擋",
+    "女戰士殘血狂怒每階 +6%→+7%（最高 +63%），「緋影連斬」4×2→5×2、「絕境逆轉」回復 25%→20%；法師與男法師開戰隨機填充 1 顆元素球；女死靈法師「亡者之爪」8→10、「蝶群噬咬」5→6，「不滅冥心」新增每回合格擋",
+    "死靈法師簡化：取消扣血代價，骷髏分成戰士骷髏（單體重擊）、法師骷髏（厄運＋格擋）、骷髏犬（連咬兩下最低血敵人）三種，開局就有 1 隻隨機骷髏，法師骷髏命中附帶厄運，場上標籤可分辨種類；女死靈法師的扣血改為消耗冥蝶",
+    "無色牌「神化」改為本回合所有牌視為升級（本回合抽到的也適用），回合結束還原；修正「暴力」「蛹化」雙重結算與「恐慌按鈕」格擋被自身脆弱扣減的問題。存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.4.0",date:"2026-12-25",title:"全職業骨架動畫登場：戰鬥角色活起來了",notes:[
     "九個職業（含狼人雙形態）換上 2.5 頭身骨架模型：待機呼吸、攻擊、格擋、破盾後仰、受擊與倒地都有專屬動作，武器跟著手一起動，狼人變身即時切換狼形模型",
     "戰鬥音效逐幀對齊：命中、格擋、破盾、死亡與變身聲音對準動作接觸的瞬間，不再慢半拍；破盾新增專屬碎裂聲，重擊時音樂會自動退後讓出主聲",
@@ -2524,6 +2533,57 @@ function langSwitchHTML(){
   return `<div class="lang-switch" role="group" aria-label="語言 / Language">${btn("zh-TW","繁體中文")}${btn("en","English")}${btn("zh-CN","简体中文")}</div>`;
 }
 const EN={
+"召喚 {summon} 隻隨機種類骷髏（戰士／法師／骷髏犬，每回合結束時自動攻擊，法師骷髏命中附帶厄運）。":"Summon {summon} Skeleton(s) of a random kind (Warrior / Mage / Dog; they attack at end of turn, and Mage Skeleton hits apply Doom).",
+"<b>召喚骷髏軍團</b>：開局 1 隻隨機骷髏，三種骷髏每回合結束自動攻擊——戰士骷髏單體重擊、法師骷髏命中附帶<b>厄運</b>與格擋、骷髏犬連咬兩下最低血敵人；也能獻祭換取爆發，不再扣血。":"<b>Skeleton Legion</b>: start with 1 random Skeleton. Three kinds attack at end of turn — Warrior Skeleton (single heavy hit), Mage Skeleton (hits apply <b>Doom</b>, plus Block), Skeleton Dog (bites the lowest-HP enemy twice). Sacrifice them for burst — no more HP costs.",
+"變身成狼形時回復 4 點生命。項圈內側似乎刻著什麼，怎麼也看不清。":"When you transform into wolf form, heal 4 HP. Something seems engraved inside the collar, but you can never quite make it out.",
+"變身成狼形時回復 4 點生命。項圈已經鬆開了——內側刻著你的名字：高龍爺。每場戰鬥開始時月相 +1。":"When you transform into wolf form, heal 4 HP. The collar has come loose — inside is engraved your name: Gao Long Ye. Start each combat with +1 Moon Phase.",
+"平衡大調整：九職業機制翻新":"Balance Overhaul: All Nine Classes Reworked",
+"狼人月相改版：變身後月相就是增傷（每層攻擊 +1、最高 +8），打出攻擊牌月相 +1、打出防禦牌月相 -1，月相歸零才變回人形並獲得 1 層虛弱，不再固定持續回合；「滿月召喚」退役，不再出現在獎勵、商店與無盡選卡（牌組裡已有的仍可打出）":"Werewolf Moon Phase reworked: in wolf form, Moon Phase is damage (+1 attack per stack, up to +8). Playing an Attack card gives +1 Moon Phase, playing a Block card gives -1; you revert (and gain 1 Weak) only when it hits 0 — no more fixed duration. Full Moon Summon retires from rewards, shops and Endless drafting (copies already in your deck still play).",
+"女瘟疫醫生調整：開局全體寄生改為 1 層（母蠱甕 3→1），寄生每 2 回合結算後減半（向下取整）；戰士「翻屍體」改為 0 費，戰利品改為武器卡／生命藥水／疑惑的能量藥水（0 費消耗，+1 能量，50% 機率中毒 1 層，賭一把），「重刃」14→16、「堅毅」7→9 格擋":"Female Plague Doctor: enemies now start with 1 Parasite (Mother Gu Jar 3→1), and Parasite halves after ticking every 2 turns (rounded down). Warrior Loot the Corpse is now 0-cost; loot is Weapon Card / Life Potion / Suspicious Energy Potion (0-cost, Exhaust, +1 Energy, 50% chance of 1 Poison — take the gamble). Heavy Blade 14→16, True Grit 7→9 Block.",
+"女戰士殘血狂怒每階 +6%→+7%（最高 +63%），「緋影連斬」4×2→5×2、「絕境逆轉」回復 25%→20%；法師與男法師開戰隨機填充 1 顆元素球；女死靈法師「亡者之爪」8→10、「蝶群噬咬」5→6，「不滅冥心」新增每回合格擋":"Female Warrior Blood Rage +6%→+7% per tier (up to +63%), Scarlet Twin Slash 4×2→5×2, Desperate Comeback heal 25%→20%. Mage and Male Mage start each combat with 1 random Orb channeled. Female Necromancer Dead Claw 8→10, Butterfly Swarm 5→6, and Undying Butterfly Heart now grants Block each turn.",
+"死靈法師簡化：取消扣血代價，骷髏分成戰士骷髏（單體重擊）、法師骷髏（厄運＋格擋）、骷髏犬（連咬兩下最低血敵人）三種，開局就有 1 隻隨機骷髏，法師骷髏命中附帶厄運，場上標籤可分辨種類；女死靈法師的扣血改為消耗冥蝶":"Necromancer simplified: no more HP costs. Skeletons come in three kinds — Warrior Skeleton (single heavy hit), Mage Skeleton (Doom + Block), Skeleton Dog (bites the lowest-HP enemy twice). You start with 1 random Skeleton, Mage Skeleton hits apply Doom, and on-field labels show each kind. The Female Necromancer now spends a Butterfly instead of HP.",
+"無色牌「神化」改為本回合所有牌視為升級（本回合抽到的也適用），回合結束還原；修正「暴力」「蛹化」雙重結算與「恐慌按鈕」格擋被自身脆弱扣減的問題。存檔相容，舊存檔照常接著玩":"Colorless Apotheosis now treats all your cards as Upgraded for this turn only (including cards drawn this turn), reverting at end of turn. Fixed Violence and Chrysalis resolving twice, and Panic Button's Block being reduced by its own Frail. Saves stay compatible — old saves keep working.",
+"疑惑的能量藥水":"Suspicious Energy Potion",
+"隨機翻出一張 0 費、消耗的戰利品加入手牌：「武器卡」10 傷／「生命藥水」回復 6／「疑惑的能量藥水」+1 能量（50% 機率中毒 1 層）。":"Add a random 0-cost loot card with Exhaust into your hand: Weapon Card (10 damage) / Life Potion (heal 6 HP) / Suspicious Energy Potion (+1 Energy, 50% chance of 1 Poison).",
+"隨機翻出一張 0 費、消耗的升級版戰利品加入手牌：「武器卡」13 傷／「生命藥水」回復 8／「疑惑的能量藥水」+2 能量（50% 機率中毒 1 層）。":"Add a random upgraded 0-cost loot card with Exhaust into your hand: Weapon Card (13 damage) / Life Potion (heal 8 HP) / Suspicious Energy Potion (+2 Energy, 50% chance of 1 Poison).",
+"獲得 {energy} 點能量。50% 機率中毒 1 層。":"Gain {energy} Energy. 50% chance to gain 1 Poison.",
+"每場戰鬥開始時所有敵人獲得 1 層寄生。每當敵人因寄生受到傷害，你額外回復 1 點生命。":"At the start of each combat, ALL enemies gain 1 Parasite. Whenever an enemy takes Parasite damage, heal 1 additional HP.",
+"本回合你的所有牌視為升級（本回合抽到的牌也適用，狀態與詛咒牌除外），回合結束還原。":"All your cards count as Upgraded this turn (including cards drawn this turn, except Status and Curse cards). Reverts at end of turn.",
+"獻祭 1 隻骷髏。獲得 {energy} 點能量，抽 {draw} 張牌。":"Sacrifice 1 Skeleton. Gain {energy} Energy and draw {draw} cards.",
+"消耗 1 隻冥蝶。獲得 {energy} 點能量，抽 {draw} 張牌。":"Consume 1 Butterfly. Gain {energy} Energy and draw {draw} cards.",
+"召喚 {summon} 隻隨機種類骷髏（戰士／法師／骷髏犬，每回合結束時自動攻擊，命中附帶厄運）。":"Summon {summon} Skeleton(s) of a random kind (Warrior / Mage / Dog; they attack at end of turn and their hits apply Doom).",
+"召喚 {summon} 隻隨機種類骷髏。抽 {draw} 張牌。":"Summon {summon} Skeleton(s) of a random kind. Draw {draw} cards.",
+"召喚 {summon} 隻隨機種類骷髏。":"Summon {summon} Skeleton(s) of a random kind.",
+"獲得 {block} 點格擋。召喚 {summon} 隻隨機種類骷髏。":"Gain {block} Block. Summon {summon} Skeleton(s) of a random kind.",
+"召喚 {summon} 隻隨機種類骷髏。本場戰鬥骷髏傷害 +{powN}。":"Summon {summon} Skeleton(s) of a random kind. Your Skeletons deal +{powN} damage this combat.",
+"召喚 {summon} 隻冥蝶（每回合結束時攻擊隨機敵人）。":"Summon {summon} Butterfly(ies) (they attack a random enemy at end of turn).",
+"召喚 {summon} 隻冥蝶。抽 {draw} 張牌。":"Summon {summon} Butterfly(ies). Draw {draw} cards.",
+"召喚 {summon} 隻冥蝶。":"Summon {summon} Butterfly(ies).",
+"獲得 {block} 點格擋。召喚 {summon} 隻冥蝶。":"Gain {block} Block. Summon {summon} Butterfly(ies).",
+"召喚 {summon} 隻冥蝶。本場戰鬥骷髏傷害 +{powN}。":"Summon {summon} Butterfly(ies). Your Butterflies deal +{powN} damage this combat.",
+"每回合開始時獲得 {blockN} 點格擋。每回合結束時，每有一隻冥蝶回復 {powN} 點生命（最多 5）。":"At the start of your turn, gain {blockN} Block. At the end of your turn, heal {powN} HP per Butterfly (up to 5).",
+"月相 +2，所有敵人獲得 {vuln} 層易傷。消耗。":"Moon Phase +2. ALL enemies gain {vuln} Vulnerable. Exhaust.",
+"變身時月相額外 +2（稀有，可疊加，最高 8）。":"Transform with +2 extra Moon Phase (rare, stacks, max 8).",
+"<b>月相變身</b>：人形打出攻擊牌累積 1 格月相，滿 5 格立刻變身成狼形，全部卡牌換成狼形效果（點卡牌右側 ♻️ 預覽另一形態）。狼形月相就是增傷（每層攻擊 +1、最高 +8）：打出攻擊牌月相 +1、打出防禦牌月相 -1，月相歸零變回人形並獲得 1 層虛弱。人形防守抽牌、狼形多段吸血斬殺。未解鎖時需在事件中救下他，再到大廳商店免費領取。":"<b>Moon-Phase Transform</b>: In human form, playing Attack cards builds 1 Moon Phase; at 5, transform into wolf form and every card switches to its wolf effect (tap ♻️ to preview). In wolf form Moon Phase is damage (+1 attack per stack, up to +8): Attack cards give +1 Moon Phase, Block cards give -1; at 0 you revert and gain 1 Weak. Human form defends and draws; wolf form multi-hits, drains and executes. Locked until you rescue him in an event, then claim him free in the Lobby Shop.",
+"月相變身：人形打出攻擊牌累積月相，滿 5 格變身成狼形，全部卡牌換成狼形效果（點 ♻️ 預覽另一形態）。狼形月相每層攻擊 +1（最高 +8），攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形並獲得 1 層虛弱。85 生命，起始遺物「狼牙項鍊」，24 種雙形態卡（「滿月召喚」已退役）。":"Moon-Phase Transform: human-form Attacks build Moon Phase; at 5, transform into wolf form and every card switches to its wolf effect (tap ♻️ to preview). In wolf form, each Moon Phase stack gives +1 attack (up to +8); Attack cards give +1 Moon Phase, Block cards -1; at 0 you revert and gain 1 Weak. 85 HP, starting relic Wolf Fang Collar, 24 dual-form cards (Full Moon Summon retired).",
+"滿月！變身成狼形！（月相每層攻擊 +1，最高 +8；攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形）":"Full moon! Transformed into wolf form! (+1 attack per Moon Phase stack, up to +8; Attacks +1 Moon Phase, Block cards -1; revert at 0)",
+"人形打出攻擊牌累積 1 格月相，滿 5 格變身成狼形。狼形每層月相攻擊 +1（最高 +8）；打出攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形並獲得 1 層虛弱。":"Human-form Attacks build 1 Moon Phase; at 5, transform into wolf form. In wolf form each stack gives +1 attack (up to +8); Attack cards give +1 Moon Phase, Block cards -1; at 0, revert and gain 1 Weak.",
+"月相滿 5 格時變身成狼形：全部狼人卡換成狼形效果與卡圖。狼形月相每層攻擊 +1（最高 +8），攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形並獲得 1 層虛弱；變身時狼牙項鍊回復 4 點生命。":"At 5 Moon Phase, transform into wolf form: every Werewolf card switches to its wolf effect and art. Each Moon Phase stack gives +1 attack (up to +8); Attack cards give +1 Moon Phase, Block cards -1; at 0, revert and gain 1 Weak. The Wolf Fang Collar heals 4 HP on transform.",
+"人形攻擊牌累積月相，滿 5 格變身；狼形月相每層攻擊 +1（最高 +8）。":"Human-form Attacks build Moon Phase; transform at 5. In wolf form, +1 attack per stack (up to +8).",
+"狼人人形打出攻擊牌時累積 1 格月相（多段攻擊只算 1 張），滿 5 格立刻變身成狼形，變身時月相為 5。狼形期間每層月相使你的攻擊傷害 +1（最高 +8）：打出攻擊牌月相 +1（最高 8）、打出給格擋的防禦牌月相 -1；月相歸零時變回人形並獲得 1 層虛弱，之後從 0 重新累積。頭像右上角的小月亮顯示目前月相（人形 n/5、狼形 n/8）。":"In human form, playing an Attack card builds 1 Moon Phase (multi-hit counts once); at 5 you transform into wolf form with 5 Moon Phase. In wolf form each stack gives +1 attack damage (up to +8): Attack cards give +1 Moon Phase (max 8), Block cards give -1. At 0 you revert, gain 1 Weak, and build anew. The small moon at your portrait's top-right shows Moon Phase (n/5 human, n/8 wolf).",
+"月相滿 5 格變身成狼形；狼形攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形並獲得 1 層虛弱。":"At 5 Moon Phase, transform into wolf form; Attack cards give +1 Moon Phase, Block cards -1; at 0, revert and gain 1 Weak.",
+"變身成狼形時，全部狼人卡換成狼形效果與卡圖，手牌會翻面；狼牙項鍊回復 4 點生命。狼形沒有固定持續回合：月相每層攻擊 +1（最高 +8），打出攻擊牌月相 +1、打出給格擋的防禦牌月相 -1，月相歸零才變回人形並獲得 1 層虛弱，月相重新累積。點卡牌右側 ♻️ 可以預覽另一形態，預覽不改變實際效果。":"When you transform, every Werewolf card switches to its wolf effect and art and your hand flips over; the Wolf Fang Collar heals 4 HP. Wolf form has no fixed duration: +1 attack per Moon Phase stack (up to +8), Attack cards give +1 Moon Phase, Block cards give -1, and only at 0 do you revert, gain 1 Weak, and build anew. Tap ♻️ on a card to preview the other form; previewing never changes the real effect.",
+"每回合開始受到層數一半（向上取整）傷害，你回復其一半；每 2 回合結算後層數減半（向下取整）。":"At the start of its turn, takes damage equal to half its stacks (rounded up) and you heal half of that; every 2 turns, after ticking, stacks halve (rounded down).",
+"<b>蠱蟲寄生</b>：開戰全體 1 層寄生，給敵人疊寄生層數，每回合啃食宿主並吸血回復你（每 2 回合結算後層數減半）；疊高後<b>引爆</b>，把寄生一次換成爆發傷害與大量回血。":"<b>Gu Parasite</b>: ALL enemies start with 1 Parasite. Stack Parasite on enemies — each turn it gnaws the host and drains blood to heal you (stacks halve after ticking every 2 turns). Stack it high, then <b>detonate</b> it for burst damage and a flood of healing.",
+"<b>元素球</b>自動攻擊與防禦：閃電球打隨機敵人、冰霜球給格擋、烈焰球燒全體、電漿球給能量。專注提升球的威力。開戰隨機填充 1 顆元素球。":"<b>Orbs</b> attack and defend automatically: Lightning hits a random enemy, Frost grants Block, Flame burns ALL enemies, Plasma grants Energy. Focus boosts Orb effects. Start each combat with 1 random Orb channeled.",
+"<b>奧術迴響</b>：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。出牌越多，法術越便宜，連鎖起來停不下來。開戰隨機填充 1 顆元素球。":"<b>Arcane Echo</b>: every card you play has a 15% chance to reduce a random card in hand by 1 cost this combat (min 0). The more you play, the cheaper your spells get. Start each combat with 1 random Orb channeled.",
+"<b>召喚骷髏軍團</b>：開局 1 隻隨機骷髏，三種骷髏每回合結束自動攻擊——戰士骷髏單體重擊、法師骷髏附帶厄運與格擋、骷髏犬連咬兩下最低血敵人，命中附帶<b>厄運</b>；也能獻祭換取爆發，不再扣血。":"<b>Skeleton Legion</b>: start with 1 random Skeleton. Three kinds attack at end of turn — Warrior Skeleton (single heavy hit), Mage Skeleton (Doom + Block), Skeleton Dog (bites the lowest-HP enemy twice); hits apply <b>Doom</b>. Sacrifice them for burst — no more HP costs.",
+"戰士骷髏":"Warrior Skeleton",
+"法師骷髏":"Mage Skeleton",
+"骷髏犬":"Skeleton Dog",
+"中毒 +1（賭輸了）":"Poison +1 (gamble lost)",
+"沒事！賭贏了":"Fine! Gamble won",
+"需要至少 1 隻冥蝶":"Need at least 1 Butterfly",
 "狀態與詛咒卡有代價了：暈眩、黏液不再白佔位置":"Status and Curse Cards Now Bite: Dazed and Slimed Matter",
 "怪物塞的「暈眩」回合結束消失時，獲得 1 層虛弱；「黏液」留在手牌到回合結束，獲得 1 層脆弱，花 1 點能量打出清除可以避開":"When a Dazed added by a monster disappears at the end of your turn, gain 1 Weak. If Slimed is still in your hand at the end of your turn, gain 1 Frail — spend 1 Energy to play and clear it to avoid that.",
 "「傷口」與詛咒「寄生蟲」留在手牌到回合結束，各受到 1 點傷害（無視格擋）；灼傷、虛空、衰敗、羞恥、疑慮維持原效果，羞恥與疑慮的脆弱／虛弱會確實留到下一回合":"Wound and the Parasite Curse each deal 1 damage (ignoring Block) if still in your hand at the end of your turn. Burn, Void, Decay, Shame, and Doubt keep their effects, and the Frail/Weak from Shame and Doubt now properly lasts into your next turn.",
@@ -3119,7 +3179,7 @@ const EN={
 "受到的攻擊傷害增加 50%（小數捨去）。層數就是剩餘回合數：每回合結束後減少 1 層，層數再高也只是持續更久，增傷幅度不變。":"Attack damage taken is increased by 50% (rounded down). Stacks are the remaining turns: lose 1 stack at the end of each turn. More stacks only last longer; the increase does not change.",
 "獲得的格擋減少 25%（小數捨去）。層數就是剩餘回合數：每回合結束後減少 1 層，層數再高也只是持續更久，幅度不變。":"Block gained is reduced by 25% (rounded down). Stacks are the remaining turns: lose 1 stack at the end of each turn. More stacks only last longer; the reduction does not change.",
 "回合開始時受到等同層數的傷害（無視格擋），然後減少 1 層。層數越高，每回合扣得越多，拖越久總傷害越高。":"At the start of the turn, take damage equal to stacks (ignores Block), then lose 1 stack. The higher the stacks, the more it deals each turn, and the longer it drags on, the more total damage it deals.",
-"女瘟疫醫生專屬。寄生層數不會減少：宿主回合開始時受到等同層數一半（向上取整）的傷害（無視格擋），女瘟疫醫生回復等同該傷害一半（向下取整）的生命。疊得越高，每回合扣得越多、吸得越多；也可以用「引爆蠱蟲」等牌移除寄生，一次換成爆發傷害與大量回血。神器可以擋下寄生。":"Female Plague Doctor only. Parasite stacks never decrease: at the start of the host's turn it takes damage equal to half the stacks, rounded up (ignores Block), and the Female Plague Doctor heals HP equal to half that damage, rounded down. The higher it stacks, the more it deals and drains each turn; cards like Detonate Gu can also remove Parasite for burst damage and heavy healing. Artifact can negate Parasite.",
+"女瘟疫醫生專屬。宿主回合開始時受到等同層數一半（向上取整）的傷害（無視格擋），女瘟疫醫生回復等同該傷害一半（向下取整）的生命；每 2 回合（第 2、4、6…回合）寄生結算後，層數減半（向下取整）。疊得越高，每回合扣得越多、吸得越多；也可以用「引爆蠱蟲」等牌移除寄生，一次換成爆發傷害與大量回血。神器可以擋下寄生。":"Female Plague Doctor only. Parasite stacks never decrease: at the start of the host's turn it takes damage equal to half the stacks, rounded up (ignores Block), and the Female Plague Doctor heals HP equal to half that damage, rounded down. The higher it stacks, the more it deals and drains each turn; cards like Detonate Gu can also remove Parasite for burst damage and heavy healing. Artifact can negate Parasite.",
 "死靈法師專屬。回合開始時受到等同層數的傷害（無視格擋），而且層數不會減少，每回合都扣一樣多，直到戰鬥結束或目標死亡。":"Necromancer only. At the start of the turn, take damage equal to stacks (ignores Block), and stacks never decrease — it deals the same amount every turn until combat ends or the target dies.",
 "法師專屬。元素球對這個目標造成的傷害增加 50%。層數就是剩餘回合數：每回合結束後減少 1 層。":"Mage only. Orb damage against this target is increased by 50%. Stacks are the remaining turns: lose 1 stack at the end of each turn.",
 "回合開始時回復等同層數的生命，然後減少 1 層。層數越高，每回合回得越多。":"At the start of your turn, heal HP equal to stacks, then lose 1 stack. The higher the stacks, the more you heal each turn.",
@@ -3357,7 +3417,7 @@ const EN={
 "：獲得的格擋 -25%，每回合 -1 層。":": Block gained -25%. Lose 1 stack each turn.",
 "：回合開始時受到等量傷害，然後 -1 層。無視格擋。":": At the start of the turn, take damage equal to stacks, then lose 1 stack. Ignores Block.",
 "：死靈法師專屬，回合開始受等量傷害且不消退。":": Necromancer only. At the start of the turn, take damage equal to stacks; stacks do not decay.",
-"：女瘟疫醫生專屬，層數不消退。敵人回合開始時受到等同層數一半（向上取整）的傷害（無視格擋），你回復等同該傷害一半（向下取整）的生命。疊高後用「引爆蠱蟲」等牌移除寄生，打出等同層數倍數的爆發傷害並大量回血。神器可以擋下寄生。":": Female Plague Doctor only; stacks do not decay. At the start of the enemy's turn it takes damage equal to half the stacks, rounded up (ignores Block), and you heal HP equal to half that damage, rounded down. Stack it high, then remove Parasite with cards like Detonate Gu for burst damage scaled by stacks and heavy healing. Artifact can negate Parasite.",
+"：女瘟疫醫生專屬。敵人回合開始時受到等同層數一半（向上取整）的傷害（無視格擋），你回復等同該傷害一半（向下取整）的生命；每 2 回合（第 2、4、6…回合）寄生結算後，層數減半（向下取整）。疊高後用「引爆蠱蟲」等牌移除寄生，打出等同層數倍數的爆發傷害並大量回血。神器可以擋下寄生。":": Female Plague Doctor only; stacks do not decay. At the start of the enemy's turn it takes damage equal to half the stacks, rounded up (ignores Block), and you heal HP equal to half that damage, rounded down. Stack it high, then remove Parasite with cards like Detonate Gu for burst damage scaled by stacks and heavy healing. Artifact can negate Parasite.",
 "力量 / 敏捷":"Strength / Dexterity",
 "：攻擊傷害 / 格擋 +層數，本場戰鬥有效。":": Attack damage / Block +stacks. Lasts this combat.",
 "：法師元素球效果 +層數，本場戰鬥有效。":": Mage Orb effects +stacks. Lasts this combat.",
@@ -3678,8 +3738,8 @@ const EN={
 "以女戰士選起始卡":"Pick starting cards as Female Warrior",
 "緋紅髮帶":"Crimson Ribbon",
 "迴避死亡的基礎機率 +10%（女戰士合計 25%，能力牌可再提高）。成功迴避死亡後，獲得 12 點格擋。":"Death Dodge base chance +10% (25% total for the Female Warrior; Power cards can raise it further). After a successful Death Dodge, gain 12 Block.",
-"<b>殘血狂怒</b>：生命越低傷害越高——每缺少 10% 生命，攻擊傷害 +6%（最高 +54%）；<b>迴避死亡</b>：受到致命傷害時 15% 機率以 1 點生命活下來。越殘血，越危險，也越強。":"<b>Blood Rage</b>: the lower your HP, the higher your damage — for every 10% HP missing, attack damage +6% (up to +54%). <b>Death Dodge</b>: when you would take lethal damage, 15% chance to survive at 1 HP. The closer to death, the deadlier you are.",
-"殘血狂怒：生命越低傷害越高，每缺少 10% 生命攻擊傷害 +6%（最高 +54%）；受到致命傷害時 15% 機率迴避死亡、以 1 點生命活下來。自己的起始牌組、起始遺物「緋紅髮帶」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版力量格擋完全不同。":"Blood Rage: the lower your HP, the higher your damage — attack damage +6% for every 10% HP missing (up to +54%); when you would take lethal damage, 15% chance to dodge death and survive at 1 HP. Her own starting deck, starting relic “Crimson Ribbon”, and 30-card pool (10 Common / 13 Uncommon / 7 Rare) — completely different from the original Strength-and-Block Warrior.",
+"<b>殘血狂怒</b>：生命越低傷害越高——每缺少 10% 生命，攻擊傷害 +7%（最高 +63%）；<b>迴避死亡</b>：受到致命傷害時 15% 機率以 1 點生命活下來。越殘血，越危險，也越強。":"<b>Blood Rage</b>: the lower your HP, the higher your damage — for every 10% HP missing, attack damage +7% (up to +63%). <b>Death Dodge</b>: when you would take lethal damage, 15% chance to survive at 1 HP. The closer to death, the deadlier you are.",
+"殘血狂怒：生命越低傷害越高，每缺少 10% 生命攻擊傷害 +7%（最高 +63%）；受到致命傷害時 15% 機率迴避死亡、以 1 點生命活下來。自己的起始牌組、起始遺物「緋紅髮帶」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版力量格擋完全不同。":"Blood Rage: the lower your HP, the higher your damage — attack damage +7% for every 10% HP missing (up to +63%); when you would take lethal damage, 15% chance to dodge death and survive at 1 HP. Her own starting deck, starting relic “Crimson Ribbon”, and 30-card pool (10 Common / 13 Uncommon / 7 Rare) — completely different from the original Strength-and-Block Warrior.",
 "迴避死亡！":"Death Dodged!",
 "迴避死亡！以 1 點生命活了下來。":"Death Dodged! Survived at 1 HP.",
 "已解鎖，下一局在選角畫面切換使用":"Unlocked — switch to her on the class select screen next run",
@@ -3691,16 +3751,16 @@ const EN={
 "· 女戰士已解鎖":"· Female Warrior unlocked",
 "· 女戰士外觀 500 金幣":"· Female Warrior look: 500 coins",
 "開局自己選 10 張起始卡，六職業＋無色自由混搭，五章一輪無限循環":"Pick your own 10 starting cards; all six class pools plus Colorless freely mixed; five acts loop endlessly",
-"每缺少 10% 生命，攻擊傷害 +6%（最高 +54%）。":"Attack damage +6% for every 10% HP missing (up to +54%).",
+"每缺少 10% 生命，攻擊傷害 +7%（最高 +63%）。":"Attack damage +7% for every 10% HP missing (up to +63%).",
 "受到致命傷害時，機率以 1 點生命活下來。":"When you would take lethal damage, chance to survive at 1 HP.",
-"女戰士的特性。依目前生命計算階數：每缺少完整的 10% 最大生命算 1 階（生命 90% 以下 1 階、80% 以下 2 階，依此類推，10% 以下最高 9 階），每階攻擊傷害 +6%，最高 +54%。傷害在力量與虛弱計算後乘上此加成（小數捨去），再計算敵人的易傷；卡面傷害數字會即時跟著目前生命變化。能力牌「緋紅怒意」「緋紅形態」可以提高每階加成。":"The Female Warrior's trait. Tiers are based on current HP: every full 10% of Max HP missing is 1 tier (at or below 90% HP is 1 tier, 80% is 2 tiers, and so on, up to 9 tiers at or below 10% HP). Each tier grants +6% attack damage, up to +54%. The bonus multiplies damage after Strength and Weak (rounded down), before the enemy's Vulnerable; damage numbers on cards update live with your HP. The Power cards Crimson Fury and Crimson Form raise the per-tier bonus.",
+"女戰士的特性。依目前生命計算階數：每缺少完整的 10% 最大生命算 1 階（生命 90% 以下 1 階、80% 以下 2 階，依此類推，10% 以下最高 9 階），每階攻擊傷害 +7%，最高 +63%。傷害在力量與虛弱計算後乘上此加成（小數捨去），再計算敵人的易傷；卡面傷害數字會即時跟著目前生命變化。能力牌「緋紅怒意」「緋紅形態」可以提高每階加成。":"The Female Warrior's trait. Tiers are based on current HP: every full 10% of Max HP missing is 1 tier (at or below 90% HP is 1 tier, 80% is 2 tiers, and so on, up to 9 tiers at or below 10% HP). Each tier grants +7% attack damage, up to +63%. The bonus multiplies damage after Strength and Weak (rounded down), before the enemy's Vulnerable; damage numbers on cards update live with your HP. The Power cards Crimson Fury and Crimson Form raise the per-tier bonus.",
 "女戰士的特性。戰鬥中受到會讓生命歸零的傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打出卡牌失去生命都算），有 15% 機率迴避死亡：該次傷害只扣到剩 1 點生命，你不會死亡，並跳出「迴避死亡！」飄字。格擋先抵擋，扣完格擋仍致命才判定；每次致命傷害各自判定，多段攻擊每一下都可能觸發。起始遺物「緋紅髮帶」讓機率 +10%（合計 25%）並在成功後給 12 點格擋，能力牌「瀕死本能」「緋紅形態」可以再提高。迴避失敗才會消耗精靈瓶／蜥蜴尾巴復活；戰鬥外事件失去生命不觸發。":"The Female Warrior's trait. In combat, when damage would reduce your HP to 0 (enemy attacks, Poison, Burns, Thorns reflection, and HP lost from playing cards all count), you have a 15% chance to dodge death: that damage only reduces you to 1 HP, you do not die, and “Death Dodged!” floats up. Block absorbs first — the roll only happens if the damage is still lethal after Block. Each lethal hit rolls separately, so every hit of a multi-hit attack can trigger it. Her starting relic, Crimson Ribbon, adds +10% (25% total) and grants 12 Block after a successful dodge; the Power cards Death's-Door Instinct and Crimson Form raise it further. Fairy in a Bottle / Lizard Tail are only consumed if the dodge fails. HP lost from events outside combat does not trigger it.",
-"：女戰士專屬，生命越低傷害越高。每缺少完整的 10% 最大生命算 1 階（10% 以下最高 9 階），每階攻擊傷害 +6%，最高 +54%；卡面傷害即時跟著生命變化，戰鬥中點她身上的「殘血狂怒 +X%」標籤看目前階數。能力牌「緋紅怒意」「緋紅形態」可提高每階加成。":": Female Warrior only — the lower her HP, the higher her damage. Every full 10% of Max HP missing is 1 tier (up to 9 tiers at or below 10% HP), each tier +6% attack damage, up to +54%. Card damage numbers update live with HP; tap her “Blood Rage +X%” chip in combat to see the current tiers. Crimson Fury and Crimson Form raise the per-tier bonus.",
+"：女戰士專屬，生命越低傷害越高。每缺少完整的 10% 最大生命算 1 階（10% 以下最高 9 階），每階攻擊傷害 +7%，最高 +63%；卡面傷害即時跟著生命變化，戰鬥中點她身上的「殘血狂怒 +X%」標籤看目前階數。能力牌「緋紅怒意」「緋紅形態」可提高每階加成。":": Female Warrior only — the lower her HP, the higher her damage. Every full 10% of Max HP missing is 1 tier (up to 9 tiers at or below 10% HP), each tier +7% attack damage, up to +63%. Card damage numbers update live with HP; tap her “Blood Rage +X%” chip in combat to see the current tiers. Crimson Fury and Crimson Form raise the per-tier bonus.",
 "：女戰士專屬。戰鬥中受到致命傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打牌失去生命都算），15% 機率以 1 點生命活下來並跳出飄字；格擋先抵擋，每次致命傷害各自判定，多段攻擊每一下都可能觸發。起始遺物「緋紅髮帶」+10%（合計 25%）並在成功後給 12 點格擋；迴避失敗才消耗精靈瓶／蜥蜴尾巴，戰鬥外事件扣血不觸發。":": Female Warrior only. In combat, when damage would kill her (enemy attacks, Poison, Burns, Thorns reflection, and HP lost from cards all count), 15% chance to survive at 1 HP with a floating “Death Dodged!”. Block absorbs first, each lethal hit rolls separately, and every hit of a multi-hit attack can trigger it. Her starting relic Crimson Ribbon adds +10% (25% total) and grants 12 Block on success; Fairy in a Bottle / Lizard Tail are only consumed if the dodge fails, and event HP loss outside combat does not trigger it.",
 "女戰士登場：殘血狂怒，越殘血越強":"Female Warrior Arrives: Blood Rage — Stronger the Closer to Death",
 "大廳商店上架第二位性轉職業「女戰士」，價格 500 大廳金幣，買了永久解鎖。選角畫面的戰士卡片新增滑動切換（左原版、右性轉），未解鎖也能滑過去預覽她的立繪與機制，開始按鈕會變成前往大廳商店解鎖，不會誤觸直接開始":"The Lobby Shop now stocks the second gender-swapped class, the Female Warrior, for 500 Lobby Coins, permanently unlocked once bought. The Warrior card on the class select screen gains a sliding switch (Original left, Swapped right); you can slide over to preview her portrait and mechanic before unlocking, and the start button becomes a trip to the Lobby Shop instead, so you cannot start by mistake.",
 "女戰士不是換皮：她有自己的立繪（緋紅長髮、緋紅髮帶、臉上傷痕、牛角盔與大劍）、起始牌組（緋刃斬 4、緋甲守勢 4、傷痕重斬 1、緋紅血誓 1）、起始遺物「緋紅髮帶」，與 30 張專屬卡池（普通 10／罕見 13／稀有 7），每張都有專屬插圖。起始生命 80":"The Female Warrior is not a reskin: she has her own portrait (long crimson hair, crimson ribbon, scarred cheek, horned helm and greatsword), starting deck (4 Crimson Slash, 4 Crimson Guard, 1 Scarred Heavy Slash, 1 Crimson Blood Oath), starting relic “Crimson Ribbon”, and a 30-card pool of her own (10 Common / 13 Uncommon / 7 Rare), each with dedicated art. She starts with 80 HP.",
-"特性「殘血狂怒」：生命越低傷害越高——每缺少完整的 10% 生命算 1 階，每階攻擊傷害 +6%，最高 9 階 +54%（生命 50% 時 +30%、10% 以下 +54%）。卡面傷害數字會即時跟著目前生命變化；戰鬥中她身上有「殘血狂怒 +X%」標籤，點一下看目前階數與算法":"Trait “Blood Rage”: the lower her HP, the higher her damage — every full 10% HP missing is 1 tier, each tier +6% attack damage, up to 9 tiers for +54% (+30% at 50% HP, +54% at or below 10% HP). Damage numbers on cards update live with current HP, and in combat her “Blood Rage +X%” chip can be tapped to see the current tiers and math.",
+"特性「殘血狂怒」：生命越低傷害越高——每缺少完整的 10% 生命算 1 階，每階攻擊傷害 +7%，最高 9 階 +63%（生命 50% 時 +35%、10% 以下 +63%）。卡面傷害數字會即時跟著目前生命變化；戰鬥中她身上有「殘血狂怒 +X%」標籤，點一下看目前階數與算法":"Trait “Blood Rage”: the lower her HP, the higher her damage — every full 10% HP missing is 1 tier, each tier +7% attack damage, up to 9 tiers for +63% (+35% at 50% HP, +63% at or below 10% HP). Damage numbers on cards update live with current HP, and in combat her “Blood Rage +X%” chip can be tapped to see the current tiers and math.",
 "特性「迴避死亡」：戰鬥中受到會讓生命歸零的傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打出卡牌失去生命都算），有 15% 機率以 1 點生命活下來，並跳出「迴避死亡！」飄字。每次致命傷害各自判定，多段攻擊每一下都可能觸發；起始遺物「緋紅髮帶」讓機率 +10%（合計 25%），成功迴避後獲得 12 點格擋。迴避失敗才會消耗精靈瓶／蜥蜴尾巴復活，戰鬥外事件失去生命不觸發":"Trait “Death Dodge”: in combat, when damage would reduce her HP to 0 (enemy attacks, Poison, Burns, Thorns reflection, and HP lost from playing cards all count), she has a 15% chance to survive at 1 HP, with a “Death Dodged!” float. Each lethal hit rolls separately, so every hit of a multi-hit attack can trigger it. Her starting relic, Crimson Ribbon, adds +10% (25% total) and grants 12 Block after a successful dodge. Fairy in a Bottle / Lizard Tail are only consumed if the dodge fails, and HP lost from events outside combat does not trigger it.",
 "卡池圍繞殘血流派：自傷換力量與能量、生命不高於一半時觸發額外效果、處決低血敵人、依已損失生命增傷，還有提高殘血增傷與迴避死亡機率的能力牌「緋紅怒意」「瀕死本能」「緋紅形態」":"Her pool is built around the low-HP playstyle: trade HP for Strength and Energy, bonus effects at or below half HP, executing low-HP enemies, damage that scales with missing HP, and Power cards that raise Blood Rage and Death Dodge — Crimson Fury, Death's-Door Instinct, and Crimson Form.",
 "無盡模式選卡池加入女戰士的卡（未解鎖時顯示「需解鎖」不能選，解鎖後自由選；獎勵、商店與事件給牌也一樣，未解鎖不出現）；存檔碼一併包含女戰士解鎖與戰士原版／性轉選擇，舊存檔與舊存檔碼照常可用":"Her cards join the Endless Mode draft pool (shown as “Unlock required” and unpickable until unlocked, then freely pickable; rewards, shops, and event card grants likewise never show them before unlocking). Save codes now also carry her unlock and your Warrior Original/Swapped choice; old saves and old save codes keep working.",
@@ -4478,8 +4538,8 @@ const KEYWORD_SUMMARY={
   vuln:"受到的攻擊傷害 +50%，層數是剩餘回合數。",
   frail:"獲得的格擋 -25%，層數是剩餘回合數。",
   poison:"回合開始受到等同層數的傷害，然後 -1 層。",
-  parasite:"不消退。每回合開始受到層數一半（向上取整）傷害，你回復其一半。",
-  bloodRage:"每缺少 10% 生命，攻擊傷害 +6%（最高 +54%）。",
+  parasite:"每回合開始受到層數一半（向上取整）傷害，你回復其一半；每 2 回合結算後層數減半（向下取整）。",
+  bloodRage:"每缺少 10% 生命，攻擊傷害 +7%（最高 +63%）。",
   deathDodge:"受到致命傷害時，機率以 1 點生命活下來。",
   arcaneEcho:"每打出一張牌，15% 機率使手中隨機一張卡費用 -1。",
   undead:"女死靈法師打出帶此詞綴的卡時，額外造成 1 點傷害，10% 機率回復 1 點能量。",
@@ -4492,17 +4552,17 @@ const KEYWORD_SUMMARY={
   ritual:"每回合結束獲得等同層數的力量。",
   powerlessness:"每通過一章，最大生命減少開局最大生命的 10%（戰士與女戰士免疫）。休息處可恢復 5% 最大生命。",
   familiar:"每個玩家回合結束時，對生命最低的敵人造成 3 點傷害。",
-  moonPhase:"狼人人形打出攻擊牌累積 1 格月相（多段只算 1 張），滿 5 格立刻變身成狼形，持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱。狼形不累積月相，變回人形後重新累積。",
-  transform:"月相滿 5 格時變身成狼形：全部狼人卡換成狼形效果與卡圖，持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱；變身時狼牙項鍊回復 4 點生命。",
+  moonPhase:"人形打出攻擊牌累積 1 格月相，滿 5 格變身成狼形。狼形每層月相攻擊 +1（最高 +8）；打出攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形並獲得 1 層虛弱。",
+  transform:"月相滿 5 格時變身成狼形：全部狼人卡換成狼形效果與卡圖。狼形月相每層攻擊 +1（最高 +8），攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形並獲得 1 層虛弱；變身時狼牙項鍊回復 4 點生命。",
   mark:"被標記的敵人受到你的攻擊傷害時，每一下額外 +2（本場戰鬥）。",
 };
 const CARD_KEYWORD_INFO={
   moonPhase:{icon:"moon",name:"月相",
-    now:"人形打出攻擊牌累積 1 格，滿 5 格立刻變身成狼形。",
-    desc:"狼人人形打出攻擊牌時累積 1 格月相（多段攻擊只算 1 張），滿 5 格立刻變身成狼形，持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱。狼形期間不累積月相，變回人形後從 0 重新累積。頭像右上角的小月亮與下方 n/5 顯示目前月相。"},
+    now:"人形攻擊牌累積月相，滿 5 格變身；狼形月相每層攻擊 +1（最高 +8）。",
+    desc:"狼人人形打出攻擊牌時累積 1 格月相（多段攻擊只算 1 張），滿 5 格立刻變身成狼形，變身時月相為 5。狼形期間每層月相使你的攻擊傷害 +1（最高 +8）：打出攻擊牌月相 +1（最高 8）、打出給格擋的防禦牌月相 -1；月相歸零時變回人形並獲得 1 層虛弱，之後從 0 重新累積。頭像右上角的小月亮顯示目前月相（人形 n/5、狼形 n/8）。"},
   transform:{icon:"moon",name:"變身",
-    now:"月相滿 5 格變身成狼形，持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱。",
-    desc:"變身成狼形時，全部狼人卡換成狼形效果與卡圖，手牌會翻面；狼牙項鍊回復 4 點生命。變身持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱，月相重新累積。點卡牌右側 ♻️ 可以預覽另一形態，預覽不改變實際效果。"},
+    now:"月相滿 5 格變身成狼形；狼形攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形並獲得 1 層虛弱。",
+    desc:"變身成狼形時，全部狼人卡換成狼形效果與卡圖，手牌會翻面；狼牙項鍊回復 4 點生命。狼形沒有固定持續回合：月相每層攻擊 +1（最高 +8），打出攻擊牌月相 +1、打出給格擋的防禦牌月相 -1，月相歸零才變回人形並獲得 1 層虛弱，月相重新累積。點卡牌右側 ♻️ 可以預覽另一形態，預覽不改變實際效果。"},
   mark:{icon:"target",name:"標記",
     now:"被標記的敵人受到你的攻擊傷害時，每一下額外 +2。",
     desc:"被標記的敵人（名字旁有 🎯標記）受到你的攻擊傷害時，每一下額外 +2，本場戰鬥有效。標記不會消退，同一名敵人重複標記不會疊加。"},
@@ -5015,20 +5075,20 @@ const CLASSES={
     deck:[["w_strike",5],["w_defend",3],["w_bash",1],["w_lootcorpse",1]]},
   warriorF:{id:"warriorF",name:"女戰士",en:"WARRIOR · BLOOD RAGE",img:artSrc("hero-warrior-f"),color:"#f04e6e",hp:80,gold:80,
     skinOf:"warrior",
-    mech:"<b>殘血狂怒</b>：生命越低傷害越高——每缺少 10% 生命，攻擊傷害 +6%（最高 +54%）；<b>迴避死亡</b>：受到致命傷害時 15% 機率以 1 點生命活下來。越殘血，越危險，也越強。",
+    mech:"<b>殘血狂怒</b>：生命越低傷害越高——每缺少 10% 生命，攻擊傷害 +7%（最高 +63%）；<b>迴避死亡</b>：受到致命傷害時 15% 機率以 1 點生命活下來。越殘血，越危險，也越強。",
     relic:"crimsonRibbon",stars:"★★★",
     deck:[["wf_strike",4],["wf_defend",4],["wf_woundblade",1],["wf_bloodpact",1]]},
   mage:{id:"mage",name:"法師",en:"MAGE",img:artSrc("hero-mage"),color:"#6f7df0",hp:72,gold:80,
-    mech:"<b>元素球</b>自動攻擊與防禦：閃電球打隨機敵人、冰霜球給格擋、烈焰球燒全體、電漿球給能量。專注提升球的威力。",
+    mech:"<b>元素球</b>自動攻擊與防禦：閃電球打隨機敵人、冰霜球給格擋、烈焰球燒全體、電漿球給能量。專注提升球的威力。開戰隨機填充 1 顆元素球。",
     relic:"crackedCore",stars:"★★★",
     deck:[["m_bolt",4],["m_shield",4],["m_zap",1],["m_dualcast",1],["m_magicBread",1],["m_magicWater",1]]},
   mageF:{id:"mageF",name:"男法師",en:"MAGE · ARCANE ECHO",img:artSrc("hero-mage-m"),color:"#b07fe8",hp:70,gold:80,
     skinOf:"mage",
-    mech:"<b>奧術迴響</b>：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。出牌越多，法術越便宜，連鎖起來停不下來。",
+    mech:"<b>奧術迴響</b>：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。出牌越多，法術越便宜，連鎖起來停不下來。開戰隨機填充 1 顆元素球。",
     relic:"starClip",stars:"★★★",
     deck:[["mf_bolt",4],["mf_shield",4],["mf_spark",1],["mf_attune",1],["mf_magicBread",1],["mf_magicWater",1]]},
   necro:{id:"necro",name:"死靈法師",en:"NECROMANCER",img:artSrc("hero-necro"),color:"#3fae6a",hp:72,gold:80,
-    mech:"<b>召喚骷髏軍團</b>每回合自動攻擊，也能獻祭換取爆發；<b>厄運</b>讓敵人每回合持續掉血，死亡只會讓你的軍團更壯大。",
+    mech:"<b>召喚骷髏軍團</b>：開局 1 隻隨機骷髏，三種骷髏每回合結束自動攻擊——戰士骷髏單體重擊、法師骷髏命中附帶<b>厄運</b>與格擋、骷髏犬連咬兩下最低血敵人；也能獻祭換取爆發，不再扣血。",
     relic:"boneWhisper",stars:"★★☆",
     deck:[["n_spear",4],["n_shield",4],["n_raise",1],["n_curse",1]]},
   necroF:{id:"necroF",name:"女死靈法師",en:"NECROMANCER · UNDEAD",img:artSrc("hero-necro-f"),color:"#45c9a8",hp:70,gold:80,
@@ -5042,11 +5102,11 @@ const CLASSES={
     deck:[["p_blade",4],["p_suit",4],["p_mist",1],["p_firstaid",1]]},
   plagueF:{id:"plagueF",name:"女瘟疫醫生",en:"PLAGUE DOCTOR · GU",img:artSrc("hero-plague-f"),color:"#e06aa0",hp:68,gold:80,
     skinOf:"plague",
-    mech:"<b>蠱蟲寄生</b>：給敵人疊寄生層數，寄生不消退，每回合啃食宿主並吸血回復你；疊高後<b>引爆</b>，把寄生一次換成爆發傷害與大量回血。",
+    mech:"<b>蠱蟲寄生</b>：開戰全體 1 層寄生，給敵人疊寄生層數，每回合啃食宿主並吸血回復你（每 2 回合結算後層數減半）；疊高後<b>引爆</b>，把寄生一次換成爆發傷害與大量回血。",
     relic:"guJar",stars:"★★★",
     deck:[["pf_blade",4],["pf_cloak",4],["pf_seed",1],["pf_drain",1]]},
   werewolf:{id:"werewolf",name:"狼人",en:"WEREWOLF",img:artSrc("hero-werewolf"),color:"#9fb6d9",hp:85,gold:80,
-    mech:"<b>月相變身</b>：人形打出攻擊牌累積 1 格月相，滿 5 格立刻變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），全部卡牌換成狼形效果（點卡牌右側 ♻️ 預覽另一形態）。人形防守抽牌、狼形多段吸血斬殺。未解鎖時需在事件中救下他，再到大廳商店免費領取。",
+    mech:"<b>月相變身</b>：人形打出攻擊牌累積 1 格月相，滿 5 格立刻變身成狼形，全部卡牌換成狼形效果（點卡牌右側 ♻️ 預覽另一形態）。狼形月相就是增傷（每層攻擊 +1、最高 +8）：打出攻擊牌月相 +1、打出防禦牌月相 -1，月相歸零變回人形並獲得 1 層虛弱。人形防守抽牌、狼形多段吸血斬殺。未解鎖時需在事件中救下他，再到大廳商店免費領取。",
     relic:"wolfFang",stars:"★★★",
     deck:[["ww01",4],["ww02",3],["ww03",1],["ww04",1],["ww05",1]]},
 };
@@ -5070,11 +5130,11 @@ const CARD_LIST=[
 {id:"w_headbutt",retired:1,cls:"warrior",name:"頭槌",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"target",dmg:9,sp:"headbutt",desc:"造成 {dmg} 點傷害。將棄牌堆中隨機一張牌放到抽牌堆頂。",up:{dmg:12}},
 {id:"w_pommel",cls:"warrior",name:"劍柄打擊",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"sword",dmg:9,draw:1,desc:"造成 {dmg} 點傷害。抽 {draw} 張牌。",up:{dmg:10,draw:2}},
 {id:"w_shrug",cls:"warrior",name:"聳肩無視",cost:1,type:"skill",rarity:"common",target:"none",icon:"shield",block:8,draw:1,desc:"獲得 {block} 點格擋。抽 {draw} 張牌。",up:{block:11}},
-{id:"w_truegrit",cls:"warrior",name:"堅毅",cost:1,type:"skill",rarity:"common",target:"none",icon:"flame",block:7,sp:"exhaustRandom",desc:"獲得 {block} 點格擋。消耗手牌中隨機一張其他牌。",up:{block:9}},
+{id:"w_truegrit",cls:"warrior",name:"堅毅",cost:1,type:"skill",rarity:"common",target:"none",icon:"flame",block:9,sp:"exhaustRandom",desc:"獲得 {block} 點格擋。消耗手牌中隨機一張其他牌。",up:{block:11}},
 {id:"w_twin",cls:"warrior",name:"雙重打擊",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"sword",dmg:5,hits:2,desc:"造成 {dmg} 點傷害 {hits} 次。",up:{dmg:7}},
 {id:"w_anger",cls:"warrior",name:"憤怒",cost:0,type:"attack",rarity:"common",target:"enemy",icon:"flame",dmg:6,sp:"anger",desc:"造成 {dmg} 點傷害。將此牌的一張複製品加入棄牌堆。",up:{dmg:8}},
 {id:"w_bodyslam",cls:"warrior",name:"全身撞擊",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"shield",sp:"bodySlam",desc:"造成等同於你目前格擋值的傷害。",up:{cost:0}},
-{id:"w_heavy",cls:"warrior",name:"重刃",cost:2,type:"attack",rarity:"common",target:"enemy",icon:"axe",dmg:14,sp:"heavyBlade",desc:"造成 {dmg} 點傷害。力量對此牌傷害的加成變為 3 倍。",up:{dmg:18}},
+{id:"w_heavy",cls:"warrior",name:"重刃",cost:2,type:"attack",rarity:"common",target:"enemy",icon:"axe",dmg:16,sp:"heavyBlade",desc:"造成 {dmg} 點傷害。力量對此牌傷害的加成變為 3 倍。",up:{dmg:20}},
 {id:"w_perfected",retired:1,cls:"warrior",name:"完美打擊",cost:2,type:"attack",rarity:"common",target:"enemy",icon:"star",dmg:6,sp:"perfected",desc:"造成 {dmg} 點傷害。手牌中每有一張其他攻擊牌，傷害再 +3。",up:{dmg:8}},
 {id:"w_trance",cls:"warrior",name:"戰鬥狂怒",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"eye",draw:3,exh:1,sp:"noDraw",desc:"抽 {draw} 張牌。本回合不能再抽牌。",up:{draw:4}},
 {id:"w_bloodletting",cls:"warrior",name:"放血",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"drop",loseHp:3,energy:2,desc:"失去 {loseHp} 點生命。獲得 {energy} 點能量。",up:{energy:3}},
@@ -5096,10 +5156,11 @@ const CARD_LIST=[
 {id:"w_spotweak",retired:1,cls:"warrior",name:"尋找弱點",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"eye",str:3,sp:"spotWeak",desc:"若目標打算攻擊，獲得 {str} 點力量。",up:{str:4}},
 {id:"w_uppercut",cls:"warrior",name:"上勾拳",cost:2,type:"attack",rarity:"uncommon",target:"enemy",icon:"hand",dmg:13,weak:1,vuln:1,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱與 {vuln} 層易傷。",up:{weak:2,vuln:2}},
 {id:"w_whirlwind",cls:"warrior",name:"旋風斬",cost:"X",type:"attack",rarity:"uncommon",target:"all",icon:"wind",dmg:5,sp:"whirlwind",desc:"對所有敵人造成 {dmg} 點傷害 X 次。",up:{dmg:8}},
-{id:"w_lootcorpse",cls:"warrior",name:"翻屍體",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"grave",sp:"lootCorpse",desc:"隨機翻出一張 0 費、消耗的戰利品加入手牌：「武器卡」10 傷／「防具卡」10 格擋／「生命藥水」回復 6。",descUp:"隨機翻出一張 0 費、消耗的升級版戰利品加入手牌：「武器卡」13 傷／「防具卡」13 格擋／「生命藥水」回復 8。",up:{}},
+{id:"w_lootcorpse",cls:"warrior",name:"翻屍體",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"grave",sp:"lootCorpse",desc:"隨機翻出一張 0 費、消耗的戰利品加入手牌：「武器卡」10 傷／「生命藥水」回復 6／「疑惑的能量藥水」+1 能量（50% 機率中毒 1 層）。",descUp:"隨機翻出一張 0 費、消耗的升級版戰利品加入手牌：「武器卡」13 傷／「生命藥水」回復 8／「疑惑的能量藥水」+2 能量（50% 機率中毒 1 層）。",up:{}},
 {id:"w_lootweapon",token:1,cls:"warrior",name:"武器卡",cost:0,type:"attack",rarity:"token",target:"enemy",icon:"sword",dmg:10,exh:1,desc:"造成 {dmg} 點傷害。",up:{dmg:13}},
 {id:"w_lootarmor",token:1,cls:"warrior",name:"防具卡",cost:0,type:"skill",rarity:"token",target:"none",icon:"shield",block:10,exh:1,desc:"獲得 {block} 點格擋。",up:{block:13}},
 {id:"w_lootpotion",token:1,cls:"warrior",name:"生命藥水",cost:0,type:"skill",rarity:"token",target:"none",icon:"potion",heal:6,exh:1,desc:"回復 {heal} 點生命。",up:{heal:8}},
+{id:"w_lootenergy",token:1,cls:"warrior",name:"疑惑的能量藥水",cost:0,type:"skill",rarity:"token",target:"none",icon:"flask",energy:1,exh:1,sp:"lootEnergy",desc:"獲得 {energy} 點能量。50% 機率中毒 1 層。",up:{energy:2}},
 {id:"w_rage",retired:1,cls:"warrior",name:"狂怒",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"flame",sp:"rage",block:3,desc:"本回合每打出一張攻擊牌，獲得 {block} 點格擋。",up:{block:5}},
 {id:"w_barricade",cls:"warrior",name:"壁壘",cost:3,type:"power",rarity:"rare",target:"none",icon:"shield",pow:"barricade",powN:1,desc:"格擋在回合開始時不再消失。",up:{cost:2}},
 {id:"w_berserk",cls:"warrior",name:"狂暴",cost:0,type:"power",rarity:"rare",target:"none",icon:"flame",pow:"berserk",powN:1,selfVuln:2,desc:"獲得 {selfVuln} 層易傷。每回合開始時獲得 {powN} 點能量。",descUp:"每回合開始時獲得 {powN} 點能量。",up:{selfVuln:0}},
@@ -5185,7 +5246,7 @@ const CARD_LIST=[
 
 {id:"n_spear",cls:"necro",name:"骨矛",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"bone",dmg:6,desc:"造成 {dmg} 點傷害。",up:{dmg:9}},
 {id:"n_shield",cls:"necro",name:"骨盾",cost:1,type:"skill",rarity:"starter",target:"none",icon:"shield",block:5,desc:"獲得 {block} 點格擋。",up:{block:8}},
-{id:"n_raise",cls:"necro",name:"喚醒死者",cost:1,type:"skill",rarity:"starter",target:"none",icon:"skull",summon:1,desc:"召喚 {summon} 隻骷髏（每回合結束時攻擊隨機敵人）。",up:{summon:2}},
+{id:"n_raise",cls:"necro",name:"喚醒死者",cost:1,type:"skill",rarity:"starter",target:"none",icon:"skull",summon:1,desc:"召喚 {summon} 隻隨機種類骷髏（戰士／法師／骷髏犬，每回合結束時自動攻擊，法師骷髏命中附帶厄運）。",up:{summon:2}},
 {id:"n_curse",cls:"necro",name:"衰弱詛咒",cost:1,type:"skill",rarity:"starter",target:"enemy",icon:"moon",weak:2,vuln:1,desc:"給予 {weak} 層虛弱與 {vuln} 層易傷。",up:{weak:3,vuln:2}},
 {id:"n_bonespikes",cls:"necro",name:"骨刺",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"bone",dmg:6,thorns:2,desc:"造成 {dmg} 點傷害。獲得 {thorns} 層荊棘。",up:{dmg:8,thorns:3}},
 {id:"n_gravegrasp",cls:"necro",name:"墓穴之握",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"hand",dmg:8,sp:"graveGrasp",desc:"造成 {dmg} 點傷害。若你有骷髏，抽 1 張牌。",up:{dmg:11}},
@@ -5193,32 +5254,32 @@ const CARD_LIST=[
 {id:"n_wither",cls:"necro",name:"枯萎",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"leaf",dmg:7,weak:1,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱。",up:{dmg:9,weak:2}},
 {id:"n_bonearmor",cls:"necro",name:"骨甲",cost:1,type:"skill",rarity:"common",target:"none",icon:"bone",block:4,sp:"boneArmor",desc:"獲得 {block} 點格擋。每有一隻骷髏，額外 +2 格擋。",up:{block:6}},
 {id:"n_drain",cls:"necro",name:"汲取之觸",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"drop",dmg:6,heal:3,desc:"造成 {dmg} 點傷害。回復 {heal} 點生命。",up:{dmg:8,heal:4}},
-{id:"n_summon",cls:"necro",name:"召喚骷髏",cost:1,type:"skill",rarity:"common",target:"none",icon:"skull",summon:1,draw:1,desc:"召喚 {summon} 隻骷髏。抽 {draw} 張牌。",up:{summon:2}},
+{id:"n_summon",cls:"necro",name:"召喚骷髏",cost:1,type:"skill",rarity:"common",target:"none",icon:"skull",summon:1,draw:1,desc:"召喚 {summon} 隻隨機種類骷髏。抽 {draw} 張牌。",up:{summon:2}},
 {id:"n_deathcoil",cls:"necro",name:"死亡纏繞",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"ghost",dmg:9,vuln:1,desc:"造成 {dmg} 點傷害。給予 {vuln} 層易傷。",up:{dmg:12,vuln:2}},
 {id:"n_spectral",retired:1,cls:"necro",name:"幽魂盾",cost:1,type:"skill",rarity:"common",target:"none",icon:"ghost",block:8,eth:1,desc:"獲得 {block} 點格擋。",up:{block:11}},
 {id:"n_harvest",cls:"necro",name:"收割靈魂",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"skull",dmg:8,sp:"harvest",desc:"造成 {dmg} 點傷害。若擊殺敵人，召喚 2 隻骷髏。",up:{dmg:11}},
 {id:"n_doombrand",cls:"necro",name:"厄運烙印",cost:1,type:"skill",rarity:"common",target:"enemy",icon:"moon",doom:6,desc:"給予 {doom} 層厄運（敵人回合開始時受到等量傷害，層數不消退）。",up:{doom:9}},
-{id:"n_bonewall",cls:"necro",name:"骨牆",cost:2,type:"skill",rarity:"common",target:"none",icon:"bone",block:12,summon:1,desc:"獲得 {block} 點格擋。召喚 {summon} 隻骷髏。",up:{block:16}},
+{id:"n_bonewall",cls:"necro",name:"骨牆",cost:2,type:"skill",rarity:"common",target:"none",icon:"bone",block:12,summon:1,desc:"獲得 {block} 點格擋。召喚 {summon} 隻隨機種類骷髏。",up:{block:16}},
 {id:"n_sacrifice",cls:"necro",name:"獻祭亡靈",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"flame",dmg:8,sp:"sacrifice",desc:"獻祭所有骷髏。每獻祭一隻，對目標造成 {dmg} 點傷害。",up:{dmg:11}},
-{id:"n_armycall",cls:"necro",name:"軍團召集",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"skull",summon:3,desc:"召喚 {summon} 隻骷髏。",up:{summon:4}},
+{id:"n_armycall",cls:"necro",name:"軍團召集",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"skull",summon:3,desc:"召喚 {summon} 隻隨機種類骷髏。",up:{summon:4}},
 {id:"n_bonelord",cls:"necro",name:"骸骨君王",cost:2,type:"power",rarity:"uncommon",target:"none",icon:"crown",pow:"boneLord",powN:2,desc:"本場戰鬥你的骷髏傷害 +{powN}。",up:{powN:3}},
 {id:"n_paincurse",cls:"necro",name:"痛苦詛咒",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"moon",weak:2,vuln:2,doom:4,desc:"給予 {weak} 層虛弱、{vuln} 層易傷與 {doom} 層厄運。",up:{weak:3,vuln:3,doom:6}},
 {id:"n_soulharvest",cls:"necro",name:"靈魂收穫",cost:2,type:"power",rarity:"uncommon",target:"none",icon:"ghost",pow:"soulHarvest",powN:1,desc:"每當有敵人死亡，召喚 {powN} 隻骷髏並回復 2 點生命。",up:{cost:1}},
 {id:"n_gravecall",cls:"necro",name:"墳墓呼喚",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"grave",sp:"graveCall",desc:"每有一隻骷髏，抽 1 張牌（最多 4 張）。",up:{cost:0}},
 {id:"n_lichtouch",cls:"necro",name:"巫妖之觸",cost:2,type:"attack",rarity:"uncommon",target:"enemy",icon:"hand",dmg:14,weak:2,doom:5,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱與 {doom} 層厄運。",up:{dmg:18,doom:8}},
-{id:"n_massgrave",cls:"necro",name:"亂葬崗",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"grave",block:10,summon:2,desc:"獲得 {block} 點格擋。召喚 {summon} 隻骷髏。",up:{block:14,summon:3}},
+{id:"n_massgrave",cls:"necro",name:"亂葬崗",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"grave",block:10,summon:2,desc:"獲得 {block} 點格擋。召喚 {summon} 隻隨機種類骷髏。",up:{block:14,summon:3}},
 {id:"n_boneexplosion",cls:"necro",name:"骨爆",cost:1,type:"attack",rarity:"uncommon",target:"all",icon:"bone",dmg:16,sp:"boneExplosion",desc:"獻祭 1 隻骷髏，對所有敵人造成 {dmg} 點傷害。",up:{dmg:22}},
 {id:"n_undying",cls:"necro",name:"不死意志",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"heart",pow:"undying",powN:1,desc:"每回合結束時，每有一隻骷髏回復 {powN} 點生命（最多 5）。",up:{powN:2}},
 {id:"n_deathnova",cls:"necro",name:"死亡新星",cost:2,type:"attack",rarity:"uncommon",target:"all",icon:"star",dmg:9,doom:5,desc:"對所有敵人造成 {dmg} 點傷害並給予 {doom} 層厄運。",up:{dmg:12,doom:8}},
 {id:"n_soulshield",cls:"necro",name:"靈魂護盾",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"ghost",block:6,sp:"soulShield",desc:"獲得 {block} 點格擋。若你有 3 隻以上骷髏，額外獲得 8 點格擋與 1 點能量。",up:{block:9}},
-{id:"n_darkritual",cls:"necro",name:"黑暗儀式",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"candle",loseHp:4,energy:2,draw:2,exh:1,desc:"失去 {loseHp} 點生命。獲得 {energy} 點能量，抽 {draw} 張牌。",up:{draw:3}},
+{id:"n_darkritual",cls:"necro",name:"黑暗儀式",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"candle",energy:2,draw:2,exh:1,sp:"darkRitual",desc:"獻祭 1 隻骷髏。獲得 {energy} 點能量，抽 {draw} 張牌。",up:{draw:3}},
 {id:"n_boneprison",retired:1,cls:"necro",name:"骨牢",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"bone",enemyStr:-3,weak:1,desc:"敵人失去 {enemyStrAbs} 點力量。給予 {weak} 層虛弱。",up:{enemyStr:-4}},
-{id:"n_armyofdead",cls:"necro",name:"亡靈大軍",cost:3,type:"skill",rarity:"rare",target:"none",icon:"skull",summon:5,exh:1,desc:"召喚 {summon} 隻骷髏。",up:{cost:2}},
+{id:"n_armyofdead",cls:"necro",name:"亡靈大軍",cost:3,type:"skill",rarity:"rare",target:"none",icon:"skull",summon:5,exh:1,desc:"召喚 {summon} 隻隨機種類骷髏。",up:{cost:2}},
 {id:"n_lichform",cls:"necro",name:"巫妖形態",cost:3,type:"power",rarity:"rare",target:"none",icon:"crown",intangible:2,str:3,desc:"獲得 {intangible} 層無形（受到的傷害變為 1，每層撐一個敵人回合）與 {str} 點力量。",up:{intangible:3}},
 {id:"n_soulstorm",cls:"necro",name:"靈魂風暴",cost:"X",type:"attack",rarity:"rare",target:"none",icon:"ghost",dmg:6,sp:"soulStorm",desc:"對隨機敵人造成 {dmg} 點傷害 X 次。每擊殺一個敵人，召喚 1 隻骷髏。",up:{dmg:8}},
 {id:"n_eternal",cls:"necro",name:"永恆奴役",cost:2,type:"power",rarity:"rare",target:"none",icon:"key",pow:"soulHarvest",powN:2,sp:"eternal",desc:"每當有敵人死亡，召喚 {powN} 隻骷髏並回復 2 點生命。本場戰鬥骷髏傷害 +1。",up:{cost:1}},
 {id:"n_reapsouls",cls:"necro",name:"收割者",cost:2,type:"attack",rarity:"rare",target:"all",icon:"skull",dmg:10,sp:"reapSouls",desc:"對所有敵人造成 {dmg} 點傷害。每擊中一個敵人，回復 2 點生命。",up:{dmg:14}},
-{id:"n_bonedragon",cls:"necro",name:"骨龍召喚",cost:3,type:"skill",rarity:"rare",target:"none",icon:"dragon",summon:3,pow:"boneLord",powN:3,desc:"召喚 {summon} 隻骷髏。本場戰鬥骷髏傷害 +{powN}。",up:{summon:4}},
+{id:"n_bonedragon",cls:"necro",name:"骨龍召喚",cost:3,type:"skill",rarity:"rare",target:"none",icon:"dragon",summon:3,pow:"boneLord",powN:3,desc:"召喚 {summon} 隻隨機種類骷髏。本場戰鬥骷髏傷害 +{powN}。",up:{summon:4}},
 {id:"n_deathsentence",cls:"necro",name:"死亡宣判",cost:2,type:"skill",rarity:"rare",target:"enemy",icon:"moon",doom:16,vuln:2,exh:1,desc:"給予 {doom} 層厄運與 {vuln} 層易傷。",up:{doom:24}},
 
 {id:"p_blade",cls:"plague",name:"毒刃",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"flask",dmg:5,poison:2,desc:"造成 {dmg} 點傷害。給予 {poison} 層中毒。",up:{dmg:7,poison:3}},
@@ -5259,7 +5320,7 @@ const CARD_LIST=[
 {id:"wf_woundblade",cls:"warriorF",name:"傷痕重斬",cost:2,type:"attack",rarity:"starter",target:"enemy",icon:"axe",dmg:10,sp:"wfDrawLow",desc:"造成 {dmg} 點傷害。若生命不高於一半，抽 1 張牌。",up:{dmg:13}},
 {id:"wf_bloodpact",cls:"warriorF",name:"緋紅血誓",cost:0,type:"skill",rarity:"starter",target:"none",icon:"drop",loseHp:3,str:1,desc:"失去 {loseHp} 點生命。獲得 {str} 點力量。",up:{str:2}},
 {id:"wf_spin",cls:"warriorF",name:"旋身斬",cost:1,type:"attack",rarity:"common",target:"all",icon:"wind",dmg:7,desc:"對所有敵人造成 {dmg} 點傷害。",up:{dmg:10}},
-{id:"wf_twin",cls:"warriorF",name:"緋影連斬",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"sword",dmg:4,hits:2,desc:"造成 {dmg} 點傷害 {hits} 次。",up:{dmg:5}},
+{id:"wf_twin",cls:"warriorF",name:"緋影連斬",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"sword",dmg:5,hits:2,desc:"造成 {dmg} 點傷害 {hits} 次。",up:{dmg:6}},
 {id:"wf_pierce",cls:"warriorF",name:"破甲刺",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"target",dmg:8,vuln:1,desc:"造成 {dmg} 點傷害。給予 {vuln} 層易傷。",up:{dmg:11}},
 {id:"wf_brace",cls:"warriorF",name:"咬牙格擋",cost:1,type:"skill",rarity:"common",target:"none",icon:"shield",block:7,draw:1,desc:"獲得 {block} 點格擋。抽 {draw} 張牌。",up:{block:10}},
 {id:"wf_counter",cls:"warriorF",name:"血甲反擊",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"shield",dmg:6,block:4,desc:"獲得 {block} 點格擋。造成 {dmg} 點傷害。",up:{dmg:8,block:6}},
@@ -5286,7 +5347,7 @@ const CARD_LIST=[
 {id:"wf_reap",cls:"warriorF",name:"血色收割",cost:2,type:"attack",rarity:"rare",target:"all",icon:"axe",dmg:9,exh:1,sp:"wfReap",desc:"對所有敵人造成 {dmg} 點傷害。每擊中一名敵人，回復 3 點生命。",up:{dmg:12}},
 {id:"wf_aegis",cls:"warriorF",name:"不滅緋甲",cost:2,type:"skill",rarity:"rare",target:"none",icon:"shield",block:28,exh:1,desc:"獲得 {block} 點格擋。",up:{block:38}},
 {id:"wf_rage",cls:"warriorF",name:"緋怒爆發",cost:1,type:"skill",rarity:"rare",target:"none",icon:"flame",draw:2,exh:1,sp:"wfRage",desc:"抽 {draw} 張牌。獲得等同殘血狂怒階數的力量。",up:{cost:0}},
-{id:"wf_comeback",cls:"warriorF",name:"絕境逆轉",cost:2,type:"skill",rarity:"rare",target:"none",icon:"heart",pct:25,str:2,exh:1,sp:"wfComeback",desc:"回復最大生命的 {pct}%。獲得 {str} 點力量。",up:{pct:35,str:3}},
+{id:"wf_comeback",cls:"warriorF",name:"絕境逆轉",cost:2,type:"skill",rarity:"rare",target:"none",icon:"heart",pct:20,str:2,exh:1,sp:"wfComeback",desc:"回復最大生命的 {pct}%。獲得 {str} 點力量。",up:{pct:28,str:3}},
 {id:"wf_greatsword",cls:"warriorF",name:"斷罪大劍",cost:3,type:"attack",rarity:"rare",target:"enemy",icon:"sword",dmg:28,vuln:2,desc:"造成 {dmg} 點傷害。給予 {vuln} 層易傷。",up:{dmg:38}},
 {id:"pf_blade",cls:"plagueF",name:"蠱刃",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"sword",dmg:5,parasite:2,desc:"造成 {dmg} 點傷害。給予 {parasite} 層寄生。",up:{dmg:7,parasite:3}},
 {id:"pf_cloak",cls:"plagueF",name:"蠱紋斗篷",cost:1,type:"skill",rarity:"starter",target:"none",icon:"shield",block:5,desc:"獲得 {block} 點格擋。",up:{block:8}},
@@ -5359,36 +5420,36 @@ const CARD_LIST=[
 {id:"mf_infinity",cls:"mageF",name:"無限迴響",cost:1,type:"power",rarity:"rare",target:"none",icon:"refresh",pow:"mfEchoEnergy",powN:1,desc:"奧術迴響成功降費時，獲得 {powN} 點能量。",up:{cost:0}},
 {id:"nf_spear",cls:"necroF",name:"冥蝶骨矛",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"bone",dmg:6,undead:1,desc:"造成 {dmg} 點傷害。",up:{dmg:9}},
 {id:"nf_shield",cls:"necroF",name:"幽冥骨盾",cost:1,type:"skill",rarity:"starter",target:"none",icon:"shield",block:5,undead:1,desc:"獲得 {block} 點格擋。",up:{block:8}},
-{id:"nf_raise",cls:"necroF",name:"喚醒冥蝶",cost:1,type:"skill",rarity:"starter",target:"none",icon:"skull",summon:1,undead:1,desc:"召喚 {summon} 隻骷髏（每回合結束時攻擊隨機敵人）。",up:{summon:2}},
+{id:"nf_raise",cls:"necroF",name:"喚醒冥蝶",cost:1,type:"skill",rarity:"starter",target:"none",icon:"skull",summon:1,undead:1,desc:"召喚 {summon} 隻冥蝶（每回合結束時攻擊隨機敵人）。",up:{summon:2}},
 {id:"nf_whisper",cls:"necroF",name:"冥蝶低語",cost:1,type:"skill",rarity:"starter",target:"enemy",icon:"ghost",weak:2,vuln:1,undead:1,desc:"給予 {weak} 層虛弱與 {vuln} 層易傷。",up:{weak:3,vuln:2}},
 {id:"nf_sting",cls:"necroF",name:"冥刺",cost:0,type:"attack",rarity:"common",target:"enemy",icon:"sword",dmg:4,undead:1,desc:"造成 {dmg} 點傷害。",up:{dmg:6}},
-{id:"nf_claw",cls:"necroF",name:"亡者之爪",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"hand",dmg:8,undead:1,desc:"造成 {dmg} 點傷害。",up:{dmg:11}},
+{id:"nf_claw",cls:"necroF",name:"亡者之爪",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"hand",dmg:10,undead:1,desc:"造成 {dmg} 點傷害。",up:{dmg:13}},
 {id:"nf_wall",cls:"necroF",name:"骨蝶之牆",cost:1,type:"skill",rarity:"common",target:"none",icon:"bone",block:8,undead:1,desc:"獲得 {block} 點格擋。",up:{block:11}},
-{id:"nf_summon",cls:"necroF",name:"召喚冥骷",cost:1,type:"skill",rarity:"common",target:"none",icon:"skull",summon:1,draw:1,undead:1,desc:"召喚 {summon} 隻骷髏。抽 {draw} 張牌。",up:{summon:2}},
+{id:"nf_summon",cls:"necroF",name:"召喚冥骷",cost:1,type:"skill",rarity:"common",target:"none",icon:"skull",summon:1,draw:1,undead:1,desc:"召喚 {summon} 隻冥蝶。抽 {draw} 張牌。",up:{summon:2}},
 {id:"nf_doom",cls:"necroF",name:"冥運烙印",cost:1,type:"skill",rarity:"common",target:"enemy",icon:"moon",doom:6,undead:1,desc:"給予 {doom} 層厄運（敵人回合開始時受到等量傷害，層數不消退）。",up:{doom:9}},
 {id:"nf_drain",cls:"necroF",name:"汲魂",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"drop",dmg:6,heal:3,undead:1,desc:"造成 {dmg} 點傷害。回復 {heal} 點生命。",up:{dmg:8,heal:4}},
-{id:"nf_swarm",cls:"necroF",name:"蝶群噬咬",cost:1,type:"attack",rarity:"common",target:"all",icon:"ghost",dmg:5,undead:1,desc:"對所有敵人造成 {dmg} 點傷害。",up:{dmg:8}},
+{id:"nf_swarm",cls:"necroF",name:"蝶群噬咬",cost:1,type:"attack",rarity:"common",target:"all",icon:"ghost",dmg:6,undead:1,desc:"對所有敵人造成 {dmg} 點傷害。",up:{dmg:9}},
 {id:"nf_bonearmor",cls:"necroF",name:"冥骨甲",cost:1,type:"skill",rarity:"common",target:"none",icon:"bone",block:4,sp:"boneArmor",undead:1,desc:"獲得 {block} 點格擋。每有一隻骷髏，額外 +2 格擋。",up:{block:6}},
 {id:"nf_wither",cls:"necroF",name:"衰亡之觸",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"leaf",dmg:7,weak:1,undead:1,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱。",up:{dmg:9}},
 {id:"nf_rite",cls:"necroF",name:"冥想儀式",cost:0,type:"skill",rarity:"common",target:"none",icon:"candle",energy:1,exh:1,desc:"獲得 {energy} 點能量。",descUp:"獲得 {energy} 點能量。抽 1 張牌。",up:{draw:1}},
 {id:"nf_sacrifice",cls:"necroF",name:"獻祭冥蝶",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"flame",dmg:8,sp:"sacrifice",undead:1,desc:"獻祭所有骷髏。每獻祭一隻，對目標造成 {dmg} 點傷害。",up:{dmg:11}},
-{id:"nf_army",cls:"necroF",name:"冥蝶軍團",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"skull",summon:3,undead:1,desc:"召喚 {summon} 隻骷髏。",up:{summon:4}},
+{id:"nf_army",cls:"necroF",name:"冥蝶軍團",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"skull",summon:3,undead:1,desc:"召喚 {summon} 隻冥蝶。",up:{summon:4}},
 {id:"nf_bonelord",cls:"necroF",name:"冥蝶君王",cost:2,type:"power",rarity:"uncommon",target:"none",icon:"crown",pow:"boneLord",powN:2,undead:1,desc:"本場戰鬥你的骷髏傷害 +{powN}。",up:{powN:3}},
 {id:"nf_pain",cls:"necroF",name:"痛苦冥咒",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"moon",weak:2,vuln:2,doom:4,undead:1,desc:"給予 {weak} 層虛弱、{vuln} 層易傷與 {doom} 層厄運。",up:{weak:3,vuln:3,doom:6}},
 {id:"nf_explosion",cls:"necroF",name:"骨蝶爆裂",cost:1,type:"attack",rarity:"uncommon",target:"all",icon:"bone",dmg:14,sp:"boneExplosion",undead:1,desc:"獻祭 1 隻骷髏，對所有敵人造成 {dmg} 點傷害。",up:{dmg:20}},
 {id:"nf_harvest",cls:"necroF",name:"收割冥魂",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"skull",dmg:8,sp:"harvest",undead:1,desc:"造成 {dmg} 點傷害。若擊殺敵人，召喚 2 隻骷髏。",up:{dmg:11}},
 {id:"nf_gravecall",cls:"necroF",name:"冥墓呼喚",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"grave",sp:"graveCall",undead:1,desc:"每有一隻骷髏，抽 1 張牌（最多 4 張）。",up:{cost:0}},
-{id:"nf_undying",cls:"necroF",name:"不滅冥心",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"heart",pow:"undying",powN:1,undead:1,desc:"每回合結束時，每有一隻骷髏回復 {powN} 點生命（最多 5）。",up:{powN:2}},
+{id:"nf_undying",cls:"necroF",name:"不滅冥心",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"heart",pow:"nfUndying",powN:1,blockN:4,undead:1,desc:"每回合開始時獲得 {blockN} 點格擋。每回合結束時，每有一隻冥蝶回復 {powN} 點生命（最多 5）。",up:{powN:2,blockN:6}},
 {id:"nf_soulshield",cls:"necroF",name:"冥魂護盾",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"ghost",block:6,sp:"soulShield",undead:1,desc:"獲得 {block} 點格擋。若你有 3 隻以上骷髏，額外獲得 8 點格擋與 1 點能量。",up:{block:9}},
-{id:"nf_darkritual",cls:"necroF",name:"幽冥儀式",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"candle",loseHp:4,energy:2,draw:2,exh:1,undead:1,desc:"失去 {loseHp} 點生命。獲得 {energy} 點能量，抽 {draw} 張牌。",up:{draw:3}},
+{id:"nf_darkritual",cls:"necroF",name:"幽冥儀式",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"candle",energy:2,draw:2,exh:1,undead:1,sp:"darkRitual",desc:"消耗 1 隻冥蝶。獲得 {energy} 點能量，抽 {draw} 張牌。",up:{draw:3}},
 {id:"nf_lichtouch",cls:"necroF",name:"巫妖冥觸",cost:2,type:"attack",rarity:"uncommon",target:"enemy",icon:"hand",dmg:14,weak:2,doom:5,undead:1,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱與 {doom} 層厄運。",up:{dmg:18,doom:8}},
-{id:"nf_massgrave",cls:"necroF",name:"冥蝶亂葬",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"grave",block:10,summon:2,undead:1,desc:"獲得 {block} 點格擋。召喚 {summon} 隻骷髏。",up:{block:14,summon:3}},
+{id:"nf_massgrave",cls:"necroF",name:"冥蝶亂葬",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"grave",block:10,summon:2,undead:1,desc:"獲得 {block} 點格擋。召喚 {summon} 隻冥蝶。",up:{block:14,summon:3}},
 {id:"nf_resonance",cls:"necroF",name:"亡靈共鳴",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"ghost",pow:"nfResonance",powN:1,undead:1,desc:"亡靈造成的傷害 +{powN}。",up:{powN:2}},
-{id:"nf_deadarmy",cls:"necroF",name:"冥蝶大軍",cost:3,type:"skill",rarity:"rare",target:"none",icon:"skull",summon:5,exh:1,undead:1,desc:"召喚 {summon} 隻骷髏。",up:{cost:2}},
+{id:"nf_deadarmy",cls:"necroF",name:"冥蝶大軍",cost:3,type:"skill",rarity:"rare",target:"none",icon:"skull",summon:5,exh:1,undead:1,desc:"召喚 {summon} 隻冥蝶。",up:{cost:2}},
 {id:"nf_lichform",cls:"necroF",name:"冥蝶巫妖形態",cost:3,type:"power",rarity:"rare",target:"none",icon:"crown",intangible:2,str:3,undead:1,desc:"獲得 {intangible} 層無形（受到的傷害變為 1，每層撐一個敵人回合）與 {str} 點力量。",up:{intangible:3}},
 {id:"nf_soulstorm",cls:"necroF",name:"冥魂風暴",cost:"X",type:"attack",rarity:"rare",target:"none",icon:"ghost",dmg:6,sp:"soulStorm",undead:1,desc:"對隨機敵人造成 {dmg} 點傷害 X 次。每擊殺一個敵人，召喚 1 隻骷髏。",up:{dmg:8}},
 {id:"nf_reap",cls:"necroF",name:"冥蝶收割",cost:2,type:"attack",rarity:"rare",target:"all",icon:"skull",dmg:10,sp:"reapSouls",undead:1,desc:"對所有敵人造成 {dmg} 點傷害。每擊中一個敵人，回復 2 點生命。",up:{dmg:14}},
-{id:"nf_bonedragon",cls:"necroF",name:"冥骨龍召喚",cost:3,type:"skill",rarity:"rare",target:"none",icon:"dragon",summon:3,pow:"boneLord",powN:3,undead:1,desc:"召喚 {summon} 隻骷髏。本場戰鬥骷髏傷害 +{powN}。",up:{summon:4}},
+{id:"nf_bonedragon",cls:"necroF",name:"冥骨龍召喚",cost:3,type:"skill",rarity:"rare",target:"none",icon:"dragon",summon:3,pow:"boneLord",powN:3,undead:1,desc:"召喚 {summon} 隻冥蝶。本場戰鬥骷髏傷害 +{powN}。",up:{summon:4}},
 {id:"nf_sentence",cls:"necroF",name:"死亡冥判",cost:2,type:"skill",rarity:"rare",target:"enemy",icon:"moon",doom:16,vuln:2,exh:1,undead:1,desc:"給予 {doom} 層厄運與 {vuln} 層易傷。",up:{doom:24}},
 {id:"nf_queen",cls:"necroF",name:"冥蝶女王",cost:2,type:"power",rarity:"rare",target:"none",icon:"crown",pow:"nfQueen",powN:1,sp:"nfQueen",undead:1,desc:"每回合開始時，召喚 {powN} 隻骷髏。亡靈回復能量的機率 +10%。",up:{cost:1}},
 
@@ -5398,7 +5459,7 @@ const CARD_LIST=[
 {id:"c_swift",cls:"colorless",name:"疾行",cost:0,type:"skill",rarity:"colorless",target:"none",icon:"wind",draw:2,exh:1,desc:"抽 {draw} 張牌。",up:{draw:3}},
 {id:"c_trip",cls:"colorless",name:"絆倒",cost:0,type:"skill",rarity:"colorless",target:"all",icon:"hand",vuln:1,exh:1,desc:"所有敵人獲得 {vuln} 層易傷。",up:{vuln:2}},
 {id:"c_blind",cls:"colorless",name:"致盲",cost:0,type:"skill",rarity:"colorless",target:"all",icon:"eye",weak:1,exh:1,desc:"所有敵人獲得 {weak} 層虛弱。",up:{weak:2}},
-{id:"c_apotheosis",cls:"colorless",name:"神化",cost:2,type:"skill",rarity:"colorless",target:"none",icon:"sun",exh:1,sp:"apotheosis",desc:"升級你手牌、抽牌堆與棄牌堆中的所有牌（狀態與詛咒牌除外）。",up:{cost:1}},
+{id:"c_apotheosis",cls:"colorless",name:"神化",cost:2,type:"skill",rarity:"colorless",target:"none",icon:"sun",exh:1,sp:"apotheosis",desc:"本回合你的所有牌視為升級（本回合抽到的牌也適用，狀態與詛咒牌除外），回合結束還原。",up:{cost:1}},
 {id:"c_master",cls:"colorless",name:"戰略大師",cost:0,type:"skill",rarity:"colorless",target:"none",icon:"book",draw:3,exh:1,desc:"抽 {draw} 張牌。",up:{draw:4}},
 {id:"c_violence",cls:"colorless",name:"暴力",cost:0,type:"skill",rarity:"colorless",target:"none",icon:"axe",exh:1,sp:"violence",draw:3,desc:"從抽牌堆將 {draw} 張攻擊牌加入手牌。",up:{draw:4}},
 {id:"c_purity",cls:"colorless",name:"淨化",cost:0,type:"skill",rarity:"colorless",target:"none",icon:"star",exh:1,sp:"purity",desc:"消耗手牌中所有詛咒與狀態牌。每消耗一張，抽 1 張牌。",descUp:"消耗手牌中所有詛咒與狀態牌。每消耗一張，抽 1 張牌。再額外抽 1 張牌。",up:{sp:"purityDraw"}},
@@ -5477,9 +5538,9 @@ const CARD_LIST=[
 {id:"ww19",cls:"werewolf",ww:1,name:"斷骨",cost:2,type:"attack",rarity:"uncommon",target:"enemy",icon:"hammer",desc:"造成 {dmg} 點傷害，給予 {weak} 層虛弱。",
  human:{name:"斷骨",type:"attack",target:"enemy",dmg:10,weak:2,desc:"造成 {dmg} 點傷害，給予 {weak} 層虛弱。",up:{dmg:13}},
  wolf:{name:"粉碎",type:"attack",target:"enemy",dmg:8,hits:2,weak:1,desc:"造成 {dmg} 點傷害 {hits} 次，給予 {weak} 層虛弱。",up:{dmg:10}}},
-{id:"ww20",cls:"werewolf",ww:1,name:"滿月召喚",cost:2,type:"skill",rarity:"rare",target:"none",icon:"moon",desc:"月相直接填滿並變身。消耗。",
+{id:"ww20",retired:1,cls:"werewolf",ww:1,name:"滿月召喚",cost:2,type:"skill",rarity:"rare",target:"none",icon:"moon",desc:"月相直接填滿並變身。消耗。",
  human:{name:"滿月召喚",type:"skill",target:"none",exh:1,sp:"wwFullMoon",desc:"月相直接填滿並變身。消耗。",up:{draw:1,desc:"抽 {draw} 張牌。月相直接填滿並變身。消耗。"}},
- wolf:{name:"血月降臨",type:"skill",target:"all",vuln:2,exh:1,sp:"wwExtend",desc:"變身延長 1 回合，所有敵人獲得 {vuln} 層易傷。消耗。",up:{vuln:3}}},
+ wolf:{name:"血月降臨",type:"skill",target:"all",vuln:2,exh:1,sp:"wwMoon2",desc:"月相 +2，所有敵人獲得 {vuln} 層易傷。消耗。",up:{vuln:3}}},
 {id:"ww21",cls:"werewolf",ww:1,name:"最後的獵人",cost:3,type:"power",rarity:"rare",target:"none",icon:"crown",desc:"每回合開始抽 1 張牌；打出攻擊牌時獲得 {blockN} 點格擋。",
  human:{name:"最後的獵人",type:"power",target:"none",pow:"wwLastHunter",powN:1,blockN:2,desc:"每回合開始抽 1 張牌；打出攻擊牌時獲得 {blockN} 點格擋。",up:{blockN:3}},
  wolf:{name:"月下君王",type:"power",target:"none",pow:"wwMoonKing",powN:3,healN:5,desc:"攻擊牌傷害 +{powN}；每回合第一次擊殺敵人時回復 {healN} 點生命。",up:{powN:4,healN:7}}},
@@ -5529,10 +5590,10 @@ function wwActiveCombat(){
 function wwTransform(){
   const C=G&&G.combat; if(!C) return;
   wwInitCombat(C);
-  if(C.wwForm==="wolf"){ C.wwWolfUntilTurn=Math.max(C.wwWolfUntilTurn,C.turn+2); return; }
-  C.wwForm="wolf"; C.wwMoon=5; C.wwWolfUntilTurn=C.turn+2+wwAbility("wolfTurns");
+  if(C.wwForm==="wolf"){ C.wwMoon=Math.min(8,(C.wwMoon||0)+2); return; }
+  C.wwForm="wolf"; C.wwMoon=Math.min(8,5+wwAbility("wolfTurns")*2); C.wwWolfUntilTurn=0;
   wwFlipUntil=Date.now()+650; wwMoonPulseUntil=Date.now()+850;
-  C.log="滿月！變身成狼形！（持續之後 2 個完整回合，結束變回人形並獲得 1 層虛弱）";
+  C.log="滿月！變身成狼形！（月相每層攻擊 +1，最高 +8；攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形）";
   queueFloat("player","滿月變身！","gold");
   const wwHealAmt=(hasRelic("wolfFang")?4:0)+wwAbility("transformHeal")*2+(typeof G!=="undefined"&&G?wwHuntState().packBond*2:0);
   if(wwHealAmt>0){
@@ -5553,10 +5614,19 @@ function wwRevert(){
 function wwGainMoon(n){
   const C=G&&G.combat; if(!C||!n) return;
   wwInitCombat(C);
-  if(C.wwForm==="wolf") return;
+  if(C.wwForm==="wolf"){
+    C.wwMoon=Math.max(0,Math.min(8,(C.wwMoon||0)+n));
+    queueFloat("player","月相 "+C.wwMoon+"/8","info");
+    if(C.wwMoon<=0) wwRevert();
+    return;
+  }
   C.wwMoon=Math.min(5,(C.wwMoon||0)+n);
   if(C.wwMoon>=5&&aliveEnemies().length) wwTransform();
   else queueFloat("player","月相 "+C.wwMoon+"/5","info");
+}
+function wwMoonDmgBonus(){
+  const C=typeof G!=="undefined"&&G&&G.combat;
+  return (C&&C.wwForm==="wolf")?Math.min(8,C.wwMoon||0):0;
 }
 function wwFindInst(uid){
   if(typeof G==="undefined"||!G) return null;
@@ -5619,12 +5689,12 @@ function wwFlipZoomCard(ev){
 }
 function wwMoonHTML(){
   const C=G.combat; wwInitCombat(C);
-  const wolf=C.wwForm==="wolf", moon=wolf?5:(C.wwMoon||0);
-  const phase=moon/5;
-  return `<div class="ww-moon-wrap" aria-label="月相 ${moon}/5${wolf?"，狼形":""}">
+  const wolf=C.wwForm==="wolf", moon=C.wwMoon||0, cap=wolf?8:5;
+  const phase=Math.min(1,moon/5);
+  return `<div class="ww-moon-wrap" aria-label="月相 ${moon}/${cap}${wolf?"，狼形，攻擊 +"+Math.min(8,moon):""}">
     <div class="ww-moon ${moon>=5?"full":""} ${wolf?"wolf":""} ${Date.now()<wwMoonPulseUntil?"pulse":""}" style="--ww-phase:${phase}">
       <div class="ww-shadow"></div></div>
-    <div class="ww-moon-n">${moon}/5</div></div>`;
+    <div class="ww-moon-n">${moon}/${cap}</div></div>`;
 }
 function wwTeeth(flip){
   let pts=""; const n=7,w=150,x0=10;
@@ -5723,6 +5793,7 @@ function cardDesc(inst){
       const brp=bloodRagePct();
       if(brp>0) v=Math.floor(v*(1+brp/100));
       if(powerStacks("wwMoonKing")) v+=powerStacks("wwMoonKing");
+      v+=wwMoonDmgBonus();
     }
     if(k==="block"&&typeof G!=="undefined"&&G&&G.combat&&!["secondWind","autoShield","boneArmor","soulShield","rage"].includes(d.sp)){
       const st=G.combat.st;
@@ -5809,8 +5880,8 @@ const RELIC_LIST=[
 {id:"crimsonRibbon",name:"緋紅髮帶",icon:"feather",tier:"starter",desc:"迴避死亡的基礎機率 +10%（女戰士合計 25%，能力牌可再提高）。成功迴避死亡後，獲得 12 點格擋。"},
 {id:"starClip",name:"星紋戒指",icon:"star",tier:"starter",desc:"奧術迴響機率 +5%（男法師合計 20%，能力牌可再提高）。奧術迴響成功降費時，獲得 2 點格擋。"},
 {id:"butterflyPin",name:"冥蝶髮簪",icon:"ghost",tier:"starter",desc:"每場戰鬥開始時召喚 1 隻骷髏。亡靈回復能量的機率 +5%（女死靈法師合計 15%，能力牌可再提高）。"},
-{id:"guJar",name:"母蠱甕",icon:"flask",tier:"starter",desc:"每場戰鬥開始時所有敵人獲得 3 層寄生。每當敵人因寄生受到傷害，你額外回復 1 點生命。"},
-{id:"wolfFang",name:"狼牙項鍊",icon:"moon",tier:"starter",desc:"變身成狼形時回復 4 點生命。項圈內側刻著名字—高龍爺。"},
+{id:"guJar",name:"母蠱甕",icon:"flask",tier:"starter",desc:"每場戰鬥開始時所有敵人獲得 1 層寄生。每當敵人因寄生受到傷害，你額外回復 1 點生命。"},
+{id:"wolfFang",name:"狼牙項鍊",icon:"moon",tier:"starter",desc:"變身成狼形時回復 4 點生命。項圈內側似乎刻著什麼，怎麼也看不清。"},
 {id:"hunterHood",name:"獵人兜帽",icon:"mask",tier:"special",desc:"每回合能量 +1。狼人打敗獵人精英後，從他身上拿下的兜帽。",energy:1},
 {id:"roomKey",name:"???的房間鑰匙",icon:"key",tier:"starter",desc:"一把沒有刻名字的鑰匙。鑑定後，好像能打開某扇門。"},
 {id:"vajra",name:"金剛杵",icon:"zap",tier:"common",desc:"每場戰鬥開始時獲得 1 點力量。"},
@@ -6121,7 +6192,7 @@ const WW_ABILITIES=[
  {id:"strength",name:"獵手之力",w:3,desc:"每場戰鬥開始時力量 +1（可疊加）。"},
  {id:"maxHp",name:"野獸體魄",w:3,desc:"最大生命 +5 並回復 5 點生命。"},
  {id:"wolfDmg",name:"利齒",w:3,desc:"狼形攻擊傷害 +1（可疊加）。"},
- {id:"wolfTurns",name:"長夜",w:1,desc:"變身持續回合 +1（稀有，可疊加）。"},
+ {id:"wolfTurns",name:"長夜",w:1,desc:"變身時月相額外 +2（稀有，可疊加，最高 8）。"},
  {id:"killHeal",name:"嗜血",w:1,desc:"擊殺敵人時回復 1 點生命（稀有，可疊加）。"},
 ];
 const WW_MEMORIES=[
@@ -6696,7 +6767,7 @@ const SKIN_CATALOG=[
   {id:"plagueF",base:"plague",price:2000,
    desc:"蠱蟲寄生：疊寄生層數，每回合啃食宿主並吸血回復，疊高後引爆打爆發。自己的起始牌組、起始遺物「母蠱甕」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版中毒屍爆完全不同。"},
   {id:"warriorF",base:"warrior",price:2000,
-   desc:"殘血狂怒：生命越低傷害越高，每缺少 10% 生命攻擊傷害 +6%（最高 +54%）；受到致命傷害時 15% 機率迴避死亡、以 1 點生命活下來。自己的起始牌組、起始遺物「緋紅髮帶」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版力量格擋完全不同。"},
+   desc:"殘血狂怒：生命越低傷害越高，每缺少 10% 生命攻擊傷害 +7%（最高 +63%）；受到致命傷害時 15% 機率迴避死亡、以 1 點生命活下來。自己的起始牌組、起始遺物「緋紅髮帶」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版力量格擋完全不同。"},
   {id:"mageF",base:"mage",price:2000,
    desc:"奧術迴響：每打出一張牌，15% 機率使手中隨機一張卡在本場戰鬥中費用 -1（最低 0）。自己的起始牌組、起始遺物「星紋戒指」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版元素球完全不同。"},
   {id:"necroF",base:"necro",price:2000,
@@ -8390,7 +8461,7 @@ function showLobbyShop(){
         <span class="skin-badge">${wwOwned?"已解鎖":wwClaimable?"可免費領取":"事件解鎖"}</span></div>
       <div class="skin-body">
         <h3 style="color:${CLASSES.werewolf.color}">狼人</h3>
-        <div class="skin-desc">${kwText("月相變身：人形打出攻擊牌累積月相，滿 5 格變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），全部卡牌換成狼形效果（點 ♻️ 預覽另一形態）。85 生命，起始遺物「狼牙項鍊」，24 種雙形態卡。",{tab:true})}</div>
+        <div class="skin-desc">${kwText("月相變身：人形打出攻擊牌累積月相，滿 5 格變身成狼形，全部卡牌換成狼形效果（點 ♻️ 預覽另一形態）。狼形月相每層攻擊 +1（最高 +8），攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形並獲得 1 層虛弱。85 生命，起始遺物「狼牙項鍊」，24 種雙形態卡（「滿月召喚」已退役）。",{tab:true})}</div>
         <div class="skin-price">${wwOwned?"已永久解鎖":wwClaimable?"免費領取":"在事件中救下他後免費領取"}</div>
         ${wwOwned?`<button type="button" class="btn btn-gold" onclick="useWerewolfFromShop()">以狼人出發</button>`
           :wwClaimable?`<button type="button" class="btn btn-gold" onclick="claimWerewolf()">免費領取狼人</button>`
@@ -8578,7 +8649,7 @@ function showAdminPanel(){
       <button type="button" class="btn" onclick="adminWwDummy()">以狼人開人偶測試戰</button>
       <button type="button" class="btn" onclick="adminWwMoon(1)">月相 +1</button>
       <button type="button" class="btn btn-gold" onclick="adminWwMoon(5)">月相填滿／變身</button>
-      <span class="admin-note">${wwUnlockedPermanent()?"已永久解鎖（事件救下後大廳商店領取）":adminWwUnlocked?"Admin 測試解鎖中：僅本次 session，不寫正式存檔；重整後恢復未解鎖":"未解鎖：按「解鎖狼人」可在本次 session 選角／無盡選卡測試，不寫正式存檔"}${G&&G.combat?" · 目前月相 "+(G.combat.wwMoon||0)+"/5（"+(G.combat.wwForm==="wolf"?"狼形":"人形")+"）":""}</span>
+      <span class="admin-note">${wwUnlockedPermanent()?"已永久解鎖（事件救下後大廳商店領取）":adminWwUnlocked?"Admin 測試解鎖中：僅本次 session，不寫正式存檔；重整後恢復未解鎖":"未解鎖：按「解鎖狼人」可在本次 session 選角／無盡選卡測試，不寫正式存檔"}${G&&G.combat?(" · 目前月相 "+(G.combat.wwMoon||0)+(G.combat.wwForm==="wolf"?"/8（狼形，攻擊 +"+Math.min(8,G.combat.wwMoon||0)+"）":"/5（人形）")):""}</span>
     </div>
     <h3>局內資源${G?"":"（需先開始一局或開人偶戰）"}</h3>
     <div class="admin-row">
@@ -8669,11 +8740,11 @@ function adminToggleWerewolf(){
 function adminWwMoon(n){
   if(!G||!G.combat||G.combat.over){ toast("不在戰鬥中：先以狼人開人偶測試戰或進戰鬥，再填月相"); return; }
   wwInitCombat(G.combat);
-  if(G.combat.wwForm==="wolf"){ toast("已是狼形（持續之後 2 個完整回合，結束變回人形並獲得 1 層虛弱）"); return; }
+  if(G.combat.wwForm==="wolf"){ toast("已是狼形（月相 "+(G.combat.wwMoon||0)+"/8，攻擊 +"+Math.min(8,G.combat.wwMoon||0)+"）"); return; }
   if(n>=5){ G.combat.wwMoon=5; wwTransform(); }
   else wwGainMoon(n);
   closeModal(); renderCombat();
-  toast("月相 "+(G.combat.wwMoon||0)+"/5"+(G.combat.wwForm==="wolf"?"，已變身成狼形":""));
+  toast("月相 "+(G.combat.wwMoon||0)+(G.combat.wwForm==="wolf"?"/8，已變身成狼形":"/5"));
 }
 function adminWwDummy(){
   adminBackup=G?JSON.parse(JSON.stringify(G)):null;
@@ -8939,16 +9010,16 @@ function showHelp(){
       <div><b>虛弱</b>：造成的攻擊傷害 -25%，每回合 -1 層。</div>
       <div><b>脆弱</b>：獲得的格擋 -25%，每回合 -1 層。</div>
       <div><b>中毒</b>：回合開始時受到等量傷害，然後 -1 層。無視格擋。</div>
-      <div><b>厄運</b>：死靈法師專屬，回合開始受等量傷害且不消退。</div>
-      <div><b>寄生</b>：女瘟疫醫生專屬，層數不消退。敵人回合開始時受到等同層數一半（向上取整）的傷害（無視格擋），你回復等同該傷害一半（向下取整）的生命。疊高後用「引爆蠱蟲」等牌移除寄生，打出等同層數倍數的爆發傷害並大量回血。神器可以擋下寄生。</div>
-      <div><b>殘血狂怒</b>：女戰士專屬，生命越低傷害越高。每缺少完整的 10% 最大生命算 1 階（10% 以下最高 9 階），每階攻擊傷害 +6%，最高 +54%；卡面傷害即時跟著生命變化，戰鬥中點她身上的「殘血狂怒 +X%」標籤看目前階數。能力牌「緋紅怒意」「緋紅形態」可提高每階加成。</div>
+      <div><b>厄運</b>：死靈法師專屬，回合開始受等量傷害且不消退；法師骷髏命中也會附帶厄運。</div>
+      <div><b>寄生</b>：女瘟疫醫生專屬。敵人回合開始時受到等同層數一半（向上取整）的傷害（無視格擋），你回復等同該傷害一半（向下取整）的生命；每 2 回合（第 2、4、6…回合）寄生結算後，層數減半（向下取整）。疊高後用「引爆蠱蟲」等牌移除寄生，打出等同層數倍數的爆發傷害並大量回血。神器可以擋下寄生。</div>
+      <div><b>殘血狂怒</b>：女戰士專屬，生命越低傷害越高。每缺少完整的 10% 最大生命算 1 階（10% 以下最高 9 階），每階攻擊傷害 +7%，最高 +63%；卡面傷害即時跟著生命變化，戰鬥中點她身上的「殘血狂怒 +X%」標籤看目前階數。能力牌「緋紅怒意」「緋紅形態」可提高每階加成。</div>
       <div><b>迴避死亡</b>：女戰士專屬。戰鬥中受到致命傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打牌失去生命都算），15% 機率以 1 點生命活下來並跳出飄字；格擋先抵擋，每次致命傷害各自判定，多段攻擊每一下都可能觸發。起始遺物「緋紅髮帶」+10%（合計 25%）並在成功後給 12 點格擋；迴避失敗才消耗精靈瓶／蜥蜴尾巴，戰鬥外事件扣血不觸發。</div>
       <div><b>奧術迴響</b>：男法師專屬。每打出一張牌（0 費也算），15% 機率使手中隨機一張費用大於 0 的卡在本場戰鬥中費用 -1（最低 0、可疊加；X 費與無法打出的牌不選，沒有可降費的卡時不觸發）。成功時有飄字，被降費的卡會閃爍、費用球變紫色；起始遺物「星紋戒指」機率 +5%（合計 20%）並在成功時給 2 點格擋。</div>
       <div><b>亡靈</b>：女死靈法師專屬詞綴，顯示在卡面下方。打出帶亡靈詞綴的卡時額外造成 1 點固定傷害（指定目標打該目標，目標已死亡或非指定目標改打隨機一名存活敵人，全體攻擊也只額外打一名；會被格擋抵擋，不受力量、虛弱、易傷影響），同時 10% 機率回復 1 點能量。起始遺物「冥蝶髮簪」回復機率 +5%（合計 15%）。</div>
       <div><b>力量 / 敏捷</b>：攻擊傷害 / 格擋 +層數，本場戰鬥有效。</div>
       <div><b>專注</b>：法師元素球效果 +層數，本場戰鬥有效。</div>
       <div><b>元素球</b>：回合結束時觸發被動，引導超過欄位或用卡牌激發時觸發激發效果。閃電：隨機敵人 4+專注傷害，激發 8+專注；冰霜：格擋 2+專注，激發 5+專注；烈焰：所有敵人 3+專注傷害，激發 6+專注；電漿：下回合 +1 能量，激發立刻 +2 能量。</div>
-      <div><b>骷髏</b>：死靈法師召喚物，最多 8 隻（招募成功後 15 隻）。每回合結束時每隻攻擊隨機敵人（基礎 4 點傷害，骸骨君王等可加成）。</div>
+      <div><b>骷髏</b>：死靈法師召喚物，最多 8 隻（招募成功後 15 隻），開局 1 隻隨機種類，召喚時種類隨機。每回合結束時自動攻擊，命中附帶厄運：戰士骷髏對隨機敵人 4 傷；法師骷髏 2 傷＋厄運 1 並給你 2 格擋；骷髏犬咬生命最低敵人 2 傷兩下（骸骨君王等加成每下都吃）。場上標籤可分辨種類。女死靈法師的冥蝶維持每隻 4 傷打隨機敵人。</div>
       <div><b>神器</b>：抵擋一次負面狀態。 <b>無形</b>：受到的傷害變為 1，層數撐到對方打完、自己下一回合開始才 -1（1 層擋一整回合）。血條下方的狀態標籤（自己和怪物的都可以）點一下就能看完整說明與目前層數的意思，電腦滑鼠停留也會顯示。卡牌、遺物、藥水、怪物招式預告與事件文字裡的黃色關鍵字（例如<span class="kw" data-kw="artifact" role="button" tabindex="0" aria-label="神器，查看效果說明">神器</span>）也一樣：電腦滑鼠停留、手機點一下就能看效果，點關鍵字不會誤觸出牌、購買或選擇事件。長按放大卡牌後，放大卡面裡的黃色字也一樣能點，關閉說明會回到放大畫面，點其他地方才關閉放大檢視。</div>
       <div><b>荊棘</b>：被攻擊時反彈等量傷害，本場戰鬥有效。 <b>再生</b>：回合開始回復等量生命並 -1 層。 <b>鎖定</b>：元素球對其傷害 +50%，每回合 -1 層。</div>
       <div><b>卡牌關鍵字</b>（顯示在卡面下方）：<b>亡靈</b>=女死靈法師打出時額外造成 1 點傷害、10% 機率回復 1 點能量；<b>消耗</b>=打出後本場戰鬥移除，不進棄牌堆；<b>虛無</b>=回合結束時若在手牌中自動消失；<b>固有</b>=戰鬥第一回合必定抽到；<b>保留</b>=回合結束時不棄掉；<b>無法打出</b>=只能佔位置或等它消失。</div>
@@ -8956,7 +9027,7 @@ function showHelp(){
       <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時他們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
       <div><b>存檔碼</b>：設定「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。</div>
       <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女戰士、男法師、女死靈法師、女瘟疫醫生各 2000 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽）。四位性轉職業已全部推出。</div>
-      <div><b>月相 / 變身（狼人）</b>：人形打出攻擊牌累積 1 格月相（多段攻擊只算 1 張），滿 5 格立刻變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），全部狼人卡換成狼形效果與卡圖，變身時狼牙項鍊回復 4 點生命。狼形不累積月相，變回人形後重新累積。頭像右上角小月亮顯示月相（下方 n/5）；卡牌右側點 ♻️ 可預覽另一形態，不會誤觸選卡或出牌，放大卡牌同時顯示兩種形態。狼人需在事件中救下他、打贏獵人精英後，回大廳商店免費領取解鎖。</div>
+      <div><b>月相 / 變身（狼人）</b>：人形打出攻擊牌累積 1 格月相（多段攻擊只算 1 張），滿 5 格立刻變身成狼形，全部狼人卡換成狼形效果與卡圖，變身時狼牙項鍊回復 4 點生命。狼形月相就是增傷：每層攻擊 +1（最高 +8），打出攻擊牌月相 +1、打出給格擋的防禦牌月相 -1，月相歸零變回人形並獲得 1 層虛弱，之後重新累積。頭像右上角小月亮顯示月相（人形 n/5、狼形 n/8）；卡牌右側點 ♻️ 可預覽另一形態，不會誤觸選卡或出牌，放大卡牌同時顯示兩種形態。狼人需在事件中救下他、打贏獵人精英後，回大廳商店免費領取解鎖。</div>
       <div><b>狀態牌 / 詛咒牌</b>：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。</div>
     </div>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
@@ -9117,11 +9188,13 @@ function startCombat(kind,enemyIds,opts){
   if(hasRelic("bagMarbles")||hasRelic("synDecayHourglass")) C.enemies.forEach(e=>e.st.vuln+=1);
   if(hasRelic("philosopher")) C.enemies.forEach(e=>e.st.str+=1);
   if(hasRelic("plagueMask")){ C.st.artifact+=1; C.enemies.forEach(e=>e.st.poison+=2); }
-  if(hasRelic("guJar")) C.enemies.forEach(e=>e.st.parasite=(e.st.parasite||0)+3);
+  if(hasRelic("guJar")) C.enemies.forEach(e=>e.st.parasite=(e.st.parasite||0)+1);
   if(v2Meta().story.plague) C.enemies.forEach(e=>e.st.poison+=4);
   if(hasRelic("crackedCore")){ channelOrb("lightning"); channelOrb("frost"); }
-  if(hasRelic("boneWhisper")) C.skeletons=Math.min(skeletonCap(),C.skeletons+1);
-  if(hasRelic("butterflyPin")) C.skeletons=Math.min(skeletonCap(),C.skeletons+1);
+  if(G.cls==="mage"||G.cls==="mageF") channelOrb(pick(["lightning","frost","flame","plasma"]));
+  if(hasRelic("boneWhisper")) addSkeletons(1);
+  if(hasRelic("butterflyPin")) addSkeletons(1);
+  if(G.cls==="necro"&&C.skeletons<1) addSkeletons(1);
   C.log=kind==="boss"?"Boss 戰！看清意圖，活下去。":kind==="elite"?"精英敵人出現！擊敗它可獲得遺物。":"敵人出現了！";
   if(enemyIds.includes("trueBaal")){
     const th=throneRecord();
@@ -10060,7 +10133,7 @@ function bloodRageTiers(){
 }
 function bloodRagePerTier(){
   if(typeof G==="undefined"||!G) return 0;
-  return (G.cls==="warriorF"?6:0)+powerStacks("wfFury");
+  return (G.cls==="warriorF"?7:0)+powerStacks("wfFury");
 }
 function bloodRagePct(){ return bloodRageTiers()*bloodRagePerTier(); }
 function deathDodgePct(){
@@ -10128,7 +10201,7 @@ function calcAttack(base,atkSt,defSt){
   if(typeof G!=="undefined"&&G&&G.combat&&atkSt===G.combat.st&&powerStacks("wwMoonKing"))
     dmg+=powerStacks("wwMoonKing");
   if(typeof G!=="undefined"&&G&&G.combat&&atkSt===G.combat.st&&G.combat.wwForm==="wolf")
-    dmg+=wwAbility("wolfDmg");
+    dmg+=wwAbility("wolfDmg")+wwMoonDmgBonus();
   return Math.max(0,dmg);
 }
 function applyStatus(st,key,n){
@@ -10183,7 +10256,7 @@ function damageEnemy(e,raw,opts){
     queueFloat("e"+e.uid,"擊殺！","gold",fxDelay);
     if(wwAbility("killHeal")) healPlayer(wwAbility("killHeal"));
     const sh=powerStacks("soulHarvest");
-    if(sh>0){ G.combat.skeletons=Math.min(skeletonCap(),G.combat.skeletons+sh); healPlayer(2); }
+    if(sh>0){ addSkeletons(sh); healPlayer(2); }
     if(G.combat&&powerStacks("wwMoonKing")&&!G.combat.wwKingKillUsed){
       G.combat.wwKingKillUsed=true;
       const kh=healPlayer(G.combat.wwKingHealN||5);
@@ -10280,6 +10353,19 @@ function checkRedSkull(){
     if(!on&&C.bloodVajraOn){ C.bloodVajraOn=false; C.st.str-=4; }
   }
 }
+function apoUpgrade(c){
+  if(!c||c.up) return;
+  const r=CARD[c.id]&&CARD[c.id].rarity;
+  if(r==="curse"||r==="status") return;
+  c.up=true; c._apo=true;
+}
+function apoActive(){ const C=G&&G.combat; return !!(C&&C.apotheosisTurn===C.turn); }
+function apoRevert(){
+  const C=G&&G.combat; if(!C||!C.apotheosisTurn) return;
+  [C.hand,C.draw,C.discard,C.exhaustPile].forEach(pile=>pile.forEach(c=>{
+    if(c._apo){ c.up=false; delete c._apo; } }));
+  C.apotheosisTurn=0;
+}
 function drawCards(n,force){
   const C=G.combat; if(!C) return;
   if(C.noDraw&&!force) return;
@@ -10293,6 +10379,7 @@ function drawCards(n,force){
       if((hasRelic("sundial")||hasRelic("synPerpetualGear"))&&G.counters.sundial%3===0){ C.energy+=2; if(hasRelic("synPerpetualGear")) bonusDraw++; }
     }
     const card=C.draw.pop();
+    if(apoActive()) apoUpgrade(card);
     if((hasRelic("snecko")||hasRelic("synFateLibrary"))&&!CARD[card.id].unp) card.tempCost=ri(0,3);
     if(C.hand.length>=10){ C.discard.push(card); continue; }
     C.hand.push(card); drewAny=true;
@@ -10303,6 +10390,7 @@ function drawCards(n,force){
 }
 function addToHand(inst){
   const C=G.combat;
+  if(apoActive()) apoUpgrade(inst);
   if(C.hand.length>=10) C.discard.push(inst); else C.hand.push(inst);
 }
 function exhaustCard(inst){
@@ -10328,7 +10416,7 @@ function addPower(id,stacks,def,up){
     plagueHeart:"瘟疫之心",oath:"醫者誓言",magnetism:"磁力",guNest:"蠱巢",guMother:"溫蠱爐",guHeart:"母蠱之心",guOath:"共生誓約",
     wfFury:"緋紅怒意",wfBloodArmor:"血鎧",wfUndying:"瀕死本能",wfForm:"緋紅形態",
     mfChain:"連鎖詠唱",mfEchoUp:"迴響增幅",mfForm:"星詠形態",mfEchoEnergy:"無限迴響",
-    nfResonance:"亡靈共鳴",nfQueen:"冥蝶女王",nfQueenEnergy:"冥蝶迴響",wwMoonGaze:"月光凝視",wwLastHunter:"最後的獵人",wwMoonKing:"月下君王"};
+    nfResonance:"亡靈共鳴",nfQueen:"冥蝶女王",nfQueenEnergy:"冥蝶迴響",nfUndying:"不滅冥心",wwMoonGaze:"月光凝視",wwLastHunter:"最後的獵人",wwMoonKing:"月下君王"};
   const icons={demon:"demon",metal:"shield",rupture:"drop",barricade:"shield",berserk:"flame",brutality:"drop",
     corruption:"skull",juggernaut:"shield",heatsinks:"flame",helloWorld:"book",loop:"refresh",static:"zap",
     storm:"wind",biased:"eye",creative:"book",echo:"refresh",electro:"zap",machine:"book",
@@ -10336,7 +10424,7 @@ function addPower(id,stacks,def,up){
     plagueHeart:"heart",oath:"heart",magnetism:"magnet",guNest:"bug",guMother:"flask",guHeart:"heart",guOath:"heart",
     wfFury:"flame",wfBloodArmor:"shield",wfUndying:"eye",wfForm:"flame",
     mfChain:"zap",mfEchoUp:"star",mfForm:"star",mfEchoEnergy:"refresh",
-    nfResonance:"ghost",nfQueen:"crown",nfQueenEnergy:"ghost",wwMoonGaze:"moon",wwLastHunter:"target",wwMoonKing:"crown"};
+    nfResonance:"ghost",nfQueen:"crown",nfQueenEnergy:"ghost",nfUndying:"heart",wwMoonGaze:"moon",wwLastHunter:"target",wwMoonKing:"crown"};
   const fallbackDesc={boneLord:"本場戰鬥你的骷髏傷害 +"+stacks+"。",
     miasma:"敵人中毒結算時，額外受到 "+stacks+" 點傷害。",
     guMother:"敵人寄生結算時，額外受到 "+stacks+" 點傷害，你額外回復 "+stacks+" 點生命。",
@@ -10392,16 +10480,62 @@ function orbPassive(type){
   else if(type==="flame") fxOrbDamage(type,aliveEnemies(),3+focus);
   else if(type==="plasma"){ queueFx("plasma",{snap:fxLastSnap}); C.plasmaNext+=1; }
 }
+const SKEL_TYPES=["warrior","mage","dog"];
+const SKEL_INFO={warrior:{name:"戰士骷髏",icon:"sword",desc:"單體 4 傷"},
+  mage:{name:"法師骷髏",icon:"moon",desc:"2 傷＋厄運 1，格擋 +2"},
+  dog:{name:"骷髏犬",icon:"wolf",desc:"咬最低血敵人 2 傷 ×2"}};
+function syncSkelTypes(){
+  const C=G&&G.combat; if(!C) return [];
+  if(!Array.isArray(C.skelTypes)) C.skelTypes=[];
+  while(C.skelTypes.length<C.skeletons) C.skelTypes.push(pick(SKEL_TYPES));
+  if(C.skelTypes.length>C.skeletons) C.skelTypes.length=C.skeletons;
+  return C.skelTypes;
+}
+function addSkeletons(n){
+  const C=G.combat; if(!C||n<=0) return;
+  C.skeletons=Math.min(skeletonCap(),C.skeletons+n); syncSkelTypes();
+}
+function removeSkeletons(n){
+  const C=G.combat; if(!C||n<=0) return 0;
+  syncSkelTypes();
+  const r=Math.min(n,C.skeletons);
+  C.skeletons-=r; C.skelTypes.splice(C.skelTypes.length-r,r);
+  return r;
+}
 function skeletonAttack(){
   const C=G.combat;
-  const dmg=4+powerStacks("boneLord");
-  for(let i=0;i<C.skeletons;i++){
-    const t=pick(aliveEnemies());
-    if(!t) break;
-    fxWithContext({kind:"skeleton",snap:fxLastSnap,hits:{},delay:i*115,i:i},
-      ()=>damageEnemy(t,dmg,{}));
+  const bonus=powerStacks("boneLord");
+  if(G.cls==="necro"){
+    const types=syncSkelTypes().slice();
+    types.forEach((ty,i)=>{
+      const alive=aliveEnemies(); if(!alive.length) return;
+      if(ty==="dog"){
+        for(let h=0;h<2;h++){
+          const pool=aliveEnemies(); if(!pool.length) break;
+          const t=pool.reduce((a,b)=>b.hp<a.hp?b:a);
+          fxWithContext({kind:"skeleton",snap:fxLastSnap,hits:{},delay:i*115+h*70,i:i},
+            ()=>{ damageEnemy(t,2+bonus,{}); });
+        }
+      }else if(ty==="mage"){
+        const t=pick(alive);
+        fxWithContext({kind:"skeleton",snap:fxLastSnap,hits:{},delay:i*115,i:i},
+          ()=>{ damageEnemy(t,2+bonus,{}); if(!t.dead) applyStatus(t.st,"doom",1); gainBlock(2); });
+      }else{
+        const t=pick(alive);
+        fxWithContext({kind:"skeleton",snap:fxLastSnap,hits:{},delay:i*115,i:i},
+          ()=>{ damageEnemy(t,4+bonus,{}); });
+      }
+    });
+  }else{
+    const dmg=4+bonus;
+    for(let i=0;i<C.skeletons;i++){
+      const t=pick(aliveEnemies());
+      if(!t) break;
+      fxWithContext({kind:"skeleton",snap:fxLastSnap,hits:{},delay:i*115,i:i},
+        ()=>damageEnemy(t,dmg,{}));
+    }
   }
-  const und=powerStacks("undying");
+  const und=powerStacks("undying")+powerStacks("nfUndying");
   if(und>0&&C.skeletons>0) healPlayer(Math.min(5,C.skeletons*und));
 }
 function startPlayerTurn(){
@@ -10410,7 +10544,6 @@ function startPlayerTurn(){
   if(C.adminDummy&&C.adminStats){ C.adminStats.turnDamage=0; C.adminStats.turns=C.turn; }
   C.cardsPlayedTurn=0; C.echoUsed=false; C.necroUsed=false; C.noDraw=false; C.retainHand=false;
   wwInitCombat(C);
-  if(C.wwForm==="wolf"&&C.turn>C.wwWolfUntilTurn) wwRevert();
   if(C.wwThornsTemp){ C.st.thorns=Math.max(0,C.st.thorns-C.wwThornsTemp); C.wwThornsTemp=0; }
   C.wwCostDown=0; C.wwAtkTurn=0; C.wwGazeUsed=false; C.wwKingKillUsed=false;
   C.rageBlock=0; C.selectedUid=null; C.selectedPotion=null; C.costFlashUid=null;
@@ -10433,7 +10566,8 @@ function startPlayerTurn(){
   if(G.hp<=0) return;
   if(powerStacks("demon")) C.st.str+=powerStacks("demon");
   if(powerStacks("wfForm")) C.st.str+=powerStacks("wfForm");
-  if(powerStacks("nfQueen")) C.skeletons=Math.min(skeletonCap(),C.skeletons+powerStacks("nfQueen"));
+  if(powerStacks("nfQueen")) addSkeletons(powerStacks("nfQueen"));
+  if(powerStacks("nfUndying")&&C.nfUndyingBlockN) gainBlock(C.nfUndyingBlockN);
   if(powerStacks("noxious")) aliveEnemies().forEach(e=>applyStatus(e.st,"poison",powerStacks("noxious")));
   if(powerStacks("guNest")) aliveEnemies().forEach(e=>applyStatus(e.st,"parasite",powerStacks("guNest")));
   if(hasRelic("synDecayHourglass")) aliveEnemies().forEach(e=>damageEnemy(e,4,{})); else if(hasRelic("mercury")) aliveEnemies().forEach(e=>damageEnemy(e,3,{}));
@@ -10559,7 +10693,7 @@ function canPlay(inst){
   const cost=cardCost(inst);
   if(cost==="X"){ if(C.energy<1) return "需要至少 1 點能量"; }
   else if(C.energy<cost) return "能量不足（需要 "+cost+"）";
-  if((d.sp==="sacrifice"||d.sp==="boneExplosion")&&C.skeletons<1) return "需要至少 1 隻骷髏";
+  if((d.sp==="sacrifice"||d.sp==="boneExplosion"||d.sp==="darkRitual")&&C.skeletons<1) return G.cls==="necroF"?"需要至少 1 隻冥蝶":"需要至少 1 隻骷髏";
   if((d.sp==="dualcast"||d.sp==="multicast"||d.sp==="multicastPlus")&&!C.orbs.length) return "沒有元素球可以激發";
   return null;
 }
@@ -10869,12 +11003,13 @@ function playCard(inst,target){
   if(wwActiveCombat()&&d.type==="attack"){
     wwInitCombat(C);
     if(powerStacks("wwLastHunter")) gainBlock(C.wwHunterBlockN||2);
-    if(C.wwForm==="human"){
-      let gain=1;
-      if(powerStacks("wwMoonGaze")&&!C.wwGazeUsed){ C.wwGazeUsed=true; gain+=1; }
-      C.wwAtkTurn++;
-      wwGainMoon(gain);
-    }else C.wwAtkTurn++;
+    let gain=1;
+    if(powerStacks("wwMoonGaze")&&!C.wwGazeUsed){ C.wwGazeUsed=true; gain+=1; }
+    C.wwAtkTurn++;
+    wwGainMoon(gain);
+  }else if(wwActiveCombat()&&C.wwForm==="wolf"&&d.type==="skill"&&(d.block||d.sp==="wwMoonBlock")){
+    wwInitCombat(C);
+    wwGainMoon(-1);
   }
   if(d.type==="attack") skelAct("attack");
   fxFlyRemovedHandCards(snap,inst.uid,90);  
@@ -10918,10 +11053,7 @@ function resolveCardInner(inst,target,x){
   if(d.regen) C.st.regen+=d.regen;
   if(d.thorns) C.st.thorns+=d.thorns;
   if(d.orbSlots) C.orbSlots=Math.max(0,C.orbSlots+d.orbSlots);
-  if(d.selfWeak) applyStatus(C.st,"weak",d.selfWeak);
-  if(d.selfVuln) applyStatus(C.st,"vuln",d.selfVuln);
-  if(d.selfFrail) applyStatus(C.st,"frail",d.selfFrail);
-  if(d.summon) C.skeletons=Math.min(skeletonCap(),C.skeletons+d.summon);
+  if(d.summon) addSkeletons(d.summon);
   if(d.block&&!NO_GENERIC_BLOCK.has(d.sp)){
     gainBlock(Math.floor((d.block+(C.st.dex||0))*(C.st.frail>0?.75:1)));
     SFX.block();
@@ -10938,6 +11070,9 @@ function resolveCardInner(inst,target,x){
       });
     }
   }
+  if(d.selfWeak) applyStatus(C.st,"weak",d.selfWeak);
+  if(d.selfVuln) applyStatus(C.st,"vuln",d.selfVuln);
+  if(d.selfFrail) applyStatus(C.st,"frail",d.selfFrail);
   targets.forEach(e=>{
     if(e.dead) return;
     if(d.weak&&d.sp!=="goForEyes") applyStatus(e.st,"weak",d.weak);
@@ -10962,10 +11097,11 @@ function resolveCardInner(inst,target,x){
       if(d.id!=="m_magicBread"&&d.id!=="mf_magicBread"&&d.id!=="w_lootpotion") SFX.heal(); }
   }
   if(d.energy) C.energy+=d.energy;
-  if(d.draw) drawCards(d.draw);
+  if(d.draw&&!["violence","chrysalis","seek","reboot"].includes(d.sp)) drawCards(d.draw);
   if(d.pow){ addPower(d.pow,d.powN||1,d,inst.up);
     if(d.pow==="wwMoonKing") C.wwKingHealN=d.healN||5;
-    if(d.pow==="wwLastHunter") C.wwHunterBlockN=d.blockN||2; }
+    if(d.pow==="wwLastHunter") C.wwHunterBlockN=d.blockN||2;
+    if(d.pow==="nfUndying") C.nfUndyingBlockN=(C.nfUndyingBlockN||0)+(d.blockN||4); }
   if(d.sp&&SPECIALS[d.sp]){
     SPECIALS[d.sp](inst,d,target,x,{targetsBefore:targetsBefore,
       killedTarget:targetWasAlive&&target.dead});
@@ -10986,14 +11122,17 @@ const SPECIALS={
     if(target&&target.st.vuln>0){ C.energy+=1; drawCards(1); } },
   entrench(){ const C=G.combat; gainBlock(C.block); },
   addWounds(){ addToHand(makeCard("s_wound")); addToHand(makeCard("s_wound")); },
-  lootCorpse(inst){ const id=pick(["w_lootweapon","w_lootarmor","w_lootpotion"]);
+  lootCorpse(inst){ const id=pick(["w_lootweapon","w_lootpotion","w_lootenergy"]);
     const loot=makeCard(id,inst.up); addToHand(loot);
     if(fxContext&&fxContext.kind==="card") fxContext.classFx=true;
     queueFx("loot",{snap:fxLastSnap,delay:200,cardUid:loot.uid});
     queueFloat("player","「"+CARD[id].name+"」！","info");
     if(id==="w_lootweapon") SFX.unsheathe();
-    else if(id==="w_lootpotion") SFX.cork();
+    else if(id==="w_lootpotion"||id==="w_lootenergy") SFX.cork();
     else SFX.coin(); },
+  lootEnergy(){ if(Math.random()<0.5){ applyStatus(G.combat.st,"poison",1);
+      queueFloat("player","中毒 +1（賭輸了）","poison"); SFX.hurt(); }
+    else queueFloat("player","沒事！賭贏了","info"); },
   secondWind(inst,d){ const C=G.combat;
     const nonAtk=C.hand.filter(c=>cDef(c).type!=="attack");
     C.hand=C.hand.filter(c=>cDef(c).type==="attack");
@@ -11072,16 +11211,16 @@ const SPECIALS={
   reboot(inst,d){ const C=G.combat;
     C.draw=shuffle(C.draw.concat(C.hand)); C.hand=[];
     drawCards(d.draw||4,true); },
+  darkRitual(){ removeSkeletons(1); },
   graveGrasp(){ if(G.combat.skeletons>0) drawCards(1); },
   boneArmor(inst,d){ gainBlock(d.block+2*G.combat.skeletons); },
-  harvest(inst,d,target,x,ctx){ if(ctx.killedTarget)
-    G.combat.skeletons=Math.min(skeletonCap(),G.combat.skeletons+2); },
-  sacrifice(inst,d,target){ const C=G.combat; const n=C.skeletons; C.skeletons=0;
+  harvest(inst,d,target,x,ctx){ if(ctx.killedTarget) addSkeletons(2); },
+  sacrifice(inst,d,target){ const C=G.combat; const n=removeSkeletons(C.skeletons);
     if(target) for(let i=0;i<n;i++) if(!target.dead)
       damageEnemy(target,calcAttack(d.dmg,C.st,target.st),{isAttack:true}); },
   graveCall(){ drawCards(Math.min(4,G.combat.skeletons)); },
   boneExplosion(inst,d){ const C=G.combat;
-    if(C.skeletons>0){ C.skeletons--;
+    if(C.skeletons>0){ removeSkeletons(1);
       aliveEnemies().forEach(e=>damageEnemy(e,calcAttack(d.dmg,C.st,e.st),{isAttack:true})); } },
   soulShield(inst,d){ gainBlock(d.block);
     if(G.combat.skeletons>=3){ gainBlock(8); G.combat.energy+=1; } },
@@ -11089,7 +11228,7 @@ const SPECIALS={
     for(let i=0;i<x;i++){ const t=pick(aliveEnemies());
       if(t) damageEnemy(t,calcAttack(d.dmg,C.st,t.st),{isAttack:true}); }
     const killed=G.stats.kills-before;
-    if(killed>0) C.skeletons=Math.min(skeletonCap(),C.skeletons+killed); },
+    if(killed>0) addSkeletons(killed); },
   eternal(){ addPower("boneLord",1,null); },
   reapSouls(inst,d,target,x,ctx){ const healed=healPlayer(2*ctx.targetsBefore);
     if(healed>0) queueFloat("player","+"+healed,"heal"); },
@@ -11114,9 +11253,8 @@ const SPECIALS={
   miasmaForm(){ addPower("miasma",2,null); },
   surgical(inst,d,target){ if(target&&target.st.poison>0) drawCards(1); },
   flex(inst,d){ G.combat.flexStr+=d.str; },
-  apotheosis(){ const C=G.combat;
-    [C.hand,C.draw,C.discard].forEach(pile=>pile.forEach(c=>{
-      if(CARD[c.id].rarity!=="curse"&&CARD[c.id].rarity!=="status") c.up=true; })); },
+  apotheosis(){ const C=G.combat; C.apotheosisTurn=C.turn;
+    [C.hand,C.draw,C.discard,C.exhaustPile].forEach(pile=>pile.forEach(c=>apoUpgrade(c))); },
   violence(inst,d){ const C=G.combat;
     for(let i=0;i<(d.draw||3);i++){
       const idx=C.draw.findIndex(c=>cDef(c).type==="attack");
@@ -11183,7 +11321,7 @@ const SPECIALS={
   wfReap(inst,d,target,x,ctx){ const healed=healPlayer(3*ctx.targetsBefore);
     if(healed>0) queueFloat("player","+"+healed,"heal"); },
   wfRage(){ G.combat.st.str+=bloodRageTiers(); },
-  wfComeback(inst,d){ const healed=healPlayer(Math.floor(G.maxHp*(d.pct||25)/100));
+  wfComeback(inst,d){ const healed=healPlayer(Math.floor(G.maxHp*(d.pct||20)/100));
     if(healed>0){ queueFloat("player","+"+healed,"heal"); SFX.heal(); } },
   mfReduce(){ const C=G.combat;
     C.hand.forEach(c=>{ if(typeof cardCost(c)==="number"&&cardCost(c)>0&&!cDef(c).unp) reduceCardCost(c); }); },
@@ -11203,8 +11341,7 @@ const SPECIALS={
   wwMoon1(){ wwGainMoon(1); },
   wwMoon2(){ wwGainMoon(2); },
   wwFullMoon(){ const C=G.combat; wwInitCombat(C); C.wwMoon=5; wwTransform(); },
-  wwExtend(){ const C=G.combat; wwInitCombat(C);
-    if(C.wwForm==="wolf"){ C.wwWolfUntilTurn++; queueFloat("player","變身延長 1 回合","info"); } },
+  wwExtend(){ wwGainMoon(2); },
   wwThornsTemp(inst,d){ const C=G.combat; wwInitCombat(C);
     C.st.thorns+=d.thornsN||2; C.wwThornsTemp+=d.thornsN||2; },
   wwTempStr(inst,d){ const C=G.combat; wwInitCombat(C);
@@ -11313,6 +11450,7 @@ async function endTurn(){
   const snap=fxSnapshot(); fxLastSnap=snap;
   C.busy=true; C.selectedUid=null; C.selectedPotion=null;
   audio();
+  apoRevert();
   if(powerStacks("metal")) gainBlock(powerStacks("metal"));
   if(powerStacks("wfBloodArmor")&&G.hp<=G.maxHp/2) gainBlock(powerStacks("wfBloodArmor"));
   if(C.flexStr){ C.st.str-=C.flexStr; C.flexStr=0; }
@@ -11339,8 +11477,6 @@ async function endTurn(){
     if(id==="s_dazed"||id==="x_doubt") applyStatus(C.st,"weak",1);
     if(id==="s_slime"||id==="x_shame") applyStatus(C.st,"frail",1);
   });
-  // 狼形在第 2 個完整回合結束時變回人形；虛弱在遞減後套用，下一個玩家回合確實生效
-  if(C.wwForm==="wolf"&&C.turn>=C.wwWolfUntilTurn) wwRevert();
   renderCombat();
   if(checkCombatEnd()||G.hp<=0){ C.busy=false; return; }
   await wait(550);
@@ -11373,6 +11509,7 @@ async function endTurn(){
         if(healAmt>0){ const healed=healPlayer(healAmt);
           if(healed>0) queueFloat("player","+"+healed,"heal"); }
       }
+      if(C.turn%2===0) e.st.parasite=Math.floor((e.st.parasite||0)/2);
       renderCombat();
       await wait(420);
       if(e.dead) continue;
@@ -11574,7 +11711,7 @@ const STATUS_INFO={
   poison:{desc:"回合開始時受到等同層數的傷害（無視格擋），然後減少 1 層。層數越高，每回合扣得越多，拖越久總傷害越高。",
     now:n=>n>1?`目前 ${n} 層：下次回合開始扣 ${n} 點，之後每回合少扣 1 點直到消失；若不被移除，總共扣 ${n*(n+1)/2} 點。`
               :`目前 1 層：下次回合開始扣 1 點，之後中毒就消失。`},
-  parasite:{desc:"女瘟疫醫生專屬。寄生層數不會減少：宿主回合開始時受到等同層數一半（向上取整）的傷害（無視格擋），女瘟疫醫生回復等同該傷害一半（向下取整）的生命。疊得越高，每回合扣得越多、吸得越多；也可以用「引爆蠱蟲」等牌移除寄生，一次換成爆發傷害與大量回血。神器可以擋下寄生。",
+  parasite:{desc:"女瘟疫醫生專屬。宿主回合開始時受到等同層數一半（向上取整）的傷害（無視格擋），女瘟疫醫生回復等同該傷害一半（向下取整）的生命；每 2 回合（第 2、4、6…回合）寄生結算後，層數減半（向下取整）。疊得越高，每回合扣得越多、吸得越多；也可以用「引爆蠱蟲」等牌移除寄生，一次換成爆發傷害與大量回血。神器可以擋下寄生。",
     now:n=>`目前 ${n} 層：宿主每回合開始扣 ${Math.ceil(n/2)} 點（無視格擋），女瘟疫醫生回復 ${Math.floor(Math.ceil(n/2)/2)} 點；引爆可造成 ${n*2} 點傷害（引爆蠱蟲）。`},
   doom:{desc:"死靈法師專屬。回合開始時受到等同層數的傷害（無視格擋），而且層數不會減少，每回合都扣一樣多，直到戰鬥結束或目標死亡。",
     now:n=>`目前 ${n} 層：每回合固定扣 ${n} 點，不會消退。`},
@@ -11589,7 +11726,7 @@ const STATUS_INFO={
     now:n=>`目前 ${n} 層：還可以抵擋 ${n} 次負面狀態。`},
   intangible:{desc:"受到的傷害變為 1 點：不管原本多痛，每一下最多扣 1 點（格擋照常先抵擋這 1 點）。層數會撐到對方整回合打完，到自己下一回合開始時才減少 1 層，所以 1 層就能完整擋下對方接下來一整回合的攻擊。",
     now:n=>`目前 ${n} 層：受到的傷害變為 1 點，可擋下對方接下來 ${n} 個回合的攻擊（每到自己回合開始 -1 層）。`},
-  bloodRage:{desc:"女戰士的特性。依目前生命計算階數：每缺少完整的 10% 最大生命算 1 階（生命 90% 以下 1 階、80% 以下 2 階，依此類推，10% 以下最高 9 階），每階攻擊傷害 +6%，最高 +54%。傷害在力量與虛弱計算後乘上此加成（小數捨去），再計算敵人的易傷；卡面傷害數字會即時跟著目前生命變化。能力牌「緋紅怒意」「緋紅形態」可以提高每階加成。",
+  bloodRage:{desc:"女戰士的特性。依目前生命計算階數：每缺少完整的 10% 最大生命算 1 階（生命 90% 以下 1 階、80% 以下 2 階，依此類推，10% 以下最高 9 階），每階攻擊傷害 +7%，最高 +63%。傷害在力量與虛弱計算後乘上此加成（小數捨去），再計算敵人的易傷；卡面傷害數字會即時跟著目前生命變化。能力牌「緋紅怒意」「緋紅形態」可以提高每階加成。",
     now:n=>{ const pct=G&&G.maxHp?Math.floor((G.maxHp-Math.max(0,G.hp))*100/G.maxHp):0;
       return `目前 ${G?G.hp:0} / ${G?G.maxHp:0} 生命，缺少 ${pct}%：殘血狂怒 ${bloodRageTiers()} 階，攻擊傷害 +${bloodRagePct()}%（每階 +${bloodRagePerTier()}%）。`; }},
   deathDodge:{desc:"女戰士的特性。戰鬥中受到會讓生命歸零的傷害時（敵人攻擊、中毒、灼傷、荊棘反彈、打出卡牌失去生命都算），有 15% 機率迴避死亡：該次傷害只扣到剩 1 點生命，你不會死亡，並跳出「迴避死亡！」飄字。格擋先抵擋，扣完格擋仍致命才判定；每次致命傷害各自判定，多段攻擊每一下都可能觸發。起始遺物「緋紅髮帶」讓機率 +10%（合計 25%）並在成功後給 12 點格擋，能力牌「瀕死本能」「緋紅形態」可以再提高。迴避失敗才會消耗精靈瓶／蜥蜴尾巴復活；戰鬥外事件失去生命不觸發。",
@@ -11935,9 +12072,15 @@ function combatHTML(){
   }
   let skelHTML='<div class="skeletons-row" aria-hidden="true"></div>';
   if(G.cls==="necro"||G.cls==="necroF"||C.skeletons>0){
-    let icons="";
-    for(let i=0;i<Math.min(C.skeletons,3);i++) icons+=`<span class="skel-ic">${icon("skull")}</span>`;  
-    skelHTML=`<div class="skeletons-row">${icons}<span>骷髏 × ${C.skeletons}（傷害 ${4+powerStacks("boneLord")}）</span></div>`;
+    if(G.cls==="necro"){
+      const types=syncSkelTypes();
+      const chips=types.map(ty=>`<span class="skel-chip" title="${SKEL_INFO[ty].name}：${SKEL_INFO[ty].desc}">${icon(SKEL_INFO[ty].icon)}${SKEL_INFO[ty].name.replace("骷髏","")||"犬"}</span>`).join("");
+      skelHTML=`<div class="skeletons-row" aria-label="骷髏 ${C.skeletons} 隻">${chips}<span>骷髏 × ${C.skeletons}</span></div>`;
+    }else{
+      let icons="";
+      for(let i=0;i<Math.min(C.skeletons,3);i++) icons+=`<span class="skel-ic">${icon("skull")}</span>`;
+      skelHTML=`<div class="skeletons-row">${icons}<span>${G.cls==="necroF"?"冥蝶":"骷髏"} × ${C.skeletons}（傷害 ${4+powerStacks("boneLord")}）</span></div>`;
+    }
   }
   const cardW=window.innerWidth<680?(window.innerHeight>=760?100.8:window.innerHeight<=640?82.8:90):133.2;
   const avail=Math.min(window.innerWidth-24,1144);
@@ -12391,6 +12534,9 @@ function v2Meta(){
     d.career=Object.assign(d.career,r.career||{}); d.tutorialSeen=!!r.tutorialSeen; d.tutorialForce=!!r.tutorialForce;
     d.cutsceneOff=!!r.cutsceneOff; d.ach=r.ach||{}; d.throne=(r.throne&&typeof r.throne==="object"&&CLASSES[r.throne.cls])?r.throne:null;
     if(r.synthCodex&&typeof r.synthCodex==="object") d.synthCodex={done:(r.synthCodex.done&&typeof r.synthCodex.done==="object")?r.synthCodex.done:{},rewardClaimed:!!r.synthCodex.rewardClaimed,stagesClaimed:Array.isArray(r.synthCodex.stagesClaimed)?r.synthCodex.stagesClaimed:[]};}}catch(e){}
+  if(typeof RELIC!=="undefined"&&RELIC.wolfFang) RELIC.wolfFang.desc=d.story.werewolf
+    ?"變身成狼形時回復 4 點生命。項圈已經鬆開了——內側刻著你的名字：高龍爺。每場戰鬥開始時月相 +1。"
+    :"變身成狼形時回復 4 點生命。項圈內側似乎刻著什麼，怎麼也看不清。";
   return d;
 }
 function v2SaveMeta(m){try{localStorage.setItem(V2_META_KEY,JSON.stringify(m));}catch(e){}}
@@ -12450,9 +12596,9 @@ const TUT_CFG={
  mage:{atk:"m_bolt",def:"m_shield",ehp:22,
   hand:["m_bolt","m_shield","m_bolt","m_shield","m_zap"],
   draw:["m_bolt","m_bolt","m_shield","m_shield","m_dualcast"],
-  flavor:{tw:"法師身邊的閃電球與冰霜球每回合結束會自動打 4 點、給 2 格擋，算進去剛好。",
-          en:"Orbs: 4 dmg, 2 Block.",
-          cn:"法师身边的闪电球与冰霜球每回合结束会自动打 4 点、给 2 格挡，算进去刚好。"}},
+  flavor:{tw:"法師開戰就有元素球（起始遺物閃電＋冰霜，再隨機填充 1 顆），每回合結束會自動攻擊或給格擋，算進去剛好。",
+          en:"Orbs attack/block each turn.",
+          cn:"法师开战就有元素球（起始遗物闪电＋冰霜，再随机填充 1 颗），每回合结束会自动攻击或给格挡，算进去刚好。"}},
  mageF:{atk:"mf_bolt",def:"mf_shield",ehp:18,
   hand:["mf_bolt","mf_shield","mf_bolt","mf_shield","mf_spark"],
   draw:["mf_bolt","mf_bolt","mf_shield","mf_shield","mf_attune"],
@@ -12462,9 +12608,9 @@ const TUT_CFG={
  necro:{atk:"n_spear",def:"n_shield",ehp:22,
   hand:["n_spear","n_shield","n_spear","n_shield","n_raise"],
   draw:["n_spear","n_spear","n_shield","n_shield","n_curse"],
-  flavor:{tw:"死靈法師開場就有一隻骷髏，每回合結束會自動打 4 點，算進去剛好。",
-          en:"Skeleton hits 4.",
-          cn:"死灵法师开场就有一只骷髅，每回合结束会自动打 4 点，算进去刚好。"}},
+  flavor:{tw:"死靈法師開場就有骷髏（戰士／法師／骷髏犬隨機），每回合結束會自動攻擊並附帶厄運，算進去剛好。",
+          en:"Skeletons attack + Doom.",
+          cn:"死灵法师开场就有骷髅（战士／法师／骷髅犬随机），每回合结束会自动攻击并附带厄运，算进去刚好。"}},
  necroF:{atk:"nf_spear",def:"nf_shield",ehp:26,
   hand:["nf_spear","nf_shield","nf_spear","nf_shield","nf_raise"],
   draw:["nf_spear","nf_spear","nf_shield","nf_shield","nf_whisper"],
@@ -13414,7 +13560,7 @@ function maybeAutoSignin(){
   m.signin.popped=st.today;v2SaveMeta(m);
   showSignin();
 }
-const GIFT_CODES={YJLT666:6000,XMAS:1000};
+const GIFT_CODES={YJLT666:6000,XMAS:1000,NERFTHIS:500};
 function giftRedeemed(m,code){return !!(m.giftCodes&&m.giftCodes[code])||(code==="YJLT666"&&m.gift);}
 function showGiftCode(){
   openModal(`<h2>🎁 禮包碼</h2><p class="modal-sub">輸入禮包碼兌換獎勵，每組禮包碼每個存檔限一次。</p>
@@ -13845,7 +13991,7 @@ Object.assign(EN,{
 "在事件中救下他後免費領取":"Rescue him in an event to claim free","尚未救下（事件中打贏獵人精英）":"Not rescued yet (beat the Hunter Elite in an event)",
 "已解鎖「狼人」！選角畫面可以選他出發了":"Werewolf unlocked! You can pick him on the class select screen",
 "以狼人出發":"Start as Werewolf","已解鎖，下一局在選角畫面選狼人":"Unlocked — pick the Werewolf next run on the class select screen",
-"月相變身：人形打出攻擊牌累積月相，滿 5 格變身成狼形（持續變身當回合與之後 2 個完整回合，結束變回人形並獲得 1 層虛弱），全部卡牌換成狼形效果（點 ♻️ 預覽另一形態）。85 生命，起始遺物「狼牙項鍊」，24 種雙形態卡。":"Moon-Phase Transform: human-form Attacks build Moon Phase; at 5, transform into wolf form for the rest of this turn plus the next 2 full turns (then revert and gain 1 Weak) and every card switches to its wolf effect (tap ♻️ to preview). 85 HP, starting relic Wolf Fang Collar, 24 dual-form cards.",
+"月相變身：人形打出攻擊牌累積月相，滿 5 格變身成狼形，全部卡牌換成狼形效果（點 ♻️ 預覽另一形態）。狼形月相每層攻擊 +1（最高 +8），攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形並獲得 1 層虛弱。85 生命，起始遺物「狼牙項鍊」，24 種雙形態卡（「滿月召喚」已退役）。":"Moon-Phase Transform: human-form Attacks build Moon Phase; at 5, transform into wolf form for the rest of this turn plus the next 2 full turns (then revert and gain 1 Weak) and every card switches to its wolf effect (tap ♻️ to preview). 85 HP, starting relic Wolf Fang Collar, 24 dual-form cards.",
 "狼人已解鎖":"Werewolf unlocked","狼人可免費領取":"Werewolf free to claim",
 "月光凝視":"Moonlight Gaze","最後的獵人":"The Last Hunter","月下君王":"Moonlit King",
 "人形打出攻擊牌累積 1 格，滿 5 格立刻變身成狼形。":"Human-form Attacks build 1 Moon Phase; at 5, transform into wolf form at once.",
