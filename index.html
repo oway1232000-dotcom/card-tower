@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.5.2">
-<!-- GAME_VERSION="2.5.2" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.0">
+<!-- GAME_VERSION="2.6.0" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -756,6 +756,28 @@ body.lang-en .vs-label small{font-size:9.5px;letter-spacing:0}
 .skin-card .skin-desc{color:#d8d3c4;font-size:13.5px;line-height:1.7;flex:1}
 .skin-card .skin-price{font-weight:900;color:var(--gold2);display:flex;align-items:center;gap:6px}
 .skin-card .btn{width:100%}
+.shop-tabs{display:flex;gap:10px;margin-top:14px}
+.shop-tabs .btn{flex:1}
+.shop-tabs .btn.active{border-color:var(--gold);color:var(--gold2);background:rgba(227,179,65,.14)}
+.cardback-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:560px){.cardback-grid{grid-template-columns:repeat(2,1fr)}}
+.cardback-card{border:1.5px solid #333a55;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,var(--panel2),var(--panel));display:flex;flex-direction:column;text-align:center}
+.cardback-card.owned{border-color:#7a8a5a}.cardback-card.equipped{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 8px 24px rgba(227,179,65,.18)}
+.cardback-card img{width:100%;aspect-ratio:5/7;object-fit:cover;display:block}
+.cardback-body{padding:10px;display:flex;flex-direction:column;gap:7px;flex:1}
+.cardback-body h3{margin:0;font-size:16px}.cardback-body .btn{width:100%}
+.pile-btn{position:relative;overflow:hidden}
+.pile-btn .pile-cardback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.pile-btn .pile-num{position:relative;z-index:1;text-shadow:0 1px 4px #000,0 0 8px #000}
+.pile-btn small{position:relative;z-index:1;text-shadow:0 1px 4px #000}
+.draw-fly{position:fixed;z-index:999;pointer-events:none;perspective:700px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
+.draw-flip{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.draw-flip .draw-back,.draw-flip .draw-front{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;overflow:hidden}
+.draw-flip .draw-back img{width:100%;height:100%;object-fit:cover;display:block}
+.draw-flip .draw-front{transform:rotateY(180deg)}
+.draw-flip .draw-front .gcard{width:100%!important;height:100%!important;margin:0!important}
+.shuffle-fly{position:fixed;z-index:998;pointer-events:none;border-radius:8px;overflow:hidden;box-shadow:0 8px 16px rgba(0,0,0,.5)}
+.shuffle-fly img{width:100%;height:100%;object-fit:cover;display:block}
 .admin-panel h3{margin:20px 0 8px;color:var(--gold2);font-size:16px}
 .admin-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .admin-row .btn{min-height:42px;padding:8px 14px;font-size:14px}
@@ -2450,9 +2472,12 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.5.2";
+const GAME_VERSION="2.6.0";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
+  {version:"2.6.0",date:"2026-12-26",title:"卡背登場：大廳商店第二頁",notes:[
+    "新增卡背系統：預設卡背「沉鐘徽記」免費使用，大廳商店新增第二頁「卡背」，10 款主題卡背各 500 大廳金幣永久解鎖（腐心沼澤、倒懸尖塔、熔心深淵、無光王座、月下狼爪、瘟疫毒瓶、粉紅蠱蟲、冥蝶紫翼、星空奧術、骷髏犬爪），購買後自動裝備，也可隨時切換，存檔碼一併保存",
+    "抽牌新演出：進入戰鬥先洗牌，抽牌時卡背朝上在戰場空白處出現、飛入手牌再翻面；棄牌堆洗回牌庫也有洗牌動畫，都使用你裝備的卡背；商店第二頁也能上傳自己的圖片當自訂卡背（只存在本機瀏覽器，不上傳伺服器，換裝置不保留）。存檔相容，舊存檔照常接著玩"]},
   {version:"2.5.0",date:"2026-12-25",title:"平衡大調整：九職業機制翻新",notes:[
     "狼人月相改版：變身後月相就是增傷（每層攻擊 +1、最高 +8），打出攻擊牌月相 +1、打出防禦牌月相 -1，月相歸零才變回人形並獲得 1 層虛弱，不再固定持續回合；「滿月召喚」退役，不再出現在獎勵、商店與無盡選卡（牌組裡已有的仍可打出）",
     "女瘟疫醫生調整：開局全體寄生改為 1 層（母蠱甕 3→1），寄生每 2 回合結算後減半（向下取整）；戰士「翻屍體」改為 0 費，戰利品改為武器卡／生命藥水／疑惑的能量藥水（0 費消耗，+1 能量，50% 機率中毒 1 層，賭一把），「重刃」14→16、「堅毅」7→9 格擋",
@@ -2876,6 +2901,25 @@ function langSwitchHTML(){
   return `<div class="lang-switch" role="group" aria-label="語言 / Language">${btn("zh-TW","繁體中文")}${btn("en","English")}${btn("zh-CN","简体中文")}</div>`;
 }
 const EN={
+"自訂卡背":"Custom Card Back","上傳自己的圖片 · 免費":"Upload your own image · Free","上傳圖片":"Upload image","更換圖片":"Replace image","移除自訂卡背":"Remove custom card back",
+"圖片只存在這台裝置的瀏覽器，不會上傳伺服器；換裝置或清除瀏覽資料就不保留，也不會包進存檔碼。":"Your image stays only in this device's browser and is never uploaded to a server. It is not kept if you switch devices or clear browser data, and is not included in save codes.",
+"卡背登場：大廳商店第二頁":"Card Backs Arrive: Lobby Shop Page 2",
+"新增卡背系統：預設卡背「沉鐘徽記」免費使用，大廳商店新增第二頁「卡背」，10 款主題卡背各 500 大廳金幣永久解鎖（腐心沼澤、倒懸尖塔、熔心深淵、無光王座、月下狼爪、瘟疫毒瓶、粉紅蠱蟲、冥蝶紫翼、星空奧術、骷髏犬爪），購買後自動裝備，也可隨時切換，存檔碼一併保存":"New card back system: the default Sunken Bell Sigil card back is free, and the Lobby Shop gains a second page, Card Backs, with 10 themed card backs at 500 Lobby Coins each, unlocked permanently (Rotheart Swamp, Inverted Spire, Molten Abyss, Lightless Throne, Moonlit Wolf Claw, Plague Vial, Pink Gu Worm, Purple Butterfly Wing, Starry Arcana, Skeleton Dog Paw). Buying auto-equips it, you can switch any time, and save codes carry them too.",
+"抽牌新演出：進入戰鬥先洗牌，抽牌時卡背朝上在戰場空白處出現、飛入手牌再翻面；棄牌堆洗回牌庫也有洗牌動畫，都使用你裝備的卡背；商店第二頁也能上傳自己的圖片當自訂卡背（只存在本機瀏覽器，不上傳伺服器，換裝置不保留）。存檔相容，舊存檔照常接著玩":"New draw presentation: your deck shuffles as combat begins, and drawn cards appear face-down in open space on the battlefield, fly into your hand and flip over; reshuffling the discard pile is animated too, all using your equipped card back. You can also upload your own image as a custom card back on shop page 2 (stored only in this browser, never uploaded to a server, and not kept when you switch devices). Saves stay compatible — old saves keep working.",
+"卡背":"Card Backs","職業外觀":"Class Skins","沉鐘徽記":"Sunken Bell Sigil","腐心沼澤":"Rotheart Swamp","倒懸尖塔":"Inverted Spire","熔心深淵":"Molten Abyss","無光王座":"Lightless Throne","月下狼爪":"Moonlit Wolf Claw","瘟疫毒瓶":"Plague Vial","粉紅蠱蟲":"Pink Gu Worm","冥蝶紫翼":"Purple Butterfly Wing","星空奧術":"Starry Arcana","骷髏犬爪":"Skeleton Dog Paw",
+"預設卡背：沉鐘地牢的金色徽記。":"Default card back: the golden sigil of the Sunken Bell Dungeon.",
+"毒泡與藤蔓纏繞的沼澤卡背。":"A swamp card back wreathed in poison bubbles and vines.",
+"倒懸於星空之下的紫色尖塔。":"A violet spire hanging beneath the starry sky.",
+"熔岩裂紋與火焰核心。":"Molten cracks and a core of flame.",
+"黑紅王冠，無光之王的威壓。":"A black-and-red crown, the pressure of the Lightless King.",
+"滿月之下，銀藍狼爪撕裂夜空。":"Beneath the full moon, silver-blue wolf claws tear the night sky.",
+"冒著毒泡的瘟疫藥瓶。":"A plague vial bubbling with poison.",
+"粉紅蠱蟲蜿蜒成弧。":"A pink gu worm curling into an arc.",
+"紫色冥蝶展翅。":"A purple underworld butterfly spreads its wings.",
+"星辰奧術的藍色星芒。":"The blue starlight of stellar arcana.",
+"骷髏犬留下的骨白爪印。":"Bone-white paw prints left by a skeleton dog.",
+"卡背買了永久解鎖，裝備後抽牌堆會換成這個卡背。預設卡背免費。":"Card backs unlock permanently. Equip one and your draw pile uses it. The default card back is free.",
+"預設免費":"Default — free","已永久解鎖":"Permanently unlocked","使用中":"In use","裝備":"Equip",
 "召喚 {summon} 隻隨機種類骷髏（戰士／法師／骷髏犬，每回合結束時自動攻擊，法師骷髏命中附帶厄運）。":"Summon {summon} Skeleton(s) of a random kind (Warrior / Mage / Dog; they attack at end of turn, and Mage Skeleton hits apply Doom).",
 "<b>召喚骷髏軍團</b>：開局 1 隻隨機骷髏，三種骷髏每回合結束自動攻擊——戰士骷髏單體重擊、法師骷髏命中附帶<b>厄運</b>與格擋、骷髏犬連咬兩下最低血敵人；也能獻祭換取爆發，不再扣血。":"<b>Skeleton Legion</b>: start with 1 random Skeleton. Three kinds attack at end of turn — Warrior Skeleton (single heavy hit), Mage Skeleton (hits apply <b>Doom</b>, plus Block), Skeleton Dog (bites the lowest-HP enemy twice). Sacrifice them for burst — no more HP costs.",
 "變身成狼形時回復 4 點生命。項圈內側似乎刻著什麼，怎麼也看不清。":"When you transform into wolf form, heal 4 HP. Something seems engraved inside the collar, but you can never quite make it out.",
@@ -7120,7 +7164,7 @@ const SKIN_CATALOG=[
    desc:"亡靈：打出帶亡靈詞綴的卡時，額外造成 1 點傷害，同時 10% 機率回復 1 點能量，與骷髏召喚系統並存。自己的起始牌組、起始遺物「冥蝶髮簪」與 30 張專屬卡池（普通 10／罕見 13／稀有 7），跟原版骷髏厄運完全不同。"},
 ];
 function readLobby(){
-  const dflt={coins:0,skins:{},variant:{warrior:"warrior",mage:"mage",necro:"necro",plague:"plague"},werewolf:false,wwClaimable:false};
+  const dflt={coins:0,skins:{},variant:{warrior:"warrior",mage:"mage",necro:"necro",plague:"plague"},werewolf:false,wwClaimable:false,cardbacks:{},cardback:"default"};
   try{
     const raw=JSON.parse(localStorage.getItem(LOBBY_KEY));
     if(!raw||typeof raw!=="object") return dflt;
@@ -7128,7 +7172,7 @@ function readLobby(){
       coins:Math.max(0,Math.floor(Number(raw.coins)||0)),
       skins:(raw.skins&&typeof raw.skins==="object")?raw.skins:{},
       variant:(raw.variant&&typeof raw.variant==="object")?raw.variant:{warrior:"warrior",mage:"mage",necro:"necro",plague:"plague"},
-      werewolf:!!raw.werewolf, wwClaimable:!!raw.wwClaimable,
+      werewolf:!!raw.werewolf, wwClaimable:!!raw.wwClaimable, cardbacks:(raw.cardbacks&&typeof raw.cardbacks==="object")?raw.cardbacks:{}, cardback:(typeof raw.cardback==="string"?raw.cardback:"default"),
     };
   }catch(e){ return dflt; }
 }
@@ -7143,6 +7187,64 @@ function addLobbyCoins(n){
   return data.coins;
 }
 function skinUnlocked(id){ return !!readLobby().skins[id]; }
+const CARDBACK_CATALOG=[
+ {id:"default",name:"沉鐘徽記",price:0,desc:"預設卡背：沉鐘地牢的金色徽記。"},
+ {id:"swamp",name:"腐心沼澤",price:500,desc:"毒泡與藤蔓纏繞的沼澤卡背。"},
+ {id:"spire",name:"倒懸尖塔",price:500,desc:"倒懸於星空之下的紫色尖塔。"},
+ {id:"lava",name:"熔心深淵",price:500,desc:"熔岩裂紋與火焰核心。"},
+ {id:"throne",name:"無光王座",price:500,desc:"黑紅王冠，無光之王的威壓。"},
+ {id:"wolf",name:"月下狼爪",price:500,desc:"滿月之下，銀藍狼爪撕裂夜空。"},
+ {id:"plague",name:"瘟疫毒瓶",price:500,desc:"冒著毒泡的瘟疫藥瓶。"},
+ {id:"gu",name:"粉紅蠱蟲",price:500,desc:"粉紅蠱蟲蜿蜒成弧。"},
+ {id:"butterfly",name:"冥蝶紫翼",price:500,desc:"紫色冥蝶展翅。"},
+ {id:"arcane",name:"星空奧術",price:500,desc:"星辰奧術的藍色星芒。"},
+ {id:"skeldog",name:"骷髏犬爪",price:500,desc:"骷髏犬留下的骨白爪印。"},
+];
+const CUSTOM_CARDBACK_KEY="spire-custom-cardback-v1";
+function customCardbackImg(){ try{ const v=localStorage.getItem(CUSTOM_CARDBACK_KEY); return v&&v.startsWith("data:image/")?v:""; }catch(e){ return ""; } }
+function cardbackOwned(id){ return id==="default"||(id==="custom"&&!!customCardbackImg())||!!readLobby().cardbacks[id]; }
+function equippedCardback(){ const id=readLobby().cardback; return (id==="custom"||CARDBACK_CATALOG.some(x=>x.id===id))&&cardbackOwned(id)?id:"default"; }
+function cardbackImg(id){ const k=id||equippedCardback(); return k==="custom"?(customCardbackImg()||"assets/cardback-default.webp"):"assets/cardback-"+k+".webp"; }
+function uploadCustomCardback(input){
+  const file=input&&input.files&&input.files[0]; if(!file) return;
+  if(!file.type.startsWith("image/")){ toast("請選擇圖片檔案"); return; }
+  const url=URL.createObjectURL(file); const img=new Image();
+  img.onload=()=>{ try{
+    const W=500,H=700,scale=Math.max(W/img.naturalWidth,H/img.naturalHeight);
+    const sw=W/scale,sh=H/scale,sx=(img.naturalWidth-sw)/2,sy=(img.naturalHeight-sh)/2;
+    const cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+    cv.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,W,H);
+    localStorage.setItem(CUSTOM_CARDBACK_KEY,cv.toDataURL("image/jpeg",0.82));
+    const data=readLobby(); data.cardback="custom"; writeLobby(data);
+    SFX.victory(); showLobbyShop(); toast("自訂卡背已裝備（只存在這台裝置）"); if(G) render();
+  }catch(e){ toast("圖片太大或無法儲存，請換一張較小的圖片"); } URL.revokeObjectURL(url); };
+  img.onerror=()=>{ URL.revokeObjectURL(url); toast("圖片讀取失敗，請換一張"); };
+  img.src=url;
+}
+function removeCustomCardback(){
+  try{ localStorage.removeItem(CUSTOM_CARDBACK_KEY); }catch(e){}
+  const data=readLobby(); if(data.cardback==="custom") data.cardback="default"; writeLobby(data);
+  showLobbyShop(); toast("自訂卡背已移除"); if(G) render();
+}
+let lobbyShopPage=1;
+function showLobbyShopPage(n){ lobbyShopPage=n; showLobbyShop(); }
+function buyCardback(id){
+  const item=CARDBACK_CATALOG.find(x=>x.id===id); if(!item||cardbackOwned(id)) return;
+  const coins=lobbyCoins();
+  if(coins<item.price){ toast("大廳金幣不足，還差 "+(item.price-coins)+" 金幣"); return; }
+  openConfirm({title:"解鎖卡背「"+item.name+"」？",
+    bodyHTML:`<div style="text-align:center"><img src="${cardbackImg(id)}" alt="${esc(item.name)}卡背" style="width:150px;border-radius:12px"></div><p class="confirm-desc">${esc(item.desc)}</p><div class="confirm-price">${icon("coin")} ${item.price} 大廳金幣<small>目前 ${coins} · 購買後剩 ${coins-item.price} · 永久解鎖並自動裝備</small></div>`,
+    confirmLabel:"確認購買 · "+item.price+" 金幣",cancelLabel:"取消",
+    onConfirm:()=>{ if(lobbyCoins()<item.price){toast("大廳金幣不足");showLobbyShop();return;}
+      addLobbyCoins(-item.price); const data=readLobby(); data.cardbacks[id]=true; data.cardback=id; writeLobby(data);
+      SFX.victory(); showLobbyShop(); toast("已解鎖並裝備卡背「"+item.name+"」"); if(G) render(); },
+    onCancel:()=>showLobbyShop()});
+}
+function equipCardback(id){
+  if(!cardbackOwned(id)) return;
+  const data=readLobby(); data.cardback=id; writeLobby(data);
+  SFX.card(); showLobbyShop(); toast("已裝備卡背「"+((CARDBACK_CATALOG.find(x=>x.id===id)||{}).name||"自訂卡背")+"」"); if(G) render();
+}
 function setSkinUnlocked(id,on){
   const data=readLobby();
   if(on) data.skins[id]=true; else delete data.skins[id];
@@ -7894,6 +7996,7 @@ function render(){
   else if(G.screen==="treasure") body=treasureHTML();
   else if(G.screen==="end") body=endHTML();
   patchApp((G.screen==="end"?"":topbarHTML())+body);
+  if(G.screen==="combat") requestAnimationFrame(()=>flushDrawFx());
   if(G.screen==="map") preloadMonsterArt(G.act);
   if(screenChanged&&G.screen!=="map") window.scrollTo(0,0);
   saveGame();  
@@ -8860,10 +8963,40 @@ function showLobbyShop(){
       </div>
     </div>`;
   }).join("");
+  const tabs=`<div class="shop-tabs"><button type="button" class="btn ${lobbyShopPage===1?"active":""}" onclick="showLobbyShopPage(1)">職業外觀</button><button type="button" class="btn ${lobbyShopPage===2?"active":""}" onclick="showLobbyShopPage(2)">卡背</button></div>`;
+  if(lobbyShopPage===2){
+    const eq=equippedCardback();
+    const cbCards=CARDBACK_CATALOG.map(item=>{
+      const owned=cardbackOwned(item.id), equipped=eq===item.id;
+      const btn=equipped?`<button type="button" class="btn btn-gold" disabled>使用中</button>`
+        :owned?`<button type="button" class="btn btn-gold" onclick="equipCardback('${item.id}')">裝備</button>`
+        :coins>=item.price?`<button type="button" class="btn btn-gold" onclick="buyCardback('${item.id}')">${icon("coin")} 解鎖 · ${item.price}</button>`
+        :`<button type="button" class="btn" disabled>大廳金幣不足（還差 ${item.price-coins}）</button>`;
+      return `<div class="cardback-card ${owned?"owned":""} ${equipped?"equipped":""}">
+        <img src="${cardbackImg(item.id)}" alt="${esc(item.name)}卡背">
+        <div class="cardback-body"><h3>${esc(item.name)}</h3>
+        <div class="skin-price" style="justify-content:center">${item.price===0?"預設免費":owned?"已永久解鎖":item.price+" 大廳金幣"}</div>${btn}</div></div>`;
+    }).join("");
+    openModal(`<h2>${icon("shop")} 大廳商店</h2>
+      <p class="modal-sub">卡背買了永久解鎖，裝備後抽牌堆會換成這個卡背。預設卡背免費。</p>
+      <div class="lobby-balance">${icon("coin")} ${coins} 大廳金幣<small>與局內金幣分開，跨局保存，也會包進存檔碼</small></div>
+      ${tabs}<div class="cardback-grid">${cbCards}${(()=>{const has=!!customCardbackImg(),eqc=eq==="custom";return `<div class="cardback-card ${has?"owned":""} ${eqc?"equipped":""}">
+        ${has?`<img src="${customCardbackImg()}" alt="自訂卡背">`:`<div style="aspect-ratio:5/7;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(180deg,#1b2138,#0d1020)">🖼️</div>`}
+        <div class="cardback-body"><h3>自訂卡背</h3>
+        <div class="skin-price" style="justify-content:center">上傳自己的圖片 · 免費</div>
+        <p style="margin:0;font-size:12px;color:var(--muted)">圖片只存在這台裝置的瀏覽器，不會上傳伺服器；換裝置或清除瀏覽資料就不保留，也不會包進存檔碼。</p>
+        <label class="btn btn-gold" style="cursor:pointer">${has?"更換圖片":"上傳圖片"}<input type="file" accept="image/*" style="display:none" onchange="uploadCustomCardback(this)"></label>
+        ${has&&!eqc?`<button type="button" class="btn btn-gold" onclick="equipCardback('custom')">裝備</button>`:""}
+        ${eqc?`<button type="button" class="btn btn-gold" disabled>使用中</button>`:""}
+        ${has?`<button type="button" class="btn" onclick="removeCustomCardback()">移除自訂卡背</button>`:""}
+        </div></div>`})()}</div>
+      <div class="center-actions"><button type="button" class="btn btn-primary" onclick="closeModal()">關閉</button></div>`);
+    return;
+  }
   openModal(`<h2>${icon("shop")} 大廳商店</h2>
     <p class="modal-sub">每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發大廳金幣（通關再加 100）。外觀買了永久解鎖，每個外觀都是獨立職業：自己的牌組、遺物、卡池與機制，在選角畫面切換。</p>
     <div class="lobby-balance">${icon("coin")} ${coins} 大廳金幣<small>與局內金幣分開，跨局保存，也會包進存檔碼</small></div>
-    <div class="skin-grid">${wwCard}${cards}</div>
+    ${tabs}<div class="skin-grid">${wwCard}${cards}</div>
     <div class="center-actions"><button type="button" class="btn btn-primary" onclick="closeModal()">關閉</button></div>`);
 }
 function buySkin(id){
@@ -9570,6 +9703,7 @@ function startCombat(kind,enemyIds,opts){
     if(th){ const be=C.enemies.find(e=>e.id==="trueBaal"); if(be) applyThroneWarrior(be,th); C.throneWarrior=true; }
     C.log="真・無光魔王巴爾"+"：每 2 回合隨機銷毀 1 個非核心遺物（起始遺物、鑰匙、+能量遺物免疫），並看穿無形。";
   }
+  pendingPreBattleShuffle=true;
   startPlayerTurn();
   renderCombat();
   if(enemyIds.includes("trueBaal")) setTimeout(v2TrueBaalDialogue,450);
@@ -10454,7 +10588,7 @@ function fxFlyRemovedHandCards(snap,exceptUid,baseDelay){
   });
 }
 
-function renderCombat(){ render(); flushFx(); }
+function renderCombat(){ render(); flushFx(); flushDrawFx(); }
 function queueFloat(target,text,cls,delay){ if(G.combat) G.combat.floatQueue.push({target:target,text:text,cls:cls||"dmg",delay:delay||0}); }
 function queueShake(target,delay){ if(G.combat) G.combat.shakeQueue.push({target:target,delay:delay||0}); }
 function flushFx(){
@@ -10735,6 +10869,93 @@ function apoRevert(){
     if(c._apo){ c.up=false; delete c._apo; } }));
   C.apotheosisTurn=0;
 }
+let pendingDrawFx=[], pendingShuffleFx=false, pendingPreBattleShuffle=false;
+function flushDrawFx(){
+  if(!pendingDrawFx.length&&!pendingShuffleFx) return;
+  const uids=pendingDrawFx; pendingDrawFx=[];
+  const doShuffle=pendingShuffleFx; pendingShuffleFx=false;
+  const doPreBattle=pendingPreBattleShuffle; pendingPreBattleShuffle=false;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const pileEl=document.querySelector('.pile-btn[data-pile="draw"]');
+  const discEl=document.querySelector('.pile-btn[data-pile="discard"]');
+  if(!pileEl) return;
+  const pr=pileEl.getBoundingClientRect();
+  let baseDelay=0;
+  if(doPreBattle&&uids.length){
+    // 進戰鬥前洗牌：卡背在戰場中央空白處左右兩疊交錯 riffle，再抽起始手牌翻面
+    baseDelay=1080;
+    SFX.shuffle();
+    const bf0=document.querySelector(".battlefield");
+    const br0=bf0?bf0.getBoundingClientRect():pr;
+    const cx0=br0.left+br0.width/2, cy0=br0.top+br0.height*0.62;
+    const w0=56,h0=78;
+    for(let i=0;i<10;i++){
+      const el=document.createElement("div"); el.className="shuffle-fly prebattle-shuffle";
+      el.innerHTML=`<img src="${cardbackImg()}" alt="">`;
+      el.style.cssText=`left:${cx0-w0/2}px;top:${cy0-h0/2}px;width:${w0}px;height:${h0}px;z-index:${998+i};filter:drop-shadow(0 0 12px rgba(190,205,255,.45))`;
+      document.body.appendChild(el);
+      const side=i%2?1:-1, stack=Math.floor(i/2);
+      const sx0=side*(74-stack*3), sy0=(stack-2)*3;
+      el.animate([
+        {transform:`translate(${sx0}px,${sy0}px) rotate(${side*-9}deg)`,opacity:0},
+        {transform:`translate(${sx0}px,${sy0}px) rotate(${side*-9}deg)`,opacity:1,offset:0.14},
+        {transform:`translate(${side*30}px,${-26-stack*2}px) rotate(${side*5}deg)`,opacity:1,offset:0.55},
+        {transform:`translate(${(i-4.5)*1.6}px,${(i%3-1)*2}px) rotate(${(i-4.5)*1.4}deg)`,opacity:1,offset:0.86},
+        {transform:`translate(${(i-4.5)*1.6}px,${(i%3-1)*2}px) rotate(${(i-4.5)*1.4}deg) scale(.92)`,opacity:0}
+      ],{duration:980,delay:i*62,easing:"cubic-bezier(.3,.7,.3,1)",fill:"both"});
+      setTimeout(()=>el.remove(),980+i*62+90);
+    }
+  }
+  if(doShuffle&&discEl){
+    baseDelay=480;
+    const dr=discEl.getBoundingClientRect();
+    for(let i=0;i<5;i++){
+      const el=document.createElement("div"); el.className="shuffle-fly";
+      el.innerHTML=`<img src="${cardbackImg()}" alt="">`;
+      const w=54,h=76;
+      el.style.cssText=`left:${dr.left+dr.width/2-w/2}px;top:${dr.top+dr.height/2-h/2}px;width:${w}px;height:${h}px`;
+      document.body.appendChild(el);
+      const dx=(pr.left+pr.width/2)-(dr.left+dr.width/2), dy=(pr.top+pr.height/2)-(dr.top+dr.height/2);
+      el.animate([
+        {transform:"translate(0,0) rotate(0deg)",opacity:1},
+        {transform:`translate(${dx*0.5+(i-2)*10}px,${dy*0.5-16}px) rotate(${(i-2)*9}deg)`,opacity:1,offset:0.55},
+        {transform:`translate(${dx}px,${dy}px) rotate(${(i-2)*3}deg) scale(.7)`,opacity:0.9}
+      ],{duration:460,delay:i*55,easing:"cubic-bezier(.3,.7,.3,1)",fill:"forwards"});
+      setTimeout(()=>el.remove(),460+i*55+80);
+    }
+  }
+  uids.forEach((uid,i)=>{
+    const cardEl=document.querySelector(`[data-card-uid="${uid}"]`);
+    if(!cardEl) return;
+    const r=cardEl.getBoundingClientRect();
+    if(!r.width) return;
+    cardEl.style.visibility="hidden";
+    const fly=document.createElement("div"); fly.className="draw-fly";
+    fly.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+    const front=cardEl.cloneNode(true); front.removeAttribute("onclick"); front.style.visibility="visible";
+    fly.innerHTML=`<div class="draw-flip"><div class="draw-back"><img src="${cardbackImg()}" alt=""></div><div class="draw-front"></div></div>`;
+    fly.querySelector(".draw-front").appendChild(front);
+    document.body.appendChild(fly);
+    // 抽牌起點：戰場中央空白處（玩家與敵人下方、戰鬥紀錄上方），卡背朝上出現再飛入手牌翻面
+    const bfEl=document.querySelector(".battlefield");
+    const br=bfEl?bfEl.getBoundingClientRect():pr;
+    const ox=br.left+br.width/2+(i-(uids.length-1)/2)*20;
+    const oy=br.top+br.height*0.62;
+    const sx=ox-(r.left+r.width/2), sy=oy-(r.top+r.height/2);
+    const delay=baseDelay+i*95;
+    fly.animate([
+      {transform:`translate(${sx}px,${sy}px) rotate(-6deg) scale(.5)`,opacity:0},
+      {transform:`translate(${sx}px,${sy}px) rotate(-3deg) scale(.64)`,opacity:1,offset:0.22},
+      {transform:`translate(${sx*0.45}px,${sy*0.45-14}px) rotate(2deg) scale(.84)`,opacity:1,offset:0.58},
+      {transform:"translate(0,0) rotate(0deg) scale(1)",opacity:1}
+    ],{duration:620,delay:delay,easing:"cubic-bezier(.25,.8,.3,1)",fill:"backwards"});
+    fly.querySelector(".draw-flip").animate([
+      {transform:"rotateY(0deg)"},{transform:"rotateY(0deg)",offset:0.45},
+      {transform:"rotateY(180deg)"}
+    ],{duration:620,delay:delay,easing:"cubic-bezier(.3,.7,.3,1)",fill:"backwards"});
+    setTimeout(()=>{ fly.remove(); cardEl.style.visibility=""; },delay+640);
+  });
+}
 function drawCards(n,force){
   const C=G.combat; if(!C) return;
   if(C.noDraw&&!force) return;
@@ -10743,6 +10964,7 @@ function drawCards(n,force){
     if(!C.draw.length){
       if(!C.discard.length) break;
       C.draw=shuffle(C.discard); C.discard=[];
+      pendingShuffleFx=true;
       SFX.shuffle();
       G.counters.sundial++;
       if((hasRelic("sundial")||hasRelic("synPerpetualGear"))&&G.counters.sundial%3===0){ C.energy+=2; if(hasRelic("synPerpetualGear")) bonusDraw++; }
@@ -10751,7 +10973,7 @@ function drawCards(n,force){
     if(apoActive()) apoUpgrade(card);
     if((hasRelic("snecko")||hasRelic("synFateLibrary"))&&!CARD[card.id].unp) card.tempCost=ri(0,3);
     if(C.hand.length>=10){ C.discard.push(card); continue; }
-    C.hand.push(card); drewAny=true;
+    C.hand.push(card); drewAny=true; pendingDrawFx.push(card.uid);
     if(card.id==="s_void") C.energy=Math.max(0,C.energy-1);
   }
   if(drewAny) SFX.draw();
@@ -10956,7 +11178,7 @@ function startPlayerTurn(){
     const innate=C.draw.filter(c=>cDef(c).inn);
     innate.forEach(c=>{
       C.draw=C.draw.filter(x=>x.uid!==c.uid);
-      if(C.hand.length<10) C.hand.push(c);
+      if(C.hand.length<10){ C.hand.push(c); pendingDrawFx.push(c.uid); }
     });
     drawN=Math.max(0,drawN-innate.length);
   }
@@ -12518,7 +12740,7 @@ function combatHTML(){
       <div class="hand${handScrollable?" scrollable":""}">${hand||'<span style="color:var(--muted)">手牌為空</span>'}</div>
       <div class="combat-controls">
         <div class="energy-orb"><div>${C.energy}<small>能量</small></div></div>
-        <button type="button" class="pile-btn" data-pile="draw" onclick="showPile('draw')">${C.draw.length}<small>抽牌堆</small></button>
+        <button type="button" class="pile-btn" data-pile="draw" onclick="showPile('draw')"><img class="pile-cardback" src="${cardbackImg()}" alt=""><span class="pile-num">${C.draw.length}</span><small>抽牌堆</small></button>
         <button type="button" class="pile-btn" data-pile="discard" onclick="showPile('discard')">${C.discard.length}<small>棄牌堆</small></button>
         <button type="button" class="pile-btn" data-pile="exhaust" onclick="showPile('exhaust')">${C.exhaustPile.length}<small>消耗堆</small></button>
         <span class="turn-chip">${kindName} · 第 ${C.turn} 回合</span>
