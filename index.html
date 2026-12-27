@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.6.0">
-<!-- GAME_VERSION="2.6.0" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.1">
+<!-- GAME_VERSION="2.6.1" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2472,7 +2472,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.6.0";
+const GAME_VERSION="2.6.1";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
   {version:"2.6.0",date:"2026-12-26",title:"卡背登場：大廳商店第二頁",notes:[
@@ -8935,7 +8935,7 @@ function showLobbyShop(){
         <h3 style="color:${CLASSES.werewolf.color}">狼人</h3>
         <div class="skin-desc">${kwText("月相變身：人形打出攻擊牌累積月相，滿 5 格變身成狼形，全部卡牌換成狼形效果（點 ♻️ 預覽另一形態）。狼形月相每層攻擊 +1（最高 +8），攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形並獲得 1 層虛弱。85 生命，起始遺物「狼牙項鍊」，24 種雙形態卡（「滿月召喚」已退役）。",{tab:true})}</div>
         <div class="skin-price">${wwOwned?"已永久解鎖":wwClaimable?"免費領取":"在事件中救下他後免費領取"}</div>
-        ${wwOwned?`<button type="button" class="btn btn-gold" onclick="useWerewolfFromShop()">以狼人出發</button>`
+        ${wwOwned?`<button type="button" class="btn" disabled>已解鎖</button>`
           :wwClaimable?`<button type="button" class="btn btn-gold" onclick="claimWerewolf()">免費領取狼人</button>`
           :`<button type="button" class="btn" disabled>尚未救下（事件中打贏獵人精英）</button>`}
       </div>
@@ -8946,7 +8946,7 @@ function showLobbyShop(){
     const name=skin?skin.name:base.name+"・性轉外觀";
     const badge=owned?"已解鎖":coming?"即將推出":"性轉外觀";
     const btn=owned
-      ?`<button type="button" class="btn btn-gold" onclick="useSkinFromShop('${item.id}')">以${esc(name)}出發</button>`
+      ?`<button type="button" class="btn" disabled>已解鎖</button>`
       :coming
         ?`<button type="button" class="btn" disabled>即將推出</button>`
         :coins>=item.price
