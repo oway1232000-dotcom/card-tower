@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.6.3">
-<!-- GAME_VERSION="2.6.3" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.4">
+<!-- GAME_VERSION="2.6.4" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -432,12 +432,20 @@ svg.ic{width:18px;height:18px;flex:none}
 .si-head .si-ic.orb-frost{border-color:#2a7ab8;color:#b8ecff}
 .si-head .si-ic.orb-flame{border-color:#c2451e;color:#ffc46b}
 .si-head .si-ic.orb-plasma{border-color:#c79a1e;color:#fff3a0}
-.skeletons-row{position:relative;z-index:6;display:flex;gap:4px;justify-content:flex-start;margin-top:4px;height:26px;flex-wrap:nowrap;align-items:center;color:#cfe8c9;font-size:12px;font-weight:700;white-space:nowrap}
+.skeletons-row{position:relative;z-index:6;display:flex;gap:6px;justify-content:flex-start;margin-top:4px;height:30px;flex-wrap:nowrap;align-items:center;color:#cfe8c9;font-size:12px;font-weight:700;white-space:nowrap}
 .skel-ic{flex:none;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3d5a40,#1d2c20);border:1px solid #5a8a62;display:grid;place-items:center;color:#dcf5d8}
 .skel-ic svg{width:16px;height:16px}
-.skel-chip{position:relative;z-index:6;cursor:pointer;-webkit-tap-highlight-color:transparent;flex:none;display:inline-flex;align-items:center;gap:2px;padding:1px 6px 1px 2px;border-radius:999px;background:rgba(20,36,24,.85);border:1px solid #5a8a62;color:#dcf5d8;font-size:11px}
-.skel-chip svg{width:14px;height:14px}
-.skel-chip:hover{filter:brightness(1.25);border-color:#ffd83d}
+.skel-chip{position:relative;z-index:6;cursor:pointer;-webkit-tap-highlight-color:transparent;flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;padding:2px 10px 2px 2px;border-radius:999px;background:linear-gradient(180deg,rgba(38,44,40,.92),rgba(14,18,17,.94));border:1px solid rgba(196,164,96,.45);box-shadow:inset 0 1px 0 rgba(255,240,200,.14),inset 0 -6px 10px rgba(0,0,0,.45),0 3px 8px rgba(0,0,0,.5);color:#e9e4d2;transition:filter .12s,border-color .12s,transform .12s}
+.skel-chip:active{transform:scale(.96)}
+.skel-chip .skel-med{flex:none;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(220,200,150,.55);box-shadow:inset 0 1px 2px rgba(255,255,255,.25),inset 0 -4px 6px rgba(0,0,0,.55),0 0 0 2px rgba(0,0,0,.35)}
+.skel-chip .skel-med svg{width:13px;height:13px}
+.skel-chip[data-skel="warrior"] .skel-med{background:radial-gradient(circle at 35% 28%,#8a7648,#3a2f1a 72%);color:#f2e3b8}
+.skel-chip[data-skel="mage"] .skel-med{background:radial-gradient(circle at 35% 28%,#5d4a96,#241a44 72%);color:#ddd0ff}
+.skel-chip[data-skel="dog"] .skel-med{background:radial-gradient(circle at 35% 28%,#2e6b57,#122e26 72%);color:#b9f0d4}
+.skel-chip .skel-name{font-size:12.5px;font-weight:800;letter-spacing:.06em;line-height:1}
+.skel-chip .skel-count{font-size:12.5px;font-weight:900;color:#ffd83d;line-height:1;margin-left:-3px}
+.skel-chip .skel-short{font-size:9.5px;font-weight:600;color:rgba(233,228,210,.58);letter-spacing:.02em;line-height:1;padding-left:6px;border-left:1px solid rgba(196,164,96,.28)}
+.skel-chip:hover{filter:brightness(1.18);border-color:rgba(255,216,61,.75)}
 .skel-chip:focus-visible{outline:2px solid #ffd83d;outline-offset:2px}
 .enemies{flex:1;min-width:0;height:360px;display:flex;flex-wrap:nowrap;gap:16px;justify-content:center;align-items:flex-start}
 .enemy{width:168px;height:320px;flex:0 1 auto;min-width:0;text-align:center;position:relative;padding:4px 4px 2px;border-radius:16px;border:2px solid transparent;background:none;transition:border-color .12s, background .12s, transform .12s, box-shadow .12s}
@@ -550,7 +558,7 @@ body.aiming-card .enemy.drop-target{border-color:rgba(255,42,42,.65);background:
   16%{opacity:1;transform:translate(-50%,-50%) scale(1.28)}
   32%{transform:translate(-50%,-50%) scale(1)}
   100%{opacity:0;margin-top:-56px;transform:translate(-50%,-50%) scale(1)}}
-.combat-log{position:relative;z-index:2;flex:none;margin-top:8px;text-align:center;color:var(--muted);font-size:13px;height:20px;line-height:20px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.combat-log{pointer-events:none;position:relative;z-index:2;flex:none;margin-top:8px;text-align:center;color:var(--muted);font-size:13px;height:20px;line-height:20px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
 .combat-log b{color:#e8e3d3}
 
 
@@ -1227,7 +1235,11 @@ body.lang-zh-cn .ed-count,body.lang-zh-cn .ed-section{font-family:"Noto Serif SC
   .status-chip svg{width:10px;height:10px}
   .orbs-row{margin-top:4px;height:22px;gap:4px}
   .orb{width:22px;height:22px}.orb svg{width:13px;height:13px}
-  .skeletons-row{margin-top:4px;height:20px;font-size:11px}
+  .skeletons-row{margin-top:4px;height:28px;font-size:11px;gap:5px}
+  .skel-chip{height:26px;padding:2px 8px 2px 2px;gap:5px}
+  .skel-chip .skel-med{width:21px;height:21px}
+  .skel-chip .skel-name,.skel-chip .skel-count{font-size:12px}
+  .skel-chip .skel-short{font-size:9px;padding-left:5px}
   .skel-ic{width:20px;height:20px}.skel-ic svg{width:13px;height:13px}
   .combat-log{margin-top:6px;font-size:12px;line-height:17.5px;height:35px;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -2478,7 +2490,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.6.3";
+const GAME_VERSION="2.6.4";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
   {version:"2.6.0",date:"2026-12-26",title:"卡背登場：大廳商店第二頁",notes:[
@@ -11089,7 +11101,7 @@ function orbPassive(type){
 }
 const SKEL_TYPES=["warrior","mage","dog"];
 const SKEL_INFO={warrior:{name:"戰士骷髏",icon:"sword",short:"4傷",desc:"每回合結束時，對隨機一名敵人造成 4 點傷害。"},
-  mage:{name:"法師骷髏",icon:"moon",short:"2傷＋厄運1＋格擋2",desc:"每回合結束時，對隨機一名敵人造成 2 點傷害並施加厄運 1 層（每回合開始扣 1 點、不消退），同時你獲得 2 點格擋。"},
+  mage:{name:"法師骷髏",icon:"moon",short:"2傷·厄運·盾2",desc:"每回合結束時，對隨機一名敵人造成 2 點傷害並施加厄運 1 層（每回合開始扣 1 點、不消退），同時你獲得 2 點格擋。"},
   dog:{name:"骷髏犬",icon:"wolf",short:"2傷×2",desc:"每回合結束時，咬生命最低的敵人兩下，每下 2 點傷害（每下重新選最低血）。"}};
 function skelInfoData(ty){
   const info=SKEL_INFO[ty]; if(!info) return null;
@@ -12476,7 +12488,9 @@ function showStatusTip(chip){
   const d=statusInfoData(chip);
   const tip=$("#status-tip");
   if(!d||!tip||statusInfoOpen()) return;
-  tip.innerHTML=trHTML(statusInfoHTML(d)+`<div class="si-hint">點一下固定顯示</div>`);
+  if(chip.dataset.skel){const info=SKEL_INFO[chip.dataset.skel];
+    tip.innerHTML=trHTML(`<div class="si-head"><span class="si-ic good">${icon(info.icon)}</span><div><div class="si-name">${esc(info.name)}</div><div class="si-kind">${esc(d.now.split("。")[0])}</div></div></div><div class="si-desc">${esc(info.desc)}</div>`);
+  }else tip.innerHTML=trHTML(statusInfoHTML(d)+`<div class="si-hint">點一下固定顯示</div>`);
   tip.hidden=false;
   const r=chip.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
   const left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));
@@ -12517,7 +12531,7 @@ document.addEventListener("pointerover",ev=>{
   if(!chip||chip===statusTipChip) return;
   if(!chip.closest("#card-zoom")&&typeof mouseInFloatingZoom==="function"&&mouseInFloatingZoom(ev)) return;
   clearTimeout(statusTipTimer);
-  statusTipTimer=setTimeout(()=>{ if(chip.isConnected) showStatusTip(chip); },chip.classList.contains("kw")?120:200);
+  statusTipTimer=setTimeout(()=>{ if(chip.isConnected) showStatusTip(chip); },chip.classList.contains("skel-chip")?0:(chip.classList.contains("kw")?120:200));
 });
 document.addEventListener("pointerout",ev=>{
   if(ev.pointerType!=="mouse") return;
@@ -12691,7 +12705,7 @@ function combatHTML(){
     if(G.cls==="necro"){
       const types=syncSkelTypes();
       const counts={}; types.forEach(ty=>counts[ty]=(counts[ty]||0)+1);
-      const chips=SKEL_TYPES.filter(ty=>counts[ty]).map(ty=>`<span class="skel-chip" data-skel="${ty}" role="button" tabindex="0" title="${SKEL_INFO[ty].name}：${SKEL_INFO[ty].desc}" aria-label="${SKEL_INFO[ty].name} ${counts[ty]} 隻，${SKEL_INFO[ty].desc}點一下查看說明">${icon(SKEL_INFO[ty].icon)}${SKEL_INFO[ty].name.replace("骷髏","")||"犬"}×${counts[ty]}・${SKEL_INFO[ty].short}</span>`).join("");
+      const chips=SKEL_TYPES.filter(ty=>counts[ty]).map(ty=>`<span class="skel-chip" data-skel="${ty}" role="button" tabindex="0" aria-label="${SKEL_INFO[ty].name} ${counts[ty]} 隻，${SKEL_INFO[ty].desc}點一下查看說明"><span class="skel-med">${icon(SKEL_INFO[ty].icon)}</span><span class="skel-name">${SKEL_INFO[ty].name.replace("骷髏","")||"犬"}</span><span class="skel-count">×${counts[ty]}</span><span class="skel-short">${SKEL_INFO[ty].short}</span></span>`).join("");
       skelHTML=`<div class="skeletons-row" aria-label="骷髏 ${C.skeletons} 隻">${chips}</div>`;
     }else{
       let icons="";
