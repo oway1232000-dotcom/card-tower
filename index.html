@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.6.2">
-<!-- GAME_VERSION="2.6.2" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.3">
+<!-- GAME_VERSION="2.6.3" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -432,11 +432,13 @@ svg.ic{width:18px;height:18px;flex:none}
 .si-head .si-ic.orb-frost{border-color:#2a7ab8;color:#b8ecff}
 .si-head .si-ic.orb-flame{border-color:#c2451e;color:#ffc46b}
 .si-head .si-ic.orb-plasma{border-color:#c79a1e;color:#fff3a0}
-.skeletons-row{display:flex;gap:4px;justify-content:flex-start;margin-top:4px;height:26px;flex-wrap:nowrap;align-items:center;color:#cfe8c9;font-size:12px;font-weight:700;white-space:nowrap}
+.skeletons-row{position:relative;z-index:6;display:flex;gap:4px;justify-content:flex-start;margin-top:4px;height:26px;flex-wrap:nowrap;align-items:center;color:#cfe8c9;font-size:12px;font-weight:700;white-space:nowrap}
 .skel-ic{flex:none;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3d5a40,#1d2c20);border:1px solid #5a8a62;display:grid;place-items:center;color:#dcf5d8}
 .skel-ic svg{width:16px;height:16px}
-.skel-chip{flex:none;display:inline-flex;align-items:center;gap:2px;padding:1px 6px 1px 2px;border-radius:999px;background:rgba(20,36,24,.85);border:1px solid #5a8a62;color:#dcf5d8;font-size:11px}
+.skel-chip{position:relative;z-index:6;cursor:pointer;-webkit-tap-highlight-color:transparent;flex:none;display:inline-flex;align-items:center;gap:2px;padding:1px 6px 1px 2px;border-radius:999px;background:rgba(20,36,24,.85);border:1px solid #5a8a62;color:#dcf5d8;font-size:11px}
 .skel-chip svg{width:14px;height:14px}
+.skel-chip:hover{filter:brightness(1.25);border-color:#ffd83d}
+.skel-chip:focus-visible{outline:2px solid #ffd83d;outline-offset:2px}
 .enemies{flex:1;min-width:0;height:360px;display:flex;flex-wrap:nowrap;gap:16px;justify-content:center;align-items:flex-start}
 .enemy{width:168px;height:320px;flex:0 1 auto;min-width:0;text-align:center;position:relative;padding:4px 4px 2px;border-radius:16px;border:2px solid transparent;background:none;transition:border-color .12s, background .12s, transform .12s, box-shadow .12s}
 .enemy .intent{
@@ -2476,7 +2478,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.6.2";
+const GAME_VERSION="2.6.3";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
   {version:"2.6.0",date:"2026-12-26",title:"卡背登場：大廳商店第二頁",notes:[
@@ -2922,6 +2924,15 @@ const EN={
 "紫色冥蝶展翅。":"A purple underworld butterfly spreads its wings.",
 "星辰奧術的藍色星芒。":"The blue starlight of stellar arcana.",
 "骷髏犬留下的骨白爪印。":"Bone-white paw prints left by a skeleton dog.",
+"召喚 {summon} 隻隨機種類骷髏（戰士4傷／法師2傷＋厄運1＋格擋2／犬2傷×2，每回合結束自動攻擊）。":"Summon {summon} Skeleton(s) of a random kind (Warrior 4 dmg / Mage 2 dmg + Doom 1 + 2 Block / Dog 2 dmg x2; they attack at end of turn).",
+"召喚 {summon} 隻隨機種類骷髏（戰士4傷／法師2傷＋厄運1＋格擋2／犬2傷×2，每回合結束自動攻擊）。抽 {draw} 張牌。":"Summon {summon} Skeleton(s) of a random kind (Warrior 4 dmg / Mage 2 dmg + Doom 1 + 2 Block / Dog 2 dmg x2; they attack at end of turn). Draw {draw} cards.",
+"獲得 {block} 點格擋。召喚 {summon} 隻隨機種類骷髏（戰士4傷／法師2傷＋厄運1＋格擋2／犬2傷×2，每回合結束自動攻擊）。":"Gain {block} Block. Summon {summon} Skeleton(s) of a random kind (Warrior 4 dmg / Mage 2 dmg + Doom 1 + 2 Block / Dog 2 dmg x2; they attack at end of turn).",
+"召喚 {summon} 隻隨機種類骷髏（戰士4傷／法師2傷＋厄運1＋格擋2／犬2傷×2，每回合結束自動攻擊）。本場戰鬥骷髏傷害 +{powN}。":"Summon {summon} Skeleton(s) of a random kind (Warrior 4 dmg / Mage 2 dmg + Doom 1 + 2 Block / Dog 2 dmg x2; they attack at end of turn). Your Skeletons deal +{powN} damage this combat.",
+"<b>召喚骷髏軍團</b>：開局 1 隻隨機骷髏，三種骷髏每回合結束自動攻擊——戰士骷髏對隨機敵人 4 傷、法師骷髏 2 傷＋<b>厄運</b> 1 並給你 2 格擋、骷髏犬咬最低血敵人 2 傷兩下；也能獻祭換取爆發，不再扣血。":"<b>Skeleton Legion</b>: start with 1 random Skeleton. Three kinds attack at end of turn — Warrior Skeleton deals 4 to a random enemy, Mage Skeleton deals 2 + <b>Doom</b> 1 and gives you 2 Block, Skeleton Dog bites the lowest-HP enemy for 2 twice. Sacrifice them for burst — no more HP costs.",
+"每回合結束時，對隨機一名敵人造成 4 點傷害。":"At end of turn, deal 4 damage to a random enemy.",
+"每回合結束時，對隨機一名敵人造成 2 點傷害並施加厄運 1 層（每回合開始扣 1 點、不消退），同時你獲得 2 點格擋。":"At end of turn, deal 2 damage to a random enemy and apply 1 Doom (ticks for 1 at turn start, never decays); you also gain 2 Block.",
+"每回合結束時，咬生命最低的敵人兩下，每下 2 點傷害（每下重新選最低血）。":"At end of turn, bite the lowest-HP enemy twice for 2 damage each (re-picks the lowest each bite).",
+"死靈法師骷髏":"Necromancer Skeleton",
 "卡背買了永久解鎖，裝備後抽牌堆會換成這個卡背。預設卡背免費。":"Card backs unlock permanently. Equip one and your draw pile uses it. The default card back is free.",
 "預設免費":"Default — free","已永久解鎖":"Permanently unlocked","使用中":"In use","裝備":"Equip",
 "召喚 {summon} 隻隨機種類骷髏（戰士／法師／骷髏犬，每回合結束時自動攻擊，法師骷髏命中附帶厄運）。":"Summon {summon} Skeleton(s) of a random kind (Warrior / Mage / Dog; they attack at end of turn, and Mage Skeleton hits apply Doom).",
@@ -5482,7 +5493,7 @@ const CLASSES={
     relic:"starClip",stars:"★★★",
     deck:[["mf_bolt",4],["mf_shield",4],["mf_spark",1],["mf_attune",1],["mf_magicBread",1],["mf_magicWater",1]]},
   necro:{id:"necro",name:"死靈法師",en:"NECROMANCER",img:artSrc("hero-necro"),color:"#3fae6a",hp:72,gold:80,
-    mech:"<b>召喚骷髏軍團</b>：開局 1 隻隨機骷髏，三種骷髏每回合結束自動攻擊——戰士骷髏單體重擊、法師骷髏命中附帶<b>厄運</b>與格擋、骷髏犬連咬兩下最低血敵人；也能獻祭換取爆發，不再扣血。",
+    mech:"<b>召喚骷髏軍團</b>：開局 1 隻隨機骷髏，三種骷髏每回合結束自動攻擊——戰士骷髏對隨機敵人 4 傷、法師骷髏 2 傷＋<b>厄運</b> 1 並給你 2 格擋、骷髏犬咬最低血敵人 2 傷兩下；也能獻祭換取爆發，不再扣血。",
     relic:"boneWhisper",stars:"★★☆",
     deck:[["n_spear",4],["n_shield",4],["n_raise",1],["n_curse",1]]},
   necroF:{id:"necroF",name:"女死靈法師",en:"NECROMANCER · UNDEAD",img:artSrc("hero-necro-f"),color:"#45c9a8",hp:70,gold:80,
@@ -5640,7 +5651,7 @@ const CARD_LIST=[
 
 {id:"n_spear",cls:"necro",name:"骨矛",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"bone",dmg:6,desc:"造成 {dmg} 點傷害。",up:{dmg:9}},
 {id:"n_shield",cls:"necro",name:"骨盾",cost:1,type:"skill",rarity:"starter",target:"none",icon:"shield",block:5,desc:"獲得 {block} 點格擋。",up:{block:8}},
-{id:"n_raise",cls:"necro",name:"喚醒死者",cost:1,type:"skill",rarity:"starter",target:"none",icon:"skull",summon:1,desc:"召喚 {summon} 隻隨機種類骷髏（戰士／法師／骷髏犬，每回合結束時自動攻擊，法師骷髏命中附帶厄運）。",up:{summon:2}},
+{id:"n_raise",cls:"necro",name:"喚醒死者",cost:1,type:"skill",rarity:"starter",target:"none",icon:"skull",summon:1,desc:"召喚 {summon} 隻隨機種類骷髏（戰士4傷／法師2傷＋厄運1＋格擋2／犬2傷×2，每回合結束自動攻擊）。",up:{summon:2}},
 {id:"n_curse",cls:"necro",name:"衰弱詛咒",cost:1,type:"skill",rarity:"starter",target:"enemy",icon:"moon",weak:2,vuln:1,desc:"給予 {weak} 層虛弱與 {vuln} 層易傷。",up:{weak:3,vuln:2}},
 {id:"n_bonespikes",cls:"necro",name:"骨刺",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"bone",dmg:6,thorns:2,desc:"造成 {dmg} 點傷害。獲得 {thorns} 層荊棘。",up:{dmg:8,thorns:3}},
 {id:"n_gravegrasp",cls:"necro",name:"墓穴之握",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"hand",dmg:8,sp:"graveGrasp",desc:"造成 {dmg} 點傷害。若你有骷髏，抽 1 張牌。",up:{dmg:11}},
@@ -5648,32 +5659,32 @@ const CARD_LIST=[
 {id:"n_wither",cls:"necro",name:"枯萎",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"leaf",dmg:7,weak:1,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱。",up:{dmg:9,weak:2}},
 {id:"n_bonearmor",cls:"necro",name:"骨甲",cost:1,type:"skill",rarity:"common",target:"none",icon:"bone",block:4,sp:"boneArmor",desc:"獲得 {block} 點格擋。每有一隻骷髏，額外 +2 格擋。",up:{block:6}},
 {id:"n_drain",cls:"necro",name:"汲取之觸",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"drop",dmg:6,heal:3,desc:"造成 {dmg} 點傷害。回復 {heal} 點生命。",up:{dmg:8,heal:4}},
-{id:"n_summon",cls:"necro",name:"召喚骷髏",cost:1,type:"skill",rarity:"common",target:"none",icon:"skull",summon:1,draw:1,desc:"召喚 {summon} 隻隨機種類骷髏。抽 {draw} 張牌。",up:{summon:2}},
+{id:"n_summon",cls:"necro",name:"召喚骷髏",cost:1,type:"skill",rarity:"common",target:"none",icon:"skull",summon:1,draw:1,desc:"召喚 {summon} 隻隨機種類骷髏（戰士4傷／法師2傷＋厄運1＋格擋2／犬2傷×2，每回合結束自動攻擊）。抽 {draw} 張牌。",up:{summon:2}},
 {id:"n_deathcoil",cls:"necro",name:"死亡纏繞",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"ghost",dmg:9,vuln:1,desc:"造成 {dmg} 點傷害。給予 {vuln} 層易傷。",up:{dmg:12,vuln:2}},
 {id:"n_spectral",retired:1,cls:"necro",name:"幽魂盾",cost:1,type:"skill",rarity:"common",target:"none",icon:"ghost",block:8,eth:1,desc:"獲得 {block} 點格擋。",up:{block:11}},
 {id:"n_harvest",cls:"necro",name:"收割靈魂",cost:1,type:"attack",rarity:"common",target:"enemy",icon:"skull",dmg:8,sp:"harvest",desc:"造成 {dmg} 點傷害。若擊殺敵人，召喚 2 隻骷髏。",up:{dmg:11}},
 {id:"n_doombrand",cls:"necro",name:"厄運烙印",cost:1,type:"skill",rarity:"common",target:"enemy",icon:"moon",doom:6,desc:"給予 {doom} 層厄運（敵人回合開始時受到等量傷害，層數不消退）。",up:{doom:9}},
-{id:"n_bonewall",cls:"necro",name:"骨牆",cost:2,type:"skill",rarity:"common",target:"none",icon:"bone",block:12,summon:1,desc:"獲得 {block} 點格擋。召喚 {summon} 隻隨機種類骷髏。",up:{block:16}},
+{id:"n_bonewall",cls:"necro",name:"骨牆",cost:2,type:"skill",rarity:"common",target:"none",icon:"bone",block:12,summon:1,desc:"獲得 {block} 點格擋。召喚 {summon} 隻隨機種類骷髏（戰士4傷／法師2傷＋厄運1＋格擋2／犬2傷×2，每回合結束自動攻擊）。",up:{block:16}},
 {id:"n_sacrifice",cls:"necro",name:"獻祭亡靈",cost:1,type:"attack",rarity:"uncommon",target:"enemy",icon:"flame",dmg:8,sp:"sacrifice",desc:"獻祭所有骷髏。每獻祭一隻，對目標造成 {dmg} 點傷害。",up:{dmg:11}},
-{id:"n_armycall",cls:"necro",name:"軍團召集",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"skull",summon:3,desc:"召喚 {summon} 隻隨機種類骷髏。",up:{summon:4}},
+{id:"n_armycall",cls:"necro",name:"軍團召集",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"skull",summon:3,desc:"召喚 {summon} 隻隨機種類骷髏（戰士4傷／法師2傷＋厄運1＋格擋2／犬2傷×2，每回合結束自動攻擊）。",up:{summon:4}},
 {id:"n_bonelord",cls:"necro",name:"骸骨君王",cost:2,type:"power",rarity:"uncommon",target:"none",icon:"crown",pow:"boneLord",powN:2,desc:"本場戰鬥你的骷髏傷害 +{powN}。",up:{powN:3}},
 {id:"n_paincurse",cls:"necro",name:"痛苦詛咒",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"moon",weak:2,vuln:2,doom:4,desc:"給予 {weak} 層虛弱、{vuln} 層易傷與 {doom} 層厄運。",up:{weak:3,vuln:3,doom:6}},
 {id:"n_soulharvest",cls:"necro",name:"靈魂收穫",cost:2,type:"power",rarity:"uncommon",target:"none",icon:"ghost",pow:"soulHarvest",powN:1,desc:"每當有敵人死亡，召喚 {powN} 隻骷髏並回復 2 點生命。",up:{cost:1}},
 {id:"n_gravecall",cls:"necro",name:"墳墓呼喚",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"grave",sp:"graveCall",desc:"每有一隻骷髏，抽 1 張牌（最多 4 張）。",up:{cost:0}},
 {id:"n_lichtouch",cls:"necro",name:"巫妖之觸",cost:2,type:"attack",rarity:"uncommon",target:"enemy",icon:"hand",dmg:14,weak:2,doom:5,desc:"造成 {dmg} 點傷害。給予 {weak} 層虛弱與 {doom} 層厄運。",up:{dmg:18,doom:8}},
-{id:"n_massgrave",cls:"necro",name:"亂葬崗",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"grave",block:10,summon:2,desc:"獲得 {block} 點格擋。召喚 {summon} 隻隨機種類骷髏。",up:{block:14,summon:3}},
+{id:"n_massgrave",cls:"necro",name:"亂葬崗",cost:2,type:"skill",rarity:"uncommon",target:"none",icon:"grave",block:10,summon:2,desc:"獲得 {block} 點格擋。召喚 {summon} 隻隨機種類骷髏（戰士4傷／法師2傷＋厄運1＋格擋2／犬2傷×2，每回合結束自動攻擊）。",up:{block:14,summon:3}},
 {id:"n_boneexplosion",cls:"necro",name:"骨爆",cost:1,type:"attack",rarity:"uncommon",target:"all",icon:"bone",dmg:16,sp:"boneExplosion",desc:"獻祭 1 隻骷髏，對所有敵人造成 {dmg} 點傷害。",up:{dmg:22}},
 {id:"n_undying",cls:"necro",name:"不死意志",cost:1,type:"power",rarity:"uncommon",target:"none",icon:"heart",pow:"undying",powN:1,desc:"每回合結束時，每有一隻骷髏回復 {powN} 點生命（最多 5）。",up:{powN:2}},
 {id:"n_deathnova",cls:"necro",name:"死亡新星",cost:2,type:"attack",rarity:"uncommon",target:"all",icon:"star",dmg:9,doom:5,desc:"對所有敵人造成 {dmg} 點傷害並給予 {doom} 層厄運。",up:{dmg:12,doom:8}},
 {id:"n_soulshield",cls:"necro",name:"靈魂護盾",cost:1,type:"skill",rarity:"uncommon",target:"none",icon:"ghost",block:6,sp:"soulShield",desc:"獲得 {block} 點格擋。若你有 3 隻以上骷髏，額外獲得 8 點格擋與 1 點能量。",up:{block:9}},
 {id:"n_darkritual",cls:"necro",name:"黑暗儀式",cost:0,type:"skill",rarity:"uncommon",target:"none",icon:"candle",energy:2,draw:2,exh:1,sp:"darkRitual",desc:"獻祭 1 隻骷髏。獲得 {energy} 點能量，抽 {draw} 張牌。",up:{draw:3}},
 {id:"n_boneprison",retired:1,cls:"necro",name:"骨牢",cost:1,type:"skill",rarity:"uncommon",target:"enemy",icon:"bone",enemyStr:-3,weak:1,desc:"敵人失去 {enemyStrAbs} 點力量。給予 {weak} 層虛弱。",up:{enemyStr:-4}},
-{id:"n_armyofdead",cls:"necro",name:"亡靈大軍",cost:3,type:"skill",rarity:"rare",target:"none",icon:"skull",summon:5,exh:1,desc:"召喚 {summon} 隻隨機種類骷髏。",up:{cost:2}},
+{id:"n_armyofdead",cls:"necro",name:"亡靈大軍",cost:3,type:"skill",rarity:"rare",target:"none",icon:"skull",summon:5,exh:1,desc:"召喚 {summon} 隻隨機種類骷髏（戰士4傷／法師2傷＋厄運1＋格擋2／犬2傷×2，每回合結束自動攻擊）。",up:{cost:2}},
 {id:"n_lichform",cls:"necro",name:"巫妖形態",cost:3,type:"power",rarity:"rare",target:"none",icon:"crown",intangible:2,str:3,desc:"獲得 {intangible} 層無形（受到的傷害變為 1，每層撐一個敵人回合）與 {str} 點力量。",up:{intangible:3}},
 {id:"n_soulstorm",cls:"necro",name:"靈魂風暴",cost:"X",type:"attack",rarity:"rare",target:"none",icon:"ghost",dmg:6,sp:"soulStorm",desc:"對隨機敵人造成 {dmg} 點傷害 X 次。每擊殺一個敵人，召喚 1 隻骷髏。",up:{dmg:8}},
 {id:"n_eternal",cls:"necro",name:"永恆奴役",cost:2,type:"power",rarity:"rare",target:"none",icon:"key",pow:"soulHarvest",powN:2,sp:"eternal",desc:"每當有敵人死亡，召喚 {powN} 隻骷髏並回復 2 點生命。本場戰鬥骷髏傷害 +1。",up:{cost:1}},
 {id:"n_reapsouls",cls:"necro",name:"收割者",cost:2,type:"attack",rarity:"rare",target:"all",icon:"skull",dmg:10,sp:"reapSouls",desc:"對所有敵人造成 {dmg} 點傷害。每擊中一個敵人，回復 2 點生命。",up:{dmg:14}},
-{id:"n_bonedragon",cls:"necro",name:"骨龍召喚",cost:3,type:"skill",rarity:"rare",target:"none",icon:"dragon",summon:3,pow:"boneLord",powN:3,desc:"召喚 {summon} 隻隨機種類骷髏。本場戰鬥骷髏傷害 +{powN}。",up:{summon:4}},
+{id:"n_bonedragon",cls:"necro",name:"骨龍召喚",cost:3,type:"skill",rarity:"rare",target:"none",icon:"dragon",summon:3,pow:"boneLord",powN:3,desc:"召喚 {summon} 隻隨機種類骷髏（戰士4傷／法師2傷＋厄運1＋格擋2／犬2傷×2，每回合結束自動攻擊）。本場戰鬥骷髏傷害 +{powN}。",up:{summon:4}},
 {id:"n_deathsentence",cls:"necro",name:"死亡宣判",cost:2,type:"skill",rarity:"rare",target:"enemy",icon:"moon",doom:16,vuln:2,exh:1,desc:"給予 {doom} 層厄運與 {vuln} 層易傷。",up:{doom:24}},
 
 {id:"p_blade",cls:"plague",name:"毒刃",cost:1,type:"attack",rarity:"starter",target:"enemy",icon:"flask",dmg:5,poison:2,desc:"造成 {dmg} 點傷害。給予 {poison} 層中毒。",up:{dmg:7,poison:3}},
@@ -9526,7 +9537,7 @@ function showHelp(){
       <div><b>力量 / 敏捷</b>：攻擊傷害 / 格擋 +層數，本場戰鬥有效。</div>
       <div><b>專注</b>：法師元素球效果 +層數，本場戰鬥有效。</div>
       <div><b>元素球</b>：回合結束時觸發被動，引導超過欄位或用卡牌激發時觸發激發效果。閃電：隨機敵人 4+專注傷害，激發 8+專注；冰霜：格擋 2+專注，激發 5+專注；烈焰：所有敵人 3+專注傷害，激發 6+專注；電漿：下回合 +1 能量，激發立刻 +2 能量。</div>
-      <div><b>骷髏</b>：死靈法師召喚物，最多 8 隻（招募成功後 15 隻），開局 1 隻隨機種類，召喚時種類隨機。每回合結束時自動攻擊，命中附帶厄運：戰士骷髏對隨機敵人 4 傷；法師骷髏 2 傷＋厄運 1 並給你 2 格擋；骷髏犬咬生命最低敵人 2 傷兩下（骸骨君王等加成每下都吃）。場上標籤可分辨種類。女死靈法師的冥蝶維持每隻 4 傷打隨機敵人。</div>
+      <div><b>骷髏</b>：死靈法師召喚物，最多 8 隻（招募成功後 15 隻），開局 1 隻隨機種類，召喚時種類隨機。每回合結束時自動攻擊：戰士骷髏對隨機敵人 4 傷；法師骷髏對隨機敵人 2 傷＋厄運 1（只有法師骷髏附帶厄運）並給你 2 格擋；骷髏犬咬生命最低敵人 2 傷兩下（骸骨君王等加成每下都吃）。場上標籤寫明種類與數值，點標籤可看完整說明。女死靈法師的冥蝶維持每隻 4 傷打隨機敵人。</div>
       <div><b>神器</b>：抵擋一次負面狀態。 <b>無形</b>：受到的傷害變為 1，層數撐到對方打完、自己下一回合開始才 -1（1 層擋一整回合）。血條下方的狀態標籤（自己和怪物的都可以）點一下就能看完整說明與目前層數的意思，電腦滑鼠停留也會顯示。卡牌、遺物、藥水、怪物招式預告與事件文字裡的黃色關鍵字（例如<span class="kw" data-kw="artifact" role="button" tabindex="0" aria-label="神器，查看效果說明">神器</span>）也一樣：電腦滑鼠停留、手機點一下就能看效果，點關鍵字不會誤觸出牌、購買或選擇事件。長按放大卡牌後，放大卡面裡的黃色字也一樣能點，關閉說明會回到放大畫面，點其他地方才關閉放大檢視。</div>
       <div><b>荊棘</b>：被攻擊時反彈等量傷害，本場戰鬥有效。 <b>再生</b>：回合開始回復等量生命並 -1 層。 <b>鎖定</b>：元素球對其傷害 +50%，每回合 -1 層。</div>
       <div><b>卡牌關鍵字</b>（顯示在卡面下方）：<b>亡靈</b>=女死靈法師打出時額外造成 1 點傷害、10% 機率回復 1 點能量；<b>消耗</b>=打出後本場戰鬥移除，不進棄牌堆；<b>虛無</b>=回合結束時若在手牌中自動消失；<b>固有</b>=戰鬥第一回合必定抽到；<b>保留</b>=回合結束時不棄掉；<b>無法打出</b>=只能佔位置或等它消失。</div>
@@ -11077,9 +11088,17 @@ function orbPassive(type){
   else if(type==="plasma"){ queueFx("plasma",{snap:fxLastSnap}); C.plasmaNext+=1; }
 }
 const SKEL_TYPES=["warrior","mage","dog"];
-const SKEL_INFO={warrior:{name:"戰士骷髏",icon:"sword",desc:"單體 4 傷"},
-  mage:{name:"法師骷髏",icon:"moon",desc:"2 傷＋厄運 1，格擋 +2"},
-  dog:{name:"骷髏犬",icon:"wolf",desc:"咬最低血敵人 2 傷 ×2"}};
+const SKEL_INFO={warrior:{name:"戰士骷髏",icon:"sword",short:"4傷",desc:"每回合結束時，對隨機一名敵人造成 4 點傷害。"},
+  mage:{name:"法師骷髏",icon:"moon",short:"2傷＋厄運1＋格擋2",desc:"每回合結束時，對隨機一名敵人造成 2 點傷害並施加厄運 1 層（每回合開始扣 1 點、不消退），同時你獲得 2 點格擋。"},
+  dog:{name:"骷髏犬",icon:"wolf",short:"2傷×2",desc:"每回合結束時，咬生命最低的敵人兩下，每下 2 點傷害（每下重新選最低血）。"}};
+function skelInfoData(ty){
+  const info=SKEL_INFO[ty]; if(!info) return null;
+  const bonus=(typeof G!=="undefined"&&G&&G.combat)?powerStacks("boneLord"):0;
+  const counts={}; if(typeof G!=="undefined"&&G&&G.combat&&G.cls==="necro") syncSkelTypes().forEach(t=>counts[t]=(counts[t]||0)+1);
+  return {icon:info.icon,cls:"good",name:info.name,kind:"死靈法師骷髏",
+    now:`目前場上 ${counts[ty]||0} 隻${info.name}。${bonus?`骸骨君王等加成使每下傷害 +${bonus}。`:""}`,
+    desc:info.desc+"\n三種骷髏：戰士骷髏每回合結束對隨機敵人 4 傷；法師骷髏 2 傷＋厄運 1 並給你 2 格擋；骷髏犬咬最低血敵人 2 傷兩下。召喚時種類隨機，最多 8 隻（招募成功後 15 隻），骸骨君王等加成每下都吃。"};
+}
 function syncSkelTypes(){
   const C=G&&G.combat; if(!C) return [];
   if(!Array.isArray(C.skelTypes)) C.skelTypes=[];
@@ -12393,6 +12412,7 @@ function orbKeywordData(key){
   return null;
 }
 function statusInfoData(chip){
+  if(chip.dataset.skel) return skelInfoData(chip.dataset.skel);
   if(chip.dataset.orb) return orbInfoData(chip.dataset.orb,
     chip.dataset.orbIdx!==undefined?Number(chip.dataset.orbIdx):null);
   if(chip.dataset.kw){
@@ -12468,12 +12488,12 @@ function showStatusTip(chip){
 }
 function statusChipFromEvent(ev){
   return ev.target&&ev.target.closest
-    ?ev.target.closest(".status-chip[data-status],.status-chip[data-power],.kw[data-kw],.orb[data-orb]"):null;
+    ?ev.target.closest(".status-chip[data-status],.status-chip[data-power],.kw[data-kw],.orb[data-orb],.skel-chip[data-skel]"):null;
 }
 document.addEventListener("click",ev=>{
   const chip=statusChipFromEvent(ev);
   if(!chip) return;
-  if(chip.classList.contains("kw")||chip.classList.contains("orb")){
+  if(chip.classList.contains("kw")||chip.classList.contains("orb")||chip.classList.contains("skel-chip")){
     if(Date.now()<suppressKeywordClickUntil) return;
     if(chip.classList.contains("kw")&&Date.now()<suppressZoomClickUntil&&chip.closest(".gcard")) return;
   }
@@ -12671,7 +12691,7 @@ function combatHTML(){
     if(G.cls==="necro"){
       const types=syncSkelTypes();
       const counts={}; types.forEach(ty=>counts[ty]=(counts[ty]||0)+1);
-      const chips=SKEL_TYPES.filter(ty=>counts[ty]).map(ty=>`<span class="skel-chip" title="${SKEL_INFO[ty].name}：${SKEL_INFO[ty].desc}">${icon(SKEL_INFO[ty].icon)}${SKEL_INFO[ty].name.replace("骷髏","")||"犬"}×${counts[ty]}</span>`).join("");
+      const chips=SKEL_TYPES.filter(ty=>counts[ty]).map(ty=>`<span class="skel-chip" data-skel="${ty}" role="button" tabindex="0" title="${SKEL_INFO[ty].name}：${SKEL_INFO[ty].desc}" aria-label="${SKEL_INFO[ty].name} ${counts[ty]} 隻，${SKEL_INFO[ty].desc}點一下查看說明">${icon(SKEL_INFO[ty].icon)}${SKEL_INFO[ty].name.replace("骷髏","")||"犬"}×${counts[ty]}・${SKEL_INFO[ty].short}</span>`).join("");
       skelHTML=`<div class="skeletons-row" aria-label="骷髏 ${C.skeletons} 隻">${chips}</div>`;
     }else{
       let icons="";
