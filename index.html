@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.6.1">
-<!-- GAME_VERSION="2.6.1" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.2">
+<!-- GAME_VERSION="2.6.2" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -62,6 +62,9 @@ button:disabled{cursor:not-allowed; opacity:.45}
   background:#1b1f30; display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700;
 }
 .icon-btn:hover{border-color:var(--gold)}
+.fs-btn{display:none}
+@media (min-width:681px){.fs-btn{display:inline-flex;position:fixed;top:12px;right:12px;z-index:120;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:#1b1f30e6;color:#d7e2f2;font-size:13px;font-weight:700;cursor:pointer}
+.fs-btn:hover{border-color:var(--gold)}}
 .chip{
   display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px;
   background:#1b1f30; border:1px solid var(--line); font-size:13px; font-weight:700; white-space:nowrap;
@@ -2464,6 +2467,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <body>
 <div id="update-banner" class="update-banner" role="alert" hidden></div>
 <div id="app"></div>
+<button type="button" class="fs-btn" onclick="toggleFullscreen()" aria-label="全螢幕切換" title="全螢幕">⛶ 全螢幕</button>
 <div id="modal-root"></div>
 <div id="status-info-root"></div>
 <div id="status-tip" hidden></div>
@@ -2472,7 +2476,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.6.1";
+const GAME_VERSION="2.6.2";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
   {version:"2.6.0",date:"2026-12-26",title:"卡背登場：大廳商店第二頁",notes:[
@@ -8040,6 +8044,7 @@ function topbarHTML(){
     <div class="relic-row">${relics}${G.cls==="werewolf"?`<button type="button" class="relic-ic ww-ability-btn" onclick="showWwAbilities()" aria-label="獵殺能力" title="獵殺能力">${icon("wolf")}</button>`:""}<span style="flex:1"></span>${potions}</div>
   </div>`;
 }
+function toggleFullscreen(){try{if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}catch(e){}}
 function toggleSound(){ soundOn=!soundOn; storeOn(SOUND_KEY,soundOn); if(soundOn)SFX.card(); render(); }
 function confirmAbandon(){
   if(G&&G.adminTest){ adminEndDummy(); return; }
