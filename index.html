@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.6.6">
-<!-- GAME_VERSION="2.6.6" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.7">
+<!-- GAME_VERSION="2.6.7" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2491,7 +2491,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.6.6";
+const GAME_VERSION="2.6.7";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
   {version:"2.6.0",date:"2026-12-26",title:"卡背登場：大廳商店第二頁",notes:[
@@ -2979,7 +2979,7 @@ const EN={
 "每回合開始時獲得 {blockN} 點格擋。每回合結束時，每有一隻冥蝶回復 {powN} 點生命（最多 5）。":"At the start of your turn, gain {blockN} Block. At the end of your turn, heal {powN} HP per Butterfly (up to 5).",
 "月相 +2，所有敵人獲得 {vuln} 層易傷。消耗。":"Moon Phase +2. ALL enemies gain {vuln} Vulnerable. Exhaust.",
 "變身時月相額外 +2（稀有，可疊加，最高 8）。":"Transform with +2 extra Moon Phase (rare, stacks, max 8).",
-"<b>月相變身</b>：人形打出攻擊牌累積 1 格月相，滿 5 格立刻變身成狼形，全部卡牌換成狼形效果（點卡牌右側 ♻️ 預覽另一形態）。狼形月相就是增傷（每層攻擊 +1、最高 +8）：打出攻擊牌月相 +1、打出防禦牌月相 -1，月相歸零變回人形並獲得 1 層虛弱。人形防守抽牌、狼形多段吸血斬殺。未解鎖時需在事件中救下他，再到大廳商店免費領取。":"<b>Moon-Phase Transform</b>: In human form, playing Attack cards builds 1 Moon Phase; at 5, transform into wolf form and every card switches to its wolf effect (tap ♻️ to preview). In wolf form Moon Phase is damage (+1 attack per stack, up to +8): Attack cards give +1 Moon Phase, Block cards give -1; at 0 you revert and gain 1 Weak. Human form defends and draws; wolf form multi-hits, drains and executes. Locked until you rescue him in an event, then claim him free in the Lobby Shop.",
+"<b>月相變身</b>：人形打出攻擊牌累積 1 格月相，滿 5 格立刻變身成狼形，全部卡牌換成狼形效果（點卡牌右側 ♻️ 預覽另一形態）。狼形月相就是增傷（每層攻擊 +1、最高 +8）：打出攻擊牌月相 +1、打出防禦牌月相 -1，月相歸零變回人形並獲得 1 層虛弱。人形防守抽牌、狼形多段吸血斬殺。未解鎖時可在大廳商店花 5000 大廳金幣購買，或在事件中救下他後免費領取。":"<b>Moon-Phase Transform</b>: In human form, playing Attack cards builds 1 Moon Phase; at 5, transform into wolf form and every card switches to its wolf effect (tap ♻️ to preview). In wolf form Moon Phase is damage (+1 attack per stack, up to +8): Attack cards give +1 Moon Phase, Block cards give -1; at 0 you revert and gain 1 Weak. Human form defends and draws; wolf form multi-hits, drains and executes. Locked until you rescue him in an event, then claim him free in the Lobby Shop.",
 "月相變身：人形打出攻擊牌累積月相，滿 5 格變身成狼形，全部卡牌換成狼形效果（點 ♻️ 預覽另一形態）。狼形月相每層攻擊 +1（最高 +8），攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形並獲得 1 層虛弱。85 生命，起始遺物「狼牙項鍊」，24 種雙形態卡（「滿月召喚」已退役）。":"Moon-Phase Transform: human-form Attacks build Moon Phase; at 5, transform into wolf form and every card switches to its wolf effect (tap ♻️ to preview). In wolf form, each Moon Phase stack gives +1 attack (up to +8); Attack cards give +1 Moon Phase, Block cards -1; at 0 you revert and gain 1 Weak. 85 HP, starting relic Wolf Fang Collar, 24 dual-form cards (Full Moon Summon retired).",
 "滿月！變身成狼形！（月相每層攻擊 +1，最高 +8；攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形）":"Full moon! Transformed into wolf form! (+1 attack per Moon Phase stack, up to +8; Attacks +1 Moon Phase, Block cards -1; revert at 0)",
 "人形打出攻擊牌累積 1 格月相，滿 5 格變身成狼形。狼形每層月相攻擊 +1（最高 +8）；打出攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形並獲得 1 層虛弱。":"Human-form Attacks build 1 Moon Phase; at 5, transform into wolf form. In wolf form each stack gives +1 attack (up to +8); Attack cards give +1 Moon Phase, Block cards -1; at 0, revert and gain 1 Weak.",
@@ -7058,7 +7058,7 @@ function edSearch(v){ endlessDraft.query=v; renderDraft(); }
 function edPick(id){
   const D=endlessDraft, c=CARD[id];
   if(!D||!c) return;
-  if(endlessCardLocked(c)){ toast(c.cls==="werewolf"?"狼人的卡需先在事件中救下他、到大廳商店免費領取解鎖後才能選":CLASSES[c.cls].name+"的卡需先在大廳商店解鎖（2000 大廳金幣）才能選"); return; }
+  if(endlessCardLocked(c)){ toast(c.cls==="werewolf"?"狼人的卡需先解鎖狼人（大廳商店 5000 大廳金幣，或事件救下後免費領取）才能選":CLASSES[c.cls].name+"的卡需先在大廳商店解鎖（2000 大廳金幣）才能選"); return; }
   if(D.picked.filter(x=>x===id).length>=2){ toast("同一張卡最多選 2 張，「"+c.name+"」已經選滿了"); return; }
   if(D.picked.length>=10){ toast("已選滿 10 張，先在下方已選清單移除一張再換"); return; }
   D.picked.push(id); SFX.card(); renderDraft();
@@ -7384,7 +7384,7 @@ function startRun(clsId,force,mode,customDeck){
     toast("這個外觀還沒解鎖，先到大廳商店購買"); showLobbyShop(); return;
   }
   if(clsId==="werewolf"&&!wwUnlocked()){
-    toast("狼人尚未解鎖：在事件中救下他，再到大廳商店免費領取"); showLobbyShop(); return;
+    toast("狼人尚未解鎖：大廳商店 5000 大廳金幣購買，或在事件中救下他免費領取"); showLobbyShop(); return;
   }
   wwPreviewIds.clear();
   if(mode==="endless"&&!customDeck){ openEndlessDraft(clsId); return; }
@@ -8172,7 +8172,7 @@ function classSelectHTML(){
     const portraitHTML=!skinId
       ?`<div class="portrait ${wwLocked?"locked-preview":""}"><img src="${cls.img}" alt="${cls.name}立繪" onerror="this.onerror=null;this.src='assets/hero-warrior.webp'">
         <div class="cls-title"><div class="en">${cls.en}</div><h2 style="color:${cls.color}">${cls.name}</h2></div>
-        ${wwLocked?`<div class="lock-badge">${icon("key")} 未解鎖 · 事件解鎖</div>`:""}
+        ${wwLocked?`<div class="lock-badge">${icon("key")} 未解鎖 · 5000 金幣／事件解鎖</div>`:""}
       </div>`
       :`<div class="portrait variant-portrait ${cls.id===skinId?"show-f":""} ${lockedPreview?"locked-preview":""}">
         <img class="vp-a" src="${base.img}" alt="${base.name}立繪" aria-hidden="${cls.id===skinId}">
@@ -8231,9 +8231,9 @@ function classSelectHTML(){
     ...Object.values(CLASSES).map(c=>({label:"以"+c.name+"開始爬塔",on:!startLocked&&!endlessActive&&selectedClass===c.id})),
     ...Object.values(CLASSES).map(c=>({label:"以"+c.name+"選 10 張起始卡",on:!startLocked&&endlessActive&&selectedClass===c.id})),
     ...Object.values(CLASSES).filter(c=>c.skinOf).map(c=>({label:icon("key")+" "+c.name+"需大廳商店解鎖",on:startLocked&&selectedClass===c.id})),
-    {label:icon("key")+" 狼人需事件救下後大廳商店免費領取",on:startLocked&&selectedClass==="werewolf"},
+    {label:icon("key")+" 狼人未解鎖 · 商店 5000 金幣或事件免費領取",on:startLocked&&selectedClass==="werewolf"},
   ];
-  const startAria=startLocked?(selectedClass==="werewolf"?"狼人需事件救下後大廳商店免費領取":CLASSES[selectedClass].name+"需大廳商店解鎖")
+  const startAria=startLocked?(selectedClass==="werewolf"?"狼人未解鎖 · 商店 5000 金幣或事件免費領取":CLASSES[selectedClass].name+"需大廳商店解鎖")
     :endlessActive?"以"+CLASSES[selectedClass].name+"選 10 張起始卡"
     :"以"+CLASSES[selectedClass].name+"開始爬塔";
   const startBtnHTML=`<button type="button" class="btn btn-gold" aria-label="${startAria}" onclick="${startLocked?"showLobbyShop()":"startRun('"+selectedClass+"')"}"><span class="start-stack" aria-hidden="true">${startLabels.map(v=>`<span class="${v.on?"on":""}">${v.label}</span>`).join("")}</span></button>`;
@@ -8948,6 +8948,30 @@ function claimWerewolf(){
   SFX.victory(); showLobbyShop(); if(!G) render();
   toast("已解鎖「狼人」！選角畫面可以選他出發了");
 }
+const WEREWOLF_PRICE=5000;
+function buyWerewolf(){
+  const lobby=readLobby();
+  if(lobby.werewolf) return;
+  if(lobby.wwClaimable){ claimWerewolf(); return; }
+  const coins=lobbyCoins();
+  if(coins<WEREWOLF_PRICE){ toast("大廳金幣不足，還差 "+(WEREWOLF_PRICE-coins)+" 金幣"); return; }
+  openConfirm({
+    title:"購買「狼人」？",
+    bodyHTML:`<p class="confirm-desc">月相變身：人形累積月相變身狼形，全部卡牌換成狼形效果。也可以在事件中救下他後免費領取。</p>
+      <div class="confirm-price">${icon("coin")} ${WEREWOLF_PRICE} 大廳金幣<small>目前 ${coins} · 購買後剩 ${coins-WEREWOLF_PRICE} · 永久解鎖</small></div>`,
+    confirmLabel:"確認購買 · "+WEREWOLF_PRICE+" 金幣",
+    cancelLabel:"取消",
+    onConfirm:()=>{
+      if(lobbyCoins()<WEREWOLF_PRICE){ toast("大廳金幣不足"); showLobbyShop(); return; }
+      addLobbyCoins(-WEREWOLF_PRICE);
+      const data=readLobby(); data.werewolf=true; data.wwClaimable=false; writeLobby(data);
+      selectedClass="werewolf";
+      SFX.victory(); showLobbyShop(); if(!G) render();
+      toast("已解鎖「狼人」！選角畫面可以選他出發了");
+    },
+    onCancel:()=>showLobbyShop(),
+  });
+}
 function useWerewolfFromShop(){
   closeModal();
   if(G&&G.screen!=="end"){ toast("已解鎖，下一局在選角畫面選狼人"); return; }
@@ -8959,14 +8983,15 @@ function showLobbyShop(){
   const wwOwned=!!wwLobby.werewolf, wwClaimable=!!wwLobby.wwClaimable;
   const wwCard=`<div class="skin-card ${wwOwned?"owned":""}">
       <div class="skin-portrait"><img data-hero="werewolf" src="${CLASSES.werewolf.img}" alt="狼人立繪" onerror="this.onerror=null;this.src='assets/hero-warrior.webp'">
-        <span class="skin-badge">${wwOwned?"已解鎖":wwClaimable?"可免費領取":"事件解鎖"}</span></div>
+        <span class="skin-badge">${wwOwned?"已解鎖":wwClaimable?"可免費領取":"5000 金幣／事件解鎖"}</span></div>
       <div class="skin-body">
         <h3 style="color:${CLASSES.werewolf.color}">狼人</h3>
         <div class="skin-desc">${kwText("月相變身：人形打出攻擊牌累積月相，滿 5 格變身成狼形，全部卡牌換成狼形效果（點 ♻️ 預覽另一形態）。狼形月相每層攻擊 +1（最高 +8），攻擊牌月相 +1、防禦牌月相 -1，歸零變回人形並獲得 1 層虛弱。85 生命，起始遺物「狼牙項鍊」，24 種雙形態卡（「滿月召喚」已退役）。",{tab:true})}</div>
-        <div class="skin-price">${wwOwned?"已永久解鎖":wwClaimable?"免費領取":"在事件中救下他後免費領取"}</div>
+        <div class="skin-price">${wwOwned?"已永久解鎖":wwClaimable?"免費領取":icon("coin")+" 5000 大廳金幣 · 或在事件中救下他免費領取"}</div>
         ${wwOwned?`<button type="button" class="btn" disabled>已解鎖</button>`
           :wwClaimable?`<button type="button" class="btn btn-gold" onclick="claimWerewolf()">免費領取狼人</button>`
-          :`<button type="button" class="btn" disabled>尚未救下（事件中打贏獵人精英）</button>`}
+          :coins>=5000?`<button type="button" class="btn btn-gold" onclick="buyWerewolf()">${icon("coin")} 購買 · 5000 大廳金幣</button>`
+          :`<button type="button" class="btn" disabled>大廳金幣不足（還差 ${5000-coins}）· 或事件免費解鎖</button>`}
       </div>
     </div>`;
   const cards=SKIN_CATALOG.map(item=>{
@@ -9558,7 +9583,7 @@ function showHelp(){
       <div><b>無盡模式 / 本機排行榜</b>：破關後在主畫面解鎖。先選職業（外觀、生命與起始遺物沿用該職業），再自己從全部職業卡池與無色卡任選 10 張當起始牌組（全部稀有度都能選，同一張最多 2 張；性轉職業未解鎖時他們的卡不能選），選滿跳確認才開始；獎勵、商店與事件給牌時全職業卡池混搭。五章一輪無限循環，每輪怪物生命 +35%、傷害 +18%，每過一章 Boss 回復 30%。死亡結算依分數算法計分（樓層×100＋擊殺×10＋精英×150＋Boss×500＋完成輪次×1000），輸入名字記錄到本機排行榜前 50 名。</div>
       <div><b>存檔碼</b>：設定「存檔碼」可以把目前進度、無盡模式解鎖、本機排行榜與大廳金幣／已解鎖外觀匯出成一串文字碼保存；換手機或換瀏覽器時貼上匯入（會先跳確認，警告覆蓋）就能接著玩。格式錯誤的碼不會動到現有存檔。</div>
       <div><b>大廳商店</b>：每一局失敗或通關結算時，依爬升層數、擊殺、精英與 Boss 擊敗發「大廳金幣」（跟局內金幣分開、跨局保存，通關再加 100）。主畫面「大廳商店」可用大廳金幣購買職業的性轉外觀（女戰士、男法師、女死靈法師、女瘟疫醫生各 2000 金幣，各有專屬機制與卡池）；買了永久解鎖，在選角畫面用滑動開關切換原版／性轉（左原版、右性轉，未解鎖也能滑過去預覽）。四位性轉職業已全部推出。</div>
-      <div><b>月相 / 變身（狼人）</b>：人形打出攻擊牌累積 1 格月相（多段攻擊只算 1 張），滿 5 格立刻變身成狼形，全部狼人卡換成狼形效果與卡圖，變身時狼牙項鍊回復 4 點生命。狼形月相就是增傷：每層攻擊 +1（最高 +8），打出攻擊牌月相 +1、打出給格擋的防禦牌月相 -1，月相歸零變回人形並獲得 1 層虛弱，之後重新累積。頭像右上角小月亮顯示月相（人形 n/5、狼形 n/8）；卡牌右側點 ♻️ 可預覽另一形態，不會誤觸選卡或出牌，放大卡牌同時顯示兩種形態。狼人需在事件中救下他、打贏獵人精英後，回大廳商店免費領取解鎖。</div>
+      <div><b>月相 / 變身（狼人）</b>：人形打出攻擊牌累積 1 格月相（多段攻擊只算 1 張），滿 5 格立刻變身成狼形，全部狼人卡換成狼形效果與卡圖，變身時狼牙項鍊回復 4 點生命。狼形月相就是增傷：每層攻擊 +1（最高 +8），打出攻擊牌月相 +1、打出給格擋的防禦牌月相 -1，月相歸零變回人形並獲得 1 層虛弱，之後重新累積。頭像右上角小月亮顯示月相（人形 n/5、狼形 n/8）；卡牌右側點 ♻️ 可預覽另一形態，不會誤觸選卡或出牌，放大卡牌同時顯示兩種形態。狼人可在大廳商店花 5000 大廳金幣購買解鎖，或在事件中救下他、打贏獵人精英後回大廳商店免費領取。</div>
       <div><b>狀態牌 / 詛咒牌</b>：敵人塞進你牌堆的負面牌（狀態牌只存在該場戰鬥）或事件獲得的詛咒（會留在牌組裡）。每張卡面都寫明它的效果與觸發時機，長按或滑鼠停留可放大看清楚。</div>
     </div>
     <div class="center-actions"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`);
@@ -14192,7 +14217,7 @@ function maybeAutoSignin(){
   m.signin.popped=st.today;v2SaveMeta(m);
   showSignin();
 }
-const GIFT_CODES={YJLT666:6000,XMAS:1000,NERFTHIS:500};
+const GIFT_CODES={YJLT666:6000,XMAS:1000,NERFTHIS:500,WEREWOLF:5000};
 function giftRedeemed(m,code){return !!(m.giftCodes&&m.giftCodes[code])||(code==="YJLT666"&&m.gift);}
 function showGiftCode(){
   openModal(`<h2>🎁 禮包碼</h2><p class="modal-sub">輸入禮包碼兌換獎勵，每組禮包碼每個存檔限一次。</p>
@@ -14619,7 +14644,7 @@ Object.assign(EN,{
 "出手救他":"Rescue him","與獵人精英戰鬥（強度隨章節提升）；打贏後回大廳商店可免費領取狼人":"Fight the Hunter Elite (scales with the act); win, then claim the Werewolf free in the Lobby Shop",
 "轉身離開":"Walk away","你退回霧裡。身後，鐵鏈聲漸漸聽不見了。":"You retreat into the fog. Behind you, the chains fade from hearing.",
 "你救下了狼人！回主畫面大廳商店，免費領取解鎖「狼人」":"You rescued the Werewolf! Claim and unlock him free in the Lobby Shop on the main screen",
-"可免費領取":"Free to Claim","事件解鎖":"Event Unlock","免費領取":"Claim Free","免費領取狼人":"Claim Werewolf Free",
+"可免費領取":"Free to Claim","事件解鎖":"Event Unlock","5000 金幣／事件解鎖":"5000 coins / Event unlock","未解鎖 · 5000 金幣／事件解鎖":"Locked · 5000 coins / Event unlock","狼人未解鎖 · 商店 5000 金幣或事件免費領取":"Werewolf locked · 5000 coins in Shop or free via event","狼人尚未解鎖：大廳商店 5000 大廳金幣購買，或在事件中救下他免費領取":"Werewolf not unlocked yet: buy for 5000 Lobby Coins in the Lobby Shop, or rescue him in an event to claim free","狼人的卡需先解鎖狼人（大廳商店 5000 大廳金幣，或事件救下後免費領取）才能選":"Werewolf cards require unlocking the Werewolf first (5000 Lobby Coins in the Lobby Shop, or rescue him in an event to claim free)","購買「狼人」？":"Buy the Werewolf?","月相變身：人形累積月相變身狼形，全部卡牌換成狼形效果。也可以在事件中救下他後免費領取。":"Moon-Phase Transform: build Moon Phase in human form to transform, switching every card to its wolf effect. You can also rescue him in an event to claim him free.","免費領取":"Claim Free","免費領取狼人":"Claim Werewolf Free",
 "在事件中救下他後免費領取":"Rescue him in an event to claim free","尚未救下（事件中打贏獵人精英）":"Not rescued yet (beat the Hunter Elite in an event)",
 "已解鎖「狼人」！選角畫面可以選他出發了":"Werewolf unlocked! You can pick him on the class select screen",
 "以狼人出發":"Start as Werewolf","已解鎖，下一局在選角畫面選狼人":"Unlocked — pick the Werewolf next run on the class select screen",
