@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.6.7">
-<!-- GAME_VERSION="2.6.7" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.8">
+<!-- GAME_VERSION="2.6.8" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -124,6 +124,22 @@ svg.ic{width:18px;height:18px;flex:none}
 .v2-cd-main .ic{width:16px; height:16px}
 #v2-countdown-time{font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:.04em; color:#fff3d6}
 .v2-cd-sub{font-size:12.5px; color:var(--muted)}
+/* v58 跨年：下雪/煙火 canvas + 改版倒數橫幅（主畫面限定，reduced-motion 停用動畫） */
+#ny-fx{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+.ny-countdown{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;
+  width:fit-content;max-width:100%;margin:2px auto 4px;padding:9px 18px;border-radius:999px;
+  border:1px solid rgba(165,205,255,.55);
+  background:linear-gradient(180deg,rgba(38,54,92,.88),rgba(22,30,56,.88));
+  color:#dceaff;font-size:14px;line-height:1.5;box-shadow:0 8px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
+  text-align:center}
+.ny-countdown .ny-main{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px}
+.ny-countdown b{font-weight:900;color:#fff3d6;letter-spacing:.03em}
+#ny-cd-time{font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.05em;color:#fff}
+.ny-countdown .ny-sub{font-size:12.5px;color:#a9bde0}
+.ny-countdown .btn{min-height:36px;padding:6px 16px;font-size:13.5px}
+.ny-countdown.ny-live{border-color:rgba(227,179,65,.75);background:linear-gradient(180deg,rgba(74,56,20,.92),rgba(46,36,14,.92));color:#ffeec4}
+@media (max-width:680px){.ny-countdown{font-size:13px;padding:8px 13px;border-radius:16px}.ny-countdown .ny-sub{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){#ny-fx{display:none!important}}
 .class-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:26px}
 .class-card{
   text-align:left; padding:0; overflow:hidden; border-radius:18px; border:2px solid #2b3049;
@@ -2491,7 +2507,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.6.7";
+const GAME_VERSION="2.6.8";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
   {version:"2.6.0",date:"2026-12-26",title:"卡背登場：大廳商店第二頁",notes:[
@@ -8118,6 +8134,7 @@ function homeHTML(){
 }
 function mainHomeHTML(){
   return `<div class="fade-in">
+    ${nyBannerHTML()}
     <div class="hero">
       <div class="kicker">ROGUELIKE 卡牌冒險</div>
       <h1>異界旅途</h1>
@@ -14881,9 +14898,195 @@ Object.assign(EN,{
 "戰鬥音效逐幀對齊：命中、格擋、破盾、死亡與變身聲音對準動作接觸的瞬間，不再慢半拍；破盾新增專屬碎裂聲，重擊時音樂會自動退後讓出主聲":"Combat sound effects are now frame-aligned: hits, blocks, shield breaks, deaths and transformations sound exactly on the contact frame instead of half a beat late. Shield breaks get their own shattering sound, and the music ducks briefly under heavy impacts.",
 "存檔相容，舊存檔照常接著玩":"Saves stay compatible — old saves keep working.",
 });
+
+/* ===== v58/v59 跨年活動：主畫面下雪 + 12/31 改版倒數 + 煙火 =====
+   依玩家自己時區（裝置本地時間）：本地 2026-12-31 24:00 = 2027-01-01 00:00 放煙火，
+   本地 00:05 起橫幅改為改版提示並自動做一次更新檢查；不同時區倒數時間不一樣。
+   活動到本地 2027-01-08 00:00 結束。只在主畫面顯示；reduced-motion 停用雪/煙火。 */
+const NY_TARGET=new Date(2027,0,1,0,0,0,0).getTime();   /* 玩家本地 2027-01-01 00:00 */
+const NY_UPDATE_AT=NY_TARGET+5*60*1000;                 /* 本地 00:05 改版提示/更新檢查 */
+const NY_END=new Date(2027,0,8,0,0,0,0).getTime();      /* 玩家本地 2027-01-08 00:00 結束 */
+let nyOffset=0;                                      /* 測試模擬用時間偏移 */
+function nyNow(){ return Date.now()+nyOffset; }
+function nyPhase(){ const n=nyNow();
+  return n>=NY_END?"ended":n>=NY_UPDATE_AT?"update":n>=NY_TARGET?"fireworks":"countdown"; }
+function nyPad(n){ return String(n).padStart(2,"0"); }
+function nyRemainText(){
+  let ms=Math.max(0,NY_TARGET-nyNow());
+  const d=Math.floor(ms/86400000); ms-=d*86400000;
+  const h=Math.floor(ms/3600000); ms-=h*3600000;
+  const m=Math.floor(ms/60000); const sec=Math.floor((ms-m*60000)/1000);
+  if(LANG==="en") return d+"d "+nyPad(h)+"h "+nyPad(m)+"m "+nyPad(sec)+"s";
+  if(LANG==="zh-CN") return d+"天 "+nyPad(h)+"时 "+nyPad(m)+"分 "+nyPad(sec)+"秒";
+  return d+"天 "+nyPad(h)+"時 "+nyPad(m)+"分 "+nyPad(sec)+"秒";
+}
+function nyBannerHTML(){
+  const ph=nyPhase();
+  if(ph==="ended") return "";
+  if(ph==="countdown"){
+    const main=LANG==="en"?"❄️ <b>Dec 31 Update Countdown</b> · starts in"
+      :LANG==="zh-CN"?"❄️ <b>12/31 改版倒数</b> · 还剩":"❄️ <b>12/31 改版倒數</b> · 還剩";
+    const sub=LANG==="en"?"Your local time Dec 31, 24:00 — fireworks at your midnight, update prompt at 00:05"
+      :LANG==="zh-CN"?"依你的时区 12/31 24:00 改版 · 跨年烟火后 00:05 提示更新"
+      :"依你的時區 12/31 24:00 改版 · 跨年煙火後 00:05 提示更新";
+    return `<div class="ny-countdown" role="status"><span class="ny-main">${main} <span id="ny-cd-time">${nyRemainText()}</span></span><span class="ny-sub">${sub}</span></div>`;
+  }
+  if(ph==="fireworks"){
+    const main=LANG==="en"?"🎆 <b>Happy New Year!</b> The update is almost here"
+      :LANG==="zh-CN"?"🎆 <b>新年快乐！</b>改版即将上线":"🎆 <b>新年快樂！</b>改版即將上線";
+    const sub=LANG==="en"?"Update prompt at 00:05 (your local time)"
+      :LANG==="zh-CN"?"你的时区 00:05 提示更新":"你的時區 00:05 提示更新";
+    return `<div class="ny-countdown ny-live" role="status"><span class="ny-main">${main}</span><span class="ny-sub">${sub}</span></div>`;
+  }
+  const main=LANG==="en"?"🎉 <b>The update is live!</b>"
+    :LANG==="zh-CN"?"🎉 <b>改版已上线！</b>":"🎉 <b>改版已上線！</b>";
+  const btn=LANG==="en"?"Check for Update":LANG==="zh-CN"?"检查更新":"檢查更新";
+  const sub=LANG==="en"?"If no new version pops up yet, wait a moment and tap again"
+    :LANG==="zh-CN"?"若还没跳出新版，稍等一下再点一次":"若還沒跳出新版，稍等一下再點一次";
+  return `<div class="ny-countdown ny-live" role="status"><span class="ny-main">${main}</span><button type="button" class="btn btn-gold" onclick="nyCheckUpdate(true)">${btn}</button><span class="ny-sub">${sub}</span></div>`;
+}
+function nyCheckUpdate(manual){
+  if(!/^https?:$/.test(location.protocol)){
+    if(manual) toast(LANG==="en"?"Update check needs the online version":"更新檢查需在線上版使用");
+    return;
+  }
+  lastVersionCheck=Date.now();
+  fetch(location.pathname+"?_vcheck="+Date.now(),{cache:"no-store",headers:{Range:"bytes=0-8191"}})
+    .then(r=>r.ok?r.text():"")
+    .then(text=>{
+      const m=text.match(/<meta name="game-version" content="([0-9][^"]*)"/)
+        ||text.match(/GAME_VERSION\s*=\s*"([0-9][^"]*)"/);
+      if(m&&isNewerVersion(m[1],GAME_VERSION)){ showNewerVersionPrompt(m[1]); return; }
+      if(manual) toast(LANG==="en"?"No new version detected yet — wait a moment and tap again"
+        :LANG==="zh-CN"?"还没侦测到新版，稍等一下再点检查更新":"還沒偵測到新版，稍等一下再點檢查更新");
+    })
+    .catch(()=>{ if(manual) toast(LANG==="en"?"Update check failed — please try again later"
+      :LANG==="zh-CN"?"更新检查失败，稍后再试":"更新檢查失敗，稍後再試"); });
+}
+/* --- 雪 + 煙火 canvas（同一張，主畫面限定） --- */
+const nyReduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+let nyCanvas=null,nyCtx=null,nyW=0,nyH=0,nyFlakes=[],nyRockets=[],nySparks=[];
+let nyRaf=0,nyLastT=0,nyFireUntil=0,nyNextLaunch=0,nyLastPhase=null,nyAutoChecked=false;
+function nyOnHome(){ return !G&&homeStep==="home"; }
+function nyResize(){
+  if(!nyCanvas) return;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  nyW=window.innerWidth; nyH=window.innerHeight;
+  nyCanvas.width=Math.round(nyW*dpr); nyCanvas.height=Math.round(nyH*dpr);
+  nyCtx.setTransform(dpr,0,0,dpr,0,0);
+  const want=Math.max(75,Math.min(165,Math.round(nyW*nyH/6200)));
+  while(nyFlakes.length<want) nyFlakes.push(nyNewFlake(true));
+  nyFlakes.length=want;
+}
+function nyNewFlake(anyY){
+  const depth=Math.random();
+  return {x:Math.random()*nyW,y:anyY?Math.random()*nyH:-8,
+    r:1.1+depth*3.1,vy:24+depth*58,sway:8+depth*22,ph:Math.random()*6.283,
+    fr:.4+Math.random()*.9,a:.35+depth*.6};
+}
+const NY_COLORS=["#f5d67b","#e3b341","#ff8fa3","#e0524d","#7fd4ff","#a678e8","#8fd94f","#ffffff"];
+function nyLaunch(x){
+  nyRockets.push({x:x!==undefined?x:nyW*(.12+Math.random()*.76),y:nyH+6,
+    vy:-(nyH*.62+Math.random()*nyH*.22),targetY:nyH*(.14+Math.random()*.3),
+    color:NY_COLORS[Math.floor(Math.random()*NY_COLORS.length)]});
+}
+function nyExplode(rk){
+  const n=64+Math.floor(Math.random()*36);
+  for(let i=0;i<n;i++){
+    const ang=Math.random()*6.283,sp=36+Math.random()*190;
+    nySparks.push({x:rk.x,y:rk.y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-18,
+      life:0,max:1.4+Math.random()*1.2,
+      color:Math.random()<.22?"#ffffff":rk.color,r:1.3+Math.random()*1.9});
+  }
+}
+function nyFrame(t){
+  nyRaf=requestAnimationFrame(nyFrame);
+  if(!nyCanvas) return;
+  const active=nyOnHome()&&!nyReduced.matches&&nyPhase()!=="ended"&&document.visibilityState==="visible";
+  nyCanvas.style.display=active?"":"none";
+  if(!active){ nyLastT=t; return; }
+  const dt=Math.min(.05,(t-nyLastT)/1000||.016); nyLastT=t;
+  const ctx=nyCtx;
+  ctx.clearRect(0,0,nyW,nyH);
+  /* 雪 */
+  ctx.fillStyle="#ffffff";
+  for(const f of nyFlakes){
+    f.y+=f.vy*dt; f.ph+=f.fr*dt;
+    const x=f.x+Math.sin(f.ph)*f.sway;
+    if(f.y>nyH+8){ Object.assign(f,nyNewFlake(false)); }
+    ctx.globalAlpha=f.a;
+    ctx.beginPath(); ctx.arc(x,f.y,f.r,0,6.283); ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  /* 煙火：跨年 5 分鐘內自動施放，或模擬觸發 */
+  const firing=nyPhase()==="fireworks"||Date.now()<nyFireUntil;
+  if(firing&&t>=nyNextLaunch){ nyLaunch(); nyNextLaunch=t+380+Math.random()*420; }
+  ctx.globalCompositeOperation="lighter";
+  nyRockets=nyRockets.filter(rk=>{
+    rk.y+=rk.vy*dt;
+    ctx.globalAlpha=.9; ctx.fillStyle=rk.color;
+    ctx.beginPath(); ctx.arc(rk.x,rk.y,2.2,0,6.283); ctx.fill();
+    ctx.globalAlpha=.35;
+    ctx.beginPath(); ctx.arc(rk.x,rk.y+9,1.5,0,6.283); ctx.fill();
+    if(rk.y<=rk.targetY){ nyExplode(rk); return false; }
+    return true;
+  });
+  nySparks=nySparks.filter(sp=>{
+    sp.life+=dt; if(sp.life>=sp.max) return false;
+    sp.vy+=150*dt; sp.vx*=(1-.55*dt); sp.vy*=(1-.12*dt);
+    sp.x+=sp.vx*dt; sp.y+=sp.vy*dt;
+    ctx.globalAlpha=Math.max(0,1-sp.life/sp.max);
+    ctx.fillStyle=sp.color;
+    ctx.beginPath(); ctx.arc(sp.x,sp.y,sp.r,0,6.283); ctx.fill();
+    return true;
+  });
+  ctx.globalAlpha=1; ctx.globalCompositeOperation="source-over";
+}
+function nyTick(){
+  const ph=nyPhase();
+  if(ph!==nyLastPhase){
+    const prev=nyLastPhase; nyLastPhase=ph;
+    if(nyOnHome()) render();
+    if(ph==="fireworks"&&prev==="countdown"&&!nyReduced.matches){
+      for(let i=0;i<5;i++) setTimeout(()=>nyLaunch(nyW*(.18+i*.16)),i*220);
+    }
+    if(ph==="update"&&!nyAutoChecked){ nyAutoChecked=true; nyCheckUpdate(false); }
+  }
+  if(ph==="countdown"){
+    const el=document.getElementById("ny-cd-time");
+    if(el) el.textContent=nyRemainText();
+  }
+}
+function initNyEvent(){
+  nyCanvas=document.createElement("canvas");
+  nyCanvas.id="ny-fx"; nyCanvas.setAttribute("aria-hidden","true");
+  document.body.appendChild(nyCanvas);
+  nyCtx=nyCanvas.getContext("2d");
+  nyResize();
+  window.addEventListener("resize",nyResize);
+  if(nyReduced.addEventListener) nyReduced.addEventListener("change",()=>{});
+  nyLastPhase=nyPhase();
+  if(nyLastPhase==="update"&&!nyAutoChecked){ nyAutoChecked=true; setTimeout(()=>nyCheckUpdate(false),3500); }
+  setInterval(nyTick,1000);
+  nyRaf=requestAnimationFrame(nyFrame);
+}
+/* 測試/模擬鉤子（截圖驗證用，不影響正常遊玩） */
+window.__nyEvent={
+  state:()=>({phase:nyPhase(),target:new Date(NY_TARGET).toISOString(),
+    updateAt:new Date(NY_UPDATE_AT).toISOString(),end:new Date(NY_END).toISOString(),
+    timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"local"),
+    targetLocal:new Date(NY_TARGET).toString(),remain:nyRemainText(),
+    onHome:nyOnHome(),reduced:nyReduced.matches,
+    flakes:nyFlakes.length,rockets:nyRockets.length,sparks:nySparks.length}),
+  fire:(ms)=>{ nyFireUntil=Date.now()+(ms||6000);
+    for(let i=0;i<6;i++) setTimeout(()=>nyLaunch(),i*260); },
+  setOffset:(ms)=>{ nyOffset=ms||0; nyTick(); },
+};
+
 applyLangChrome();
 render();
 initUpdateNotice();
+initNyEvent();
 maybeAutoSignin();
 window.addEventListener("pagehide",()=>saveGame());
 document.addEventListener("visibilitychange",()=>{
