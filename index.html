@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.6.8">
-<!-- GAME_VERSION="2.6.8" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.9">
+<!-- GAME_VERSION="2.6.9" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -108,6 +108,13 @@ svg.ic{width:18px;height:18px;flex:none}
 .potion-ic.empty{opacity:.35}
 .potion-ic.usable{border-color:var(--gold); box-shadow:0 0 0 2px rgba(227,179,65,.25)}
 .potion-ic.selected{border-color:#fff; box-shadow:0 0 0 3px rgba(227,179,65,.55)}
+/* 藥水像素液體動畫（assets/potion-*.gif，載入失敗 fallback 舊圖示） */
+.potion-ic{overflow:hidden}
+.potion-ic img.potion-art,.shop-item .item-ic img.potion-art,.confirm-item-ic img.potion-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.reward-item img.potion-art{width:52px;height:52px;flex:none;object-fit:contain;image-rendering:pixelated}
+.reward-item img.potion-art+svg{display:none}
+h2 img.potion-art{width:46px;height:46px;object-fit:contain;vertical-align:-12px;margin-right:8px;image-rendering:pixelated}
+h2 img.potion-art+svg{display:none}
 
 .hero{text-align:center; padding:26px 8px 8px}
 .hero .kicker{color:var(--gold); letter-spacing:.5em; font-size:12.5px; font-weight:900; text-indent:.5em}
@@ -2507,9 +2514,13 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.6.8";
+const GAME_VERSION="2.6.9";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
+  {version:"2.6.9",date:"2026-12-30",title:"藥水活起來了：像素液體動畫登場",notes:[
+    "20 種藥水全部換上像素液體動畫：火焰藥水冒著火星、毒藥水咕嘟冒泡、精靈瓶是粉紅漩渦，每瓶的顏色、瓶形與流動方式都依效果設計，頂欄藥水欄、商店、戰鬥獎勵與藥水說明裡都看得到它在瓶中流動",
+    "藥水效果、價格與取得方式都不變；存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.6.0",date:"2026-12-26",title:"卡背登場：大廳商店第二頁",notes:[
     "新增卡背系統：預設卡背「沉鐘徽記」免費使用，大廳商店新增第二頁「卡背」，10 款主題卡背各 500 大廳金幣永久解鎖（腐心沼澤、倒懸尖塔、熔心深淵、無光王座、月下狼爪、瘟疫毒瓶、粉紅蠱蟲、冥蝶紫翼、星空奧術、骷髏犬爪），購買後自動裝備，也可隨時切換，存檔碼一併保存",
     "抽牌新演出：進入戰鬥先洗牌，抽牌時卡背朝上在戰場空白處出現、飛入手牌再翻面；棄牌堆洗回牌庫也有洗牌動畫，都使用你裝備的卡背；商店第二頁也能上傳自己的圖片當自訂卡背（只存在本機瀏覽器，不上傳伺服器，換裝置不保留）。存檔相容，舊存檔照常接著玩"]},
@@ -2938,6 +2949,9 @@ function langSwitchHTML(){
 const EN={
 "自訂卡背":"Custom Card Back","上傳自己的圖片 · 免費":"Upload your own image · Free","上傳圖片":"Upload image","更換圖片":"Replace image","移除自訂卡背":"Remove custom card back",
 "圖片只存在這台裝置的瀏覽器，不會上傳伺服器；換裝置或清除瀏覽資料就不保留，也不會包進存檔碼。":"Your image stays only in this device's browser and is never uploaded to a server. It is not kept if you switch devices or clear browser data, and is not included in save codes.",
+"藥水活起來了：像素液體動畫登場":"Potions Come Alive: Pixel Liquid Animations",
+"20 種藥水全部換上像素液體動畫：火焰藥水冒著火星、毒藥水咕嘟冒泡、精靈瓶是粉紅漩渦，每瓶的顏色、瓶形與流動方式都依效果設計，頂欄藥水欄、商店、戰鬥獎勵與藥水說明裡都看得到它在瓶中流動":"All 20 potions now have pixel liquid animations: the Fire Potion throws off embers, the Poison Potion bubbles and boils, and the Fairy in a Bottle swirls pink. Every bottle's color, shape and motion match its effect, flowing in the top-bar potion slots, the shop, combat rewards and potion descriptions.",
+"藥水效果、價格與取得方式都不變；存檔相容，舊存檔照常接著玩":"Potion effects, prices and drop sources are unchanged. Saves stay compatible — old saves keep working.",
 "卡背登場：大廳商店第二頁":"Card Backs Arrive: Lobby Shop Page 2",
 "新增卡背系統：預設卡背「沉鐘徽記」免費使用，大廳商店新增第二頁「卡背」，10 款主題卡背各 500 大廳金幣永久解鎖（腐心沼澤、倒懸尖塔、熔心深淵、無光王座、月下狼爪、瘟疫毒瓶、粉紅蠱蟲、冥蝶紫翼、星空奧術、骷髏犬爪），購買後自動裝備，也可隨時切換，存檔碼一併保存":"New card back system: the default Sunken Bell Sigil card back is free, and the Lobby Shop gains a second page, Card Backs, with 10 themed card backs at 500 Lobby Coins each, unlocked permanently (Rotheart Swamp, Inverted Spire, Molten Abyss, Lightless Throne, Moonlit Wolf Claw, Plague Vial, Pink Gu Worm, Purple Butterfly Wing, Starry Arcana, Skeleton Dog Paw). Buying auto-equips it, you can switch any time, and save codes carry them too.",
 "抽牌新演出：進入戰鬥先洗牌，抽牌時卡背朝上在戰場空白處出現、飛入手牌再翻面；棄牌堆洗回牌庫也有洗牌動畫，都使用你裝備的卡背；商店第二頁也能上傳自己的圖片當自訂卡背（只存在本機瀏覽器，不上傳伺服器，換裝置不保留）。存檔相容，舊存檔照常接著玩":"New draw presentation: your deck shuffles as combat begins, and drawn cards appear face-down in open space on the battlefield, fly into your hand and flip over; reshuffling the discard pile is animated too, all using your equipped card back. You can also upload your own image as a custom card back on shop page 2 (stored only in this browser, never uploaded to a server, and not kept when you switch devices). Saves stay compatible — old saves keep working.",
@@ -5501,6 +5515,7 @@ const ICON_PATHS={
   dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/>',
 };
 function relicArt(id){ return `<img class="relic-art" src="assets/relic-${id}.webp" alt="" loading="lazy" onerror="this.remove()">`; }
+function potionArt(id){ return `<img class="potion-art" src="assets/potion-${id}.gif" alt="" loading="lazy" onerror="this.remove()">`; }
 function icon(name,cls){ return `<svg class="ic ${cls||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]||ICON_PATHS.star}</svg>`; }
 const CLASSES={
   warrior:{id:"warrior",name:"戰士",en:"WARRIOR",img:artSrc("hero-warrior"),color:"#d64541",hp:85,gold:80,
@@ -8060,7 +8075,7 @@ function topbarHTML(){
     const usable=inCombat&&p!=="fairy";
     const sel=inCombat&&G.combat.selectedPotion===i;
     return `<button type="button" class="potion-ic ${usable?"usable":""} ${sel?"selected":""}" style="color:${pot.color}"
-      onclick="potionClick(${i})" aria-label="${esc(pot.name)}：${esc(pot.desc)}" title="${esc(pot.name)}">${icon(pot.icon)}</button>`;
+      onclick="potionClick(${i})" aria-label="${esc(pot.name)}：${esc(pot.desc)}" title="${esc(pot.name)}">${potionArt(p)}${icon(pot.icon)}</button>`;
   }).join("");
   const relics=G.relics.map(id=>{
     const r=RELIC[id];
@@ -8113,14 +8128,14 @@ function potionClick(i){
         :"按「使用」才會生效；按取消不消耗。說明裡的黃色關鍵字可以點按看效果。";
     openConfirm({
       title:"使用藥水「"+pot.name+"」？",
-      bodyHTML:confirmItemHTML(pot.icon,pot.color,pot.desc+(barkDoubles?(hasRelic("synAlchemistPouch")?"（煉金大師腰包：效果翻倍）":"（神聖樹皮：效果翻倍）"):""))+
+      bodyHTML:confirmItemHTML(pot.icon,pot.color,pot.desc+(barkDoubles?(hasRelic("synAlchemistPouch")?"（煉金大師腰包：效果翻倍）":"（神聖樹皮：效果翻倍）"):""),null,p)+
         `<p class="confirm-desc">${note}</p>`,
       confirmLabel:"使用",
       onConfirm:()=>{ if(G.potions[i]===p) usePotion(i); }
     });
     return;
   }
-  openModal(`<h2 style="color:${pot.color}">${icon(pot.icon)} ${esc(pot.name)}</h2>
+  openModal(`<h2 style="color:${pot.color}">${potionArt(p)}${icon(pot.icon)} ${esc(pot.name)}</h2>
     <p class="modal-sub">${kwText(pot.desc,{tab:true})}${p==="fairy"?"":"<br>在戰鬥中點擊藥水會先顯示說明，按「使用」才生效。"}</p>
     <div class="center-actions">
       <button class="btn" onclick="closeModal()">保留</button>
@@ -8431,7 +8446,7 @@ function rewardHTML(){
   if(G.storyGate) return `<div class="fade-in" style="min-height:60vh"></div>`;
   const items=[];
   if(R.gold>0) items.push(`<div class="reward-item">${icon("coin")}<div>${R.gold} 金幣</div></div>`);
-  if(R.potion) items.push(`<div class="reward-item" style="color:${POTION[R.potion].color}">${icon(POTION[R.potion].icon)}<div style="color:var(--ink)">${esc(POTION[R.potion].name)}<small>${kwText(POTION[R.potion].desc,{tab:true})}${R.potionFull?"（藥水欄已滿，未能帶走）":""}</small></div></div>`);
+  if(R.potion) items.push(`<div class="reward-item" style="color:${POTION[R.potion].color}">${potionArt(R.potion)}${icon(POTION[R.potion].icon)}<div style="color:var(--ink)">${esc(POTION[R.potion].name)}<small>${kwText(POTION[R.potion].desc,{tab:true})}${R.potionFull?"（藥水欄已滿，未能帶走）":""}</small></div></div>`);
   if(R.relic) items.push(`<div class="reward-item">${relicArt(R.relic.id)}<div>遺物「${esc(R.relic.name)}」<small>${kwText(R.relic.desc,{tab:true})}${synthHintText(R.relic.id)?"<br>"+synthHintHTML(R.relic.id):""}</small></div></div>`);
   if(R.hood) items.push(`<div class="reward-item">${relicArt(R.hood.id)}<div>遺物「${esc(R.hood.name)}」<small>${kwText(R.hood.desc,{tab:true})}</small></div></div>`);
   if(R.hoodGold>0) items.push(`<div class="reward-item">${icon("coin")}<div>獵人的金幣 +${R.hoodGold}（獵人兜帽已持有）</div></div>`);
@@ -8587,7 +8602,7 @@ function shopHTML(){
     </div></div>
     <div class="shop-section"><h3>藥水</h3><div class="shop-items">
       ${S.potions.map((p,i)=>{const d=POTION[p.id];return `<div class="shop-item ${p.sold?"sold":""}">
-        <div class="item-ic" style="color:${d.color}">${icon(d.icon)}</div><h4>${esc(d.name)}</h4><p>${kwText(d.desc,{tab:true})}</p>
+        <div class="item-ic" style="color:${d.color}">${potionArt(d.id)}${icon(d.icon)}</div><h4>${esc(d.name)}</h4><p>${kwText(d.desc,{tab:true})}</p>
         <button class="btn btn-sm ${G.gold>=p.price?"btn-gold":""}" ${p.sold||G.gold<p.price?"disabled":""} onclick="buyPotion(${i})">${p.sold?"已售出":"購買 · "+p.price+" 金幣"}</button>
       </div>`;}).join("")}
       <div class="shop-item ${S.relicDeleted?"sold":""}">
@@ -8654,7 +8669,7 @@ function buyPotion(i){
   const d=POTION[p.id];
   openConfirm({
     title:"購買藥水「"+d.name+"」？",
-    bodyHTML:confirmItemHTML(d.icon,d.color,d.desc)+confirmPriceHTML(p.price)+
+    bodyHTML:confirmItemHTML(d.icon,d.color,d.desc,null,p.id)+confirmPriceHTML(p.price)+
       `<p class="confirm-desc">按確認才扣錢；按取消不扣錢。說明裡的黃色關鍵字可以點按看效果。</p>`,
     confirmLabel:"確認購買 · "+p.price+" 金幣",
     onConfirm:()=>{
@@ -9498,8 +9513,8 @@ function confirmCardHTML(inst){
   return `<div class="confirm-card-wrap">${cardHTML(inst,{cls:"zoom-card confirm-card",attrs:'tabindex="-1"'})}</div>
     <span class="confirm-meta">${esc(meta)}</span>`;
 }
-function confirmItemHTML(iconName,color,desc,relicId){
-  return `<div class="confirm-item-ic"${color?` style="color:${color}"`:""}>${relicId?relicArt(relicId):""}${icon(iconName)}</div>
+function confirmItemHTML(iconName,color,desc,relicId,potionId){
+  return `<div class="confirm-item-ic"${color?` style="color:${color}"`:""}>${relicId?relicArt(relicId):""}${potionId?potionArt(potionId):""}${icon(iconName)}</div>
     <p class="confirm-desc">${kwText(desc,{tab:true})}</p>`;
 }
 function confirmPriceHTML(price){
