@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.6.9">
-<!-- GAME_VERSION="2.6.9" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.10">
+<!-- GAME_VERSION="2.6.10" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -147,6 +147,14 @@ h2 img.potion-art+svg{display:none}
 .ny-countdown.ny-live{border-color:rgba(227,179,65,.75);background:linear-gradient(180deg,rgba(74,56,20,.92),rgba(46,36,14,.92));color:#ffeec4}
 @media (max-width:680px){.ny-countdown{font-size:13px;padding:8px 13px;border-radius:16px}.ny-countdown .ny-sub{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){#ny-fx{display:none!important}}
+/* v2.6.10 最後10秒大字倒數（主畫面限定） */
+#ny-big-count{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;pointer-events:none}
+#ny-big-count .ny-big-num{font-size:min(42vw,300px);font-weight:900;line-height:1;color:#fff3d6;
+  text-shadow:0 0 34px rgba(227,179,65,.85),0 6px 0 rgba(120,72,10,.9),0 14px 44px rgba(0,0,0,.75);
+  font-variant-numeric:tabular-nums}
+#ny-big-count.ny-pop .ny-big-num{animation:nyBigPop .92s cubic-bezier(.16,1.4,.3,1) both}
+@keyframes nyBigPop{0%{transform:scale(1.65);opacity:0}18%{transform:scale(1);opacity:1}78%{transform:scale(.96);opacity:1}100%{transform:scale(.9);opacity:.25}}
+@media (prefers-reduced-motion:reduce){#ny-big-count.ny-pop .ny-big-num{animation:none}}
 .class-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:26px}
 .class-card{
   text-align:left; padding:0; overflow:hidden; border-radius:18px; border:2px solid #2b3049;
@@ -2514,7 +2522,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.6.9";
+const GAME_VERSION="2.6.10";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
   {version:"2.6.9",date:"2026-12-30",title:"藥水活起來了：像素液體動畫登場",notes:[
@@ -14982,6 +14990,18 @@ function nyCheckUpdate(manual){
 const nyReduced=window.matchMedia("(prefers-reduced-motion: reduce)");
 let nyCanvas=null,nyCtx=null,nyW=0,nyH=0,nyFlakes=[],nyRockets=[],nySparks=[];
 let nyRaf=0,nyLastT=0,nyFireUntil=0,nyNextLaunch=0,nyLastPhase=null,nyAutoChecked=false;
+let nyBigEl=null,nyBigShown=0;
+function nyBigCountUpdate(){
+  if(!nyBigEl) return;
+  const ms=NY_TARGET-nyNow();
+  const n=(nyOnHome()&&ms>0&&ms<=10000)?Math.ceil(ms/1000):0;
+  if(n===nyBigShown) return;
+  nyBigShown=n;
+  if(!n){ nyBigEl.style.display="none"; nyBigEl.classList.remove("ny-pop"); return; }
+  nyBigEl.querySelector(".ny-big-num").textContent=n;
+  nyBigEl.style.display="flex";
+  nyBigEl.classList.remove("ny-pop"); void nyBigEl.offsetWidth; nyBigEl.classList.add("ny-pop");
+}
 function nyOnHome(){ return !G&&homeStep==="home"; }
 function nyResize(){
   if(!nyCanvas) return;
@@ -15058,6 +15078,7 @@ function nyFrame(t){
   ctx.globalAlpha=1; ctx.globalCompositeOperation="source-over";
 }
 function nyTick(){
+  nyBigCountUpdate();
   const ph=nyPhase();
   if(ph!==nyLastPhase){
     const prev=nyLastPhase; nyLastPhase=ph;
@@ -15073,6 +15094,8 @@ function nyTick(){
   }
 }
 function initNyEvent(){
+  nyBigEl=document.createElement("div"); nyBigEl.id="ny-big-count"; nyBigEl.setAttribute("aria-hidden","true");
+  nyBigEl.innerHTML='<span class="ny-big-num"></span>'; document.body.appendChild(nyBigEl);
   nyCanvas=document.createElement("canvas");
   nyCanvas.id="ny-fx"; nyCanvas.setAttribute("aria-hidden","true");
   document.body.appendChild(nyCanvas);
@@ -15082,7 +15105,7 @@ function initNyEvent(){
   if(nyReduced.addEventListener) nyReduced.addEventListener("change",()=>{});
   nyLastPhase=nyPhase();
   if(nyLastPhase==="update"&&!nyAutoChecked){ nyAutoChecked=true; setTimeout(()=>nyCheckUpdate(false),3500); }
-  setInterval(nyTick,1000);
+  setInterval(nyTick,200);
   nyRaf=requestAnimationFrame(nyFrame);
 }
 /* 測試/模擬鉤子（截圖驗證用，不影響正常遊玩） */
@@ -15091,7 +15114,7 @@ window.__nyEvent={
     updateAt:new Date(NY_UPDATE_AT).toISOString(),end:new Date(NY_END).toISOString(),
     timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"local"),
     targetLocal:new Date(NY_TARGET).toString(),remain:nyRemainText(),
-    onHome:nyOnHome(),reduced:nyReduced.matches,
+    onHome:nyOnHome(),bigCount:nyBigShown,reduced:nyReduced.matches,
     flakes:nyFlakes.length,rockets:nyRockets.length,sparks:nySparks.length}),
   fire:(ms)=>{ nyFireUntil=Date.now()+(ms||6000);
     for(let i=0;i<6;i++) setTimeout(()=>nyLaunch(),i*260); },
