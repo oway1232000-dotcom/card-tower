@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.6.11">
-<!-- GAME_VERSION="2.6.11" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.12">
+<!-- GAME_VERSION="2.6.12" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2522,7 +2522,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.6.11";
+const GAME_VERSION="2.6.12";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
   {version:"2.6.9",date:"2026-12-30",title:"藥水活起來了：像素液體動畫登場",notes:[
@@ -3751,7 +3751,7 @@ const EN={
 "移除卡牌":"Remove a Card","從牌組中移除一張牌，讓關鍵牌更快上手。":"Remove a card from your deck so your key cards come up sooner.",
 "升級卡牌 · 費用 -1":"Upgrade a Card · Cost -1","升級":"Upgrade","確認升級這張牌？":"Upgrade this card?","確認升級 · 費用 -1":"Confirm Upgrade · Cost -1",
 "只列出費用大於 0 的牌（0 費與 X 費不動）。點擊卡牌後會先跳出確認視窗，顯示降費後的新費用，按確認才扣錢；按取消可以回來重選，不會扣錢。":"Only cards costing more than 0 are listed (0-cost and X-cost cards are unchanged). Tap a card to see a confirmation showing the new cost; only confirming charges you. Cancel to choose again for free.",
-"卡牌費用永久 -1":"Card cost permanently -1","金幣不夠":"Not enough Gold","沒有可降費的牌（0 費與 X 費不動）":"No card can be discounted (0-cost and X-cost cards are unchanged)",
+"卡牌費用永久 -1":"Card cost permanently -1","已達上限（3/3）":"Limit reached (3/3)","本局已達上限，不能再移除卡牌":"Limit reached for this run; no more card removals","本局已達上限，不能再刪除遺物":"Limit reached for this run; no more relic deletions","金幣不夠":"Not enough Gold","沒有可降費的牌（0 費與 X 費不動）":"No card can be discounted (0-cost and X-cost cards are unchanged)",
 "離開商店，繼續爬塔":"Leave Shop and Continue Climbing",
 "確認離開商店？":"Leave the shop?","離開後就不能回來這間商店了，還沒買的商品會一起消失。":"Once you leave, you cannot come back to this shop; anything you have not bought is gone.","按確認才離開；按取消留在商店繼續看。":"Confirm to leave; cancel to stay and keep browsing.","確認離開商店":"Confirm Leave","取消，留在商店":"Cancel, stay in shop",
 "確認不開寶箱？":"Leave the chest unopened?","不開這個寶箱直接離開，裡面的遺物與金幣就拿不到了，離開後不能回來。":"Leave without opening this chest and its relic and gold are lost; you cannot come back.","按確認才離開；按取消留在寶箱前，可以改開寶箱。":"Confirm to leave; cancel to stay and open the chest instead.","確認不開，離開":"Confirm, leave it","取消，回去開寶箱":"Cancel, open the chest",
@@ -4731,6 +4731,9 @@ const EN_PATTERNS=[
 [/^(.+)外觀切換：原版／性轉$/,(m,tr)=>tr(m[1])+" look switch: Original / Swapped"],
 [/^已解鎖「(.+)」！選角畫面已切換為女版$/,(m,tr)=>"Unlocked “"+tr(m[1])+"”! The class select screen has switched to her."],
 [/^目前 (\d+)%/,(m)=>"Currently "+m[1]+"%"],
+[/^整局至多 3 次（已用 (\d+)\/3，剩 (\d+) 次）$/,(m)=>"max 3 per run (used "+m[1]+"/3, "+m[2]+" left)"],
+[/^本局移除卡牌已達上限（3\/3）$/,(m)=>"Card removal limit reached for this run (3/3)"],
+[/^本局刪除遺物已達上限（3\/3）$/,(m)=>"Relic deletion limit reached for this run (3/3)"],
 ];
 const EN_PHRASES=[
 ["藥水欄已滿，未能帶走","Potion slots full; could not take it"],
@@ -7463,7 +7466,7 @@ function startRun(clsId,force,mode,customDeck){
     deck:[], relics:[], potions:[null,null,null], potionSlots:3,
     act:1, map:null, pos:null, visited:[], floorCount:0, mode:mode, loop:1,
     screen:"map", combat:null, reward:null, shop:null, event:null, treasure:null,
-    removeCost:75, shopUpgradeCount:0, usedEvents:[], lastEncounter:-1,
+    removeCost:75, shopRemoveCount:0, relicDeleteCount:0, shopUpgradeCount:0, usedEvents:[], lastEncounter:-1,
     counters:{nunchaku:0,ink:0,sundial:0},
     stats:{kills:0,elites:0,bosses:0,cardsPlayed:0,damageDealt:0,damageTaken:0,goldEarned:0,start:Date.now()},
     pickerAfter:null, victory:false,
@@ -8552,6 +8555,9 @@ function shopDiscount(){
   if(hasRelic("courier")||hasRelic("synGuildBadge")) f*=.8;
   return f;
 }
+const SHOP_REMOVE_MAX=3, SHOP_RELIC_DELETE_MAX=3;
+function shopRemoveUsed(){ if(!G) return 0; if(G.shopRemoveCount==null) G.shopRemoveCount=Math.max(0,Math.round(((G.removeCost||75)-75)/25)); return G.shopRemoveCount; }
+function shopRelicDeleteUsed(){ return G?(G.relicDeleteCount||0):0; }
 function genShop(){
   const f=shopDiscount();
   const price=base=>Math.max(1,Math.floor(base*ri(90,110)/100*f));
@@ -8622,13 +8628,13 @@ function shopHTML(){
         <div class="item-ic" style="color:${d.color}">${potionArt(d.id)}${icon(d.icon)}</div><h4>${esc(d.name)}</h4><p>${kwText(d.desc,{tab:true})}</p>
         <button class="btn btn-sm ${G.gold>=p.price?"btn-gold":""}" ${p.sold||G.gold<p.price?"disabled":""} onclick="buyPotion(${i})">${p.sold?"已售出":"購買 · "+p.price+" 金幣"}</button>
       </div>`;}).join("")}
-      <div class="shop-item ${S.relicDeleted?"sold":""}">
-        <div class="item-ic">${icon("trash")}</div><h4>刪除遺物</h4><p>付費永久刪除一件遺物（起始遺物與鑰匙不可刪）。每間商店限 1 次，價格每次 +75 金幣，下次 ${(S.relicDeletePrice||150)+75} 金幣。</p>
-        <button class="btn btn-sm ${G.gold>=(S.relicDeletePrice||150)?"btn-gold":""}" ${S.relicDeleted||G.gold<(S.relicDeletePrice||150)?"disabled":""} onclick="buyDeleteRelic()">${S.relicDeleted?"已使用":"刪除 · "+(S.relicDeletePrice||150)+" 金幣"}</button>
+      <div class="shop-item ${(S.relicDeleted||shopRelicDeleteUsed()>=SHOP_RELIC_DELETE_MAX)?"sold":""}">
+        <div class="item-ic">${icon("trash")}</div><h4>刪除遺物</h4><p>付費永久刪除一件遺物（起始遺物與鑰匙不可刪）。每間商店限 1 次，整局至多 3 次（已用 ${shopRelicDeleteUsed()}/3，剩 ${Math.max(0,SHOP_RELIC_DELETE_MAX-shopRelicDeleteUsed())} 次），價格每次 +75 金幣，下次 ${(S.relicDeletePrice||150)+75} 金幣。${shopRelicDeleteUsed()>=SHOP_RELIC_DELETE_MAX?"本局已達上限，不能再刪除遺物。":""}</p>
+        <button class="btn btn-sm ${G.gold>=(S.relicDeletePrice||150)?"btn-gold":""}" ${S.relicDeleted||shopRelicDeleteUsed()>=SHOP_RELIC_DELETE_MAX||G.gold<(S.relicDeletePrice||150)?"disabled":""} onclick="buyDeleteRelic()">${shopRelicDeleteUsed()>=SHOP_RELIC_DELETE_MAX?"已達上限（3/3）":S.relicDeleted?"已使用":"刪除 · "+(S.relicDeletePrice||150)+" 金幣"}</button>
       </div>
-      <div class="shop-item ${S.removed?"sold":""}">
-        <div class="item-ic">${icon("trash")}</div><h4>移除卡牌</h4><p>從牌組中移除一張牌，讓關鍵牌更快上手。每間商店限 1 次，價格每次 +25 金幣，下次 ${hasRelic("synBlackGoldCard")?0:hasRelic("synGuildBadge")?25:hasRelic("smilingMask")?50:Math.floor(((G.removeCost||75)+25)*shopDiscount())} 金幣。</p>
-        <button class="btn btn-sm ${G.gold>=S.removePrice?"btn-gold":""}" ${S.removed||G.gold<S.removePrice?"disabled":""} onclick="buyRemove()">${S.removed?"已使用":"移除 · "+S.removePrice+" 金幣"}</button>
+      <div class="shop-item ${(S.removed||shopRemoveUsed()>=SHOP_REMOVE_MAX)?"sold":""}">
+        <div class="item-ic">${icon("trash")}</div><h4>移除卡牌</h4><p>從牌組中移除一張牌，讓關鍵牌更快上手。每間商店限 1 次，整局至多 3 次（已用 ${shopRemoveUsed()}/3，剩 ${Math.max(0,SHOP_REMOVE_MAX-shopRemoveUsed())} 次），價格每次 +25 金幣，下次 ${hasRelic("synBlackGoldCard")?0:hasRelic("synGuildBadge")?25:hasRelic("smilingMask")?50:Math.floor(((G.removeCost||75)+25)*shopDiscount())} 金幣。${shopRemoveUsed()>=SHOP_REMOVE_MAX?"本局已達上限，不能再移除卡牌。":""}</p>
+        <button class="btn btn-sm ${G.gold>=S.removePrice?"btn-gold":""}" ${S.removed||shopRemoveUsed()>=SHOP_REMOVE_MAX||G.gold<S.removePrice?"disabled":""} onclick="buyRemove()">${shopRemoveUsed()>=SHOP_REMOVE_MAX?"已達上限（3/3）":S.removed?"已使用":"移除 · "+S.removePrice+" 金幣"}</button>
       </div>
       <div class="shop-item ${S.upgraded?"sold":""}">
         <div class="item-ic">${icon("hammer")}</div><h4>升級卡牌 · 費用 -1</h4><p>選一張牌永久費用 -1（最低 0，0 費與 X 費不動）。每間商店限 1 次，價格每次 +50 金幣，下次 ${(S.upgradePrice!=null?S.upgradePrice:100+50*(G.shopUpgradeCount||0))+50} 金幣。</p>
@@ -8702,9 +8708,10 @@ function buyPotion(i){
 }
 function buyRemove(){
   const S=G.shop;
+  if(shopRemoveUsed()>=SHOP_REMOVE_MAX){ toast("本局移除卡牌已達上限（3/3）"); return; }
   if(S.removed||G.gold<S.removePrice) return;
   openDeckPicker("remove","選擇要移除的牌（"+S.removePrice+" 金幣）",()=>{
-    G.gold-=S.removePrice; S.removed=true; G.removeCost+=25;
+    if(shopRemoveUsed()>=SHOP_REMOVE_MAX) return; G.gold-=S.removePrice; S.removed=true; G.removeCost+=25; G.shopRemoveCount=shopRemoveUsed()+1;
     G.screen="shop"; render(); toast("卡牌已移除");
   },{confirmPrice:S.removePrice,confirmTitle:"確認移除這張牌？",confirmLabel:"確認移除這張牌",
      sub:"點擊卡牌後會先跳出確認視窗，按「確認移除這張牌」才扣錢移除；按取消可以回來重選，不會扣錢。想先看清楚，滑鼠移到卡上、或長按卡牌可放大檢視。"});
@@ -9419,7 +9426,7 @@ function adminMakeTempRun(clsId){
     deck:[], relics:[cls.relic], potions:[null,null,null], potionSlots:3,
     act:1, map:genMap(1), pos:null, visited:[], floorCount:0, mode:"normal", loop:1,
     screen:"map", combat:null, reward:null, shop:null, event:null, treasure:null,
-    removeCost:75, shopUpgradeCount:0, usedEvents:[], lastEncounter:-1,
+    removeCost:75, shopRemoveCount:0, relicDeleteCount:0, shopUpgradeCount:0, usedEvents:[], lastEncounter:-1,
     counters:{nunchaku:0,ink:0,sundial:0},
     stats:{kills:0,elites:0,bosses:0,cardsPlayed:0,damageDealt:0,damageTaken:0,goldEarned:0,start:Date.now()},
     pickerAfter:null, victory:false,
@@ -13268,7 +13275,7 @@ function v2SaveMeta(m){try{localStorage.setItem(V2_META_KEY,JSON.stringify(m));}
 function skeletonCap(){return v2Meta().story.necro==="recruited"?15:8;}
 function v2Family(cls){return {warrior:"warrior",warriorF:"warrior",mage:"mage",mageF:"mage",necro:"necro",necroF:"necro",plague:"plague",plagueF:"plague"}[cls]||cls;}
 function v2InitRun(clsId,mode){
-  G.startMaxHp=G.maxHp; G.keyState=null; G.keyBossOfferDone=false; G.extraDone=false; G.relicDeleteCount=0;
+  G.startMaxHp=G.maxHp; G.keyState=null; G.keyBossOfferDone=false; G.extraDone=false; G.relicDeleteCount=0; G.shopRemoveCount=0;
   if(mode!=="endless"&&v2Family(clsId)==="warrior"){G.relics.push("roomKey");G.keyState="held";}
   if(v2Meta().story.mage==="familiar")G.familiar=true;
 }
@@ -14303,7 +14310,7 @@ function redeemGift(){
   toast("兌換成功：+"+amount+" 大廳金幣");closeModal();if(!G)render();
 }
 function buyDeleteRelic(){
-  const S=G.shop;if(!S||S.relicDeleted)return;
+  const S=G.shop;if(!S||S.relicDeleted)return; if(shopRelicDeleteUsed()>=SHOP_RELIC_DELETE_MAX){toast("本局刪除遺物已達上限（3/3）");return;}
   const price=S.relicDeletePrice;
   if(G.gold<price){toast("金幣不夠（需要 "+price+" 金幣）");return;}
   const pool=G.relics.filter(id=>id!=="roomKey"&&RELIC[id].tier!=="starter");
@@ -14319,7 +14326,7 @@ function confirmDeleteRelic(id){
     `<p class="confirm-desc">按確認才扣錢並永久移除這件遺物；按取消不扣錢。</p>`,
     confirmLabel:"確認刪除 · "+price+" 金幣",
     onConfirm:()=>{
-      if(S.relicDeleted||G.gold<price)return;
+      if(S.relicDeleted||shopRelicDeleteUsed()>=SHOP_RELIC_DELETE_MAX||G.gold<price)return;
       G.gold-=price;S.relicDeleted=true;G.relicDeleteCount=(G.relicDeleteCount||0)+1;
       G.relics=G.relics.filter(x=>x!==id);SFX.coin();render();
       toast("已刪除遺物「"+RELIC[id].name+"」");
