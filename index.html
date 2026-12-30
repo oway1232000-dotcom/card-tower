@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.6.10">
-<!-- GAME_VERSION="2.6.10" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.11">
+<!-- GAME_VERSION="2.6.11" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2522,7 +2522,7 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.6.10";
+const GAME_VERSION="2.6.11";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
   {version:"2.6.9",date:"2026-12-30",title:"藥水活起來了：像素液體動畫登場",notes:[
@@ -3749,6 +3749,9 @@ const EN={
 "確認跳過卡牌":"Confirm Skip","取消，回去選卡":"Cancel, back to cards",
 "「歡迎光臨，爬塔者。看看有什麼需要的——命只有一條，錢留著也沒用。」點任何商品都會先跳出確認，確認後才扣錢，誤觸不怕。":"“Welcome, climber. See anything you need? You only have one life — no use saving money.” Tapping any item asks for confirmation first; you are only charged after confirming, so no misclicks.",
 "移除卡牌":"Remove a Card","從牌組中移除一張牌，讓關鍵牌更快上手。":"Remove a card from your deck so your key cards come up sooner.",
+"升級卡牌 · 費用 -1":"Upgrade a Card · Cost -1","升級":"Upgrade","確認升級這張牌？":"Upgrade this card?","確認升級 · 費用 -1":"Confirm Upgrade · Cost -1",
+"只列出費用大於 0 的牌（0 費與 X 費不動）。點擊卡牌後會先跳出確認視窗，顯示降費後的新費用，按確認才扣錢；按取消可以回來重選，不會扣錢。":"Only cards costing more than 0 are listed (0-cost and X-cost cards are unchanged). Tap a card to see a confirmation showing the new cost; only confirming charges you. Cancel to choose again for free.",
+"卡牌費用永久 -1":"Card cost permanently -1","金幣不夠":"Not enough Gold","沒有可降費的牌（0 費與 X 費不動）":"No card can be discounted (0-cost and X-cost cards are unchanged)",
 "離開商店，繼續爬塔":"Leave Shop and Continue Climbing",
 "確認離開商店？":"Leave the shop?","離開後就不能回來這間商店了，還沒買的商品會一起消失。":"Once you leave, you cannot come back to this shop; anything you have not bought is gone.","按確認才離開；按取消留在商店繼續看。":"Confirm to leave; cancel to stay and keep browsing.","確認離開商店":"Confirm Leave","取消，留在商店":"Cancel, stay in shop",
 "確認不開寶箱？":"Leave the chest unopened?","不開這個寶箱直接離開，裡面的遺物與金幣就拿不到了，離開後不能回來。":"Leave without opening this chest and its relic and gold are lost; you cannot come back.","按確認才離開；按取消留在寶箱前，可以改開寶箱。":"Confirm to leave; cancel to stay and open the chest instead.","確認不開，離開":"Confirm, leave it","取消，回去開寶箱":"Cancel, open the chest",
@@ -3865,7 +3868,7 @@ const EN={
 "五章共 45 層（沉鐘地牢、腐心沼澤、倒懸尖塔、熔心深淵、無光王座），休息回復 30% 生命。打贏第五章無光魔王巴爾即破關，並解鎖無盡模式；死亡則整局重來。進度會自動儲存在這台裝置的瀏覽器裡，隨時可以中途離開，下次打開點「繼續遊戲」接著爬；也可以點頂欄「儲存離開」。背景音樂會隨畫面變化（探索緩慢懸疑、戰鬥較緊張），主畫面與頂欄的音符按鈕可開關，設定會記住。":"Five acts, 45 floors in total (Sunken Bell Dungeon, Rotheart Swamp, Inverted Spire, Molten Abyss, Lightless Throne). Resting heals 30% HP. Defeat Baal in Act 5 to clear the game and unlock Endless Mode; death means starting the run over. Progress is auto-saved in this device's browser, so you can leave mid-run and tap “Continue” next time to keep climbing, or use “Save & Leave” in the top bar. Background music changes with the screen (slow and suspenseful while exploring, tenser in combat); toggle it with the music button on the main screen or top bar — the setting is remembered.",
 "防誤觸確認":"Misclick Confirmations",
 "：每回合 3 點（遺物可增加）。費用為 X 的牌會花費全部能量，X 就是花費的能量數。把卡牌拖到敵人身上放開即可出牌（非指定目標的卡拖到戰場放開）；也可以點選卡牌後再點「出牌」或目標敵人打出。想看清楚卡面：電腦滑鼠移到卡上、手機長按卡牌，都會放大檢視；牌組與牌堆裡點一下卡牌也會放大。":": 3 per turn (relics can add more). X-cost cards spend all your Energy, and X is the amount spent. Drag a card onto an enemy and release to play it (non-targeted cards: release over the battlefield), or select a card and then tap “Play Card” or the target enemy. To see a card clearly, hover with the mouse on desktop or long-press on mobile to enlarge it; tapping a card in your deck or piles also enlarges it.",
-"：戰鬥勝利選卡與「跳過卡牌」、商店買卡／遺物／藥水／刪牌、休息處鍛造與「直接出發」、事件升級／移除／複製選牌，點了都會先跳出確認視窗，顯示放大卡片或物品與價格／代價，按確認才生效；按取消、點視窗外或按 Esc 都會回到原本畫面重選，不會扣錢或扣血。戰鬥中點藥水也先跳說明，按「使用」才生效，指定目標的藥水選敵前可取消、不消耗；地圖上點精英或 Boss 節點先確認才前進。休息回復、一般事件選項、一般地圖節點與結束回合點了直接生效，不跳確認。確認視窗裡的黃色關鍵字一樣可以點按看效果。":": Combat reward card picks and “Skip Card”, shop purchases of cards/relics/potions and card removal, Rest Site smithing and “Head Out Now”, and event Upgrade/Remove/Duplicate picks all open a confirmation window first, showing the enlarged card or item with its price/cost; only confirming takes effect. Cancel, tap outside, or press Esc to return and choose again without paying Gold or HP. Tapping a potion in combat also shows its description first and only activates on “Use”; targeted potions can be cancelled before choosing an enemy without being consumed. Elite and Boss map nodes confirm before advancing. Rest healing, normal event choices, normal map nodes, and End Turn take effect immediately with no confirmation. Yellow keywords in confirmation windows can still be tapped to see their effects.",
+"：戰鬥勝利選卡與「跳過卡牌」、商店買卡／遺物／藥水／刪牌／刪遺物／升級卡牌（費用 -1）、休息處鍛造與「直接出發」、事件升級／移除／複製選牌，點了都會先跳出確認視窗，顯示放大卡片或物品與價格／代價，按確認才生效；按取消、點視窗外或按 Esc 都會回到原本畫面重選，不會扣錢或扣血。戰鬥中點藥水也先跳說明，按「使用」才生效，指定目標的藥水選敵前可取消、不消耗；地圖上點精英或 Boss 節點先確認才前進。休息回復、一般事件選項、一般地圖節點與結束回合點了直接生效，不跳確認。確認視窗裡的黃色關鍵字一樣可以點按看效果。":": Combat reward card picks and “Skip Card”, shop purchases of cards/relics/potions and card removal, Rest Site smithing and “Head Out Now”, and event Upgrade/Remove/Duplicate picks all open a confirmation window first, showing the enlarged card or item with its price/cost; only confirming takes effect. Cancel, tap outside, or press Esc to return and choose again without paying Gold or HP. Tapping a potion in combat also shows its description first and only activates on “Use”; targeted potions can be cancelled before choosing an enemy without being consumed. Elite and Boss map nodes confirm before advancing. Rest healing, normal event choices, normal map nodes, and End Turn take effect immediately with no confirmation. Yellow keywords in confirmation windows can still be tapped to see their effects.",
 "：抵擋傷害，回合開始時消失（壁壘、卡尺除外）。":": Prevents damage. Removed at the start of your turn (except with Barricade or Calipers).",
 "：受到的攻擊傷害 +50%，每回合 -1 層。":": Attack damage taken +50%. Lose 1 stack each turn.",
 "：造成的攻擊傷害 -25%，每回合 -1 層。":": Attack damage dealt -25%. Lose 1 stack each turn.",
@@ -6202,7 +6205,7 @@ function mixedPool(rarity){
   }
   return cardPool(G.cls,rarity);
 }
-function makeCard(id,up){ return {uid:uid(),id:id,up:!!up,perm:0,ramp:0,costMod:0,tempCost:null}; }
+function makeCard(id,up){ return {uid:uid(),id:id,up:!!up,perm:0,ramp:0,costMod:0,permCostDown:0,tempCost:null}; }
 function cDef(inst){
   const base=CARD[inst.id];
   let d;
@@ -6226,11 +6229,16 @@ function cardCost(inst){
   const d=cDef(inst);
   if(d.cost==="X") return "X";
   if(inst.tempCost!==null&&inst.tempCost!==undefined) return inst.tempCost;
-  let c=d.cost+(inst.costMod||0);
+  let c=d.cost+(inst.costMod||0)-(inst.permCostDown||0);
   if(typeof G!=="undefined"&&G&&G.combat&&hasPower("corruption")&&d.type==="skill") c=0;
   if(typeof G!=="undefined"&&G&&G.combat&&G.combat.wwCostDown>0&&d.type==="attack") c-=G.combat.wwCostDown;
   return Math.max(0,c);
 }
+function cardBaseCosts(inst){ const b=CARD[inst.id]; if(!b) return [];
+  if(b.ww) return [b.human,b.wolf].map(f=>{ const fd=inst.up?Object.assign({},f,f.up||{}):f; return fd.cost; });
+  const d=inst.up?Object.assign({},b,b.up||{}):b; return [d.cost]; }
+function canCostDown(inst){ const b=CARD[inst.id]; if(!b||b.unp||b.rarity==="curse"||b.rarity==="status") return false;
+  return cardBaseCosts(inst).some(c=>typeof c==="number"&&c-(inst.permCostDown||0)>0); }
 function cardDesc(inst){
   const d=cDef(inst);
   let s=(inst.up&&d.descUp)?d.descUp:(d.desc||"");
@@ -7455,7 +7463,7 @@ function startRun(clsId,force,mode,customDeck){
     deck:[], relics:[], potions:[null,null,null], potionSlots:3,
     act:1, map:null, pos:null, visited:[], floorCount:0, mode:mode, loop:1,
     screen:"map", combat:null, reward:null, shop:null, event:null, treasure:null,
-    removeCost:75, usedEvents:[], lastEncounter:-1,
+    removeCost:75, shopUpgradeCount:0, usedEvents:[], lastEncounter:-1,
     counters:{nunchaku:0,ink:0,sundial:0},
     stats:{kills:0,elites:0,bosses:0,cardsPlayed:0,damageDealt:0,damageTaken:0,goldEarned:0,start:Date.now()},
     pickerAfter:null, victory:false,
@@ -8571,7 +8579,8 @@ function genShop(){
   }
   return {cards:cards,relics:relics,potions:potions,
     removePrice:hasRelic("synBlackGoldCard")?0:hasRelic("synGuildBadge")?25:hasRelic("smilingMask")?50:Math.floor(G.removeCost*f),removed:false,
-    relicDeletePrice:150+75*(G.relicDeleteCount||0),relicDeleted:false};
+    relicDeletePrice:150+75*(G.relicDeleteCount||0),relicDeleted:false,
+    upgradePrice:100+50*(G.shopUpgradeCount||0),upgraded:false};
 }
 
 /* 章節背景：第 1~5 章戰鬥場景依序使用五張背景圖；Extra 用第 5 章背景 */
@@ -8614,12 +8623,16 @@ function shopHTML(){
         <button class="btn btn-sm ${G.gold>=p.price?"btn-gold":""}" ${p.sold||G.gold<p.price?"disabled":""} onclick="buyPotion(${i})">${p.sold?"已售出":"購買 · "+p.price+" 金幣"}</button>
       </div>`;}).join("")}
       <div class="shop-item ${S.relicDeleted?"sold":""}">
-        <div class="item-ic">${icon("trash")}</div><h4>刪除遺物</h4><p>付費永久刪除一件遺物（起始遺物與鑰匙不可刪）。每間商店限 1 次，之後每次 +75 金幣。</p>
+        <div class="item-ic">${icon("trash")}</div><h4>刪除遺物</h4><p>付費永久刪除一件遺物（起始遺物與鑰匙不可刪）。每間商店限 1 次，價格每次 +75 金幣，下次 ${(S.relicDeletePrice||150)+75} 金幣。</p>
         <button class="btn btn-sm ${G.gold>=(S.relicDeletePrice||150)?"btn-gold":""}" ${S.relicDeleted||G.gold<(S.relicDeletePrice||150)?"disabled":""} onclick="buyDeleteRelic()">${S.relicDeleted?"已使用":"刪除 · "+(S.relicDeletePrice||150)+" 金幣"}</button>
       </div>
       <div class="shop-item ${S.removed?"sold":""}">
-        <div class="item-ic">${icon("trash")}</div><h4>移除卡牌</h4><p>從牌組中移除一張牌，讓關鍵牌更快上手。</p>
+        <div class="item-ic">${icon("trash")}</div><h4>移除卡牌</h4><p>從牌組中移除一張牌，讓關鍵牌更快上手。每間商店限 1 次，價格每次 +25 金幣，下次 ${hasRelic("synBlackGoldCard")?0:hasRelic("synGuildBadge")?25:hasRelic("smilingMask")?50:Math.floor(((G.removeCost||75)+25)*shopDiscount())} 金幣。</p>
         <button class="btn btn-sm ${G.gold>=S.removePrice?"btn-gold":""}" ${S.removed||G.gold<S.removePrice?"disabled":""} onclick="buyRemove()">${S.removed?"已使用":"移除 · "+S.removePrice+" 金幣"}</button>
+      </div>
+      <div class="shop-item ${S.upgraded?"sold":""}">
+        <div class="item-ic">${icon("hammer")}</div><h4>升級卡牌 · 費用 -1</h4><p>選一張牌永久費用 -1（最低 0，0 費與 X 費不動）。每間商店限 1 次，價格每次 +50 金幣，下次 ${(S.upgradePrice!=null?S.upgradePrice:100+50*(G.shopUpgradeCount||0))+50} 金幣。</p>
+        <button class="btn btn-sm ${G.gold>=(S.upgradePrice!=null?S.upgradePrice:100+50*(G.shopUpgradeCount||0))?"btn-gold":""}" ${S.upgraded||G.gold<(S.upgradePrice!=null?S.upgradePrice:100+50*(G.shopUpgradeCount||0))?"disabled":""} onclick="buyShopUpgrade()">${S.upgraded?"已使用":"升級 · "+(S.upgradePrice!=null?S.upgradePrice:100+50*(G.shopUpgradeCount||0))+" 金幣"}</button>
       </div>
     </div></div>
     <div class="center-actions"><button class="btn btn-gold" onclick="confirmShopLeave()">離開商店，繼續爬塔</button></div>
@@ -8697,6 +8710,17 @@ function buyRemove(){
      sub:"點擊卡牌後會先跳出確認視窗，按「確認移除這張牌」才扣錢移除；按取消可以回來重選，不會扣錢。想先看清楚，滑鼠移到卡上、或長按卡牌可放大檢視。"});
 }
 
+function buyShopUpgrade(){
+  const S=G.shop; if(!S||S.upgraded) return;
+  const price=S.upgradePrice!=null?S.upgradePrice:100+50*(G.shopUpgradeCount||0);
+  if(G.gold<price){ toast("金幣不夠（需要 "+price+" 金幣）"); return; }
+  if(!G.deck.some(canCostDown)){ toast("沒有可降費的牌（0 費與 X 費不動）"); return; }
+  openDeckPicker("costDown","選擇要升級的牌 · 費用 -1（"+price+" 金幣）",()=>{
+    G.gold-=price; S.upgraded=true; G.shopUpgradeCount=(G.shopUpgradeCount||0)+1;
+    G.screen="shop"; render(); toast("卡牌費用永久 -1");
+  },{confirmPrice:price,confirmTitle:"確認升級這張牌？",confirmLabel:"確認升級 · 費用 -1",
+     sub:"只列出費用大於 0 的牌（0 費與 X 費不動）。點擊卡牌後會先跳出確認視窗，顯示降費後的新費用，按確認才扣錢；按取消可以回來重選，不會扣錢。"});
+}
 function restHealAmt(){
   let amt=G.act===6?G.maxHp-G.hp:Math.floor(G.maxHp*.3)+(hasRelic("dreamCatcher")?8:0)+(hasRelic("synOrchard")?5:0)+(hasRelic("synFeast")?10:0)+(hasRelic("synSleepFeather")?12:0);
   if(hasRelic("synLucidDream")&&G.act!==6) amt=Math.floor(amt/2);
@@ -9395,7 +9419,7 @@ function adminMakeTempRun(clsId){
     deck:[], relics:[cls.relic], potions:[null,null,null], potionSlots:3,
     act:1, map:genMap(1), pos:null, visited:[], floorCount:0, mode:"normal", loop:1,
     screen:"map", combat:null, reward:null, shop:null, event:null, treasure:null,
-    removeCost:75, usedEvents:[], lastEncounter:-1,
+    removeCost:75, shopUpgradeCount:0, usedEvents:[], lastEncounter:-1,
     counters:{nunchaku:0,ink:0,sundial:0},
     stats:{kills:0,elites:0,bosses:0,cardsPlayed:0,damageDealt:0,damageTaken:0,goldEarned:0,start:Date.now()},
     pickerAfter:null, victory:false,
@@ -9549,6 +9573,7 @@ function openDeckPicker(mode,title,after,opts){
   let pool=sortedDeck();
   if(mode==="upgrade") pool=pool.filter(c=>!c.up&&!CARD[c.id].noUp&&CARD[c.id].rarity!=="curse"&&CARD[c.id].rarity!=="status");
   if(mode==="duplicate") pool=pool.filter(c=>CARD[c.id].rarity!=="curse"&&CARD[c.id].rarity!=="status");
+  if(mode==="costDown") pool=pool.filter(canCostDown);
   if(opts&&opts.clsOnly) pool=pool.filter(c=>CARD[c.id].cls===opts.clsOnly);
   if(!pool.length){ toast("沒有可以選擇的牌"); if(after) after(null); return; }
   openModal(`<h2>${esc(title)}</h2>
@@ -9560,13 +9585,15 @@ function pickerPick(mode,cardUid){
   const inst=G.deck.find(c=>c.uid===cardUid);
   if(!inst){ closeModal(); return; }
   const title=pickerTitle, opts=pickerOpts||{}, after=G.pickerAfter;
-  const verb=mode==="upgrade"?"升級":mode==="remove"?"移除":"複製";
+  const verb=mode==="upgrade"||mode==="costDown"?"升級":mode==="remove"?"移除":"複製";
   const price=opts.confirmPrice!=null?opts.confirmPrice:null;
   const hpLoss=opts.hpCost?Math.max(0,opts.hpCost-((hasRelic("tungsten")||hasRelic("synKongoTorii"))?1:0)):0;
-  const preview=mode==="upgrade"?Object.assign({},inst,{up:true}):inst;
+  const preview=mode==="upgrade"?Object.assign({},inst,{up:true}):mode==="costDown"?Object.assign({},inst,{permCostDown:(inst.permCostDown||0)+1}):inst;
   const costHTML=(price!=null?confirmPriceHTML(price):"")+
     (opts.hpCost?`<div class="confirm-price" style="color:#ff9d99">${icon("heart")} 失去 ${hpLoss} 點生命<small>目前生命 ${G.hp} / ${G.maxHp} · 確認後剩 ${G.hp-hpLoss} 點${(hasRelic("tungsten")||hasRelic("synKongoTorii"))?"（少失去 1 點）":""}</small></div>`:"");
-  const desc=price!=null
+  const desc=mode==="costDown"
+    ?"上面是降費後的卡面：費用 "+cardCost(inst)+" → "+cardCost(preview)+"，永久生效（最低 0）。按確認才扣錢；按取消回到選牌畫面重選，不扣錢。卡面上的黃色關鍵字可以點按看效果。"
+    :price!=null
     ?"按確認才會扣錢並把這張牌從牌組移除；按取消回到選牌畫面重選，不扣錢。卡面上的黃色關鍵字可以點按看效果。"
     :mode==="upgrade"
       ?"上面是升級後的卡面。按確認才會升級這張牌"+(opts.hpCost?"並失去 "+hpLoss+" 點生命":"")+"；按取消回到選牌畫面重選"+(opts.hpCost?"，不扣血":"")+"。卡面上的黃色關鍵字可以點按看效果。"+(opts.hpCost&&G.hp-hpLoss<=0?"注意：確認後生命會歸零。":"")
@@ -9579,13 +9606,14 @@ function pickerPick(mode,cardUid){
     confirmLabel:(opts.confirmLabel||("確認"+verb+"這張牌"))+(price!=null?" · "+price+" 金幣":opts.hpCost?" · 失去 "+hpLoss+" 生命":""),
     cancelLabel:"取消重選",
     onConfirm:()=>{
-      if(price!=null&&G.gold<price){ toast("金幣不夠，無法移除這張牌"); return; }
+      if(price!=null&&G.gold<price){ toast("金幣不夠"); return; }
       if(!G.deck.some(c=>c.uid===cardUid)) return;
       if(opts.hpCost){
         loseHpOutside(opts.hpCost);
         if(G.screen==="end"){ G.pickerAfter=null; pickerOpts=null; return; }
       }
       if(mode==="upgrade") inst.up=true;
+      else if(mode==="costDown") inst.permCostDown=(inst.permCostDown||0)+1;
       else if(mode==="remove") G.deck=G.deck.filter(c=>c.uid!==cardUid);
       else if(mode==="duplicate") G.deck.push(makeCard(inst.id,inst.up));
       closeModal(); SFX.card();
