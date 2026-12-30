@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.6.12">
-<!-- GAME_VERSION="2.6.12" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.13">
+<!-- GAME_VERSION="2.6.13" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2522,9 +2522,14 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.6.12";
+const GAME_VERSION="2.6.13";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
+  {version:"2.6.12",date:"2026-12-30",title:"商店服務升級：刪牌刪遺物有上限，卡牌可降費",notes:[
+    "商店「移除卡牌」75 金幣起、每次使用後 +25；「刪除遺物」150 金幣起、每次使用後 +75，商店會直接顯示下次價格。兩者整局各至多使用 3 次，商店顯示已用與剩餘次數，達上限後不能再用",
+    "新增商店服務「升級卡牌 · 費用 -1」：100 金幣起、每次使用後 +50，選一張牌永久費用 -1（最低 0 費）；原本就是 0 費的牌不動、不列入選牌。確認視窗會顯示降費前後的費用，取消不扣錢",
+    "三種商店服務每間商店各限用 1 次；存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.6.9",date:"2026-12-30",title:"藥水活起來了：像素液體動畫登場",notes:[
     "20 種藥水全部換上像素液體動畫：火焰藥水冒著火星、毒藥水咕嘟冒泡、精靈瓶是粉紅漩渦，每瓶的顏色、瓶形與流動方式都依效果設計，頂欄藥水欄、商店、戰鬥獎勵與藥水說明裡都看得到它在瓶中流動",
     "藥水效果、價格與取得方式都不變；存檔相容，舊存檔照常接著玩",
@@ -2955,6 +2960,10 @@ function langSwitchHTML(){
   return `<div class="lang-switch" role="group" aria-label="語言 / Language">${btn("zh-TW","繁體中文")}${btn("en","English")}${btn("zh-CN","简体中文")}</div>`;
 }
 const EN={
+"商店服務升級：刪牌刪遺物有上限，卡牌可降費":"Shop Services Upgraded: Removal Caps and Card Cost Reduction",
+"商店「移除卡牌」75 金幣起、每次使用後 +25；「刪除遺物」150 金幣起、每次使用後 +75，商店會直接顯示下次價格。兩者整局各至多使用 3 次，商店顯示已用與剩餘次數，達上限後不能再用":"Shop Remove a Card now starts at 75 Gold and rises by 25 after each use; Delete a Relic starts at 150 Gold and rises by 75 after each use, with the next price shown right in the shop. Each can be used at most 3 times per run — the shop shows uses spent and remaining, and locks the service once the cap is reached.",
+"新增商店服務「升級卡牌 · 費用 -1」：100 金幣起、每次使用後 +50，選一張牌永久費用 -1（最低 0 費）；原本就是 0 費的牌不動、不列入選牌。確認視窗會顯示降費前後的費用，取消不扣錢":"New shop service, Upgrade a Card: Cost -1 — starts at 100 Gold and rises by 50 after each use. Pick a card to permanently reduce its cost by 1 (minimum 0); cards that already cost 0 are unchanged and not offered. The confirmation shows the cost before and after, and cancelling charges nothing.",
+"三種商店服務每間商店各限用 1 次；存檔相容，舊存檔照常接著玩":"Each of the three shop services can be used once per shop. Saves stay compatible — old saves keep working.",
 "自訂卡背":"Custom Card Back","上傳自己的圖片 · 免費":"Upload your own image · Free","上傳圖片":"Upload image","更換圖片":"Replace image","移除自訂卡背":"Remove custom card back",
 "圖片只存在這台裝置的瀏覽器，不會上傳伺服器；換裝置或清除瀏覽資料就不保留，也不會包進存檔碼。":"Your image stays only in this device's browser and is never uploaded to a server. It is not kept if you switch devices or clear browser data, and is not included in save codes.",
 "藥水活起來了：像素液體動畫登場":"Potions Come Alive: Pixel Liquid Animations",
