@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.6.16">
-<!-- GAME_VERSION="2.6.16" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.17">
+<!-- GAME_VERSION="2.6.17" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2522,12 +2522,12 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.6.16";
+const GAME_VERSION="2.6.17";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
   {version:"2.6.12",date:"2026-12-30",title:"商店服務升級：刪牌刪遺物有上限，卡牌可降費",notes:[
     "商店「移除卡牌」75 金幣起、每次使用後 +25；「刪除遺物」150 金幣起、每次使用後 +75，商店會直接顯示下次價格。兩者整局各至多使用 3 次，商店顯示已用與剩餘次數，達上限後不能再用",
-    "新增商店服務「升級卡牌」：100 金幣起、每次使用後 +50；費用大於 0 的牌永久費用 -1（最低 0 費），0 費未升級的牌可選、費用維持 0 改為套用升級版能力；已升級的 0 費牌與 X 費牌不能選。確認視窗會顯示升級後卡面，取消不扣錢",
+    "新增商店服務「升級卡牌」：100 金幣起、每次使用後 +50；費用大於 0 的牌永久費用 -1（最低 0 費），0 費與 X 費未升級的牌可選、費用維持不變改為套用升級版能力；已升級的牌不能選。確認視窗會顯示升級後卡面，取消不扣錢",
     "三種商店服務每間商店各限用 1 次；存檔相容，舊存檔照常接著玩",
   ]},
   {version:"2.6.9",date:"2026-12-30",title:"藥水活起來了：像素液體動畫登場",notes:[
@@ -2962,7 +2962,7 @@ function langSwitchHTML(){
 const EN={
 "商店服務升級：刪牌刪遺物有上限，卡牌可降費":"Shop Services Upgraded: Removal Caps and Card Cost Reduction",
 "商店「移除卡牌」75 金幣起、每次使用後 +25；「刪除遺物」150 金幣起、每次使用後 +75，商店會直接顯示下次價格。兩者整局各至多使用 3 次，商店顯示已用與剩餘次數，達上限後不能再用":"Shop Remove a Card now starts at 75 Gold and rises by 25 after each use; Delete a Relic starts at 150 Gold and rises by 75 after each use, with the next price shown right in the shop. Each can be used at most 3 times per run — the shop shows uses spent and remaining, and locks the service once the cap is reached.",
-"新增商店服務「升級卡牌」：100 金幣起、每次使用後 +50；費用大於 0 的牌永久費用 -1（最低 0 費），0 費未升級的牌可選、費用維持 0 改為套用升級版能力；已升級的 0 費牌與 X 費牌不能選。確認視窗會顯示升級後卡面，取消不扣錢":"New shop service, Upgrade a Card — starts at 100 Gold and rises by 50 after each use. Cards costing more than 0 permanently cost 1 less (minimum 0); unupgraded 0-cost cards can be chosen and gain their upgraded effect while staying at 0 cost. Already-upgraded 0-cost cards and X-cost cards cannot be chosen. The confirmation shows the upgraded card, and cancelling charges nothing.",
+"新增商店服務「升級卡牌」：100 金幣起、每次使用後 +50；費用大於 0 的牌永久費用 -1（最低 0 費），0 費與 X 費未升級的牌可選、費用維持不變改為套用升級版能力；已升級的牌不能選。確認視窗會顯示升級後卡面，取消不扣錢":"New shop service, Upgrade a Card — starts at 100 Gold and rises by 50 after each use. Cards costing more than 0 permanently cost 1 less (minimum 0); unupgraded 0-cost and X-cost cards can be chosen and gain their upgraded effect while keeping their cost. Already-upgraded cards cannot be chosen. The confirmation shows the upgraded card, and cancelling charges nothing.",
 "三種商店服務每間商店各限用 1 次；存檔相容，舊存檔照常接著玩":"Each of the three shop services can be used once per shop. Saves stay compatible — old saves keep working.",
 "自訂卡背":"Custom Card Back","上傳自己的圖片 · 免費":"Upload your own image · Free","上傳圖片":"Upload image","更換圖片":"Replace image","移除自訂卡背":"Remove custom card back",
 "圖片只存在這台裝置的瀏覽器，不會上傳伺服器；換裝置或清除瀏覽資料就不保留，也不會包進存檔碼。":"Your image stays only in this device's browser and is never uploaded to a server. It is not kept if you switch devices or clear browser data, and is not included in save codes.",
@@ -3758,11 +3758,11 @@ const EN={
 "確認跳過卡牌":"Confirm Skip","取消，回去選卡":"Cancel, back to cards",
 "「歡迎光臨，爬塔者。看看有什麼需要的——命只有一條，錢留著也沒用。」點任何商品都會先跳出確認，確認後才扣錢，誤觸不怕。":"“Welcome, climber. See anything you need? You only have one life — no use saving money.” Tapping any item asks for confirmation first; you are only charged after confirming, so no misclicks.",
 "移除卡牌":"Remove a Card","從牌組中移除一張牌，讓關鍵牌更快上手。":"Remove a card from your deck so your key cards come up sooner.",
-"升級卡牌 · 費用 -1":"Upgrade a Card · Cost -1","升級卡牌":"Upgrade a Card","升級":"Upgrade","確認升級這張牌？":"Upgrade this card?","確認升級 · 費用 -1":"Confirm Upgrade · Cost -1","確認升級":"Confirm Upgrade","卡牌已升級":"Card upgraded","選擇要升級的牌":"Choose a card to upgrade","沒有可升級的牌（已升級的 0 費牌與 X 費牌不能選）":"No card can be upgraded (already-upgraded 0-cost and X-cost cards cannot be chosen)",
+"升級卡牌 · 費用 -1":"Upgrade a Card · Cost -1","升級卡牌":"Upgrade a Card","升級":"Upgrade","確認升級這張牌？":"Upgrade this card?","確認升級 · 費用 -1":"Confirm Upgrade · Cost -1","確認升級":"Confirm Upgrade","卡牌已升級":"Card upgraded","選擇要升級的牌":"Choose a card to upgrade","沒有可升級的牌（已升級的牌不能選）":"No card can be upgraded (already-upgraded cards cannot be chosen)",
 "只列出費用大於 0 的牌（0 費與 X 費不動）。點擊卡牌後會先跳出確認視窗，顯示降費後的新費用，按確認才扣錢；按取消可以回來重選，不會扣錢。":"Only cards costing more than 0 are listed (0-cost and X-cost cards are unchanged). Tap a card to see a confirmation showing the new cost; only confirming charges you. Cancel to choose again for free.",
-"費用大於 0 的牌永久費用 -1（只降費）；0 費的牌費用維持 0，套用升級版能力。已升級的 0 費牌與 X 費牌不列出。點擊卡牌後會先跳出確認視窗顯示升級後卡面，按確認才扣錢；按取消可以回來重選，不會扣錢。":"Cards costing more than 0 permanently cost 1 less (cost only). 0-cost cards stay at 0 and gain their upgraded effect instead. Already-upgraded 0-cost and X-cost cards are not listed. Tap a card to see the upgraded card in a confirmation; only confirming charges you. Cancel to choose again for free.",
-"選一張牌升級：費用大於 0 的牌永久費用 -1（最低 0，只降費、不另外加能力）；0 費的牌費用維持 0，改為套用升級版能力（卡名加 +）。已升級的 0 費牌與 X 費牌不能選。":"Upgrade a card: cards costing more than 0 permanently cost 1 less (minimum 0, cost only, no extra effect); 0-cost cards stay at 0 and gain their upgraded effect (name gains +). Already-upgraded 0-cost and X-cost cards cannot be chosen.",
-"上面是升級後的卡面：這張牌原本就是 0 費，費用維持 0，改為套用升級版能力（卡名加 +、效果數值提升）。按確認才扣錢；按取消回到選牌畫面重選，不扣錢。卡面上的黃色關鍵字可以點按看效果。":"This is the upgraded card: it already costs 0, so its cost stays 0 and it gains its upgraded effect instead (name gains +, numbers improve). Only confirming charges you; cancel to choose again for free. Yellow keywords can be tapped for details.",
+"費用大於 0 的牌永久費用 -1（只降費）；0 費與 X 費的牌費用維持不變，套用升級版能力。已升級的牌不列出。點擊卡牌後會先跳出確認視窗顯示升級後卡面，按確認才扣錢；按取消可以回來重選，不會扣錢。":"Cards costing more than 0 permanently cost 1 less (cost only). 0-cost and X-cost cards keep their cost and gain their upgraded effect instead. Already-upgraded cards are not listed. Tap a card to see the upgraded card in a confirmation; only confirming charges you. Cancel to choose again for free.",
+"選一張牌升級：費用大於 0 的牌永久費用 -1（最低 0，只降費、不另外加能力）；0 費與 X 費的牌費用維持不變，改為套用升級版能力（卡名加 +）。已升級的牌不能選。":"Upgrade a card: cards costing more than 0 permanently cost 1 less (minimum 0, cost only, no extra effect); 0-cost and X-cost cards keep their cost and gain their upgraded effect (name gains +). Already-upgraded cards cannot be chosen.",
+"上面是升級後的卡面：這張牌費用維持不變（0 費維持 0、X 費維持 X），改為套用升級版能力（卡名加 +、效果數值提升）。按確認才扣錢；按取消回到選牌畫面重選，不扣錢。卡面上的黃色關鍵字可以點按看效果。":"This is the upgraded card: it already costs 0, so its cost stays 0 and it gains its upgraded effect instead (name gains +, numbers improve). Only confirming charges you; cancel to choose again for free. Yellow keywords can be tapped for details.",
 "卡牌費用永久 -1":"Card cost permanently -1","已達上限（3/3）":"Limit reached (3/3)","本局已達上限，不能再移除卡牌":"Limit reached for this run; no more card removals","本局已達上限，不能再刪除遺物":"Limit reached for this run; no more relic deletions","金幣不夠":"Not enough Gold","沒有可降費的牌（0 費與 X 費不動）":"No card can be discounted (0-cost and X-cost cards are unchanged)",
 "離開商店，繼續爬塔":"Leave Shop and Continue Climbing",
 "確認離開商店？":"Leave the shop?","離開後就不能回來這間商店了，還沒買的商品會一起消失。":"Once you leave, you cannot come back to this shop; anything you have not bought is gone.","按確認才離開；按取消留在商店繼續看。":"Confirm to leave; cancel to stay and keep browsing.","確認離開商店":"Confirm Leave","取消，留在商店":"Cancel, stay in shop",
@@ -5946,7 +5946,7 @@ const CARD_LIST=[
 {id:"s_dazed",cls:"status",name:"暈眩",cost:0,type:"status",rarity:"status",target:"none",icon:"star",unp:1,eth:1,desc:"回合結束時若在手牌中，自動消失，並獲得 1 層虛弱（攻擊傷害 -25%）。"},
 {id:"s_burn",cls:"status",name:"灼傷",cost:0,type:"status",rarity:"status",target:"none",icon:"flame",unp:1,desc:"回合結束時若在手牌中，受到 2 點傷害（無視格擋）。"},
 {id:"s_void",cls:"status",name:"虛空",cost:0,type:"status",rarity:"status",target:"none",icon:"moon",unp:1,eth:1,desc:"抽到時失去 1 點能量。回合結束時若在手牌中，自動消失。"},
-{id:"s_slime",cls:"status",name:"黏液",cost:1,type:"status",rarity:"status",target:"none",icon:"slime",exh:1,desc:"回合結束時若在手牌中，獲得 1 層脆弱（格擋 -25%）。花 1 點能量打出即可清除它，避開脆弱。"},
+{id:"s_slime",cls:"status",name:"黏液",cost:1,type:"status",rarity:"status",target:"none",icon:"slime",unp:1,exh:1,desc:"回合結束時若在手牌中，獲得 1 層脆弱（格擋 -25%）。花 1 點能量打出即可清除它，避開脆弱。"},
 {id:"x_decay",cls:"curse",name:"衰敗",cost:0,type:"status",rarity:"curse",target:"none",icon:"skull",unp:1,desc:"詛咒。回合結束時若在手牌中，受到 1 點傷害（無視格擋）。"},
 {id:"x_shame",cls:"curse",name:"羞恥",cost:0,type:"status",rarity:"curse",target:"none",icon:"eye",unp:1,desc:"詛咒。回合結束時若在手牌中，獲得 1 層脆弱（格擋 -25%）。"},
 {id:"x_doubt",cls:"curse",name:"疑慮",cost:0,type:"status",rarity:"curse",target:"none",icon:"question",unp:1,desc:"詛咒。回合結束時若在手牌中，獲得 1 層虛弱（攻擊傷害 -25%）。"},
@@ -6250,14 +6250,14 @@ function cardCost(inst){
   return Math.max(0,c);
 }
 function cardBaseCosts(inst){ const b=CARD[inst.id]; if(!b) return [];
-  if(b.ww) return [b.human,b.wolf].map(f=>{ const fd=inst.up?Object.assign({},f,f.up||{}):f; return fd.cost; });
+  if(b.ww) return [b.human,b.wolf].map(f=>{ const fd=inst.up?Object.assign({},f,f.up||{}):f; return fd.cost!==undefined?fd.cost:b.cost; });
   const d=inst.up?Object.assign({},b,b.up||{}):b; return [d.cost]; }
 function canCostDown(inst){ const b=CARD[inst.id]; if(!b||b.unp||b.rarity==="curse"||b.rarity==="status") return false;
   return cardBaseCosts(inst).some(c=>typeof c==="number"&&c-(inst.permCostDown||0)>0); }
 function shopUpgradeKind(inst){ const b=CARD[inst.id]; if(!b||b.unp||b.rarity==="curse"||b.rarity==="status") return null;
   if(canCostDown(inst)) return "cost";
-  const costs=cardBaseCosts(inst);
-  if(costs.length&&costs.every(c=>typeof c==="number"&&c-(inst.permCostDown||0)<=0)&&!inst.up&&!b.noUp) return "ability";
+  const hasUp=b.ww?[b.human,b.wolf].some(f=>f.up):!!b.up;
+  if(!inst.up&&!b.noUp&&hasUp) return "ability";
   return null; }
 function canShopUpgrade(inst){ return !!shopUpgradeKind(inst); }
 function cardDesc(inst){
@@ -8655,7 +8655,7 @@ function shopHTML(){
         <button class="btn btn-sm ${G.gold>=S.removePrice?"btn-gold":""}" ${S.removed||shopRemoveUsed()>=SHOP_REMOVE_MAX||G.gold<S.removePrice?"disabled":""} onclick="buyRemove()">${shopRemoveUsed()>=SHOP_REMOVE_MAX?"已達上限（3/3）":S.removed?"已使用":"移除 · "+S.removePrice+" 金幣"}</button>
       </div>
       <div class="shop-item ${S.upgraded?"sold":""}">
-        <div class="item-ic">${icon("hammer")}</div><h4>升級卡牌</h4><p>選一張牌升級：費用大於 0 的牌永久費用 -1（最低 0，只降費、不另外加能力）；0 費的牌費用維持 0，改為套用升級版能力（卡名加 +）。已升級的 0 費牌與 X 費牌不能選。每間商店限 1 次，價格每次 +50 金幣，下次 ${(S.upgradePrice!=null?S.upgradePrice:100+50*(G.shopUpgradeCount||0))+50} 金幣。</p>
+        <div class="item-ic">${icon("hammer")}</div><h4>升級卡牌</h4><p>選一張牌升級：費用大於 0 的牌永久費用 -1（最低 0，只降費、不另外加能力）；0 費與 X 費的牌費用維持不變，改為套用升級版能力（卡名加 +）。已升級的牌不能選。每間商店限 1 次，價格每次 +50 金幣，下次 ${(S.upgradePrice!=null?S.upgradePrice:100+50*(G.shopUpgradeCount||0))+50} 金幣。</p>
         <button class="btn btn-sm ${G.gold>=(S.upgradePrice!=null?S.upgradePrice:100+50*(G.shopUpgradeCount||0))?"btn-gold":""}" ${S.upgraded||G.gold<(S.upgradePrice!=null?S.upgradePrice:100+50*(G.shopUpgradeCount||0))?"disabled":""} onclick="buyShopUpgrade()">${S.upgraded?"已使用":"升級 · "+(S.upgradePrice!=null?S.upgradePrice:100+50*(G.shopUpgradeCount||0))+" 金幣"}</button>
       </div>
     </div></div>
@@ -8739,12 +8739,12 @@ function buyShopUpgrade(){
   const S=G.shop; if(!S||S.upgraded) return;
   const price=S.upgradePrice!=null?S.upgradePrice:100+50*(G.shopUpgradeCount||0);
   if(G.gold<price){ toast("金幣不夠（需要 "+price+" 金幣）"); return; }
-  if(!G.deck.some(canShopUpgrade)){ toast("沒有可升級的牌（已升級的 0 費牌與 X 費牌不能選）"); return; }
+  if(!G.deck.some(canShopUpgrade)){ toast("沒有可升級的牌（已升級的牌不能選）"); return; }
   openDeckPicker("costDown","選擇要升級的牌（"+price+" 金幣）",()=>{
     G.gold-=price; S.upgraded=true; G.shopUpgradeCount=(G.shopUpgradeCount||0)+1;
     G.screen="shop"; render(); toast("卡牌已升級");
   },{confirmPrice:price,confirmTitle:"確認升級這張牌？",confirmLabel:"確認升級",
-     sub:"費用大於 0 的牌永久費用 -1（只降費）；0 費的牌費用維持 0，套用升級版能力。已升級的 0 費牌與 X 費牌不列出。點擊卡牌後會先跳出確認視窗顯示升級後卡面，按確認才扣錢；按取消可以回來重選，不會扣錢。"});
+     sub:"費用大於 0 的牌永久費用 -1（只降費）；0 費與 X 費的牌費用維持不變，套用升級版能力。已升級的牌不列出。點擊卡牌後會先跳出確認視窗顯示升級後卡面，按確認才扣錢；按取消可以回來重選，不會扣錢。"});
 }
 function restHealAmt(){
   let amt=G.act===6?G.maxHp-G.hp:Math.floor(G.maxHp*.3)+(hasRelic("dreamCatcher")?8:0)+(hasRelic("synOrchard")?5:0)+(hasRelic("synFeast")?10:0)+(hasRelic("synSleepFeather")?12:0);
@@ -9619,7 +9619,7 @@ function pickerPick(mode,cardUid){
     (opts.hpCost?`<div class="confirm-price" style="color:#ff9d99">${icon("heart")} 失去 ${hpLoss} 點生命<small>目前生命 ${G.hp} / ${G.maxHp} · 確認後剩 ${G.hp-hpLoss} 點${(hasRelic("tungsten")||hasRelic("synKongoTorii"))?"（少失去 1 點）":""}</small></div>`:"");
   const desc=mode==="costDown"
     ?(shopKind==="ability"
-      ?"上面是升級後的卡面：這張牌原本就是 0 費，費用維持 0，改為套用升級版能力（卡名加 +、效果數值提升）。按確認才扣錢；按取消回到選牌畫面重選，不扣錢。卡面上的黃色關鍵字可以點按看效果。"
+      ?"上面是升級後的卡面：這張牌費用維持不變（0 費維持 0、X 費維持 X），改為套用升級版能力（卡名加 +、效果數值提升）。按確認才扣錢；按取消回到選牌畫面重選，不扣錢。卡面上的黃色關鍵字可以點按看效果。"
       :"上面是降費後的卡面：費用 "+cardCost(inst)+" → "+cardCost(preview)+"，永久生效（最低 0）。這次只降費、不另外加能力。按確認才扣錢；按取消回到選牌畫面重選，不扣錢。卡面上的黃色關鍵字可以點按看效果。")
     :price!=null
     ?"按確認才會扣錢並把這張牌從牌組移除；按取消回到選牌畫面重選，不扣錢。卡面上的黃色關鍵字可以點按看效果。"
