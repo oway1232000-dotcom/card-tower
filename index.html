@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.6.18">
-<!-- GAME_VERSION="2.6.18" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.19">
+<!-- GAME_VERSION="2.6.19" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2522,9 +2522,13 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.6.18";
+const GAME_VERSION="2.6.19";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
+  {version:"2.6.19",date:"2026-12-31",title:"跨年改版提前：煙火後 00:01 就提示更新",notes:[
+    "跨年時間調整：12/31 24:00 煙火照常施放，改版更新提示由原本煙火後 00:05 提前到 00:01（依你裝置的本地時間），主畫面倒數文字同步更新",
+    "存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.6.18",date:"2026-12-31",title:"存檔碼大幅縮短：跨裝置複製不再被截斷",notes:[
     "存檔碼改用壓縮編碼，長度縮短到原本的約八分之一（新碼以 SPIRE2. 開頭），用聊天軟體傳到另一台裝置也不容易被截斷或拆段；舊版 SPIRE1. 存檔碼照常可以匯入",
     "匯入更寬容：整段文字連同存檔碼一起貼上、碼裡混入換行或空白、全形標點或開頭大小寫不同，都能自動辨認出存檔碼",
@@ -3815,6 +3819,8 @@ const EN={
 "匯出存檔碼":"Export Save Code","下面這串碼包含：":"This code contains:",
 "目前還沒有進度、解鎖或排行榜紀錄，這串碼是空的——先爬一局再來匯出吧。":"You have no progress, unlocks, or leaderboard records yet, so this code is empty — climb a run first, then export.",
 "你的存檔碼":"Your save code","複製存檔碼":"Copy Save Code","匯入存檔碼":"Import Save Code",
+"跨年改版提前：煙火後 00:01 就提示更新":"New Year Update Moved Up: Update Prompt at 00:01 After the Fireworks",
+"跨年時間調整：12/31 24:00 煙火照常施放，改版更新提示由原本煙火後 00:05 提前到 00:01（依你裝置的本地時間），主畫面倒數文字同步更新":"New Year timing change: fireworks still go off at Dec 31, 24:00, and the update prompt moves up from 00:05 to 00:01 after the fireworks (your device's local time). The home-screen countdown text is updated to match.",
 "存檔碼大幅縮短：跨裝置複製不再被截斷":"Save Codes Are Much Shorter: No More Truncation When Copying Across Devices",
 "存檔碼改用壓縮編碼，長度縮短到原本的約八分之一（新碼以 SPIRE2. 開頭），用聊天軟體傳到另一台裝置也不容易被截斷或拆段；舊版 SPIRE1. 存檔碼照常可以匯入":"Save codes now use compressed encoding, about one eighth of their former length (new codes start with SPIRE2.), so sending one to another device through a chat app is far less likely to truncate or split it. Old SPIRE1. save codes still import as before.",
 "匯入更寬容：整段文字連同存檔碼一起貼上、碼裡混入換行或空白、全形標點或開頭大小寫不同，都能自動辨認出存檔碼":"Importing is more forgiving: paste the code together with surrounding text, or with line breaks, spaces, full-width punctuation, or a differently-cased prefix mixed in, and the save code is still recognized automatically.",
@@ -15079,10 +15085,10 @@ Object.assign(EN,{
 
 /* ===== v58/v59 跨年活動：主畫面下雪 + 12/31 改版倒數 + 煙火 =====
    依玩家自己時區（裝置本地時間）：本地 2026-12-31 24:00 = 2027-01-01 00:00 放煙火，
-   本地 00:05 起橫幅改為改版提示並自動做一次更新檢查；不同時區倒數時間不一樣。
+   本地 00:01 起橫幅改為改版提示並自動做一次更新檢查；不同時區倒數時間不一樣。
    活動到本地 2027-01-08 00:00 結束。只在主畫面顯示；reduced-motion 停用雪/煙火。 */
 const NY_TARGET=new Date(2027,0,1,0,0,0,0).getTime();   /* 玩家本地 2027-01-01 00:00 */
-const NY_UPDATE_AT=NY_TARGET+5*60*1000;                 /* 本地 00:05 改版提示/更新檢查 */
+const NY_UPDATE_AT=NY_TARGET+1*60*1000;                 /* 本地 00:01 改版提示/更新檢查（v2.6.19 由 00:05 提前） */
 const NY_END=new Date(2027,0,8,0,0,0,0).getTime();      /* 玩家本地 2027-01-08 00:00 結束 */
 let nyOffset=0;                                      /* 測試模擬用時間偏移 */
 function nyNow(){ return Date.now()+nyOffset; }
@@ -15104,16 +15110,16 @@ function nyBannerHTML(){
   if(ph==="countdown"){
     const main=LANG==="en"?"❄️ <b>Dec 31 Update Countdown</b> · starts in"
       :LANG==="zh-CN"?"❄️ <b>12/31 改版倒数</b> · 还剩":"❄️ <b>12/31 改版倒數</b> · 還剩";
-    const sub=LANG==="en"?"Your local time Dec 31, 24:00 — fireworks at your midnight, update prompt at 00:05"
-      :LANG==="zh-CN"?"依你的时区 12/31 24:00 改版 · 跨年烟火后 00:05 提示更新"
-      :"依你的時區 12/31 24:00 改版 · 跨年煙火後 00:05 提示更新";
+    const sub=LANG==="en"?"Your local time Dec 31, 24:00 — fireworks at your midnight, update prompt at 00:01"
+      :LANG==="zh-CN"?"依你的时区 12/31 24:00 改版 · 跨年烟火后 00:01 提示更新"
+      :"依你的時區 12/31 24:00 改版 · 跨年煙火後 00:01 提示更新";
     return `<div class="ny-countdown" role="status"><span class="ny-main">${main} <span id="ny-cd-time">${nyRemainText()}</span></span><span class="ny-sub">${sub}</span></div>`;
   }
   if(ph==="fireworks"){
     const main=LANG==="en"?"🎆 <b>Happy New Year!</b> The update is almost here"
       :LANG==="zh-CN"?"🎆 <b>新年快乐！</b>改版即将上线":"🎆 <b>新年快樂！</b>改版即將上線";
-    const sub=LANG==="en"?"Update prompt at 00:05 (your local time)"
-      :LANG==="zh-CN"?"你的时区 00:05 提示更新":"你的時區 00:05 提示更新";
+    const sub=LANG==="en"?"Update prompt at 00:01 (your local time)"
+      :LANG==="zh-CN"?"你的时区 00:01 提示更新":"你的時區 00:01 提示更新";
     return `<div class="ny-countdown ny-live" role="status"><span class="ny-main">${main}</span><span class="ny-sub">${sub}</span></div>`;
   }
   const main=LANG==="en"?"🎉 <b>The update is live!</b>"
