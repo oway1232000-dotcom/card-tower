@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.7.0">
-<!-- GAME_VERSION="2.7.0" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.7.1">
+<!-- GAME_VERSION="2.7.1" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2360,14 +2360,16 @@ body.tut-on .player-portrait.skel-on{width:96px;height:118px}
 #ny-boom-canvas{position:fixed;inset:0;z-index:9001;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#ny-red-btn{animation:none}}
 body.ny-lobby{background:
-  radial-gradient(2px 2px at 12% 18%,rgba(255,255,255,.9),transparent 60%),
-  radial-gradient(1.6px 1.6px at 78% 12%,rgba(255,255,255,.8),transparent 60%),
-  radial-gradient(2px 2px at 88% 34%,rgba(255,240,200,.85),transparent 60%),
-  radial-gradient(1.5px 1.5px at 30% 8%,rgba(255,255,255,.75),transparent 60%),
-  radial-gradient(90px 90px at 82% 16%,rgba(245,214,123,.28),transparent 70%),
-  radial-gradient(120px 120px at 14% 26%,rgba(232,72,108,.20),transparent 70%),
-  radial-gradient(100px 100px at 62% 6%,rgba(90,167,232,.22),transparent 70%),
-  linear-gradient(180deg,#070b1e 0%,#0d1430 42%,#131a3a 72%,#0b0d14 100%)}
+  linear-gradient(180deg,rgba(5,8,20,.30) 0%,rgba(5,8,20,.46) 46%,rgba(4,6,14,.80) 100%),
+  url("assets/lobby-bg.webp") center 30%/cover no-repeat fixed,
+  linear-gradient(180deg,#070b1e,#0b0d14)}
+body.ny-lobby .hero p{color:#dbe4f7;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+body.ny-lobby .hero .kicker{text-shadow:0 2px 10px rgba(0,0,0,.9)}
+body.ny-lobby .journey-badge{background:rgba(8,10,24,.72)}
+body.ny-lobby .version-line,body.ny-lobby .lang-btn{background:rgba(8,10,24,.66)}
+body.ny-lobby .mode-btn small,body.ny-lobby .save-slots-head p,body.ny-lobby .save-slot p{color:#c7d2ea}
+body.ny-lobby .lang-btn.sel{color:#ffd76a;border-color:rgba(245,214,123,.8)}
+body.ny-lobby .mode-btn span{text-shadow:0 2px 8px rgba(0,0,0,.85)}
 body.ny-lobby .hero h1{color:#ffe9a8;text-shadow:0 0 30px rgba(227,179,65,.55),0 4px 18px rgba(0,0,0,.8)}
 body.ny-lobby .mode-btn,body.ny-lobby .continue-card,body.ny-lobby .save-slot-card{
   background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.045));
@@ -2725,9 +2727,15 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.7.0";
+const GAME_VERSION="2.7.1";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
+  {version:"2.7.1",date:"2027-01-01",title:"大廳修正：新大廳背景預設顯示，移除簽到彈窗與跨年倒數",notes:[
+    "新大廳背景改為預設顯示：雪夜煙火大廳背景圖正式進駐主畫面，不論是否按過紅按鈕、是不是舊存檔，開啟遊戲就看得到",
+    "每日簽到徹底移除：不再自動跳出簽到／轉盤彈窗，每日獎勵只保留大廳裡的「每日轉盤」，想轉再自己進大廳轉",
+    "跨年倒數橫幅與最後 10 秒大字倒數移除，煙火活動結束，主畫面恢復清爽（雪景大廳保留）",
+    "存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.7.0",date:"2027-01-01",title:"跨年大改版：吟遊詩人與舞孃登場，新大廳揭幕",notes:[
     "新職業「吟遊詩人」與「舞孃」正式登場：大廳商店各 2000 大廳金幣永久解鎖，選角畫面用滑動切換器互換。詩人靠樂章疊層、歌牌效果等於基礎值＋樂章；舞孃靠舞步疊層，還能魅惑敵人改打同伴。兩人各有起始牌組、起始遺物與專屬卡池，獎勵、商店與無盡選卡照常混搭（未解鎖不出現）",
     "主畫面大廳換新裝：雪夜煙火背景與玻璃入口卡，跨年後第一次開啟還有小驚喜",
@@ -3191,6 +3199,10 @@ function langSwitchHTML(){
 }
 const EN={
 "開局自己選10張起始卡，所有職業＋無色自由混搭，五章一輪無限循環":"Pick your own 10 starting cards; all classes plus Colorless freely mixed; five acts loop endlessly",
+"大廳修正：新大廳背景預設顯示，移除簽到彈窗與跨年倒數":"Lobby Fix: New Lobby Backdrop by Default, Sign-In Popup and Countdown Removed",
+"新大廳背景改為預設顯示：雪夜煙火大廳背景圖正式進駐主畫面，不論是否按過紅按鈕、是不是舊存檔，開啟遊戲就看得到":"The new lobby backdrop is now shown by default: the snowy fireworks lobby artwork lives on the main screen whether or not you pressed the red button, and whether your save is old or new.",
+"每日簽到徹底移除：不再自動跳出簽到／轉盤彈窗，每日獎勵只保留大廳裡的「每日轉盤」，想轉再自己進大廳轉":"Daily Sign-In is fully removed: no sign-in or wheel popup appears automatically anymore. The daily reward is now only the Daily Wheel inside the Lobby — spin it when you feel like it.",
+"跨年倒數橫幅與最後 10 秒大字倒數移除，煙火活動結束，主畫面恢復清爽（雪景大廳保留）":"The New Year countdown banner and the final-10-seconds big countdown are removed and the fireworks event has ended, so the main screen is clean again (the snowy lobby stays).",
 "跨年大改版：吟遊詩人與舞孃登場，新大廳揭幕":"New Year Major Update: Bard and Dancer Arrive, New Lobby Unveiled",
 "新職業「吟遊詩人」與「舞孃」正式登場：大廳商店各 2000 大廳金幣永久解鎖，選角畫面用滑動切換器互換。詩人靠樂章疊層、歌牌效果等於基礎值＋樂章；舞孃靠舞步疊層，還能魅惑敵人改打同伴。兩人各有起始牌組、起始遺物與專屬卡池，獎勵、商店與無盡選卡照常混搭（未解鎖不出現）":"New classes Bard and Dancer officially arrive: 2000 Lobby Coins each in the Lobby Shop, unlocked permanently, swapped via the slider on class select. The Bard builds Movement and his songs equal base + Movement; the Dancer builds Dance Steps and can Charm enemies into hitting their allies. Each has their own starting deck, starting relic and card pool, mixing into rewards, shops and Endless drafting as usual (never appearing before unlocking).",
 "主畫面大廳換新裝：雪夜煙火背景與玻璃入口卡，跨年後第一次開啟還有小驚喜":"The main-screen lobby gets a new look: a snowy fireworks night backdrop with glass entry cards, plus a little surprise the first time you open the game after New Year.",
@@ -15485,7 +15497,8 @@ function spinWheel(){
   },reduced?350:4350);
 }
 function maybeAutoSignin(){
-  if(typeof nyLobbyPending==="function"&&nyLobbyPending())return; /* 紅按鈕優先，轉盤等揭幕後 */
+  return; /* v2.7.1 每日簽到移除：不再自動彈窗，每日轉盤只在大廳手動開啟 */
+  if(typeof nyLobbyPending==="function"&&nyLobbyPending())return;
   if(typeof G!=="undefined"&&G)return;
   const st=v2WheelState();if(st.spunToday)return;
   const m=v2Meta();if(m.signin.popped===st.today)return;
@@ -19783,7 +19796,7 @@ function nyLobbyPending(){
   try{ return nyNow()>=NY_UPDATE_AT&&!v2Meta().nyLobbyPressed; }catch(e){ return false; }
 }
 function nyLobbyApplyClass(){
-  try{ if(v2Meta().nyLobbyPressed) document.body.classList.add("ny-lobby"); }catch(e){}
+  document.body.classList.add("ny-lobby"); /* v2.7.1 新大廳預設顯示，不被紅按鈕/舊存檔狀態擋 */
 }
 function nyLobbyShow(){
   if(nyLobbyOverlayShown||nyLobbyBooming||!nyLobbyPending()) return;
@@ -19888,6 +19901,7 @@ function nyRemainText(){
   return d+"天 "+nyPad(h)+"時 "+nyPad(m)+"分 "+nyPad(sec)+"秒";
 }
 function nyBannerHTML(){
+  return ""; /* v2.7.1 跨年倒數橫幅移除，煙火活動結束 */
   const ph=nyPhase();
   if(ph==="ended") return "";
   if(ph==="countdown"){
@@ -19988,7 +20002,7 @@ function nyFrame(t){
   });
   ctx.globalAlpha=1;
   /* 煙火 */
-  const firing=nyPhase()==="fireworks"||Date.now()<nyFireUntil;
+  const firing=Date.now()<nyFireUntil; /* v2.7.1 煙火活動結束，不再自動施放 */
   if(firing&&t>nyNextLaunch){ nyNextLaunch=t+420+Math.random()*650; nyLaunch(); }
   nyRockets=nyRockets.filter(r=>{
     r.y+=r.vy*dt/16.7;
@@ -20009,7 +20023,7 @@ function nyFrame(t){
 function nyBigCountUpdate(){
   let el=document.getElementById("ny-big-count");
   const remain=NY_TARGET-nyNow();
-  const show=nyOnHome()&&remain>0&&remain<=10000;
+  const show=false; /* v2.7.1 大字倒數移除 */
   if(!show){ if(el) el.style.display="none"; nyBigShown=0; return; }
   const sec=Math.ceil(remain/1000);
   if(!el){
