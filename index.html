@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.7.1">
-<!-- GAME_VERSION="2.7.1" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.7.2">
+<!-- GAME_VERSION="2.7.2" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2206,6 +2206,29 @@ body.tut-on .player-portrait.skel-on{width:96px;height:118px}
 .bd-love-fog1{top:50dvh}.bd-love-fog2{top:62dvh;opacity:.75;animation-duration:23s;animation-direction:alternate-reverse}
 .bd-love-petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
 .bd-love-petals i{position:absolute;top:-4%;width:7px;height:5px;border-radius:80% 0 80% 0;background:rgba(255,183,205,.75);animation:bd-love-petalFall linear infinite}
+.bd-love-heat{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s ease;background:radial-gradient(ellipse 70% 55% at 50% 42%,rgba(255,70,110,.28),rgba(160,20,60,.12) 55%,transparent 78%)}
+.bd-love-heat.on{opacity:1;animation:bdLoveHeatPulse 1.15s ease-in-out infinite}
+@keyframes bdLoveHeatPulse{0%,100%{filter:brightness(1)}18%{filter:brightness(1.35)}36%{filter:brightness(1.05)}52%{filter:brightness(1.28)}}
+.bd-love-kissfx{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
+.bd-love-kissfx .heart{position:absolute;bottom:38dvh;color:#ff7aa5;text-shadow:0 0 14px rgba(255,90,140,.9);animation:bdLoveHeartRise 2.2s ease-out both}
+@keyframes bdLoveHeartRise{0%{transform:translateY(0) scale(.6);opacity:0}18%{opacity:1}100%{transform:translateY(-34dvh) translateX(var(--dx,0)) scale(1.25) rotate(var(--rot,0deg));opacity:0}}
+.bd-love-kissfx .lip{position:absolute;left:50%;top:26dvh;transform:translate(-50%,-50%) rotate(-14deg) scale(2.6);font-size:54px;opacity:0;animation:bdLoveLip 2.4s ease both;filter:drop-shadow(0 0 18px rgba(255,80,130,.8))}
+@keyframes bdLoveLip{0%{opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(2.6)}16%{opacity:.95;transform:translate(-50%,-50%) rotate(-14deg) scale(1)}70%{opacity:.9}100%{opacity:0;transform:translate(-50%,-56%) rotate(-14deg) scale(1.02)}}
+.bd-love-kissfx .ring{position:absolute;left:50%;top:26dvh;width:60px;height:60px;margin:-30px;border:2px solid rgba(255,150,185,.85);border-radius:50%;animation:bdLoveRing 1.6s ease-out both}
+@keyframes bdLoveRing{0%{transform:scale(.4);opacity:.95}100%{transform:scale(4.2);opacity:0}}
+#bd-love.bd-love-sway{animation:bdLoveSway 2.4s ease-in-out infinite;transform-origin:50% 62%}
+@keyframes bdLoveSway{0%,100%{transform:rotate(-.55deg) scale(1.04)}33%{transform:rotate(.15deg) scale(1.04) translateY(-.4dvh)}66%{transform:rotate(.55deg) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){#bd-love.bd-love-sway{animation:none}.bd-love-heat.on{animation:none}}
+.bd-love-savebtn{appearance:none;border:1px solid rgba(255,217,228,.55);background:rgba(10,12,36,.62);color:#ffe3ee;border-radius:999px;padding:6px 13px;font-size:13.5px;cursor:pointer;backdrop-filter:blur(3px)}
+.bd-love-topbar .bd-love-savebtn{margin-left:auto}
+.bd-love-saves{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(4,4,18,.72);backdrop-filter:blur(4px);padding:20px}
+.bd-love-slot{width:min(420px,92vw);border:1.5px solid rgba(255,180,205,.5);border-radius:14px;background:rgba(16,14,42,.92);padding:13px 15px;color:#f3e9ff}
+.bd-love-slot h4{margin:0 0 4px;font-size:15px;color:#ffd9e4}
+.bd-love-slot p{margin:0 0 9px;font-size:13px;color:#cdbfe8;line-height:1.55}
+.bd-love-slot .row{display:flex;gap:8px;flex-wrap:wrap}
+.bd-love-slot button{appearance:none;border:1px solid rgba(255,217,228,.55);background:rgba(90,40,80,.55);color:#ffeef5;border-radius:999px;padding:6px 14px;font-size:13.5px;cursor:pointer}
+.bd-love-slot button:disabled{opacity:.38;cursor:default}
+.bd-love-slot button.warn{background:rgba(170,40,70,.75)}
 .bd-love-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(4,6,20,.55));pointer-events:none;z-index:2}
 @keyframes bd-love-sceneFar{from{transform:scale(1.06) translate(6px,0)}to{transform:scale(1.06) translate(-6px,-4px)}}
 @keyframes bd-love-sceneMid{from{transform:scale(1.05) translate(-10px,2px)}to{transform:scale(1.05) translate(10px,-3px)}}
@@ -2218,7 +2241,7 @@ body.tut-on .player-portrait.skel-on{width:96px;height:118px}
 
 
 /* v43 日式VN：立繪固定站立（無入場動畫）、底部對話框名字牌、選項正中間畫面放暗 */
-.bd-love-img{z-index:1;animation:none;position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:71dvh;max-width:none;object-fit:contain;object-position:bottom center;-webkit-mask-image:none;mask-image:none;filter:drop-shadow(0 10px 28px rgba(0,0,0,.55))}
+.bd-love-img{z-index:1;animation:none;position:absolute;bottom:5dvh;transition:opacity .45s ease,transform .8s ease,filter .6s ease;left:50%;transform:translateX(-50%);height:71dvh;max-width:none;object-fit:contain;object-position:bottom center;-webkit-mask-image:none;mask-image:none;filter:drop-shadow(0 10px 28px rgba(0,0,0,.55))}
 .bd-love-ui{position:absolute;inset:0;z-index:6}
 .bd-love-topbar{position:absolute;z-index:5;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 .bd-love-chapter{font-size:12.5px;letter-spacing:.18em;color:#e8ddff;background:rgba(10,12,36,.45);border:1px solid rgba(255,190,210,.35);border-radius:999px;padding:5px 12px;backdrop-filter:blur(4px)}
@@ -2244,7 +2267,7 @@ body.tut-on .player-portrait.skel-on{width:96px;height:118px}
 .bd-love-night-moon{font-size:30px}
 .bd-love-night-card h2{margin:0;font-size:30px;letter-spacing:.3em;padding-left:.3em;font-weight:600}
 .bd-love-night-card p{margin:0;color:#ffd9e4;letter-spacing:.25em;font-size:14px}
-@media (max-width:520px){.bd-love-img{height:71dvh;bottom:0}}
+@media (max-width:520px){.bd-love-img{height:71dvh;bottom:5dvh}}
 @media(prefers-reduced-motion:reduce){.bd-love-next-ind{animation:none!important}}
 
 /* 舞孃×狼人戀愛事件格：桔紅色標示（標籤仍只寫「事件」，比照狼人銀藍格） */
@@ -2727,9 +2750,15 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.7.1";
+const GAME_VERSION="2.7.2";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
+  {version:"2.7.2",date:"2027-01-01",title:"月下共舞更新：表情立繪、親吻特效與存讀檔",notes:[
+    "舞孃的月下共舞換上最新版：狼人會害羞臉紅、耳尖發燙，也會呼吸急促、閉上眼睛，表情跟著劇情走",
+    "親吻的瞬間有愛心、唇印與心跳特效；共舞的時候，整個畫面會跟著華爾滋輕輕搖晃",
+    "劇情右上角新增存讀檔：三個快速存檔格，隨時存、隨時讀，不用一次把好感刷滿",
+    "劇情台詞與演出全面更新，存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.7.1",date:"2027-01-01",title:"大廳修正：新大廳背景預設顯示，移除簽到彈窗與跨年倒數",notes:[
     "新大廳背景改為預設顯示：雪夜煙火大廳背景圖正式進駐主畫面，不論是否按過紅按鈕、是不是舊存檔，開啟遊戲就看得到",
     "每日簽到徹底移除：不再自動跳出簽到／轉盤彈窗，每日獎勵只保留大廳裡的「每日轉盤」，想轉再自己進大廳轉",
@@ -3199,6 +3228,11 @@ function langSwitchHTML(){
 }
 const EN={
 "開局自己選10張起始卡，所有職業＋無色自由混搭，五章一輪無限循環":"Pick your own 10 starting cards; all classes plus Colorless freely mixed; five acts loop endlessly",
+"月下共舞更新：表情立繪、親吻特效與存讀檔":"Dancing Under the Moon Update: Expression Portraits, Kiss Effects and Save Slots",
+"舞孃的月下共舞換上最新版：狼人會害羞臉紅、耳尖發燙，也會呼吸急促、閉上眼睛，表情跟著劇情走":"The Dancer's Dancing Under the Moon is now the latest version: the werewolf blushes, his ears burn, his breathing quickens and his eyes close — his expression follows the story.",
+"親吻的瞬間有愛心、唇印與心跳特效；共舞的時候，整個畫面會跟著華爾滋輕輕搖晃":"Kisses now come with hearts, a lipstick mark and a heartbeat; while you dance together, the whole screen sways gently in waltz time.",
+"劇情右上角新增存讀檔：三個快速存檔格，隨時存、隨時讀，不用一次把好感刷滿":"Save slots added at the top-right of the story: three quick slots to save and load anytime — no need to max affection in one run.",
+"劇情台詞與演出全面更新，存檔相容，舊存檔照常接著玩":"Story lines and presentation fully updated. Saves remain compatible.",
 "大廳修正：新大廳背景預設顯示，移除簽到彈窗與跨年倒數":"Lobby Fix: New Lobby Backdrop by Default, Sign-In Popup and Countdown Removed",
 "新大廳背景改為預設顯示：雪夜煙火大廳背景圖正式進駐主畫面，不論是否按過紅按鈕、是不是舊存檔，開啟遊戲就看得到":"The new lobby backdrop is now shown by default: the snowy fireworks lobby artwork lives on the main screen whether or not you pressed the red button, and whether your save is old or new.",
 "每日簽到徹底移除：不再自動跳出簽到／轉盤彈窗，每日獎勵只保留大廳裡的「每日轉盤」，想轉再自己進大廳轉":"Daily Sign-In is fully removed: no sign-in or wheel popup appears automatically anymore. The daily reward is now only the Daily Wheel inside the Lobby — spin it when you feel like it.",
@@ -16657,6 +16691,7 @@ const BD_LOVE_ENCOUNTERS=["第一夜 · 相遇", "第二夜 · 邀舞", "第三�
 const BD_LOVE_ACTS=[{"enc": 0, "title": "第一幕 · 月下相遇", "lines": [["旁白", "塔的這一層沒有怪物。只有廢墟、圓月，和你腳踝上那顆銀鈴——每走一步，都像在替誰數著心跳。"], ["旁白", "斷牆上坐著一個男人。銀藍色的尾巴垂在身側，你才走近一步，他的耳朵就豎起來，目光從你的臉，一寸一寸滑到你的腰，又慌忙收回去。"], ["狼人", "……別、別再靠近了。今晚月亮太圓，我怕我忍不住……會想把妳留下來。"], ["舞孃", "留下來做什麼？你倒是說清楚呀。"], ["旁白", "他的喉結重重滾了一下，別開臉，耳尖紅得藏不住，爪子在牆沿抓出淺淺的痕。"]], "choices": [{"label": "什麼也不說，在月光下為他跳一支只給他看的舞", "heart": 0.5, "reactionSegs": [["旁白", "銀鈴輕響，裙擺旋開。你每轉一圈，都感覺得到他的目光追著你——追著你的腰線、你的腳踝，一寸也不肯放。"], ["旁白", "最後一步，你停在他面前，近得呼吸交纏。你的胸口還在起伏，他卻已經屏住呼吸，像怕驚動什麼。"], ["狼人", "……再、再跳一次。只跳給我看的那種。別人……不准看。"]]}, {"label": "「好，我站遠一點。你慢慢說。」", "heart": -0.5, "reactionSegs": [["旁白", "你真的退到牆邊，留給他一整片月光。他的耳朵慢慢垂下來，尾巴也不搖了。"], ["狼人", "……我說別靠近，妳就真的不靠近啊。"], ["旁白", "他盯著你們之間的空地，像那段距離，比爪子還傷人。"]]}, {"label": "在他身邊坐下，裙擺輕輕擦過他的手背", "heart": 1, "reactionSegs": [["旁白", "你坐得不遠不近，裙擺掃過他的手背，膝蓋幾乎貼上他的腿。他整個人僵住，連尾巴都不敢動，呼吸卻亂了。"], ["旁白", "過了很久，他的尾巴悄悄繞過來，尾巴尖沿著你的腳踝緩緩纏上，像怕你走，又像在試探你會不會躲。"], ["狼人", "……就、就坐這裡。月亮落下之前，不准走。……求妳。"]]}]}, {"enc": 0, "title": "第二幕 · 銀鈴與爪子", "lines": [["旁白", "月亮爬到最高處。他的肩膀繃緊，呼吸粗重得像在壓抑什麼，衣料被撐開的聲音裡，他在你眼前變成了狼的模樣——高大、滾燙、危險。"], ["狼人", "看、看見了吧。這就是我。妳現在走……還來得及。"], ["舞孃", "走？我還沒看夠呢。你低下頭，讓我看清楚。"], ["旁白", "他真的低下了頭。鼻尖停在你的頸側，熱氣一下一下拂過你的皮膚，你的心跳漏了一拍，他聽得清清楚楚。"]], "choices": [{"label": "伸手摸摸他的耳朵：「乖，爪子收起來。」", "heart": 0.5, "reactionSegs": [["舞孃", "我沒有武器。你也把爪子收起來，好不好？"], ["旁白", "指尖碰到耳尖，他渾身一顫，喉嚨裡溢出一聲壓抑的嗚咽，爪子一根一根收回去，尾巴卻纏上了你的手腕。"], ["狼人", "……我、我不是狗。……但妳可以再摸一下。就一下。"]]}, {"label": "解下腳踝的銀鈴，親手繫在他的爪子上", "heart": 1, "reactionSegs": [["舞孃", "送你。月圓的時候聽見鈴聲，就想起我。想起今晚。"], ["旁白", "你握住他的爪子繫鈴鐺。他的掌心燙得驚人，乖得一動不敢動，只有呼吸越來越重，尾巴搖個不停。"], ["狼人", "……我、我會弄丟的。"], ["舞孃", "那我就再繫一次。繫到你身上全是我的味道為止。"]]}, {"label": "別開眼睛：「你先冷靜下來，我不看。」", "heart": -0.5, "reactionSegs": [["旁白", "你別開眼睛，說等他冷靜。他的呼吸一下子停住，爪子在地上抓出深痕。"], ["狼人", "……不用等了。妳不想看，就走吧。"]]}]}, {"enc": 1, "title": "第三幕 · 邀舞", "lines": [["旁白", "又是一個月圓夜。你還沒走近，斷牆上的他已經站起來，尾巴搖得藏都藏不住，眼睛亮得像等了一整個月。"], ["旁白", "他爪子上繫著你那顆銀鈴，聽見你的腳步，慌忙把爪子藏到身後，鈴聲卻先出賣了他。"], ["舞孃", "藏什麼？鈴聲都響了。你是不是每天都在想我？想我什麼？"], ["狼人", "……沒、沒有。才沒有。……今晚，妳來做什麼？"], ["旁白", "你朝他伸出手，指尖停在他胸前，隔著毛皮，都能感覺到他的心跳快得失控。"]], "choices": [{"label": "笑他：「大野狼也會怕跳舞？」", "heart": 0.5, "reactionSegs": [["狼人", "誰、誰怕了！"], ["旁白", "他猛地站起來，尾巴炸成一團，又心虛地慢慢坐回去，眼睛一直瞟你，瞟你的唇，又趕快移開。"], ["狼人", "……跳就跳。踩到妳，不准哭。"]]}, {"label": "替他鬆開項圈，指尖擦過他的脖子", "heart": -0.5, "reactionSegs": [["旁白", "你的指尖才碰到項圈，他整個人彈開，爪子護住脖子，呼吸亂得不成樣子。"], ["狼人", "別碰那個！……對、對不起。我不是兇妳。那個……不行。"], ["旁白", "他退到牆邊，耳朵垂著，卻還偷偷看你有沒有生氣。"]]}, {"label": "牽起他的爪子：「今晚，陪我跳一支舞。」", "heart": 1, "reactionSegs": [["狼人", "我、我不會跳。踩到妳，可別哭。"], ["旁白", "他的爪子燙得驚人，小心翼翼收著指甲，只敢用掌心托著你的手，拇指卻忍不住在你的手背上輕輕摩挲。"], ["舞孃", "手給我，腰也給我。今晚你歸我帶——不准躲。"]]}]}, {"enc": 1, "title": "第四幕 · 共舞", "lines": [["旁白", "他笨拙地跟著你的步伐，爪子扶在你腰上，力道輕得像怕把你捏碎，掌心的熱卻隔著衣料，一點一點燙進來。"], ["舞孃", "放鬆。抱緊一點，我不會碎。"], ["狼人", "……妳、妳說的。後悔……也來不及了。"], ["旁白", "他收緊手臂，你被帶進他懷裡，臉頰貼上溫熱的毛皮，聽見他胸腔裡擂鼓一樣的心跳，和他壓抑著的喘息。"], ["旁白", "月光把兩個人的影子拉得很長，疊在一起，親密得不像話，分不出誰是誰。"]], "choices": [{"label": "「你的尾巴出賣你了。」", "heart": 0.5, "reactionSegs": [["旁白", "他猛地回頭，臉一路紅到耳尖，一把抱住自己的尾巴，卻忘了還抱著你。"], ["狼人", "這、這不算！它自己動的！"], ["舞孃", "好，它自己動的。那你的手呢？在我的腰上，也自己動的？"], ["旁白", "他僵住，扶在你腰上的爪子燙得像火，卻怎麼也捨不得拿開，反而收得更緊了一點。"]]}, {"label": "把臉埋進他懷裡，偷偷笑", "heart": 1, "reactionSegs": [["旁白", "你把笑藏進他的毛皮裡，唇幾乎貼上他的胸口。他的尾巴搖得更歡，胸腔震得你耳朵發麻。"], ["狼人", "……妳、妳在笑什麼？心跳都傳過來了。好快。"], ["舞孃", "沒什麼。你的懷裡，太暖了。暖得我不想出去。"]]}, {"label": "故意踩錯一步，跌進他懷裡", "heart": -0.5, "reactionSegs": [["旁白", "你故意踩錯一步，往他懷裡跌。他一把抱住你，臉色卻白了，爪子在你背後發抖。"], ["狼人", "……妳有沒有扭到？說話。……不准拿受傷開玩笑。"]]}]}, {"enc": 2, "title": "第五幕 · 傷口", "lines": [["旁白", "第三個月圓夜，你到的時候，他正靠著斷牆，呼吸很淺，卻在聞到你的氣味時，尾巴先搖了起來，眼睛一下子亮了。"], ["旁白", "他的肩膀有一道新傷，血把銀藍色的毛黏成一綹一綹，胸口起伏得又急又重。"], ["舞孃", "你受傷了。誰打的？過來，讓我看。"], ["狼人", "獵人。……小、小傷，死不了。妳別碰，會髒了妳的手。"], ["旁白", "他把傷口往陰影裡藏，眼睛卻一直追著你，像怕你嫌棄他，又像怕你轉身就走。"]], "choices": [{"label": "坐在他身邊，讓他靠著你等止血", "heart": 0.5, "reactionSegs": [["旁白", "你坐在他身邊，哼起很慢的歌。他猶豫了很久，終於把頭靠上你的肩膀，鼻尖埋進你的髮間，重量一點一點壓過來。"], ["旁白", "他的呼吸隨著歌聲平穩下來，尾巴悄悄纏上你的腳踝，銀鈴輕輕響了一聲，像一句沒說出口的話。"], ["狼人", "……這首歌，叫什麼？"], ["舞孃", "還沒取名字。等你傷好了，陪我跳完，我再告訴你。"]]}, {"label": "「誰傷的你？我去找他算帳。」", "heart": -0.5, "reactionSegs": [["狼人", "不、不用。妳受傷，我……我會瘋的。真的會。"], ["旁白", "他抓住你的裙角，又像被燙到一樣趕快鬆開，耳朵垂得低低的。"]]}, {"label": "撕下裙擺，貼著他替他包紮", "heart": 1, "reactionSegs": [["旁白", "你撕下一條紅色裙擺，貼著他繞過肩膀打結。布條繞過胸口時，你的手背擦過他的毛皮，他呼吸一滯，爪子扶住你的腰，忘了鬆開。"], ["狼人", "妳的裙子……都、都撕短了。"], ["舞孃", "裙子再縫就好。你只有一個，不准再受傷。"], ["旁白", "他低著頭，鼻尖輕輕蹭過你的手腕，一路蹭到掌心，像在道謝，又像在撒嬌討更多。"]]}]}, {"enc": 2, "title": "第六幕 · 項圈與名字", "lines": [["旁白", "傷口止血了。他摸著脖子上的項圈，望著快要沉下去的月亮，爪子無意識地勾著你的裙角，一下一下，像捨不得放。"], ["狼人", "這東西，是別人給我戴的。戴上之後，我就忘了自己的名字。"], ["舞孃", "那他們叫你什麼？"], ["狼人", "狼。怪物。……還有，喂。"], ["旁白", "他說得很平靜。你伸手覆上他勾著裙角的爪子，指尖扣進他的指縫，他沒有躲，呼吸卻重了。"]], "choices": [{"label": "「名字不重要，我記得你就好。」", "heart": 0.5, "reactionSegs": [["旁白", "他怔怔地看著你，喉結動了動，忽然把額頭抵上你的額頭，鼻尖蹭著鼻尖，呼吸交纏，唇只差一點點。"], ["狼人", "……嗯。那妳要記久一點。記一輩子。……不准忘。"]]}, {"label": "「那我幫你取一個，只屬於我的名字。」", "heart": 1, "reactionSegs": [["舞孃", "月亮先生。只准我這樣叫，聽見沒有？"], ["狼人", "……隨、隨妳。妳取的，我就記著。只記妳取的。"], ["旁白", "他把臉轉向月亮，嘴角卻悄悄彎起來，尾巴纏上你的手腕，纏得緊緊的，像圈住自己的東西。"]]}, {"label": "「告訴我，是誰這樣對你？」", "heart": -0.5, "reactionSegs": [["旁白", "他的眼神暗下來，爪子無意識地抓緊地面，尾巴從你手腕上鬆開了。"], ["狼人", "……不記得了。也不想記得。妳別問了。"]]}]}, {"enc": 3, "title": "第七幕 · 約定", "lines": [["旁白", "第四個月圓夜，他的傷好了，肩膀上還綁著你那條紅色裙擺，洗得乾乾淨淨，還帶著他身上的味道。"], ["舞孃", "你還留著它？還洗過了？"], ["狼人", "……洗、洗過了。還妳，妳的裙子就完整了。"], ["旁白", "他把布條捧在掌心，疊得整整齊齊，眼睛卻一直看著你的裙擺下緣，喉結滾了一下，耳朵紅透了。"], ["舞孃", "我不要。你留著，下次月圓，綁著它來見我。不准不來。"]], "choices": [{"label": "靠著他的肩膀，看月亮落下", "heart": 0.5, "reactionSegs": [["旁白", "你靠過去的時候，他全身僵硬，連尾巴都不敢動，呼吸卻越來越燙，一下一下落在你的髮間。"], ["旁白", "過了很久，他慢慢放鬆，爪子環住你的肩，把你穩穩圈在懷裡，下巴輕輕蹭著你的頭頂。"], ["狼人", "……妳的頭髮，有鈴鐺的味道。聞了……就睡不著的那種。"]]}, {"label": "「那我把裙子再撕短一點，陪你。」", "heart": -0.5, "reactionSegs": [["舞孃", "那我把裙子再撕短一點，陪你。"], ["旁白", "他猛地抓住你的手腕，耳尖紅透，眼睛卻不敢往下看，呼吸亂得一塌糊塗。"], ["狼人", "不、不准。……妳的裙子，已經夠短了。再撕，我會……睡不著。"]]}, {"label": "教他最後一個舞步：轉圈，轉進他懷裡", "heart": 1, "reactionSegs": [["旁白", "你牽著他的爪子轉圈，裙擺旋開，最後穩穩落進他懷裡，背貼上他的胸口。他抱住你，尾巴搖成了風車，心跳快得驚人。"], ["狼人", "……我、我學會了。下次，我帶妳轉。轉到妳頭暈，只能靠著我。"], ["舞孃", "說好了。不准食言。"]]}]}, {"enc": 3, "title": "第八幕 · 告別", "lines": [["旁白", "天快亮了。晨霧漫上來，他站在霧裡看你，眼睛亮得像捨不得天亮，尾巴在身後不安地掃著。"], ["旁白", "他摘下脖子上的牙齒項鍊，捧在掌心，遞到你面前，爪子微微發抖。"], ["狼人", "拿、拿著。這是我身上，唯一屬於我自己的東西。現在，給妳。"], ["舞孃", "給了我，你就什麼都沒有了。"], ["狼人", "……有妳記得我。就夠了。下次月圓，再跳一次。只跟我跳。……只准跟我。"]], "choices": [{"label": "收下，戴上項鍊", "heart": 0.5, "reactionSegs": [["旁白", "牙齒還帶著他的體溫，貼上你的鎖骨。你戴上的時候，他的目光一直沒離開你的脖子，喉結重重滾了一下。"], ["狼人", "……很、很好看。比戴在我身上好看。像……標記一樣。妳是我的了。"]]}, {"label": "「先替我保管，下次月圓再給我。」", "heart": -0.5, "reactionSegs": [["旁白", "你把項鍊推回去，說下次月圓再給。他捧著項鍊，站在霧裡很久，尾巴垂到地面。"], ["狼人", "……下次月圓，妳真的會來嗎？妳不來，它就一直是我的。很重的。"]]}, {"label": "「你親手幫我戴。」", "heart": 1, "reactionSegs": [["旁白", "他繞到你身後，爪子笨拙地扣著繩結，呼吸落在你的頸側，燙得驚人，你的耳朵先紅了，腿也軟了一瞬。"], ["旁白", "扣了三次才扣好。他退開前，鼻尖沿著你的頸側緩緩蹭過髮梢，停了一息，像偷了一個吻，又像什麼都沒發生。"]]}]}];
 const BD_LOVE_INTERLUDES=[[["旁白", "天亮了。他站起身往晨霧裡退去，尾巴在霧裡搖了搖，像在道別，又像在勾你跟上。"], ["狼人", "下、下個月圓……妳還會來嗎？不來，我就去找妳。找到為止。"], ["旁白", "你還沒回答，他已經消失了。只有牆上那顆銀鈴的位置，空著，你的頸側還留著他呼吸的熱。"]], [["旁白", "舞跳完了，月亮也沉了。他站在原地喘著氣，爪子還扶在你腰上，忘了鬆開，你也沒有提醒他。"], ["狼人", "……原來我也會跳舞。只跟妳跳的那種。"], ["旁白", "他走進晨霧之前回頭看你，那一眼燙得你臉頰發熱，比月亮還亮，像在說：下次，不只跳舞。"]], [["旁白", "晨霧漫上來之前，他把你送到廢墟出口，停在陰影邊界，爪子還勾著你的裙角，勾了很久才放。"], ["狼人", "我只能送妳到這裡。……下個月圓，我還在那面牆上。等妳。一直等。"], ["旁白", "你走出很遠，回頭時他還站在原地，尾巴輕輕搖著，像一盞只為你亮的燈，也像一隻守著獵物的狼。"]]];
 const BD_LOVE_ENDINGS={"full": [["旁白", "他忽然牽起你的手，十指扣緊，把你拉近到呼吸交纏的距離，額頭抵著額頭，像是下定了什麼決心。"], ["狼人", "下次月圓，我去找妳。不管妳在哪座塔的哪一層。妳躲不掉的。……我也不想再躲了。"], ["舞孃", "那你要記得帶著紅布條。我認布條，不認人。"], ["旁白", "他笑了，露出尖牙，耳朵和尾巴一起搖，鼻尖蹭過你的鼻尖，停在離唇只有一息的地方。晨霧裡，銀鈴輕輕響了一聲。"]], "mid": [["旁白", "他站在原地目送你，尾巴輕輕搖著，直到你的身影消失在晨霧裡，他還站在那裡，望著你離開的方向。"], ["狼人", "……下次月圓。別忘了。我會一直等。等多久都行。"]], "low": [["旁白", "他彆扭地把項鍊塞給你，轉身就走，耳朵卻一直朝著你的方向，尾巴垂得低低的。"], ["狼人", "……反正，下次月圓我還在那面牆上。來不來隨妳。……最好來。求妳了。"]]};
+const BD_LOVE_HIDDEN=[["旁白","月亮閉上眼睛的那一刻，他沒有退開。"],["舞孃","等一下——你今天，不准走。"],["旁白","你勾住他的項圈，把他拉回來。他的呼吸一下子亂了，爪子懸在你腰側，顫著，不敢落下。"],["狼人","……妳知道妳在做什麼嗎。再靠近，我真的忍不住了。"],["舞孃","那就不要忍。今晚，你想怎樣都可以。"],["旁白","最後一絲距離消失了。他的手終於扣住你的腰，把你整個人抱起來，抵在斷牆上，吻得又急又重，像要把四個夜晚的克制一次討回來。"],["旁白","銀鈴在夜色裡響個不停。他的牙尖擦過你的頸側，留下一排淺淺的紅痕，又立刻低頭，近乎虔誠地吻住那裡。"],["狼人","……妳是我的了。誰都不准看，誰都不准碰。"],["舞孃","嗯。耳朵、尾巴、心跳——全部都是我的。"],["旁白","晨霧漫上來的時候，月亮已經被霧遮住了。斷牆後只剩下交疊的影子，和一聲比一聲急的銀鈴。"],["旁白","你醒來的時候，天剛亮。你躺在他懷裡，身上披著他的外衣，頸側全是他留下的痕跡。"],["狼人","……早安。昨晚……我有沒有弄痛妳？"],["舞孃","有啊。所以你要負責一輩子。"],["旁白","他的耳朵一下子豎起來，尾巴在身後搖得藏都藏不住，把你抱得更緊。"],["狼人","好。一輩子。……下輩子也先預約了。"],["旁白","月亮落下之前，他把牙齒項鍊，親手戴回你的頸上。"]];
 let bdLove=null, bdLoveLockUntil=0;
 function bdLoveText(s){
   if(LANG==="en") return EN[s]||s;
@@ -16755,12 +16790,12 @@ function bdStartLove(){
   const replay=!!v2Meta().story.dancerLoveSeen;
   const enc=clamp(G.bdLoveStage||0,0,3);
   const firstAct=BD_LOVE_ACTS.findIndex(a=>a.enc===enc);
-  bdLove={enc,act:firstAct,aff:G.bdLoveAff||0,phase:"scene",lastChoice:-1,lastDelta:0,showHearts:replay,
+  bdLove={enc,act:firstAct,aff:G.bdLoveAff||0,phase:"scene",lastChoice:-1,lastDelta:0,showHearts:replay||!!bdLoveStandaloneFlag,doneTag:"",choiceKind:"",emo:"",
     pendingBoss:G.bdLovePendingBoss||null,wolfForm:firstAct>=1,queue:[],qi:0,onDone:null,typing:null,fullText:"",choiceItems:null,nightFn:null};
   bdLoveRegretsLeft();
   bdLoveLockUntil=Date.now()+400;
   bdLoveBgmStart();
-  new Image().src="assets/bd-love-werewolf-wolf-cut.webp";
+  ["assets/bd-love-werewolf-wolf-cut.webp","assets/bd-love-human-shy.webp","assets/bd-love-human-hot.webp","assets/bd-love-wolf-shy.webp","assets/bd-love-wolf-kiss.webp"].forEach(u=>{new Image().src=u;});
   bdLoveNightCard(enc,()=>bdLoveScene());
 }
 function bdHeartsHTML(){
@@ -16774,7 +16809,7 @@ function bdHeartsHTML(){
 function bdLoveStageHTML(){
   const src=bdLove.wolfForm?"assets/bd-love-werewolf-wolf-cut.webp":"assets/bd-love-werewolf-cut.webp";
   return `<div class="bd-love-bg"></div><div class="bd-love-scene-mid"></div><div class="bd-love-moon-glow"></div>
-    <img class="bd-love-img" src="${src}" alt="">
+    <img class="bd-love-img" src="${src}" alt=""><div class="bd-love-heat"></div><div class="bd-love-kissfx"></div>
     <div class="bd-love-fog bd-love-fog1"></div><div class="bd-love-fog bd-love-fog2"></div><div class="bd-love-scene-fore"></div>
     ${bdLovePetals()}<div class="bd-love-vignette"></div><div class="bd-love-ui"></div>`;
 }
@@ -16787,12 +16822,143 @@ function bdLoveEnsureEl(){
   if(img&&!img.src.endsWith(src)) img.src=src;
   return el.querySelector(".bd-love-ui");
 }
-function bdLoveTopbar(){
-  return `<div class="bd-love-topbar"><div class="bd-love-chapter">${esc(bdLoveText(BD_LOVE_ENCOUNTERS[bdLove.enc]))}</div>${bdHeartsHTML()}</div>`;
+/* ---- v2.7.2 表情立繪＋親吻特效＋共舞晃畫面（無喘氣聲） ---- */
+function bdLoveEmotion(text){
+  if(/吻|親上|唇/.test(text)) return "kiss";
+  if(/臉紅|耳尖|別開|害羞|垂得|垂下|求妳|別看|慌忙|藏不住/.test(text)) return "shy";
+  if(/忍不住|呼吸|心跳|喉結|腰|胸口|顫|發燙|燙|抱|貼|近得|交纏|爪子|牙尖|頸|標記|留下來|不准/.test(text)) return "hot";
+  return "";
 }
-function bdLoveShowLines(lines,done,voiceBase,voiceCount){
+function bdLovePortraitSrc(emo){
+  if(bdLove.wolfForm) return emo==="kiss"?"assets/bd-love-wolf-kiss.webp":emo==="shy"?"assets/bd-love-wolf-shy.webp":"assets/bd-love-werewolf-wolf-cut.webp";
+  return emo==="shy"?"assets/bd-love-human-shy.webp":(emo==="hot"||emo==="kiss")?"assets/bd-love-human-hot.webp":"assets/bd-love-werewolf-cut.webp";
+}
+function bdLoveApplyEmotion(text){
+  const el=document.getElementById("bd-love"); if(!el||!bdLove) return;
+  const emo=bdLoveEmotion(text||"");
+  const img=el.querySelector(".bd-love-img");
+  const src=bdLovePortraitSrc(emo);
+  if(img&&!img.src.endsWith(src)){
+    img.style.opacity=".25";
+    const pre=new Image();
+    pre.onload=()=>{ img.src=src; img.style.opacity="1"; };
+    pre.onerror=()=>{ img.style.opacity="1"; };
+    pre.src=src;
+  }
+  if(img) img.style.transform="translateX(-50%) scale("+(emo==="hot"||emo==="kiss"?1.045:1)+")";
+  const heat=el.querySelector(".bd-love-heat");
+  if(heat) heat.classList.toggle("on",emo==="hot"||emo==="kiss");
+  const dancing=bdLove.act===3||/共舞|跳舞|旋轉|轉圈|華爾滋|舞步/.test(text||"");
+  el.classList.toggle("bd-love-sway",!!dancing&&bdLove.phase!=="ending");
+  if(emo==="kiss"&&bdLove.emo!=="kiss") bdLoveKissFX(true);
+  else if(/牽起|牽著|十指|摸|耳朵|尾巴|鼻尖/.test(text||"")&&bdLove.emo!=="touch") bdLoveKissFX(false);
+  bdLove.emo=emo||(/牽起|牽著|十指|摸|耳朵|尾巴|鼻尖/.test(text||"")?"touch":"");
+}
+function bdLoveKissSound(strong){
+  if(typeof soundOn!=="undefined"&&!soundOn) return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    bdLoveKissSound.ctx=bdLoveKissSound.ctx||new AC();
+    const ctx=bdLoveKissSound.ctx, t=ctx.currentTime;
+    const pop=(at,f0,f1,g)=>{ const o=ctx.createOscillator(),v=ctx.createGain();
+      o.type="sine"; o.frequency.setValueAtTime(f0,at); o.frequency.exponentialRampToValueAtTime(f1,at+.12);
+      v.gain.setValueAtTime(g,at); v.gain.exponentialRampToValueAtTime(.0001,at+.16);
+      o.connect(v).connect(ctx.destination); o.start(at); o.stop(at+.18); };
+    pop(t,520,180,.16); if(strong){ pop(t+.22,460,160,.13);
+      const thump=at=>{ const o=ctx.createOscillator(),v=ctx.createGain(); o.type="sine";
+        o.frequency.setValueAtTime(72,at); o.frequency.exponentialRampToValueAtTime(48,at+.16);
+        v.gain.setValueAtTime(.22,at); v.gain.exponentialRampToValueAtTime(.0001,at+.2);
+        o.connect(v).connect(ctx.destination); o.start(at); o.stop(at+.22); };
+      thump(t+.05); thump(t+.32); }
+  }catch(e){}
+}
+function bdLoveKissFX(strong){
+  const el=document.getElementById("bd-love"); if(!el) return;
+  const fx=el.querySelector(".bd-love-kissfx"); if(!fx) return;
+  let h="";
+  const n=strong?14:6;
+  for(let i=0;i<n;i++){ const l=18+((i*53)%64), d=(i%5)*.16, sz=15+((i*7)%16);
+    h+=`<span class="heart" style="left:${l}%;font-size:${sz}px;animation-delay:${d}s;--dx:${((i*37)%61)-30}px;--rot:${((i*29)%41)-20}deg">♥</span>`; }
+  if(strong) h+=`<span class="ring"></span><span class="lip">💋</span>`;
+  fx.innerHTML=h;
+  bdLoveKissSound(strong);
+  clearTimeout(bdLoveKissFX.t); bdLoveKissFX.t=setTimeout(()=>{ fx.innerHTML=""; },2600);
+}
+/* ---- v2.7.2 右上存讀檔（3 格，獨立/劇情內分開存） ---- */
+function bdLoveSaveKey(){ return bdLoveStandaloneFlag?"bdLoveSavesStandalone":"bdLoveSavesInRun"; }
+function bdLoveLoadSlots(){ try{ const a=JSON.parse(localStorage.getItem(bdLoveSaveKey())||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function bdLoveStoreSlots(a){ try{ localStorage.setItem(bdLoveSaveKey(),JSON.stringify(a)); }catch(e){} }
+let bdLoveSavePending=null;
+function bdLoveOpenSaves(keepPending){
+  if(!bdLove) return;
+  bdLoveVoiceStop(); if(!keepPending) bdLoveSavePending=null;
+  const _fx=document.querySelector('.bd-love-kissfx'); if(_fx) _fx.innerHTML='';
+  const ui=bdLoveEnsureEl();
+  const slots=bdLoveLoadSlots();
+  const rows=[0,1,2].map(i=>{
+    const d=slots[i];
+    const info=d?`${esc(bdLoveText(BD_LOVE_ENCOUNTERS[d.enc]||""))} · ${esc(bdLoveText((BD_LOVE_ACTS[d.act]||{}).title||""))}<br>${esc(bdLoveText("好感"))} ${d.aff}/8 · ${esc(bdLoveText("反悔剩餘"))} ${d.regrets} · ${new Date(d.time).toLocaleString()}`:esc(bdLoveText("（空）"));
+    const pend=bdLoveSavePending;
+    const btn=(act,label,dis)=>`<button type="button" ${dis?"disabled":""} class="${pend&&pend.slot===i&&pend.act===act?"warn":""}" onclick="bdLoveSlotAction(${i},'${act}')">${esc(bdLoveText(pend&&pend.slot===i&&pend.act===act?"再按一次確認":label))}</button>`;
+    return `<div class="bd-love-slot"><h4>${esc(bdLoveText("存檔格"))} ${i+1}</h4><p>${info}</p><div class="row">${btn("save","存檔")}${btn("load","讀檔",!d)}${btn("del","刪除",!d)}</div></div>`;
+  }).join("");
+  ui.innerHTML=`<div class="bd-love-saves"><h3 style="color:#ffd9e4;margin:0">💾 ${esc(bdLoveText("存讀檔"))}</h3>${rows}
+    <button type="button" class="bd-love-savebtn" onclick="bdLoveCloseSaves()">${esc(bdLoveText("返回"))}</button></div>`;
+}
+function bdLoveCloseSaves(){ bdLoveSavePending=null; if(bdLove) bdRenderLove(); }
+function bdLoveSlotAction(i,act){
+  const slots=bdLoveLoadSlots();
+  if((act==="load"||act==="del"||(act==="save"&&slots[i]))&&!(bdLoveSavePending&&bdLoveSavePending.slot===i&&bdLoveSavePending.act===act)){
+    bdLoveSavePending={slot:i,act}; bdLoveOpenSaves(true); return;
+  }
+  bdLoveSavePending=null;
+  if(act==="save"){
+    slots[i]={enc:bdLove.enc,act:bdLove.act,aff:bdLove.aff,phase:bdLove.phase,qi:bdLove.qi,
+      queue:bdLove.queue,choiceKind:bdLove.choiceItems?bdLove.choiceKind:"",doneTag:bdLove.doneTag||"",
+      lastChoice:bdLove.lastChoice,lastDelta:bdLove.lastDelta,wolfForm:bdLove.wolfForm,
+      regrets:bdLoveRegretsLeft(),time:Date.now()};
+    bdLoveStoreSlots(slots); bdLoveOpenSaves(); return;
+  }
+  if(act==="del"){ slots[i]=null; bdLoveStoreSlots(slots); bdLoveOpenSaves(); return; }
+  if(act==="load"&&slots[i]) bdLoveRestore(slots[i]);
+}
+function bdLoveDoneHandler(tag){
+  if(tag==="sceneChoices") return ()=>bdLoveShowChoices(BD_LOVE_ACTS[bdLove.act].choices.map((c,i)=>({label:c.label,fn:()=>bdLoveChoose(i)})),"sceneChoices");
+  if(tag==="reactionChoices") return ()=>{
+    const encEnd=!BD_LOVE_ACTS[bdLove.act+1]||BD_LOVE_ACTS[bdLove.act+1].enc!==bdLove.enc;
+    const items=[{label:encEnd?"天亮了……":"繼續",cls:"bd-love-next",fn:bdLoveNext}];
+    const regrets=bdLoveRegretsLeft();
+    if(regrets>0) items.push({label:"↩ 反悔重選（剩餘 "+regrets+"）",cls:"bd-love-regret",fn:bdLoveRegret});
+    bdLoveShowChoices(items,"reactionChoices");
+  };
+  if(tag==="interludeChoice") return ()=>bdLoveShowChoices([{label:"下一個月圓，再相遇",cls:"bd-love-next",fn:()=>{
+    bdLove.enc++; bdLove.act=BD_LOVE_ACTS.findIndex(a=>a.enc===bdLove.enc);
+    G.bdLoveStage=bdLove.enc; G.bdLoveAff=bdLove.aff; saveGame(true);
+    bdLoveNightCard(bdLove.enc,()=>bdLoveScene());
+  }}],"interludeChoice");
+  if(tag==="endingChoice") return ()=>bdPlayWaltz3D(()=>bdLoveShowChoices([{label:"收下項鍊，繼續爬塔",cls:"bd-love-next",fn:bdLoveFinish}],"endingChoice"));
+  return null;
+}
+function bdLoveRestore(d){
+  bdLove.enc=d.enc; bdLove.act=d.act; bdLove.aff=d.aff; bdLove.phase=d.phase||"scene";
+  bdLove.lastChoice=d.lastChoice; bdLove.lastDelta=d.lastDelta||0; bdLove.wolfForm=!!d.wolfForm;
+  bdLove.doneTag=d.doneTag||""; bdLove.emo="";
+  G.bdLoveRegrets=typeof d.regrets==="number"?d.regrets:3;
+  bdLove.choiceItems=null;
+  bdLoveEnsureEl();
+  if(d.choiceKind){ bdLove.queue=[]; bdLove.qi=0; const h=bdLoveDoneHandler(d.choiceKind); if(h){ h(); return; } }
+  bdLove.queue=Array.isArray(d.queue)?d.queue:[]; bdLove.qi=Math.min(d.qi||0,Math.max(0,bdLove.queue.length-1));
+  bdLove.onDone=bdLoveDoneHandler(bdLove.doneTag);
+  if(!bdLove.queue.length){ bdLoveScene(); return; }
+  bdRenderLove();
+}
+function bdLoveTopbar(){
+  const title=bdLove.phase==="ending"&&bdLove.aff>=8?"月亮閉上眼睛":BD_LOVE_ENCOUNTERS[bdLove.enc];
+  return `<div class="bd-love-topbar" style="z-index:11"><div class="bd-love-chapter">${esc(bdLoveText(title))}</div>${bdHeartsHTML()}<button type="button" class="bd-love-savebtn" onclick="event.stopPropagation();bdLoveOpenSaves()">💾 ${esc(bdLoveText("存檔"))}</button></div>`;
+}
+function bdLoveShowLines(lines,done,voiceBase,voiceCount,tag){
   bdLove.queue=lines.map((ln,idx)=>[ln[0],ln[1],ln[2]===false?null:(ln[2]||((voiceBase&&ln[0]!=="舞孃"&&(voiceCount==null||idx<voiceCount))?"assets/"+voiceBase+"-l"+idx+".mp3?v=60":null))]);
-  bdLove.qi=0; bdLove.onDone=done; bdLove.choiceItems=null;
+  bdLove.qi=0; bdLove.onDone=done; bdLove.choiceItems=null; bdLove.doneTag=tag||"";
   bdRenderLove();
 }
 function bdRenderLove(){
@@ -16808,6 +16974,7 @@ function bdRenderLove(){
   const ln=bdLove.queue[bdLove.qi]; if(!ln) return;
   const who=ln[0], text=ln[1], voice=ln[2];
   if(text.startsWith("月亮爬到最高處")&&!bdLove.wolfForm){ bdLove.wolfForm=true; bdLoveEnsureEl(); }
+  bdLoveApplyEmotion(text);
   const isNarr=who==="旁白";
   const plate=isNarr?`<div class="bd-love-nameplate narr">${esc(bdLoveText("旁白"))}</div>`
     :`<div class="bd-love-nameplate ${who==="狼人"?"wolf":"dancer"}">${esc(bdLoveText(who))}</div>`;
@@ -16841,9 +17008,9 @@ function bdLoveAdvance(){
   if(bdLove.qi<bdLove.queue.length) bdRenderLove();
   else { const d=bdLove.onDone; bdLove.onDone=null; bdLove.queue=[]; bdLove.qi=0; if(d) d(); }
 }
-function bdLoveShowChoices(items){
+function bdLoveShowChoices(items,kind){
   bdLoveVoiceStop();
-  bdLove.choiceItems=items;
+  bdLove.choiceItems=items; bdLove.choiceKind=kind||"";
   bdRenderLove();
 }
 function bdLovePickChoice(i){
@@ -16857,16 +17024,14 @@ function bdLoveNightCard(enc,fn){
   bdLoveVoiceStop();
   const ui=bdLoveEnsureEl();
   bdLove.nightFn=fn;
-  ui.innerHTML=`<div class="bd-love-night-card" onclick="bdLoveNightGo()"><div class="bd-love-night-moon">🌕</div>
+  ui.innerHTML=`${bdLoveTopbar()}<div class="bd-love-night-card" onclick="bdLoveNightGo()"><div class="bd-love-night-moon">🌕</div>
     <h2>${esc(bdLoveText(BD_LOVE_ENCOUNTERS[enc]))}</h2><p>${esc(bdLoveText("點按繼續"))}</p></div>`;
 }
 function bdLoveNightGo(){ const f=bdLove&&bdLove.nightFn; if(bdLove) bdLove.nightFn=null; if(f) f(); }
 function bdLoveScene(){
   bdLove.phase="scene";
   const act=BD_LOVE_ACTS[bdLove.act];
-  bdLoveShowLines(act.lines,()=>{
-    bdLoveShowChoices(act.choices.map((c,i)=>({label:c.label,fn:()=>bdLoveChoose(i)})));
-  },"voice-love-a"+bdLove.act+"-scene");
+  bdLoveShowLines(act.lines,bdLoveDoneHandler("sceneChoices"),"voice-love-a"+bdLove.act+"-scene",null,"sceneChoices");
 }
 function bdLoveChoose(i){
   if(!bdLove) return;
@@ -16877,13 +17042,7 @@ function bdLoveChoose(i){
   SFX.card();
   const isLastAct=bdLove.act===BD_LOVE_ACTS.length-1;
   const lines=c.reactionSegs.concat([["旁白","——未完待續。",isLastAct?false:"assets/voice-love-tbc.mp3?v=60"]]);
-  bdLoveShowLines(lines,()=>{
-    const encEnd=!BD_LOVE_ACTS[bdLove.act+1]||BD_LOVE_ACTS[bdLove.act+1].enc!==bdLove.enc;
-    const items=[{label:encEnd?"天亮了……":"繼續",cls:"bd-love-next",fn:bdLoveNext}];
-    const regrets=bdLoveRegretsLeft();
-    if(regrets>0) items.push({label:"↩ 反悔重選（剩餘 "+regrets+"）",cls:"bd-love-regret",fn:bdLoveRegret});
-    bdLoveShowChoices(items);
-  },"voice-love-a"+bdLove.act+"-r"+i);
+  bdLoveShowLines(lines,bdLoveDoneHandler("reactionChoices"),"voice-love-a"+bdLove.act+"-r"+i,null,"reactionChoices");
 }
 function bdLoveRegret(){
   if(!bdLove||bdLoveRegretsLeft()<=0) return;
@@ -16900,13 +17059,7 @@ function bdLoveNext(){
   if(bdLove.enc>=3){ bdLoveEnding(); return; }
   bdLove.phase="interlude";
   const enc=bdLove.enc;
-  bdLoveShowLines(BD_LOVE_INTERLUDES[enc],()=>{
-    bdLoveShowChoices([{label:"下一個月圓，再相遇",cls:"bd-love-next",fn:()=>{
-      bdLove.enc++; bdLove.act=BD_LOVE_ACTS.findIndex(a=>a.enc===bdLove.enc);
-      G.bdLoveStage=bdLove.enc; G.bdLoveAff=bdLove.aff; saveGame(true);
-      bdLoveNightCard(bdLove.enc,()=>bdLoveScene());
-    }}]);
-  },"voice-love-inter"+enc);
+  bdLoveShowLines(BD_LOVE_INTERLUDES[enc],bdLoveDoneHandler("interludeChoice"),"voice-love-inter"+enc,null,"interludeChoice");
 }
 function bdLoveInterludeDone(){ bdLoveNext(); }
 /* v53 結尾共舞 3D 動畫：舞孃白禮服 × 狼人黑燕尾服，動畫風立繪 + Three.js 真3D舞台 */
@@ -19146,10 +19299,10 @@ function bdLoveEnding(){
   bdLove.phase="ending";
   const tier=bdLove.aff>=6?"full":bdLove.aff>=3?"mid":"low";
   const lines=BD_LOVE_ENDINGS[tier].slice();
+  if(bdLove.aff>=8){ BD_LOVE_HIDDEN.forEach(ln=>lines.push([ln[0],ln[1],false])); }
+  else if(tier==="full") lines.push(["旁白","好感滿格的話，還有沒說完的故事。",false]);
   lines.push(["旁白","獲得遺物「狼人的牙齒項鍊」：每回合開始時力量 +1（本局有效；帶著它打贏最後的 Boss，就能永久留著，死掉就會消失、重來再觸發）。"+(tier==="full"?"（回復 10 點生命）":""),false]);
-  bdLoveShowLines(lines,()=>{
-    bdPlayWaltz3D(()=>bdLoveShowChoices([{label:"收下項鍊，繼續爬塔",cls:"bd-love-next",fn:bdLoveFinish}]));
-  },"voice-love-end-"+tier,BD_LOVE_ENDINGS[tier].length);
+  bdLoveShowLines(lines,bdLoveDoneHandler("endingChoice"),"voice-love-end-"+tier,BD_LOVE_ENDINGS[tier].length,"endingChoice");
 }
 function bdLoveStandalone(){
   if(bdLove||bdLoveStandaloneFlag) return;
@@ -19167,10 +19320,10 @@ function bdLoveFinish(){
   if(!bdLove) return;
   if(bdLoveStandaloneFlag){
     clearInterval(bdLove.typing);
-    bdLove=null; bdLoveStandaloneFlag=false;
+    const affDone=bdLove.aff; bdLove=null; bdLoveStandaloneFlag=false;
     const el=document.getElementById("bd-love"); if(el) el.remove();
     bdLoveVoiceStop(); bdLoveBgmStop();
-    const m=v2Meta(); m.story.dancerLoveSeen=true; v2SaveMeta(m);
+    const m=v2Meta(); m.story.dancerLoveSeen=true; if(affDone>=8) m.story.dancerLoveHidden=true; v2SaveMeta(m);
     G=bdLoveStashG; bdLoveStashG=null;
     render();
     return;
@@ -19186,13 +19339,14 @@ function bdLoveFinish(){
   G.bdLoveDone=true;
   G.bdLoveStage=4;
   G.bdLoveAff=aff;
-  const m=v2Meta(); m.story.dancerLoveSeen=true; v2SaveMeta(m);
+  if(aff>=8) G.bdLoveHidden=true;
+  const m=v2Meta(); m.story.dancerLoveSeen=true; if(aff>=8) m.story.dancerLoveHidden=true; v2SaveMeta(m);
   if(!G.relics.includes("wolfToothNecklace")) gainRelic("wolfToothNecklace",true);
   let healed=0;
   if(aff>=6) healed=healPlayer(10);
   SFX.victory();
   G.event={def:EVENTS.find(e=>e.id==="bdLove"),
-    result:"月亮落下之前，他把牙齒項鍊留給了你。獲得遺物「狼人的牙齒項鍊」：每回合開始時力量 +1。"+(healed>0?"他牽著你的手走出廢墟，你回復了 "+healed+" 點生命。":"")+"「下次月圓，再跳一次。」"+(pendingBoss?"門後，巴爾在等你。":"")};
+    result:"月亮落下之前，他把牙齒項鍊留給了你。獲得遺物「狼人的牙齒項鍊」：每回合開始時力量 +1。"+(aff>=8?"那一夜，月亮閉上了眼睛。":"")+(healed>0?"他牽著你的手走出廢墟，你回復了 "+healed+" 點生命。":"")+"「下次月圓，再跳一次。」"+(pendingBoss?"門後，巴爾在等你。":"")};
   G.screen="event";
   saveGame(true);
   render();
@@ -19203,7 +19357,24 @@ document.addEventListener("keydown",ev=>{
 },true);
 
 /* ---- 三語文案 ---- */
-Object.assign(EN,{ "<b>樂章</b>疊層：打出標示「樂章 +1」的歌牌累積樂章（上限 10，戰鬥結束歸零），多數歌牌效果等於基礎值＋目前樂章。樂章達 1／3／5／7／10 層時，攻擊牌傷害依序 +1／+2／+3／+4／+5。他上塔，是為了尋找傳說中的音樂。":"<b>Movement</b> stacks: play song cards marked “Movement +1” to build Movement (max 10, resets after combat). Most songs equal their base value + current Movement. At 1/3/5/7/10 Movement, Attack cards deal +1/+2/+3/+4/+5 damage. He climbs the tower seeking the legendary music.", "<b>舞步</b>疊層：打出標示「舞步 +1」的舞牌累積舞步（上限 10，戰鬥結束歸零），多數舞牌效果等於基礎值＋目前舞步。舞步達 1／3／5／7／10 層時，攻擊牌傷害依序 +1／+2／+3／+4／+5。她靠魅惑與節奏讓敵人自相殘殺，越跳越危險。":"<b>Dance Step</b> stacks: play dance cards marked “Dance Step +1” to build Dance Step (max 10, resets after combat). Most dances equal their base value + current Dance Step. At 1/3/5/7/10 Dance Steps, Attack cards deal +1/+2/+3/+4/+5 damage. She turns enemies on each other with Charm and rhythm — the longer she dances, the deadlier it gets.",
+Object.assign(EN,{ "存檔":"Save","讀檔":"Load","刪除":"Delete","存讀檔":"Save / Load","存檔格":"Slot","（空）":"(empty)","返回":"Back","再按一次確認":"Tap again to confirm","反悔剩餘":"Regrets left","月亮閉上眼睛":"The Moon Closes Its Eyes","好感滿格的話，還有沒說完的故事。":"With full affection, there is still a story left untold.",
+"月亮閉上眼睛的那一刻，他沒有退開。":"The moment the moon closed its eyes, he did not step back.",
+"等一下——你今天，不准走。":"Wait — today, you are not allowed to leave.",
+"你勾住他的項圈，把他拉回來。他的呼吸一下子亂了，爪子懸在你腰側，顫著，不敢落下。":"You hook his collar and pull him back. His breathing breaks at once; his claws hover at your waist, trembling, not daring to land.",
+"……妳知道妳在做什麼嗎。再靠近，我真的忍不住了。":"…Do you know what you are doing? Come any closer and I truly will not hold back.",
+"那就不要忍。今晚，你想怎樣都可以。":"Then do not hold back. Tonight, whatever you want.",
+"最後一絲距離消失了。他的手終於扣住你的腰，把你整個人抱起來，抵在斷牆上，吻得又急又重，像要把四個夜晚的克制一次討回來。":"The last inch of distance vanished. His hands finally closed around your waist, lifting you against the broken wall, kissing you hard and hungry, as if reclaiming four nights of restraint at once.",
+"銀鈴在夜色裡響個不停。他的牙尖擦過你的頸側，留下一排淺淺的紅痕，又立刻低頭，近乎虔誠地吻住那裡。":"The silver bells rang without stopping in the night. His fangs grazed your neck, leaving a row of faint red marks, and he bowed his head at once to kiss them, almost reverently.",
+"……妳是我的了。誰都不准看，誰都不准碰。":"…You are mine now. No one may look. No one may touch.",
+"嗯。耳朵、尾巴、心跳——全部都是我的。":"Mm. Ears, tail, heartbeat — all of them are mine.",
+"晨霧漫上來的時候，月亮已經被霧遮住了。斷牆後只剩下交疊的影子，和一聲比一聲急的銀鈴。":"When the morning mist rose, the moon was already hidden behind it. Behind the broken wall remained only entwined shadows, and silver bells ringing faster and faster.",
+"你醒來的時候，天剛亮。你躺在他懷裡，身上披著他的外衣，頸側全是他留下的痕跡。":"When you woke, dawn had just broken. You lay in his arms, his coat over you, your neck covered in the marks he left.",
+"……早安。昨晚……我有沒有弄痛妳？":"…Morning. Last night… did I hurt you?",
+"有啊。所以你要負責一輩子。":"You did. So you will have to take responsibility for a lifetime.",
+"他的耳朵一下子豎起來，尾巴在身後搖得藏都藏不住，把你抱得更緊。":"His ears shot up, his tail wagging behind him with nowhere to hide, and he held you tighter.",
+"好。一輩子。……下輩子也先預約了。":"Alright. A lifetime. …I am booking the next one too.",
+"月亮落下之前，他把牙齒項鍊，親手戴回你的頸上。":"Before the moon set, he placed the tooth necklace back around your neck with his own hands.",
+"<b>樂章</b>疊層：打出標示「樂章 +1」的歌牌累積樂章（上限 10，戰鬥結束歸零），多數歌牌效果等於基礎值＋目前樂章。樂章達 1／3／5／7／10 層時，攻擊牌傷害依序 +1／+2／+3／+4／+5。他上塔，是為了尋找傳說中的音樂。":"<b>Movement</b> stacks: play song cards marked “Movement +1” to build Movement (max 10, resets after combat). Most songs equal their base value + current Movement. At 1/3/5/7/10 Movement, Attack cards deal +1/+2/+3/+4/+5 damage. He climbs the tower seeking the legendary music.", "<b>舞步</b>疊層：打出標示「舞步 +1」的舞牌累積舞步（上限 10，戰鬥結束歸零），多數舞牌效果等於基礎值＋目前舞步。舞步達 1／3／5／7／10 層時，攻擊牌傷害依序 +1／+2／+3／+4／+5。她靠魅惑與節奏讓敵人自相殘殺，越跳越危險。":"<b>Dance Step</b> stacks: play dance cards marked “Dance Step +1” to build Dance Step (max 10, resets after combat). Most dances equal their base value + current Dance Step. At 1/3/5/7/10 Dance Steps, Attack cards deal +1/+2/+3/+4/+5 damage. She turns enemies on each other with Charm and rhythm — the longer she dances, the deadlier it gets.",
  "吟遊詩人":"Bard","舞孃":"Dancer","樂章":"Movement","舞步":"Dance Step","沉睡":"Sleep","魅惑":"Charm",
  "破舊魯特琴":"Old Lute","銀鈴腳環":"Silver Bell Anklet","狼人的牙齒項鍊":"Werewolf's Tooth Necklace",
  "樂器攻擊":"Instrument Strike","音牆":"Wall of Sound","冷笑話":"Cold Joke","不諧和音":"Dissonance",
