@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.7.2">
-<!-- GAME_VERSION="2.7.2" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.7.3">
+<!-- GAME_VERSION="2.7.3" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2750,9 +2750,14 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.7.2";
+const GAME_VERSION="2.7.3";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
+  {version:"2.7.3",date:"2027-01-01",title:"每日轉盤彈窗：每天首次開啟自動跳出",notes:[
+    "每日獎勵的自動彈窗回來了，跳出的是每日轉盤、不是舊簽到：每天首次開啟遊戲自動跳出轉盤，轉完關閉後當天不再跳；也可以隨時從大廳手動開啟",
+    "戰鬥中不會跳出打擾，紅按鈕揭幕前也不跳；回到主畫面或揭幕完成後才出現，不會跟其他彈窗疊在一起",
+    "舊的每日簽到介面不會再出現；存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.7.2",date:"2027-01-01",title:"月下共舞更新：表情立繪、親吻特效與存讀檔",notes:[
     "舞孃的月下共舞換上最新版：狼人會害羞臉紅、耳尖發燙，也會呼吸急促、閉上眼睛，表情跟著劇情走",
     "親吻的瞬間有愛心、唇印與心跳特效；共舞的時候，整個畫面會跟著華爾滋輕輕搖晃",
@@ -3227,6 +3232,10 @@ function langSwitchHTML(){
   return `<div class="lang-switch" role="group" aria-label="語言 / Language">${btn("zh-TW","繁體中文")}${btn("en","English")}${btn("zh-CN","简体中文")}</div>`;
 }
 const EN={
+"每日轉盤彈窗：每天首次開啟自動跳出":"Daily Wheel Popup: Opens Automatically on Your First Visit Each Day",
+"每日獎勵的自動彈窗回來了，跳出的是每日轉盤、不是舊簽到：每天首次開啟遊戲自動跳出轉盤，轉完關閉後當天不再跳；也可以隨時從大廳手動開啟":"The daily reward popup is back — and what pops up is the Daily Wheel, not the old sign-in. The wheel opens automatically the first time you enter each day; after you spin and close it, it will not pop up again that day. You can also open it manually from the Lobby any time.",
+"戰鬥中不會跳出打擾，紅按鈕揭幕前也不跳；回到主畫面或揭幕完成後才出現，不會跟其他彈窗疊在一起":"It never interrupts combat and never appears before the red-button reveal; it waits until you are back on the main screen or the reveal has finished, and never stacks on top of another popup.",
+"舊的每日簽到介面不會再出現；存檔相容，舊存檔照常接著玩":"The old Daily Sign-In screen will not appear again. Saves stay compatible — old saves keep working.",
 "開局自己選10張起始卡，所有職業＋無色自由混搭，五章一輪無限循環":"Pick your own 10 starting cards; all classes plus Colorless freely mixed; five acts loop endlessly",
 "月下共舞更新：表情立繪、親吻特效與存讀檔":"Dancing Under the Moon Update: Expression Portraits, Kiss Effects and Save Slots",
 "舞孃的月下共舞換上最新版：狼人會害羞臉紅、耳尖發燙，也會呼吸急促、閉上眼睛，表情跟著劇情走":"The Dancer's Dancing Under the Moon is now the latest version: the werewolf blushes, his ears burn, his breathing quickens and his eyes close — his expression follows the story.",
@@ -8609,6 +8618,7 @@ function render(){
     patchApp(homeHTML());
     if(screenChanged) window.scrollTo(0,0);
     refreshCardZoomAfterRender();
+    if(homeStep==="home"&&typeof maybeAutoSignin==="function") maybeAutoSignin();
     return;
   }
   let body="";
@@ -15530,14 +15540,16 @@ function spinWheel(){
     if(!G)render();
   },reduced?350:4350);
 }
-function maybeAutoSignin(){
-  return; /* v2.7.1 每日簽到移除：不再自動彈窗，每日轉盤只在大廳手動開啟 */
-  if(typeof nyLobbyPending==="function"&&nyLobbyPending())return;
-  if(typeof G!=="undefined"&&G)return;
-  const st=v2WheelState();if(st.spunToday)return;
-  const m=v2Meta();if(m.signin.popped===st.today)return;
+function maybeAutoSignin(){ /* v2.7.3 每日轉盤自動彈窗（取代舊簽到彈窗）：每天首次開啟跳出 */
+  if(typeof nyLobbyPending==="function"&&nyLobbyPending())return; /* 紅按鈕揭幕前不跳，揭幕後 finish() 會再呼叫 */
+  if(typeof G!=="undefined"&&G)return; /* 戰鬥/爬塔中不跳，回到主畫面 render 時再跳 */
+  if(typeof draftActive!=="undefined"&&draftActive)return;
+  if(typeof homeStep!=="undefined"&&homeStep!=="home")return;
+  if(document.querySelector(".modal-back"))return; /* 不跟其他彈窗疊 */
+  const st=v2WheelState();if(st.spunToday)return; /* 今天轉過就不再跳 */
+  const m=v2Meta();if(m.signin.popped===st.today)return; /* 今天已自動跳過（未轉關閉也不重跳，大廳可手動開） */
   m.signin.popped=st.today;v2SaveMeta(m);
-  showSignin();
+  showSignin(); /* 內容是每日轉盤，舊簽到介面不出現 */
 }
 const GIFT_CODES={YJLT666:6000,XMAS:1000,NERFTHIS:500,WEREWOLF:5000,HELLO2027:{cardback:"fireworks2027"}};
 function giftRedeemed(m,code){return !!(m.giftCodes&&m.giftCodes[code])||(code==="YJLT666"&&m.gift);}
