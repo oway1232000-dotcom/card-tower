@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.6.17">
-<!-- GAME_VERSION="2.6.17" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.6.18">
+<!-- GAME_VERSION="2.6.18" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2522,9 +2522,15 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.6.17";
+const GAME_VERSION="2.6.18";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
+  {version:"2.6.18",date:"2026-12-31",title:"存檔碼大幅縮短：跨裝置複製不再被截斷",notes:[
+    "存檔碼改用壓縮編碼，長度縮短到原本的約八分之一（新碼以 SPIRE2. 開頭），用聊天軟體傳到另一台裝置也不容易被截斷或拆段；舊版 SPIRE1. 存檔碼照常可以匯入",
+    "匯入更寬容：整段文字連同存檔碼一起貼上、碼裡混入換行或空白、全形標點或開頭大小寫不同，都能自動辨認出存檔碼",
+    "新增「下載存檔檔案」與「從檔案匯入」：把存檔碼存成文字檔傳到另一台裝置，選檔案就能匯入，不必複製貼上長串文字",
+    "修正匯入存檔碼後已解鎖卡背被清掉的問題，卡背與裝備中的卡背會一併帶走；存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.6.12",date:"2026-12-30",title:"商店服務升級：刪牌刪遺物有上限，卡牌可降費",notes:[
     "商店「移除卡牌」75 金幣起、每次使用後 +25；「刪除遺物」150 金幣起、每次使用後 +75，商店會直接顯示下次價格。兩者整局各至多使用 3 次，商店顯示已用與剩餘次數，達上限後不能再用",
     "新增商店服務「升級卡牌」：100 金幣起、每次使用後 +50；費用大於 0 的牌永久費用 -1（最低 0 費），0 費與 X 費未升級的牌可選、費用維持不變改為套用升級版能力；已升級的牌不能選。確認視窗會顯示升級後卡面，取消不扣錢",
@@ -3809,8 +3815,16 @@ const EN={
 "匯出存檔碼":"Export Save Code","下面這串碼包含：":"This code contains:",
 "目前還沒有進度、解鎖或排行榜紀錄，這串碼是空的——先爬一局再來匯出吧。":"You have no progress, unlocks, or leaderboard records yet, so this code is empty — climb a run first, then export.",
 "你的存檔碼":"Your save code","複製存檔碼":"Copy Save Code","匯入存檔碼":"Import Save Code",
+"存檔碼大幅縮短：跨裝置複製不再被截斷":"Save Codes Are Much Shorter: No More Truncation When Copying Across Devices",
+"存檔碼改用壓縮編碼，長度縮短到原本的約八分之一（新碼以 SPIRE2. 開頭），用聊天軟體傳到另一台裝置也不容易被截斷或拆段；舊版 SPIRE1. 存檔碼照常可以匯入":"Save codes now use compressed encoding, about one eighth of their former length (new codes start with SPIRE2.), so sending one to another device through a chat app is far less likely to truncate or split it. Old SPIRE1. save codes still import as before.",
+"匯入更寬容：整段文字連同存檔碼一起貼上、碼裡混入換行或空白、全形標點或開頭大小寫不同，都能自動辨認出存檔碼":"Importing is more forgiving: paste the code together with surrounding text, or with line breaks, spaces, full-width punctuation, or a differently-cased prefix mixed in, and the save code is still recognized automatically.",
+"新增「下載存檔檔案」與「從檔案匯入」：把存檔碼存成文字檔傳到另一台裝置，選檔案就能匯入，不必複製貼上長串文字":"New “Download Save File” and “Import from File”: save the code as a text file, send it to another device, and import by picking the file — no copying and pasting a long string.",
+"修正匯入存檔碼後已解鎖卡背被清掉的問題，卡背與裝備中的卡背會一併帶走；存檔相容，舊存檔照常接著玩":"Fixed unlocked card backs being wiped after importing a save code; card backs and the equipped card back now travel with the code. Saves stay compatible — old saves keep playing as usual.",
+"下載存檔檔案":"Download Save File","從檔案匯入":"Import from File",
+"已下載存檔檔案，把檔案傳到另一台裝置後，用「從檔案匯入」選它就能接著玩。":"Save file downloaded. Send the file to another device and pick it with “Import from File” to keep playing.",
+"讀不到這個檔案，請確認選的是存檔檔案（.txt）。":"Could not read that file. Make sure you picked the save file (.txt).",
 "把之前保存的存檔碼貼到下面，按匯入後會先顯示內容並跳出確認，確認了才會覆蓋這台裝置現有的進度與紀錄。":"Paste a previously saved code below. Importing first shows its contents and asks for confirmation; only then does it overwrite this device's current progress and records.",
-"在這裡貼上存檔碼（SPIRE1. 開頭的一長串）":"Paste your save code here (the long string starting with SPIRE1.)",
+"在這裡貼上存檔碼（SPIRE2. 開頭的一長串，舊版 SPIRE1. 也可以）":"Paste your save code here (the long string starting with SPIRE2.; old SPIRE1. codes work too)",
 "貼上要匯入的存檔碼":"Paste the save code to import",
 "爬塔進度：":"Climbing progress: ","無進行中的進度":"No run in progress",
 "無盡模式：":"Endless Mode: ","本機排行榜：":"Local Leaderboard: ","大廳商店：":"Lobby Shop: ",
@@ -4797,7 +4811,7 @@ const ZH_CN_MAP={};
 for(let i=0;i<ZH_CN_PAIRS.length;i+=2) ZH_CN_MAP[ZH_CN_PAIRS[i]]=ZH_CN_PAIRS[i+1];
 const ZH_CN_PHRASES=[
 ["圖鑑","图鉴"],["滑鼠","鼠标"],["視窗","窗口"],["匯入","导入"],["匯出","导出"],["設定","设置"],
-["預設","默认"],["檔案","文件"],["佇列","队列"],["機率","几率"],["裝置","设备"],
+["預設","默认"],["檔案","文件"],["存檔碼","存档码"],["存檔","存档"],["下載","下载"],["上傳","上传"],["檔案匯入","文件导入"],["佇列","队列"],["機率","几率"],["裝置","设备"],
 ["支援","支持"],["檢視","查看"],["螢幕","屏幕"],["觸控","触摸"],["儲存","保存"],
 ["點選","点击"],["搜尋","搜索"],["迴圈","循环"],["資料","数据"],["品質","质量"],
 ["影片","视频"],["網路","网络"],["軟體","软件"],["訊息","消息"],["介面","界面"],
@@ -7809,13 +7823,50 @@ function saveCodeChecksum(s){
   for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,0x01000193); }
   return ("0000000"+(h>>>0).toString(16)).slice(-8);
 }
-function saveCodeEncode(payload){
-  const bytes=new TextEncoder().encode(JSON.stringify(payload));
+function bytesToB64Url(bytes){
   let bin="";
   for(let i=0;i<bytes.length;i+=8192)
     bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
-  const b64=btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64UrlToBytes(b64){
+  const bin=atob(b64.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-b64.length%4)%4));
+  const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return bytes;
+}
+function saveCodeEncode(payload){
+  const b64=bytesToB64Url(new TextEncoder().encode(JSON.stringify(payload)));
   return SAVE_CODE_PREFIX+"."+b64+"."+saveCodeChecksum(b64);
+}
+/* v2.6.18：壓縮編碼 SPIRE2（gzip），舊碼太長（雙槽約2.6萬字）經聊天軟體傳送被截斷；
+   不支援 CompressionStream 的舊瀏覽器退回 SPIRE1，匯入兩種都吃 */
+async function saveCodeEncodeBest(payload){
+  try{
+    if(typeof CompressionStream==="undefined") return saveCodeEncode(payload);
+    const raw=new TextEncoder().encode(JSON.stringify(payload));
+    const stream=new Blob([raw]).stream().pipeThrough(new CompressionStream("gzip"));
+    const gz=new Uint8Array(await new Response(stream).arrayBuffer());
+    const b64=bytesToB64Url(gz);
+    return "SPIRE2."+b64+"."+saveCodeChecksum(b64);
+  }catch(e){ return saveCodeEncode(payload); }
+}
+async function gunzipBytes(bytes){
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+/* 容錯：整段文字一起貼、換行空白、全形標點、智慧引號式破折號、零寬字元、大小寫都自動辨認 */
+function extractSaveCode(text){
+  let t=String(text||"")
+    .replace(/[\u200b-\u200d\ufeff]/g,"")
+    .replace(/。/g,".").replace(/．/g,".")
+    .replace(/[\u2010-\u2015\uff0d]/g,"-").replace(/\uff3f/g,"_")
+    .replace(/\s+/g,"");
+  const m=t.match(/SPIRE[12]\.[A-Za-z0-9_-]+\.[0-9a-fA-F]{8}/i);
+  if(m) t=m[0];
+  const parts=t.split(".");
+  if(parts.length===3) parts[0]=parts[0].toUpperCase(),parts[2]=parts[2].toLowerCase();
+  return parts.join(".");
 }
 function buildSaveCodePayload(){
   return {
@@ -7827,7 +7878,7 @@ function buildSaveCodePayload(){
   };
 }
 function parseSaveCode(text){
-  const code=String(text||"").replace(/\s+/g,"");
+  const code=extractSaveCode(text);
   if(!code) return {ok:false,error:"請先把存檔碼貼到上面的框框裡，再按匯入。"};
   const parts=code.split(".");
   if(parts.length!==3||parts[0]!==SAVE_CODE_PREFIX||!/^[A-Za-z0-9_-]+$/.test(parts[1])||!/^[0-9a-f]{8}$/.test(parts[2]))
@@ -7836,14 +7887,30 @@ function parseSaveCode(text){
     return {ok:false,error:"存檔碼不完整或已損壞（檢查碼對不上），可能少複製了一段。請重新複製完整的存檔碼再貼一次；現有存檔沒有被更動。"};
   let payload;
   try{
-    const b64=parts[1].replace(/-/g,"+").replace(/_/g,"/");
-    const bin=atob(b64+"=".repeat((4-b64.length%4)%4));
-    const bytes=new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
-    payload=JSON.parse(new TextDecoder().decode(bytes));
+    payload=JSON.parse(new TextDecoder().decode(b64UrlToBytes(parts[1])));
   }catch(e){
     return {ok:false,error:"存檔碼內容損壞，無法讀取。請重新複製完整的存檔碼再貼一次；現有存檔沒有被更動。"};
   }
+  return validateSaveCodePayload(payload);
+}
+async function parseSaveCodeAsync(text){
+  const code=extractSaveCode(text);
+  if(!code) return {ok:false,error:"請先把存檔碼貼到上面的框框裡，再按匯入。"};
+  const parts=code.split(".");
+  if(parts.length!==3||!/^SPIRE[12]$/.test(parts[0])||!/^[A-Za-z0-9_-]+$/.test(parts[1])||!/^[0-9a-f]{8}$/.test(parts[2]))
+    return {ok:false,error:"這不是有效的存檔碼（格式不符）。請確認貼上的是完整的一串存檔碼，不要多貼或少貼字。"};
+  if(saveCodeChecksum(parts[1])!==parts[2])
+    return {ok:false,error:"存檔碼不完整或已損壞（檢查碼對不上），可能少複製了一段。請重新複製完整的存檔碼再貼一次；現有存檔沒有被更動。"};
+  if(parts[0]===SAVE_CODE_PREFIX) return parseSaveCode(code);
+  let payload;
+  try{
+    payload=JSON.parse(new TextDecoder().decode(await gunzipBytes(b64UrlToBytes(parts[1]))));
+  }catch(e){
+    return {ok:false,error:"存檔碼內容損壞，無法讀取。請重新複製完整的存檔碼再貼一次；現有存檔沒有被更動。"};
+  }
+  return validateSaveCodePayload(payload);
+}
+function validateSaveCodePayload(payload){
   if(!payload||payload.app!=="spire-save-code"||payload.v!==1)
     return {ok:false,error:"這串碼不是《異界旅途》的存檔碼（或版本不符），無法匯入；現有存檔沒有被更動。"};
   const validSaveData=d=>{ const g=d&&d.game;
@@ -7872,10 +7939,14 @@ function parseSaveCode(text){
     const skins={};
     if(L.skins&&typeof L.skins==="object")
       SKIN_CATALOG.forEach(item=>{ if(L.skins[item.id]) skins[item.id]=true; });
+    const cardbacks={};
+    if(L.cardbacks&&typeof L.cardbacks==="object")
+      CARDBACK_CATALOG.forEach(item=>{ if(L.cardbacks[item.id]) cardbacks[item.id]=true; });
     payload.lobby={
       coins:Math.max(0,Math.floor(L.coins)),
       werewolf:!!L.werewolf, wwClaimable:!!L.wwClaimable,
-      skins:skins,
+      skins:skins, cardbacks:cardbacks,
+      cardback:(typeof L.cardback==="string"&&(L.cardback==="default"||cardbacks[L.cardback]))?L.cardback:"default",
       variant:{
         warrior:(L.variant&&L.variant.warrior==="warriorF"&&skins.warriorF)?"warriorF":"warrior",
         mage:(L.variant&&L.variant.mage==="mageF"&&skins.mageF)?"mageF":"mage",
@@ -7910,9 +7981,9 @@ function saveCodeSummaryHTML(payload){
     大廳商店：${payload.lobby?"<b>"+payload.lobby.coins+" 大廳金幣</b>"+(unlockedSkinNamesFrom(payload.lobby.skins).length?" · "+unlockedSkinNamesFrom(payload.lobby.skins).join("、")+"已解鎖":" · 尚未解鎖外觀")+(payload.lobby.werewolf?" · 狼人已解鎖":payload.lobby.wwClaimable?" · 狼人可免費領取":""):"舊版存檔碼，未包含（匯入後維持現狀）"}
   </div>`;
 }
-function showSaveCode(importText){
+async function showSaveCode(importText){
   const payload=buildSaveCodePayload();
-  const code=saveCodeEncode(payload);
+  const code=await saveCodeEncodeBest(payload);
   const empty=!payload.saves[1]&&!payload.saves[2]&&!payload.endless&&!payload.leaderboard.length&&!payload.lobby.coins&&!unlockedSkinNames().length&&!payload.lobby.werewolf&&!payload.lobby.wwClaimable;
   openModal(`<div class="save-code">
     <h2>${icon("save")} 存檔碼</h2>
@@ -7921,16 +7992,19 @@ function showSaveCode(importText){
     <p class="sc-desc">下面這串碼包含：</p>
     ${saveCodeSummaryHTML(payload)}
     ${empty?`<p class="sc-desc" style="margin-top:8px">目前還沒有進度、解鎖或排行榜紀錄，這串碼是空的——先爬一局再來匯出吧。</p>`:""}
-    <textarea id="sc-export-code" rows="4" readonly aria-label="你的存檔碼" onclick="this.select()">${esc(code)}</textarea>
+    <textarea id="sc-export-code" rows="4" readonly autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="你的存檔碼" onclick="this.select()">${esc(code)}</textarea>
     <div class="sc-actions">
       <button type="button" class="btn btn-gold" onclick="copySaveCode()">${icon("copy")} 複製存檔碼</button>
+      <button type="button" class="btn" onclick="downloadSaveCode()">${icon("down")} 下載存檔檔案</button>
     </div>
     <div class="sc-status" id="sc-export-status" role="status"></div>
     <h3>${icon("down")} 匯入存檔碼</h3>
     <p class="sc-desc">把之前保存的存檔碼貼到下面，按匯入後會先顯示內容並跳出確認，確認了才會覆蓋這台裝置現有的進度與紀錄。</p>
-    <textarea id="sc-import-code" rows="4" placeholder="在這裡貼上存檔碼（SPIRE1. 開頭的一長串）" aria-label="貼上要匯入的存檔碼">${esc(importText||"")}</textarea>
+    <textarea id="sc-import-code" rows="4" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="在這裡貼上存檔碼（SPIRE2. 開頭的一長串，舊版 SPIRE1. 也可以）" aria-label="貼上要匯入的存檔碼">${esc(importText||"")}</textarea>
     <div class="sc-actions">
       <button type="button" class="btn btn-primary" onclick="importSaveCode()">匯入存檔碼</button>
+      <button type="button" class="btn" onclick="document.getElementById('sc-import-file').click()">${icon("save")} 從檔案匯入</button>
+      <input type="file" id="sc-import-file" accept=".txt,text/plain" style="display:none" onchange="importSaveCodeFile(this)">
       <button type="button" class="btn" onclick="closeModal()">關閉</button>
     </div>
     <div class="sc-status" id="sc-import-status" role="status"></div>
@@ -7958,11 +8032,36 @@ function copySaveCode(){
     navigator.clipboard.writeText(ta.value).then(()=>done(true),fallback);
   else fallback();
 }
+function downloadSaveCode(){
+  const ta=$("#sc-export-code"), status=$("#sc-export-status");
+  if(!ta) return;
+  try{
+    const blob=new Blob([ta.value],{type:"text/plain;charset=utf-8"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="yijie-savecode.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    if(status){ status.classList.remove("err"); status.textContent=trText("已下載存檔檔案，把檔案傳到另一台裝置後，用「從檔案匯入」選它就能接著玩。"); }
+  }catch(e){ copySaveCode(); }
+}
+async function importSaveCodeFile(input){
+  const file=input&&input.files&&input.files[0];
+  if(!file) return;
+  const status=$("#sc-import-status");
+  try{
+    const text=await file.text();
+    const ta=$("#sc-import-code"); if(ta) ta.value=text;
+    importSaveCode();
+  }catch(e){
+    if(status){ status.classList.add("err"); status.textContent=trText("讀不到這個檔案，請確認選的是存檔檔案（.txt）。"); }
+  }
+  input.value="";
+}
 let pendingImportText="";
-function importSaveCode(){
+async function importSaveCode(){
   const ta=$("#sc-import-code"), status=$("#sc-import-status");
   const text=ta?ta.value:"";
-  const result=parseSaveCode(text);
+  const result=await parseSaveCodeAsync(text);
   if(!result.ok){
     if(status){ status.classList.add("err"); status.textContent=trText(result.error); }
     if(ta) ta.focus();
