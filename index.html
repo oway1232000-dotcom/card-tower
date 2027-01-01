@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.7.3">
-<!-- GAME_VERSION="2.7.3" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.7.4">
+<!-- GAME_VERSION="2.7.4" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2219,14 +2219,14 @@ body.tut-on .player-portrait.skel-on{width:96px;height:118px}
 #bd-love.bd-love-sway{animation:bdLoveSway 2.4s ease-in-out infinite;transform-origin:50% 62%}
 @keyframes bdLoveSway{0%,100%{transform:rotate(-.55deg) scale(1.04)}33%{transform:rotate(.15deg) scale(1.04) translateY(-.4dvh)}66%{transform:rotate(.55deg) scale(1.04)}}
 @media (prefers-reduced-motion:reduce){#bd-love.bd-love-sway{animation:none}.bd-love-heat.on{animation:none}}
-.bd-love-savebtn{appearance:none;border:1px solid rgba(255,217,228,.55);background:rgba(10,12,36,.62);color:#ffe3ee;border-radius:999px;padding:6px 13px;font-size:13.5px;cursor:pointer;backdrop-filter:blur(3px)}
+.bd-love-savebtn{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:13;min-height:44px;appearance:none;border:1px solid rgba(255,217,228,.55);background:rgba(10,12,36,.62);color:#ffe3ee;border-radius:999px;padding:6px 13px;font-size:13.5px;cursor:pointer;backdrop-filter:blur(3px)}
 .bd-love-topbar .bd-love-savebtn{margin-left:auto}
 .bd-love-saves{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(4,4,18,.72);backdrop-filter:blur(4px);padding:20px}
 .bd-love-slot{width:min(420px,92vw);border:1.5px solid rgba(255,180,205,.5);border-radius:14px;background:rgba(16,14,42,.92);padding:13px 15px;color:#f3e9ff}
 .bd-love-slot h4{margin:0 0 4px;font-size:15px;color:#ffd9e4}
 .bd-love-slot p{margin:0 0 9px;font-size:13px;color:#cdbfe8;line-height:1.55}
 .bd-love-slot .row{display:flex;gap:8px;flex-wrap:wrap}
-.bd-love-slot button{appearance:none;border:1px solid rgba(255,217,228,.55);background:rgba(90,40,80,.55);color:#ffeef5;border-radius:999px;padding:6px 14px;font-size:13.5px;cursor:pointer}
+.bd-love-slot button{pointer-events:auto;touch-action:manipulation;min-height:44px;appearance:none;border:1px solid rgba(255,217,228,.55);background:rgba(90,40,80,.55);color:#ffeef5;border-radius:999px;padding:6px 14px;font-size:13.5px;cursor:pointer}
 .bd-love-slot button:disabled{opacity:.38;cursor:default}
 .bd-love-slot button.warn{background:rgba(170,40,70,.75)}
 .bd-love-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(4,6,20,.55));pointer-events:none;z-index:2}
@@ -2750,9 +2750,13 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.7.3";
+const GAME_VERSION="2.7.4";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
+  {version:"2.7.4",date:"2027-01-01",title:"月下共舞存讀檔修正：右上角存檔按鈕恢復可按",notes:[
+    "修正月下共舞右上角「存檔」按鈕按了沒反應的問題：三個快速存檔格現在真的能開啟，存檔、讀檔、刪除都可正常使用，手機觸控也按得到",
+    "存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.7.3",date:"2027-01-01",title:"每日轉盤彈窗：每天首次開啟自動跳出",notes:[
     "每日獎勵的自動彈窗回來了，跳出的是每日轉盤、不是舊簽到：每天首次開啟遊戲自動跳出轉盤，轉完關閉後當天不再跳；也可以隨時從大廳手動開啟",
     "戰鬥中不會跳出打擾，紅按鈕揭幕前也不跳；回到主畫面或揭幕完成後才出現，不會跟其他彈窗疊在一起",
@@ -16917,7 +16921,7 @@ function bdLoveOpenSaves(keepPending){
   ui.innerHTML=`<div class="bd-love-saves"><h3 style="color:#ffd9e4;margin:0">💾 ${esc(bdLoveText("存讀檔"))}</h3>${rows}
     <button type="button" class="bd-love-savebtn" onclick="bdLoveCloseSaves()">${esc(bdLoveText("返回"))}</button></div>`;
 }
-function bdLoveCloseSaves(){ bdLoveSavePending=null; if(bdLove) bdRenderLove(); }
+function bdLoveCloseSaves(){ bdLoveSavePending=null; if(!bdLove) return; if(bdLove.nightFn){ bdLoveNightCard(bdLove.nightEnc,bdLove.nightFn); return; } bdRenderLove(); }
 function bdLoveSlotAction(i,act){
   const slots=bdLoveLoadSlots();
   if((act==="load"||act==="del"||(act==="save"&&slots[i]))&&!(bdLoveSavePending&&bdLoveSavePending.slot===i&&bdLoveSavePending.act===act)){
@@ -17035,7 +17039,7 @@ function bdLovePickChoice(i){
 function bdLoveNightCard(enc,fn){
   bdLoveVoiceStop();
   const ui=bdLoveEnsureEl();
-  bdLove.nightFn=fn;
+  bdLove.nightFn=fn; bdLove.nightEnc=enc;
   ui.innerHTML=`${bdLoveTopbar()}<div class="bd-love-night-card" onclick="bdLoveNightGo()"><div class="bd-love-night-moon">🌕</div>
     <h2>${esc(bdLoveText(BD_LOVE_ENCOUNTERS[enc]))}</h2><p>${esc(bdLoveText("點按繼續"))}</p></div>`;
 }
