@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.7.6">
-<!-- GAME_VERSION="2.7.6" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.7.7">
+<!-- GAME_VERSION="2.7.7" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2750,9 +2750,14 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.7.6";
+const GAME_VERSION="2.7.7";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
+  {version:"2.7.7",date:"2027-01-01",title:"樂章與舞步改版：每 1 層攻擊傷害 +1",notes:[
+    "吟遊詩人的「樂章」與舞孃的「舞步」攻擊加傷改版：取消 1／3／5／7／10 層的階梯加傷，改為每 1 層樂章／舞步，攻擊牌傷害 +1，疊多少加多少、無上限",
+    "「基礎值＋樂章／舞步」與「2×樂章／舞步」的牌照舊跟著層數成長，再加上每層 +1 的攻擊傷害；狼人月相維持原規則不變",
+    "存檔相容，舊存檔照常接著玩",
+  ]},
   {version:"2.7.6",date:"2027-01-01",title:"疊層無上限：樂章與舞步不再封頂 10 層",notes:[
     "吟遊詩人的「樂章」與舞孃的「舞步」移除 10 層上限：歌牌／舞牌打得越多疊得越高，「基礎值＋樂章／舞步」與「2×樂章／舞步」的牌跟著無上限成長；攻擊傷害階梯維持 1／3／5／7／10 層 +1／+2／+3／+4／+5，10 層後階梯不再增加",
     "力量、敏捷、專注、中毒、寄生、厄運、再生、荊棘、神器、無形、儀式、虛弱、易傷、脆弱、鎖定等狀態本來就無上限，這次一併確認照舊；狼人月相維持原規則不變",
@@ -3246,6 +3251,9 @@ function langSwitchHTML(){
   return `<div class="lang-switch" role="group" aria-label="語言 / Language">${btn("zh-TW","繁體中文")}${btn("en","English")}${btn("zh-CN","简体中文")}</div>`;
 }
 const EN={
+"樂章與舞步改版：每 1 層攻擊傷害 +1":"Movement & Dance Step Rework: +1 Attack Damage per Stack",
+"吟遊詩人的「樂章」與舞孃的「舞步」攻擊加傷改版：取消 1／3／5／7／10 層的階梯加傷，改為每 1 層樂章／舞步，攻擊牌傷害 +1，疊多少加多少、無上限":"The Bard's Movement and the Dancer's Dance Step damage bonus is reworked: the 1/3/5/7/10 tier bonus is gone — now every 1 Movement / Dance Step gives Attack cards +1 damage, stacking without limit.",
+"「基礎值＋樂章／舞步」與「2×樂章／舞步」的牌照舊跟著層數成長，再加上每層 +1 的攻擊傷害；狼人月相維持原規則不變":"Base + stack and 2× stack cards still grow with your stacks, on top of the +1 Attack damage per stack. Werewolf Moon Phase keeps its original rules.",
 "疊層無上限：樂章與舞步不再封頂 10 層":"Uncapped Stacks: Movement and Dance Step No Longer Stop at 10",
 "吟遊詩人的「樂章」與舞孃的「舞步」移除 10 層上限：歌牌／舞牌打得越多疊得越高，「基礎值＋樂章／舞步」與「2×樂章／舞步」的牌跟著無上限成長；攻擊傷害階梯維持 1／3／5／7／10 層 +1／+2／+3／+4／+5，10 層後階梯不再增加":"The Bard's Movement and the Dancer's Dance Step lose their 10-stack cap: the more songs and dances you play, the higher they climb, and base + stack / 2× stack cards grow without limit. The Attack damage tiers stay at +1/+2/+3/+4/+5 for 1/3/5/7/10 stacks and do not grow past 10.",
 "力量、敏捷、專注、中毒、寄生、厄運、再生、荊棘、神器、無形、儀式、虛弱、易傷、脆弱、鎖定等狀態本來就無上限，這次一併確認照舊；狼人月相維持原規則不變":"Strength, Dexterity, Focus, Poison, Parasite, Doom, Regen, Thorns, Artifact, Intangible, Ritual, Weak, Vulnerable, Frail, Lock-On and other statuses were already uncapped and stay that way; Werewolf Moon Phase keeps its original rules.",
@@ -14463,7 +14471,7 @@ function v2Meta(){
     d.cutsceneOff=!!r.cutsceneOff; d.nyLobbyPressed=!!r.nyLobbyPressed; d.ach=r.ach||{}; d.throne=(r.throne&&typeof r.throne==="object"&&CLASSES[r.throne.cls])?r.throne:null;
     if(r.synthCodex&&typeof r.synthCodex==="object") d.synthCodex={done:(r.synthCodex.done&&typeof r.synthCodex.done==="object")?r.synthCodex.done:{},rewardClaimed:!!r.synthCodex.rewardClaimed,stagesClaimed:Array.isArray(r.synthCodex.stagesClaimed)?r.synthCodex.stagesClaimed:[]};}}catch(e){}
   if(typeof RELIC!=="undefined"&&RELIC.oldLute) RELIC.oldLute.desc=d.story.bard
-    ?"每場戰鬥開始時樂章 +2（開局攻擊傷害 +1）。琴身刻著一行小字：「傳說中的音樂，在塔頂。」——你已經證明了它存在。"
+    ?"每場戰鬥開始時樂章 +2（開局攻擊傷害 +2）。琴身刻著一行小字：「傳說中的音樂，在塔頂。」——你已經證明了它存在。"
     :"每場戰鬥開始時樂章 +1（開局即達 1 層，攻擊傷害 +1）。琴身刻著一行小字：「傳說中的音樂，在塔頂。」";
   if(typeof RELIC!=="undefined"&&RELIC.wolfFang) RELIC.wolfFang.desc=d.story.werewolf
     ?"變身成狼形時回復 4 點生命。項圈已經鬆開了——內側刻著你的名字：高龍爺。每場戰鬥開始時月相 +1。"
@@ -16309,33 +16317,33 @@ Object.assign(EN,{
 
 /* ===== 測試版：吟遊詩人／舞孃（bard/dancer）＋月下共舞 ===== */
 CLASSES.bard={id:"bard",name:"吟遊詩人",en:"BARD",img:artSrc("hero-bard"),color:"#e0a458",hp:72,gold:80,
-  mech:"<b>樂章</b>疊層：打出標示「樂章 +1」的歌牌累積樂章（無上限，戰鬥結束歸零），多數歌牌效果等於基礎值＋目前樂章。樂章達 1／3／5／7／10 層時，攻擊牌傷害依序 +1／+2／+3／+4／+5。他上塔，是為了尋找傳說中的音樂。",
+  mech:"<b>樂章</b>疊層：打出標示「樂章 +1」的歌牌累積樂章（無上限，戰鬥結束歸零），多數歌牌效果等於基礎值＋目前樂章。每 1 層樂章，攻擊牌傷害 +1（無上限，疊多少加多少）。他上塔，是為了尋找傳說中的音樂。",
   relic:"oldLute",stars:"★★★",
   deck:[["b_strike",5],["b_defend",4],["b_joke",1]]};
 CLASSES.dancer={id:"dancer",name:"舞孃",en:"DANCER",img:artSrc("hero-dancer"),color:"#e5486c",hp:68,gold:80,
   skinOf:"bard",
-  mech:"<b>舞步</b>疊層：打出標示「舞步 +1」的舞牌累積舞步（無上限，戰鬥結束歸零），多數舞牌效果等於基礎值＋目前舞步。舞步達 1／3／5／7／10 層時，攻擊牌傷害依序 +1／+2／+3／+4／+5。她靠魅惑與節奏讓敵人自相殘殺，越跳越危險。",
+  mech:"<b>舞步</b>疊層：打出標示「舞步 +1」的舞牌累積舞步（無上限，戰鬥結束歸零），多數舞牌效果等於基礎值＋目前舞步。每 1 層舞步，攻擊牌傷害 +1（無上限，疊多少加多少）。她靠魅惑與節奏讓敵人自相殘殺，越跳越危險。",
   relic:"silverBells",stars:"★★★",
   deck:[["d_strike",5],["d_defend",4],["d_wink",1]]};
 VARIANT_OF.bard="dancer";
 VARIANT_LABEL.bard=["樂章疊層","舞步疊層"];
 SKIN_CATALOG.push(
   {id:"bard",base:"bard",price:2000,
-   desc:"新職業「吟遊詩人」：樂章疊層（無上限），歌牌效果等於基礎值＋樂章，樂章達 1／3／5／7／10 層攻擊傷害 +1／+2／+3／+4／+5。72 生命，起始遺物「破舊魯特琴」（開局樂章 +1），自己的起始牌組與專屬卡池。在選角畫面用滑動切換器與舞孃互換。"},
+   desc:"新職業「吟遊詩人」：樂章疊層（無上限），歌牌效果等於基礎值＋樂章，每 1 層樂章攻擊傷害 +1（無上限）。72 生命，起始遺物「破舊魯特琴」（開局樂章 +1），自己的起始牌組與專屬卡池。在選角畫面用滑動切換器與舞孃互換。"},
   {id:"dancer",base:"bard",price:2000,
-   desc:"新職業「舞孃」：舞步疊層（無上限），舞牌效果等於基礎值＋舞步，舞步達 1／3／5／7／10 層攻擊傷害 +1／+2／+3／+4／+5，還能魅惑敵人改打同伴。68 生命，起始遺物「銀鈴腳環」（開局舞步 +1），自己的起始牌組與專屬卡池。在選角畫面用滑動切換器與吟遊詩人互換。"}
+   desc:"新職業「舞孃」：舞步疊層（無上限），舞牌效果等於基礎值＋舞步，每 1 層舞步攻擊傷害 +1（無上限），還能魅惑敵人改打同伴。68 生命，起始遺物「銀鈴腳環」（開局舞步 +1），自己的起始牌組與專屬卡池。在選角畫面用滑動切換器與吟遊詩人互換。"}
 );
 ED_CLASS_ORDER.splice(ED_CLASS_ORDER.indexOf("colorless"),0,"bard","dancer");
 TUT_CFG.bard={atk:"b_strike",def:"b_defend",ehp:18,
   hand:["b_strike","b_defend","b_strike","b_defend","b_joke"],
   draw:["b_strike","b_strike","b_strike","b_defend","b_defend"],
-  flavor:{tw:"吟遊詩人靠樂章疊層：標示「樂章 +1」的歌牌會累積樂章，效果等於基礎值＋樂章；樂章達 1／3／5／7／10 層，攻擊傷害 +1／+2／+3／+4／+5。",
+  flavor:{tw:"吟遊詩人靠樂章疊層：標示「樂章 +1」的歌牌會累積樂章，效果等於基礎值＋樂章；每 1 層樂章，攻擊傷害 +1（無上限）。",
           en:"Song cards build Movement; effects scale with it.",
           cn:"吟游诗人靠乐章叠层：标示「乐章 +1」的歌牌会累积乐章，效果等于基础值＋乐章。"}};
 TUT_CFG.dancer={atk:"d_strike",def:"d_defend",ehp:18,
   hand:["d_strike","d_defend","d_strike","d_defend","d_wink"],
   draw:["d_strike","d_strike","d_strike","d_defend","d_defend"],
-  flavor:{tw:"舞孃靠舞步疊層：標示「舞步 +1」的舞牌會累積舞步，效果等於基礎值＋舞步；舞步達 1／3／5／7／10 層，攻擊傷害 +1／+2／+3／+4／+5。",
+  flavor:{tw:"舞孃靠舞步疊層：標示「舞步 +1」的舞牌會累積舞步，效果等於基礎值＋舞步；每 1 層舞步，攻擊傷害 +1（無上限）。",
           en:"Dance cards build Dance Steps; effects scale with them.",
           cn:"舞娘靠舞步叠层：标示「舞步 +1」的舞牌会累积舞步，效果等于基础值＋舞步。"}};
 
@@ -16421,7 +16429,7 @@ EVENTS.push({id:"bdLove",title:"月下共舞",icon:"moon",text:"月亮很圓。"
 /* ---- 疊層核心 ---- */
 function bdStackName(){ return G&&G.cls==="dancer"?"舞步":"樂章"; }
 function bdStackNow(){ return (typeof G!=="undefined"&&G&&G.combat)?(G.combat.bdStack||0):0; }
-function bdTierDmg(){ if(typeof G==="undefined"||!G||(G.cls!=="bard"&&G.cls!=="dancer")) return 0; const s=bdStackNow(); return (s>=1)+(s>=3)+(s>=5)+(s>=7)+(s>=10); }
+function bdTierDmg(){ if(typeof G==="undefined"||!G||(G.cls!=="bard"&&G.cls!=="dancer")) return 0; const s=bdStackNow(); return s; }
 function bdGainStack(n){
   const C=G&&G.combat; if(!C||!n) return;
   const before=C.bdStack||0;
@@ -16546,10 +16554,10 @@ Object.assign(SPECIALS,{
 /* ---- 關鍵字／狀態說明 ---- */
 CARD_KEYWORD_INFO.movement={icon:"music",name:"樂章",
   now:"吟遊詩人的疊層：目前層數看玩家旁的「樂章 n」標籤。",
-  desc:"打出標示「樂章 +1／+2」的歌牌時累積，無上限，戰鬥結束歸零。樂章達 1／3／5／7／10 層時，攻擊牌傷害依序 +1／+2／+3／+4／+5（每一下都加，卡面傷害已計入；之後力量、虛弱、易傷照常計算）。標示「基礎值＋樂章」的牌，以打出當下的樂章層數計算（之後才加層）；「16＋2×樂章」就是每層再多 2 點，再加階梯傷害。起始遺物「破舊魯特琴」讓每場戰鬥開始樂章 +1，開局攻擊傷害就 +1。"};
+  desc:"打出標示「樂章 +1／+2」的歌牌時累積，無上限，戰鬥結束歸零。每 1 層樂章，攻擊牌傷害 +1（無上限，疊多少加多少）（每一下都加，卡面傷害已計入；之後力量、虛弱、易傷照常計算）。標示「基礎值＋樂章」的牌，以打出當下的樂章層數計算（之後才加層）；「16＋2×樂章」就是每層再多 2 點，再加每層 +1 的攻擊傷害。起始遺物「破舊魯特琴」讓每場戰鬥開始樂章 +1，開局攻擊傷害就 +1。"};
 CARD_KEYWORD_INFO.danceStep={icon:"wind",name:"舞步",
   now:"舞孃的疊層：目前層數看玩家旁的「舞步 n」標籤。",
-  desc:"打出標示「舞步 +1／+2」的舞牌時累積，無上限，戰鬥結束歸零。舞步達 1／3／5／7／10 層時，攻擊牌傷害依序 +1／+2／+3／+4／+5（每一下都加，卡面傷害已計入；之後力量、虛弱、易傷照常計算）。標示「基礎值＋舞步」的牌，以打出當下的舞步層數計算（之後才加層）；「16＋2×舞步」就是每層再多 2 點，再加階梯傷害。起始遺物「銀鈴腳環」讓每場戰鬥開始舞步 +1，開局攻擊傷害就 +1。"};
+  desc:"打出標示「舞步 +1／+2」的舞牌時累積，無上限，戰鬥結束歸零。每 1 層舞步，攻擊牌傷害 +1（無上限，疊多少加多少）（每一下都加，卡面傷害已計入；之後力量、虛弱、易傷照常計算）。標示「基礎值＋舞步」的牌，以打出當下的舞步層數計算（之後才加層）；「16＋2×舞步」就是每層再多 2 點，再加每層 +1 的攻擊傷害。起始遺物「銀鈴腳環」讓每場戰鬥開始舞步 +1，開局攻擊傷害就 +1。"};
 CARD_KEYWORD_INFO.sleep={icon:"moon",name:"沉睡",
   now:"沉睡的敵人本回合不行動；受到傷害會醒來。",
   desc:"「搖籃曲」讓指定敵人沉睡 1 回合：牠本回合跳過行動（意圖照常推進）。沉睡中只要受到任何傷害就會立刻醒來，本回合照常行動——所以先睡再打，等於沒睡。"};
@@ -16557,9 +16565,9 @@ CARD_KEYWORD_INFO.charm={icon:"heart",name:"魅惑",
   now:"被魅惑的敵人本回合攻擊改打同伴。",
   desc:"「眨眼之誘」魅惑指定敵人：本回合牠的攻擊（每一下）改打一名隨機同伴，傷害照牠的意圖計算；場上沒有其他同伴時，牠本回合不攻擊。魅惑只持續本回合。"};
 STATUS_INFO.movement={desc:CARD_KEYWORD_INFO.movement.desc,
-  now:n=>`目前樂章 ${n} 層：攻擊牌傷害 +${(n>=1)+(n>=3)+(n>=5)+(n>=7)+(n>=10)}（1／3／5／7／10 層依序 +1／+2／+3／+4／+5）；「基礎值＋樂章」的牌現在多 ${n} 點，「2×樂章」的牌多 ${2*n} 點。`};
+  now:n=>`目前樂章 ${n} 層：攻擊牌傷害 +${n}（每 1 層 +1，無上限）；「基礎值＋樂章」的牌現在多 ${n} 點，「2×樂章」的牌多 ${2*n} 點。`};
 STATUS_INFO.danceStep={desc:CARD_KEYWORD_INFO.danceStep.desc,
-  now:n=>`目前舞步 ${n} 層：攻擊牌傷害 +${(n>=1)+(n>=3)+(n>=5)+(n>=7)+(n>=10)}（1／3／5／7／10 層依序 +1／+2／+3／+4／+5）；「基礎值＋舞步」的牌現在多 ${n} 點，「2×舞步」的牌多 ${2*n} 點。`};
+  now:n=>`目前舞步 ${n} 層：攻擊牌傷害 +${n}（每 1 層 +1，無上限）；「基礎值＋舞步」的牌現在多 ${n} 點，「2×舞步」的牌多 ${2*n} 點。`};
 STATUS_INFO.sleep={desc:CARD_KEYWORD_INFO.sleep.desc,now:()=>"目前沉睡中：本回合不行動，受到傷害會醒來。"};
 STATUS_INFO.charm={desc:CARD_KEYWORD_INFO.charm.desc,now:()=>"目前被魅惑：本回合攻擊改打同伴，沒有同伴就不攻擊。"};
 
@@ -19409,7 +19417,7 @@ Object.assign(EN,{ "存檔":"Save","讀檔":"Load","刪除":"Delete","存讀檔"
 "他的耳朵一下子豎起來，尾巴在身後搖得藏都藏不住，把你抱得更緊。":"His ears shot up, his tail wagging behind him with nowhere to hide, and he held you tighter.",
 "好。一輩子。……下輩子也先預約了。":"Alright. A lifetime. …I am booking the next one too.",
 "月亮落下之前，他把牙齒項鍊，親手戴回你的頸上。":"Before the moon set, he placed the tooth necklace back around your neck with his own hands.",
-"<b>樂章</b>疊層：打出標示「樂章 +1」的歌牌累積樂章（無上限，戰鬥結束歸零），多數歌牌效果等於基礎值＋目前樂章。樂章達 1／3／5／7／10 層時，攻擊牌傷害依序 +1／+2／+3／+4／+5。他上塔，是為了尋找傳說中的音樂。":"<b>Movement</b> stacks: play song cards marked “Movement +1” to build Movement (no cap, resets after combat). Most songs equal their base value + current Movement. At 1/3/5/7/10 Movement, Attack cards deal +1/+2/+3/+4/+5 damage. He climbs the tower seeking the legendary music.", "<b>舞步</b>疊層：打出標示「舞步 +1」的舞牌累積舞步（無上限，戰鬥結束歸零），多數舞牌效果等於基礎值＋目前舞步。舞步達 1／3／5／7／10 層時，攻擊牌傷害依序 +1／+2／+3／+4／+5。她靠魅惑與節奏讓敵人自相殘殺，越跳越危險。":"<b>Dance Step</b> stacks: play dance cards marked “Dance Step +1” to build Dance Step (no cap, resets after combat). Most dances equal their base value + current Dance Step. At 1/3/5/7/10 Dance Steps, Attack cards deal +1/+2/+3/+4/+5 damage. She turns enemies on each other with Charm and rhythm — the longer she dances, the deadlier it gets.",
+"<b>樂章</b>疊層：打出標示「樂章 +1」的歌牌累積樂章（無上限，戰鬥結束歸零），多數歌牌效果等於基礎值＋目前樂章。每 1 層樂章，攻擊牌傷害 +1（無上限，疊多少加多少）。他上塔，是為了尋找傳說中的音樂。":"<b>Movement</b> stacks: play song cards marked “Movement +1” to build Movement (no cap, resets after combat). Most songs equal their base value + current Movement. Each Movement gives Attack cards +1 damage (no cap — stack as high as you like). He climbs the tower seeking the legendary music.", "<b>舞步</b>疊層：打出標示「舞步 +1」的舞牌累積舞步（無上限，戰鬥結束歸零），多數舞牌效果等於基礎值＋目前舞步。每 1 層舞步，攻擊牌傷害 +1（無上限，疊多少加多少）。她靠魅惑與節奏讓敵人自相殘殺，越跳越危險。":"<b>Dance Step</b> stacks: play dance cards marked “Dance Step +1” to build Dance Step (no cap, resets after combat). Most dances equal their base value + current Dance Step. Each Dance Step gives Attack cards +1 damage (no cap — stack as high as you like). She turns enemies on each other with Charm and rhythm — the longer she dances, the deadlier it gets.",
  "吟遊詩人":"Bard","舞孃":"Dancer","樂章":"Movement","舞步":"Dance Step","沉睡":"Sleep","魅惑":"Charm",
  "破舊魯特琴":"Old Lute","銀鈴腳環":"Silver Bell Anklet","狼人的牙齒項鍊":"Werewolf's Tooth Necklace",
  "樂器攻擊":"Instrument Strike","音牆":"Wall of Sound","冷笑話":"Cold Joke","不諧和音":"Dissonance",
@@ -19420,7 +19428,7 @@ Object.assign(EN,{ "存檔":"Save","讀檔":"Load","刪除":"Delete","存讀檔"
  "練習舞蹈":"Dance Practice","哼唱之音":"Humming","醜陋之舞":"Ugly Dance","勿忘我":"Forget-Me-Not",
  "女神之吻":"Kiss of the Goddess","為您服務":"At Your Service",
  "每場戰鬥開始時樂章 +1（開局即達 1 層，攻擊傷害 +1）。琴身刻著一行小字：「傳說中的音樂，在塔頂。」":"Start each battle with 1 Movement (immediately +1 Attack damage). Carved on the lute: “The legendary music is at the top of the tower.”",
- "每場戰鬥開始時樂章 +2（開局攻擊傷害 +1）。琴身刻著一行小字：「傳說中的音樂，在塔頂。」——你已經證明了它存在。":"Start each battle with 2 Movement (+1 Attack damage from the start). Carved on the lute: “The legendary music is at the top of the tower.” — you proved it exists.",
+ "每場戰鬥開始時樂章 +2（開局攻擊傷害 +2）。琴身刻著一行小字：「傳說中的音樂，在塔頂。」——你已經證明了它存在。":"Start each battle with 2 Movement (+2 Attack damage from the start). Carved on the lute: “The legendary music is at the top of the tower.” — you proved it exists.",
  "每場戰鬥開始時舞步 +1（開局即達 1 層，攻擊傷害 +1）。鈴聲清脆，月亮聽了也會回頭。":"Start each battle with 1 Dance Step (immediately +1 Attack damage). The bells ring so clear, even the moon looks back.",
  "每回合開始時力量 +1。月下共舞那晚，他親手摘下來給你的。本局有效；帶著它打贏最後的 Boss，就能永久留著。":"At the start of each turn, gain 1 Strength. He took it off and gave it to you the night you danced under the moon. Lasts this run; beat the final Boss while wearing it to keep it forever.",
  "所有敵人本回合攻擊傷害 -{atkDown}（每一下都減，最低 0）。":"All enemies deal {atkDown} less attack damage this turn (each hit, minimum 0).",
@@ -19449,8 +19457,8 @@ Object.assign(EN,{ "存檔":"Save","讀檔":"Load","刪除":"Delete","存讀檔"
  "抽 {draw} 張牌。獲得 {energy} 點能量。":"Draw {draw} card(s). Gain {energy} Energy.",
  "對所有敵人造成 {dmg} 點傷害（基礎 {dmgBase}＋2×舞步 {bdStackNow}，未計力量）。消耗。":"Deal {dmg} damage to ALL enemies (base {dmgBase} + 2×Dance Step {bdStackNow}, before Strength). Exhaust.",
  "樂章疊層":"Movement stacking","舞步疊層":"Dance Step stacking",
- "新職業「吟遊詩人」：樂章疊層（無上限），歌牌效果等於基礎值＋樂章，樂章達 1／3／5／7／10 層攻擊傷害 +1／+2／+3／+4／+5。72 生命，起始遺物「破舊魯特琴」（開局樂章 +1），自己的起始牌組與專屬卡池。在選角畫面用滑動切換器與舞孃互換。":"New class Bard: Movement stacks (no cap); song effects equal base + Movement; at 1/3/5/7/10 Movement, Attacks deal +1/+2/+3/+4/+5 damage. 72 HP, starting relic Old Lute (start battles with 1 Movement), his own deck and card pool. Swap with the Dancer via the slider on class select.",
- "新職業「舞孃」：舞步疊層（無上限），舞牌效果等於基礎值＋舞步，舞步達 1／3／5／7／10 層攻擊傷害 +1／+2／+3／+4／+5，還能魅惑敵人改打同伴。68 生命，起始遺物「銀鈴腳環」（開局舞步 +1），自己的起始牌組與專屬卡池。在選角畫面用滑動切換器與吟遊詩人互換。":"New class Dancer: Dance Step stacks (no cap); dance effects equal base + Dance Steps; at 1/3/5/7/10 Dance Steps, Attacks deal +1/+2/+3/+4/+5 damage, and she can Charm enemies into hitting allies. 68 HP, starting relic Silver Bell Anklet (start battles with 1 Dance Step), her own deck and card pool. Swap with the Bard via the slider on class select.",
+ "新職業「吟遊詩人」：樂章疊層（無上限），歌牌效果等於基礎值＋樂章，每 1 層樂章攻擊傷害 +1（無上限）。72 生命，起始遺物「破舊魯特琴」（開局樂章 +1），自己的起始牌組與專屬卡池。在選角畫面用滑動切換器與舞孃互換。":"New class Bard: Movement stacks (no cap); song effects equal base + Movement; each Movement gives Attacks +1 damage (no cap). 72 HP, starting relic Old Lute (start battles with 1 Movement), his own deck and card pool. Swap with the Dancer via the slider on class select.",
+ "新職業「舞孃」：舞步疊層（無上限），舞牌效果等於基礎值＋舞步，每 1 層舞步攻擊傷害 +1（無上限），還能魅惑敵人改打同伴。68 生命，起始遺物「銀鈴腳環」（開局舞步 +1），自己的起始牌組與專屬卡池。在選角畫面用滑動切換器與吟遊詩人互換。":"New class Dancer: Dance Step stacks (no cap); dance effects equal base + Dance Steps; each Dance Step gives Attacks +1 damage (no cap), and she can Charm enemies into hitting allies. 68 HP, starting relic Silver Bell Anklet (start battles with 1 Dance Step), her own deck and card pool. Swap with the Bard via the slider on class select.",
  "詩人。你爬這麼高，就為了找一首歌？":"Bard. You climbed all this way for a song?",
  "傳說中的音樂。聽說聽過的人，都能找到回家的路。":"The legendary music. They say whoever hears it finds the way home.",
  "傳說中的音樂？呵，沒有這種東西。":"The legendary music? Heh. There is no such thing.",
