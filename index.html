@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="2.7.4">
-<!-- GAME_VERSION="2.7.4" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
+<meta name="game-version" content="2.7.5">
+<!-- GAME_VERSION="2.7.5" update-check marker: keep in sync with GAME_VERSION in the script below; older clients only fetch the first 96KB to look for a new version -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
@@ -2750,9 +2750,14 @@ body.tut-on:has(.combat-screen){height:auto;min-height:100dvh;overflow:visible}
 <div id="toast" role="status"></div>
 <script>
 "use strict";
-const GAME_VERSION="2.7.4";
+const GAME_VERSION="2.7.5";
 /* 更新紀錄里程碑：只加不刪，舊條目永久保留（2026-12-26 使用者定案，v2.5.2 救回 1.x 全紀錄） */
 const CHANGELOG=[
+  {version:"2.7.5",date:"2027-01-01",title:"商店移除卡牌改價：50 金幣起、每次 +50",notes:[
+    "商店「移除卡牌」改價：第一次 50 金幣，之後每次使用後 +50（50／100／150），商店會直接顯示下次價格；每間商店限 1 次、整局至多 3 次不變",
+    "有「微笑面具」等固定 50 金幣遺物的玩家不受影響，移除卡牌維持固定 50 金幣；其他遺物的固定價／免費效果照舊",
+    "存檔相容，舊存檔照常接著玩（已用次數沿用，下一次價格依新價格計算）",
+  ]},
   {version:"2.7.4",date:"2027-01-01",title:"月下共舞存讀檔修正：右上角存檔按鈕恢復可按",notes:[
     "修正月下共舞右上角「存檔」按鈕按了沒反應的問題：三個快速存檔格現在真的能開啟，存檔、讀檔、刪除都可正常使用，手機觸控也按得到",
     "存檔相容，舊存檔照常接著玩",
@@ -3236,6 +3241,10 @@ function langSwitchHTML(){
   return `<div class="lang-switch" role="group" aria-label="語言 / Language">${btn("zh-TW","繁體中文")}${btn("en","English")}${btn("zh-CN","简体中文")}</div>`;
 }
 const EN={
+"商店移除卡牌改價：50 金幣起、每次 +50":"Shop Card Removal Repriced: From 50 Gold, +50 Each Use",
+"商店「移除卡牌」改價：第一次 50 金幣，之後每次使用後 +50（50／100／150），商店會直接顯示下次價格；每間商店限 1 次、整局至多 3 次不變":"Shop Remove a Card is repriced: 50 Gold the first time, then +50 after each use (50 / 100 / 150), with the next price shown right in the shop. Still once per shop and at most 3 times per run.",
+"有「微笑面具」等固定 50 金幣遺物的玩家不受影響，移除卡牌維持固定 50 金幣；其他遺物的固定價／免費效果照舊":"Players with a fixed-50 relic such as Smiling Mask are unaffected — card removal stays a fixed 50 Gold. Other relics' fixed-price and free effects are unchanged.",
+"存檔相容，舊存檔照常接著玩（已用次數沿用，下一次價格依新價格計算）":"Saves stay compatible — old saves keep working (uses already spent carry over, and the next price follows the new pricing).",
 "每日轉盤彈窗：每天首次開啟自動跳出":"Daily Wheel Popup: Opens Automatically on Your First Visit Each Day",
 "每日獎勵的自動彈窗回來了，跳出的是每日轉盤、不是舊簽到：每天首次開啟遊戲自動跳出轉盤，轉完關閉後當天不再跳；也可以隨時從大廳手動開啟":"The daily reward popup is back — and what pops up is the Daily Wheel, not the old sign-in. The wheel opens automatically the first time you enter each day; after you spin and close it, it will not pop up again that day. You can also open it manually from the Lobby any time.",
 "戰鬥中不會跳出打擾，紅按鈕揭幕前也不跳；回到主畫面或揭幕完成後才出現，不會跟其他彈窗疊在一起":"It never interrupts combat and never appears before the red-button reveal; it waits until you are back on the main screen or the reveal has finished, and never stacks on top of another popup.",
@@ -4054,7 +4063,7 @@ const EN={
 "確認跳過卡牌？":"Skip the card reward?",
 "確認跳過卡牌":"Confirm Skip","取消，回去選卡":"Cancel, back to cards",
 "「歡迎光臨，爬塔者。看看有什麼需要的——命只有一條，錢留著也沒用。」點任何商品都會先跳出確認，確認後才扣錢，誤觸不怕。":"“Welcome, climber. See anything you need? You only have one life — no use saving money.” Tapping any item asks for confirmation first; you are only charged after confirming, so no misclicks.",
-"移除卡牌":"Remove a Card","從牌組中移除一張牌，讓關鍵牌更快上手。":"Remove a card from your deck so your key cards come up sooner.",
+"移除卡牌":"Remove a Card","遺物效果讓移除免費":"your relic makes removal free","遺物效果固定 25 金幣":"your relic fixes the price at 25 Gold","遺物效果固定 50 金幣，不遞增":"your relic fixes the price at 50 Gold, with no increase","價格每次 +50 金幣":"the price rises by 50 Gold each use","從牌組中移除一張牌，讓關鍵牌更快上手。":"Remove a card from your deck so your key cards come up sooner.",
 "升級卡牌 · 費用 -1":"Upgrade a Card · Cost -1","升級卡牌":"Upgrade a Card","升級":"Upgrade","確認升級這張牌？":"Upgrade this card?","確認升級 · 費用 -1":"Confirm Upgrade · Cost -1","確認升級":"Confirm Upgrade","卡牌已升級":"Card upgraded","選擇要升級的牌":"Choose a card to upgrade","沒有可升級的牌（已升級的牌不能選）":"No card can be upgraded (already-upgraded cards cannot be chosen)",
 "只列出費用大於 0 的牌（0 費與 X 費不動）。點擊卡牌後會先跳出確認視窗，顯示降費後的新費用，按確認才扣錢；按取消可以回來重選，不會扣錢。":"Only cards costing more than 0 are listed (0-cost and X-cost cards are unchanged). Tap a card to see a confirmation showing the new cost; only confirming charges you. Cancel to choose again for free.",
 "費用大於 0 的牌永久費用 -1（只降費）；0 費與 X 費的牌費用維持不變，套用升級版能力。已升級的牌不列出。點擊卡牌後會先跳出確認視窗顯示升級後卡面，按確認才扣錢；按取消可以回來重選，不會扣錢。":"Cards costing more than 0 permanently cost 1 less (cost only). 0-cost and X-cost cards keep their cost and gain their upgraded effect instead. Already-upgraded cards are not listed. Tap a card to see the upgraded card in a confirmation; only confirming charges you. Cancel to choose again for free.",
@@ -7935,7 +7944,7 @@ function startRun(clsId,force,mode,customDeck){
     deck:[], relics:[], potions:[null,null,null], potionSlots:3,
     act:1, map:null, pos:null, visited:[], floorCount:0, mode:mode, loop:1,
     screen:"map", combat:null, reward:null, shop:null, event:null, treasure:null,
-    removeCost:75, shopRemoveCount:0, relicDeleteCount:0, shopUpgradeCount:0, usedEvents:[], lastEncounter:-1,
+    removeCost:50, shopRemoveCount:0, relicDeleteCount:0, shopUpgradeCount:0, usedEvents:[], lastEncounter:-1,
     counters:{nunchaku:0,ink:0,sundial:0},
     stats:{kills:0,elites:0,bosses:0,cardsPlayed:0,damageDealt:0,damageTaken:0,goldEarned:0,start:Date.now()},
     pickerAfter:null, victory:false,
@@ -9127,7 +9136,8 @@ function shopDiscount(){
   return f;
 }
 const SHOP_REMOVE_MAX=3, SHOP_RELIC_DELETE_MAX=3;
-function shopRemoveUsed(){ if(!G) return 0; if(G.shopRemoveCount==null) G.shopRemoveCount=Math.max(0,Math.round(((G.removeCost||75)-75)/25)); return G.shopRemoveCount; }
+function shopRemoveUsed(){ if(!G) return 0; if(G.shopRemoveCount==null) G.shopRemoveCount=(G.removeCost==null||G.removeCost<=50)?0:Math.max(0,Math.round((G.removeCost-75)/25)); return G.shopRemoveCount; }
+function shopRemovePriceFor(used){ if(hasRelic("synBlackGoldCard")) return 0; if(hasRelic("synGuildBadge")) return 25; if(hasRelic("smilingMask")) return 50; return Math.floor((50+50*used)*shopDiscount()); }
 function shopRelicDeleteUsed(){ return G?(G.relicDeleteCount||0):0; }
 function genShop(){
   const f=shopDiscount();
@@ -9155,7 +9165,7 @@ function genShop(){
     potions.push({id:p.id,price:price(55),sold:false});
   }
   return {cards:cards,relics:relics,potions:potions,
-    removePrice:hasRelic("synBlackGoldCard")?0:hasRelic("synGuildBadge")?25:hasRelic("smilingMask")?50:Math.floor(G.removeCost*f),removed:false,
+    removePrice:shopRemovePriceFor(shopRemoveUsed()),removed:false,
     relicDeletePrice:150+75*(G.relicDeleteCount||0),relicDeleted:false,
     upgradePrice:100+50*(G.shopUpgradeCount||0),upgraded:false};
 }
@@ -9204,7 +9214,7 @@ function shopHTML(){
         <button class="btn btn-sm ${G.gold>=(S.relicDeletePrice||150)?"btn-gold":""}" ${S.relicDeleted||shopRelicDeleteUsed()>=SHOP_RELIC_DELETE_MAX||G.gold<(S.relicDeletePrice||150)?"disabled":""} onclick="buyDeleteRelic()">${shopRelicDeleteUsed()>=SHOP_RELIC_DELETE_MAX?"已達上限（3/3）":S.relicDeleted?"已使用":"刪除 · "+(S.relicDeletePrice||150)+" 金幣"}</button>
       </div>
       <div class="shop-item ${(S.removed||shopRemoveUsed()>=SHOP_REMOVE_MAX)?"sold":""}">
-        <div class="item-ic">${icon("trash")}</div><h4>移除卡牌</h4><p>從牌組中移除一張牌，讓關鍵牌更快上手。每間商店限 1 次，整局至多 3 次（已用 ${shopRemoveUsed()}/3，剩 ${Math.max(0,SHOP_REMOVE_MAX-shopRemoveUsed())} 次），價格每次 +25 金幣，下次 ${hasRelic("synBlackGoldCard")?0:hasRelic("synGuildBadge")?25:hasRelic("smilingMask")?50:Math.floor(((G.removeCost||75)+25)*shopDiscount())} 金幣。${shopRemoveUsed()>=SHOP_REMOVE_MAX?"本局已達上限，不能再移除卡牌。":""}</p>
+        <div class="item-ic">${icon("trash")}</div><h4>移除卡牌</h4><p>從牌組中移除一張牌，讓關鍵牌更快上手。每間商店限 1 次，整局至多 3 次（已用 ${shopRemoveUsed()}/3，剩 ${Math.max(0,SHOP_REMOVE_MAX-shopRemoveUsed())} 次），${hasRelic("synBlackGoldCard")?"遺物效果讓移除免費":hasRelic("synGuildBadge")?"遺物效果固定 25 金幣":hasRelic("smilingMask")?"遺物效果固定 50 金幣，不遞增":"價格每次 +50 金幣"}，下次 ${shopRemovePriceFor(shopRemoveUsed()+1)} 金幣。${shopRemoveUsed()>=SHOP_REMOVE_MAX?"本局已達上限，不能再移除卡牌。":""}</p>
         <button class="btn btn-sm ${G.gold>=S.removePrice?"btn-gold":""}" ${S.removed||shopRemoveUsed()>=SHOP_REMOVE_MAX||G.gold<S.removePrice?"disabled":""} onclick="buyRemove()">${shopRemoveUsed()>=SHOP_REMOVE_MAX?"已達上限（3/3）":S.removed?"已使用":"移除 · "+S.removePrice+" 金幣"}</button>
       </div>
       <div class="shop-item ${S.upgraded?"sold":""}">
@@ -9282,7 +9292,7 @@ function buyRemove(){
   if(shopRemoveUsed()>=SHOP_REMOVE_MAX){ toast("本局移除卡牌已達上限（3/3）"); return; }
   if(S.removed||G.gold<S.removePrice) return;
   openDeckPicker("remove","選擇要移除的牌（"+S.removePrice+" 金幣）",()=>{
-    if(shopRemoveUsed()>=SHOP_REMOVE_MAX) return; G.gold-=S.removePrice; S.removed=true; G.removeCost+=25; G.shopRemoveCount=shopRemoveUsed()+1;
+    if(shopRemoveUsed()>=SHOP_REMOVE_MAX) return; G.gold-=S.removePrice; S.removed=true; G.shopRemoveCount=shopRemoveUsed()+1; G.removeCost=50+50*G.shopRemoveCount;
     G.screen="shop"; render(); toast("卡牌已移除");
   },{confirmPrice:S.removePrice,confirmTitle:"確認移除這張牌？",confirmLabel:"確認移除這張牌",
      sub:"點擊卡牌後會先跳出確認視窗，按「確認移除這張牌」才扣錢移除；按取消可以回來重選，不會扣錢。想先看清楚，滑鼠移到卡上、或長按卡牌可放大檢視。"});
@@ -10010,7 +10020,7 @@ function adminMakeTempRun(clsId){
     deck:[], relics:[cls.relic], potions:[null,null,null], potionSlots:3,
     act:1, map:genMap(1), pos:null, visited:[], floorCount:0, mode:"normal", loop:1,
     screen:"map", combat:null, reward:null, shop:null, event:null, treasure:null,
-    removeCost:75, shopRemoveCount:0, relicDeleteCount:0, shopUpgradeCount:0, usedEvents:[], lastEncounter:-1,
+    removeCost:50, shopRemoveCount:0, relicDeleteCount:0, shopUpgradeCount:0, usedEvents:[], lastEncounter:-1,
     counters:{nunchaku:0,ink:0,sundial:0},
     stats:{kills:0,elites:0,bosses:0,cardsPlayed:0,damageDealt:0,damageTaken:0,goldEarned:0,start:Date.now()},
     pickerAfter:null, victory:false,
